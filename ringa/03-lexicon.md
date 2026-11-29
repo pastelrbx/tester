@@ -22,6 +22,7 @@ Abbreviations: n noun, v verb, adj adjective, int interrogative, adv adverb, int
 | tu | pron | you (sg) | *tu/tú* |
 | elo | pron | he | *el/elo/il* |
 | ela | pron | she | *ela/ella* |
+| elu | pron | they (sg, human-neutral) | coined u-neutral vowel, cf. Ido *lu* (see 02-grammar §8.1) |
 | eto | pron | it | *et/id* |
 | mumi | pron | we | mu- + mi |
 | mutu | pron | you (pl) | mu- + tu |

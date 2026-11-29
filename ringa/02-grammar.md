@@ -201,10 +201,27 @@ Ten internationally transparent prepositions, all **before** the noun, never aft
 | you (sg) | **tu** | *tu/tú/ti* |
 | he | **elo** | *el/elo/il* |
 | she | **ela** | *ela/ella* |
+| they (sg, neutral) | **elu** | coined: the u-neutral, cf. Ido *lu* (see §8.1) |
 | it | **eto** | *et/id/eto* |
 | we | **mumi** | mu- + mi |
 | you (pl) | **mutu** | mu- + tu |
-| they | **muelo / muela** | mu- + elo/ela |
+| they | **muelo / muela / muelu** | mu- + elo/ela/elu |
+
+### 8.1 The gender vowel system: o / a / u
+
+Third-person pronouns are built on one stem with a gender vowel:
+
+- **o** = masculine: *elo*, pl. *muelo*
+- **a** = feminine: *ela*, pl. *muela*
+- **u** = human-neutral: *elu*, pl. *muelu*
+
+**Elu** is Ringa's singular "they": a person whose gender is unknown, irrelevant, or none of the speaker's business. It costs the grammar nothing — verbs never conjugate for person or number — and unlike English "they", the number ambiguity is *resolvable*: bare *elu* = one person, *muelu* = several.
+
+- **Elu su veda.** — They (one person) see.
+- **Muelu su veda.** — They (several people) see.
+- **Elu obu mi su vida.** — They saw me.
+
+*Eto* (it) stays strictly inanimate — using it of a person is dehumanizing, as in English. The o/a/u coin follows the Ido precedent (*lu*, a gender-neutral third-person pronoun), recast in Ringa's own vowels.
 
 Pronouns take particles exactly like nouns: *mi su* (I, subject), *mi obu* (me, object), *mi to* (as for me).
 

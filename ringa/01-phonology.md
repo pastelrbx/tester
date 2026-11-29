@@ -82,7 +82,7 @@ Because every consonant fills every vowel slot (§3), the vowel-only syllables e
 
 ## 3. The Complete Syllable Grid (the "no-gaps kana")
 
-Every consonant × every vowel. 15 consonants × 5 vowels = **75 consonant syllables**, plus 5 bare vowels = **80 syllables total**. Every single cell is a legal, pronounceable, distinct syllable.
+Every consonant × every vowel. 15 consonants × 5 vowels = **75 consonant syllables**, plus 5 bare vowels = **80 syllables**, plus **22 bare-consonant morae** (§4a) = **102 signs total**. Every single cell is a legal, pronounceable, distinct syllable.
 
 | | a | e | i | o | u |
 |---|---|---|---|---|---|
@@ -125,12 +125,43 @@ SYLLABLE → (CONSONANT) VOWEL (n)
 - **No geminates** in the core language. *koko* is two identical syllables, not one long one.
 - **No consonant clusters** anywhere except the fixed digraphs sh/j/ch/ts/dz/ny, which count as single consonants.
 
+## 4a. Bare consonant morae (Japanese ん and っ, generalized)
+
+Japanese allows exactly **two** consonants to stand alone as a mora: the moraic nasal ん (*n*) and the moraic obstruent っ (the first half of a geminate). It is one of the language's most distinctive rhythms — and an arbitrary limitation. Ringa generalizes it to the whole grid:
+
+**Every one of the 22 consonants has a bare form** — the consonant alone as one mora, with no vowel.
+
+**Pronunciation:**
+
+| Class | Bare form realized as | Example |
+|---|---|---|
+| stops (p b t d k g) | unreleased [p̚ t̚ k̚...] | *tak* [ta.k̚] — "tack", cut short |
+| affricates (ts dz ch) | unreleased affricate [ts̚ tʃ̚] | *mats* [ma.ts̚] |
+| fricatives (f v s z sh j h) | clipped, unreleased frication | *bas* [ba.s̚] |
+| nasals (m n ny) | plain nasal, no release | *tam* [ta.m] |
+| glides & liquid (w r y) | shortened, de-syllabified approximant | *taw* [ta.w] |
+
+**Where a bare mora may occur (two slots, Japanese-style):**
+
+1. **Word-final coda:** any word may end in one bare consonant — unreleased, with the closure "swallowed." Example loans: *tak* (tack), *bas* (bus, ultra-short), *tik* (tick).
+2. **Gemination:** a bare mora before a syllable beginning with the **same** consonant — the first is held, then released into the second (exactly Japanese っ): *takki* [tak.ki], *bassa* [bas.sa]. Geminates are legal **only** in this shape: bare mora + homorganic syllable. No other clusters ever arise.
+
+**Orthography (romanization):**
+
+- Final bare consonant: written as the bare consonant letter(s): *tak*, *bas*, *tam*.
+- Geminate: the consonant is doubled, Hepburn-style — single letters double whole (*kk ss tt*), digraphs double their first letter (*tts, ssh, tch, nny, ddz*). Examples: *takki* [tak.ki], *bassa* [bas.sa], *kutta* [kut.ta], *issha* [is.sha].
+
+**Division of labor with -n:** final *-n* keeps its traditional hook notation (it is by far the most common coda); every other bare consonant is written plainly. Both are bare morae.
+
+**Restraint clause:** the core 360-word lexicon keeps the old discipline — words end in a vowel or *-n*. Bare consonants live in loanwords, emphasis forms, and interjections (*Bass! Tak! Vam!*), so the learner's core vocabulary is unaffected, but the language can now host any word shape the world throws at it — with nothing missing from the grid.
+
 ## 5. Mora (the Japanese heartbeat)
 
 Ringa is **mora-timed** like Japanese. Timing units:
 
 - `(C)V` syllable = 1 mora
 - `(C)Vn` syllable = 2 moras
+- bare consonant mora (§4a) = 1 mora
 - long vowel `CV:` = 2 moras (rare, §6)
 
 Say every mora with the same metronome beat: **ko-ta-ma** (3 beats), **kon-ni-chi** (4 beats), **ba-na-na** (3 beats).
@@ -143,9 +174,9 @@ Long vowels exist but are **rare and always written doubled**: *kafe* "coffee", 
 
 1. Words are 1–4 morae. Ideal: 2 (CV.CV or CVn.CV).
 2. A word may start with any vowel or consonant.
-3. Words never end in a consonant other than **n**.
+3. Core words end in a vowel or **n**; loans and expressive words may additionally end in one bare consonant mora (§4a).
 4. Sequences across morpheme boundaries follow the same rules as within words (the prefixes in §Grammar are all CV-: *ta-*, *mu-*, *mi-*, etc., so they never create clusters).
-5. Forbidden: geminates, diphthongs, syllables not in the §3 grid, syllables ending in a non-n consonant, hiatus avoidance — unlike Japanese, **VV sequences across a word boundary are fine**: *mama o* (mama [likes] me — see grammar) is [ma.ma.o], each vowel pronounced.
+5. Geminates exist **only** as bare-mora + same-consonant syllable (§4a) — never any other cluster. Forbidden otherwise: diphthongs, syllables not in the §3 grid, syllables ending in a non-n consonant, hiatus avoidance — unlike Japanese, **VV sequences across a word boundary are fine**: *mama o* (mama [likes] me — see grammar) is [ma.ma.o], each vowel pronounced.
 6. Sound-symbolic doubling: any CV syllable may reduplicate for distributive/emphatic meaning (*yoru* "night" → *yoruyoru* "night after night"). This is the only productive morphology that lengthens a word beyond 4 morae.
 
 ## 8. Prosody

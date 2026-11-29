@@ -7,7 +7,7 @@
 - **Far simpler than Japanese:** no conjugation, no politeness registers, no pitch accent, no keigo — about 30 grammar items total.
 - **Borrows from the world:** nursery universals (*mama, papa, tata, baba, nana*), travel words (*takusi, kafe, choko, piza, banana, wifi*), Romance numerals (*un du tri kua kin se sete oto nove deka*).
 - **The world's rarest word order** — **O-S-V** — made robust by the particle system.
-- **A complete alphabet with zero gaps:** every consonant × every vowel, filled row to column. Where Japanese lost *si, ti, tu, zi, di, hu, wi, we*, Ringa has every single cell.
+- **A complete alphabet with zero gaps:** every consonant × every vowel, filled row to column, **plus a bare moraic form of every consonant** (Japanese's ん/っ, generalized to all 22). Where Japanese lost *si, ti, tu, zi, di, hu, wi, we*, Ringa has every single cell — and every coda.
 
 ## File map
 

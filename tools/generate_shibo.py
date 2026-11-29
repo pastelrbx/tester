@@ -68,9 +68,10 @@ def vowel_ops(v):
 
 # ------------------------------------------------------------- rendering
 def draw_glyph(d, ox, oy, cons, vow, scale=1.0):
-    """PIL draw callback version. d must expose line/arc/ellipse."""
+    """PIL draw callback version. d must expose line/arc/ellipse.
+    vow=None draws the bare consonant mora (frame alone)."""
     base = next(f for c, f, _ in FRAMES if c == cons)
-    ops = base() + vowel_ops(vow)
+    ops = base() + (vowel_ops(vow) if vow else [])
     for op in ops:
         if op[0] == 'dot':
             x, y, r = VOICING_DOT
@@ -135,7 +136,7 @@ def main():
         small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
     except Exception:
         font = small = ImageFont.load_default()
-    d.text((pad, 20), "SHIBO - the Ringa syllabary (complete chart, all 115 glyphs)", fill=0, font=font)
+    d.text((pad, 20), "SHIBO - the Ringa syllabary (complete chart: 115 syllables + 22 bare morae)", fill=0, font=font)
 
     y = 70
     for cons, fn, _ in rows:
@@ -145,8 +146,15 @@ def main():
             d.text((ox+30, y+BOX+8), (cons or 'Ø')+v, fill=0, font=small)
         y += 130
 
+    # bare consonant morae row (small frames, no vowel marks)
+    d.text((pad, y), "bare consonant morae (codas and geminates):", fill=0, font=small)
+    for ci, (cons, fn, _) in enumerate(FRAMES[1:]):
+        bx = pad + 5 + ci * (cell - 20)
+        draw_glyph(d, bx, y + 30, cons, None, scale=0.6)
+        d.text((bx + 20, y + 100), cons, fill=0, font=small)
+
     # coda -n hook + punctuation row
-    y += 6
+    y += 130
     d.text((pad, y), "-n coda hook:", fill=0, font=small)
     d.line([pad+150, y+70, pad+150, y+90], fill=0, width=W)
     d.line([pad+150, y+90, pad+162, y+90], fill=0, width=W)

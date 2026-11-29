@@ -20,14 +20,14 @@ Abbreviations: n noun, v verb, adj adjective, int interrogative, adv adverb, int
 | omo | n | person | Latin *homo* |
 | mi | pron | I, me | *mi/moi/me* |
 | tu | pron | you (sg) | *tu/tú* |
-| elo | pron | he | *el/elo/il* |
-| ela | pron | she | *ela/ella* |
-| elu | pron | they (sg, human-neutral) | coined u-neutral vowel, cf. Ido *lu* (see 02-grammar §8.1) |
+| ero | pron | he | *el/ero/il* |
+| era | pron | she | *era/ella* |
+| eru | pron | they (sg, human-neutral) | coined u-neutral vowel, cf. Ido *lu* (see 02-grammar §8.1) |
 | eto | pron | it | *et/id* |
 | mumi | pron | we | mu- + mi |
 | mutu | pron | you (pl) | mu- + tu |
-| muelo | pron | they (masc/mixed) | mu- + elo |
-| muela | pron | they (fem) | mu- + ela |
+| muero | pron | they (masc/mixed) | mu- + ero |
+| muera | pron | they (fem) | mu- + era |
 | ami | n | friend | *ami/amico* |
 | fama | n | family | *familia* |
 | maso | n | man | *masculino/macho* |
@@ -77,7 +77,7 @@ Abbreviations: n noun, v verb, adj adjective, int interrogative, adv adverb, int
 | so | n | sun | *sol* |
 | runa | n | moon, month | *luna* (l→r!) |
 | suta | n | star | *star/astro* |
-| selo | n | sky | *cielo* |
+| sero | n | sky | *ciero* |
 | monta | n | mountain | *monte/montaña* |
 | riva | n | river | *riva/river* |
 | mare | n | sea | *mare/mar* |

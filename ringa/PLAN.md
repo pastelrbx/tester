@@ -94,7 +94,9 @@ Before writing 01–05, research and confirm:
 
 9. ✅ v2 rework: all Japanese roots, particles, prefixes, numerals replaced with coined/international forms; language renamed Ringa.
 10. ✅ Shibo script: 06-script.md (featural syllabary), tools/generate_shibo.py (115-glyph chart, PNG+SVG, visually verified), tools/render_shibo_text.py (renders arbitrary sentences).
-11. ✅ Consistency pass: every example in every file uses v2 vocabulary; welded prefix forms mechanically verified (paeda, paveda, nedoma, needa, nepabiba, nefuvena); no draft artifacts remain.
+11. ✅ Bare consonant morae (01-phonology §4a): all 22 consonants get a bare mora — final codas (unreleased) + geminates (bare mora + homorganic syllable, Hepburn romanization). Shibo writes them as small plain frames; chart extended to 137 glyphs.
+12. ✅ Pronoun fix (found by the script renderer crashing on the letter l): elo/ela/elu violated the no-/l/ filter — recast as ero/era/eru (muero/muera/mueru). Singular-they is now **eru**.
+13. ✅ Consistency pass: every example in every file uses v2 vocabulary; welded prefix forms mechanically verified (paeda, paveda, nedoma, needa, nepabiba, nefuvena); no draft artifacts remain.
 
 **v1 (superseded):**
 

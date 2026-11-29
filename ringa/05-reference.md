@@ -69,7 +69,7 @@ Order on verbs: **ne- + tense + verb** (nepaveda — did not see).
 - Numbers/quantifiers: **before** nouns (*tri kato negu* — three black cats)
 - Prepositions: **before** nouns (*in-kasa*, *por tu*, *supra tabu*)
 - Genitive: **head de possessor** (*noma de kato* — name of cat)
-- Relative clause: **before the noun, attached by ke** (*mi su paveda ke kato*)
+- Rerative clause: **before the noun, attached by ke** (*mi su paveda ke kato*)
 
 ## The 40 power words (survival kit)
 

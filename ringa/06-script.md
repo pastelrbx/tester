@@ -17,6 +17,8 @@
 
 Drawn inside/above the consonant frame. Mnemonic: **a is the ground stroke, o is a mouth-circle, u stands up, e leans left, i leans right.**
 
+A **bare consonant** (the consonant alone as a mora — see 01-phonology.md §4a) is written as the **plain frame with no vowel mark**, drawn at reduced size. The frame *is* the consonant; the vowel mark is the modifier. This is where the featural design pays off twice over: no new shapes to learn, the bare consonant just *is* its frame.
+
 | Vowel | Mark | Shape | Mnemonic |
 |---|---|---|---|
 | **a** | horizontal stroke inside the frame | `—` | the ground: default, flat |
@@ -56,12 +58,14 @@ For **bare vowels** (a e i o u with no consonant), the vowel mark sits on a tiny
 
 **Why voicing dots?** Japanese kana historically handled voicing exactly this way (dakuten ゛) — but inconsistently and only for some kana. Shibo makes it a universal rule: **every voiced obstruent = voiceless frame + one dot**, no exceptions. That's the Japanese-inspired idea, systematized.
 
-## 4. The syllable-final n
+## 4. Codas: the syllable-final morae
 
-`-n` is the only coda Ringa allows, so it gets a single coda glyph: a **small hook** placed after (never fused with) the preceding syllable glyph, slightly below the baseline: `_frag` ≈ `⋌`. It does not combine, it attaches.
+Final **-n** is by far the most common coda, so it keeps the traditional single **hook** glyph, placed after (never fused with) the preceding syllable glyph, slightly berow the baseline ≈ `⋌`. It does not combine, it attaches.
 
 - *pan* = `pa`-glyph + hook
-- *padon* = `pa` + `do` + hook-n on `do`
+- *padon* = `pa` + `do` + hook on `do`
+
+Every other bare consonant (§ 4a of the phonology) is written as its **own plain frame at reduced size**, attached after the syllable glyph the same way — an unreleased [k̚] in *tak* is just a small k-frame. Gemination writes itself: a small frame followed by the full syllable with the same frame, e.g. *takki* = `ta` + small-k + `ki`.
 
 ## 5. Punctuation
 
@@ -83,8 +87,11 @@ For **bare vowels** (a e i o u with no consonant), the vowel mark sits on a tiny
 The complete, canonical chart — every glyph of the language, generated from the construction rules above — is rendered by `tools/generate_shibo.py` into **`shibo-chart.svg`** and **`shibo-chart.png`**. The chart contains:
 
 - 23 rows (22 consonant frames + the bare-vowel cradle) × 5 vowels = **115 syllable glyphs** (the 80 canonical grid cells + voiced/affricate rows fully filled)
+- a **bare-consonant row**: all 22 frames drawn bare and small — the moraic consonants
 - the `-n` coda hook
 - the four punctuation marks
+
+Total: **137 glyphs, every sign the language can ever need.**
 
 Because the glyphs are parametric, the chart is *provably complete*: the script renders every legal syllable of Ringa and can never be missing an entry. (A property the gojūon table never had — see 01-phonology.md §2.2.) The rendered chart was visually inspected: all rows are distinct, all five vowel marks are legible, and the only similar-looking row pairs are exactly the intended voicing-dot pairs (p/b, t/d, f/v, s/z, sh/j, ts/dz).
 

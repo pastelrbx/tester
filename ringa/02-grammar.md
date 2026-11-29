@@ -151,7 +151,7 @@ Verbs never begin with clusters (phonology grid), so *ne-* attaches directly. Ve
 
 - **Kafe pero — ocha obu mi su biba.** — "Not coffee — tea I drink."
 
-For "that's wrong/not so": **Sito su fura.** is "that's phony"? no — the verb for "differ" is **difera**: **Sito su ne-difera... — simply: Sito su difera.** — "That's different (i.e., not so)."
+For "that's wrong/not so", use the verb **difera** (differ): **Sito su difera.** — "That's different / not so."
 
 ## 6. Adjectives — after the noun
 
@@ -199,27 +199,27 @@ Ten internationally transparent prepositions, all **before** the noun, never aft
 |---|---|---|
 | I / me | **mi** | *mi/moi/me* |
 | you (sg) | **tu** | *tu/tú/ti* |
-| he | **elo** | *el/elo/il* |
-| she | **ela** | *ela/ella* |
-| they (sg, neutral) | **elu** | coined: the u-neutral, cf. Ido *lu* (see §8.1) |
+| he | **ero** | *el/ero/il* |
+| she | **era** | *era/ella* |
+| they (sg, neutral) | **eru** | coined: the u-neutral, cf. Ido *lu* (see §8.1) |
 | it | **eto** | *et/id/eto* |
 | we | **mumi** | mu- + mi |
 | you (pl) | **mutu** | mu- + tu |
-| they | **muelo / muela / muelu** | mu- + elo/ela/elu |
+| they | **muero / muera / mueru** | mu- + ero/era/eru |
 
 ### 8.1 The gender vowel system: o / a / u
 
 Third-person pronouns are built on one stem with a gender vowel:
 
-- **o** = masculine: *elo*, pl. *muelo*
-- **a** = feminine: *ela*, pl. *muela*
-- **u** = human-neutral: *elu*, pl. *muelu*
+- **o** = masculine: *ero*, pl. *muero*
+- **a** = feminine: *era*, pl. *muera*
+- **u** = human-neutral: *eru*, pl. *mueru*
 
-**Elu** is Ringa's singular "they": a person whose gender is unknown, irrelevant, or none of the speaker's business. It costs the grammar nothing — verbs never conjugate for person or number — and unlike English "they", the number ambiguity is *resolvable*: bare *elu* = one person, *muelu* = several.
+**Eru** is Ringa's singular "they": a person whose gender is unknown, irrelevant, or none of the speaker's business. It costs the grammar nothing — verbs never conjugate for person or number — and unlike English "they", the number ambiguity is *resolvable*: bare *eru* = one person, *mueru* = several.
 
-- **Elu su veda.** — They (one person) see.
-- **Muelu su veda.** — They (several people) see.
-- **Elu obu mi su vida.** — They saw me.
+- **Eru su veda.** — They (one person) see.
+- **Mueru su veda.** — They (several people) see.
+- **Eru obu mi su vida.** — They saw me.
 
 *Eto* (it) stays strictly inanimate — using it of a person is dehumanizing, as in English. The o/a/u coin follows the Ido precedent (*lu*, a gender-neutral third-person pronoun), recast in Ringa's own vowels.
 

@@ -1,0 +1,614 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="3340">
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="40" font-size="20">SHIBO — the Ringa syllabary (complete chart, all 115 glyphs)</text>
+<g transform="translate(30, 70)">
+<path d="M 70.0 75.0 A 20.0 13.0 0 0 1 50.0 62.0 A 20.0 13.0 0 0 1 30.0 75.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">Øa</text></g>
+<g transform="translate(140, 70)">
+<path d="M 70.0 75.0 A 20.0 13.0 0 0 1 50.0 62.0 A 20.0 13.0 0 0 1 30.0 75.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">Øe</text></g>
+<g transform="translate(250, 70)">
+<path d="M 70.0 75.0 A 20.0 13.0 0 0 1 50.0 62.0 A 20.0 13.0 0 0 1 30.0 75.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">Øi</text></g>
+<g transform="translate(360, 70)">
+<path d="M 70.0 75.0 A 20.0 13.0 0 0 1 50.0 62.0 A 20.0 13.0 0 0 1 30.0 75.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">Øo</text></g>
+<g transform="translate(470, 70)">
+<path d="M 70.0 75.0 A 20.0 13.0 0 0 1 50.0 62.0 A 20.0 13.0 0 0 1 30.0 75.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">Øu</text></g>
+<g transform="translate(30, 200)">
+<line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="6"/>
+<line x1="30" y1="20" x2="30" y2="80" stroke="black" stroke-width="6"/>
+<line x1="70" y1="20" x2="70" y2="80" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">pa</text></g>
+<g transform="translate(140, 200)">
+<line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="6"/>
+<line x1="30" y1="20" x2="30" y2="80" stroke="black" stroke-width="6"/>
+<line x1="70" y1="20" x2="70" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">pe</text></g>
+<g transform="translate(250, 200)">
+<line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="6"/>
+<line x1="30" y1="20" x2="30" y2="80" stroke="black" stroke-width="6"/>
+<line x1="70" y1="20" x2="70" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">pi</text></g>
+<g transform="translate(360, 200)">
+<line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="6"/>
+<line x1="30" y1="20" x2="30" y2="80" stroke="black" stroke-width="6"/>
+<line x1="70" y1="20" x2="70" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">po</text></g>
+<g transform="translate(470, 200)">
+<line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="6"/>
+<line x1="30" y1="20" x2="30" y2="80" stroke="black" stroke-width="6"/>
+<line x1="70" y1="20" x2="70" y2="80" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">pu</text></g>
+<g transform="translate(30, 330)">
+<line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="6"/>
+<line x1="30" y1="20" x2="30" y2="80" stroke="black" stroke-width="6"/>
+<line x1="70" y1="20" x2="70" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ba</text></g>
+<g transform="translate(140, 330)">
+<line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="6"/>
+<line x1="30" y1="20" x2="30" y2="80" stroke="black" stroke-width="6"/>
+<line x1="70" y1="20" x2="70" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">be</text></g>
+<g transform="translate(250, 330)">
+<line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="6"/>
+<line x1="30" y1="20" x2="30" y2="80" stroke="black" stroke-width="6"/>
+<line x1="70" y1="20" x2="70" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">bi</text></g>
+<g transform="translate(360, 330)">
+<line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="6"/>
+<line x1="30" y1="20" x2="30" y2="80" stroke="black" stroke-width="6"/>
+<line x1="70" y1="20" x2="70" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">bo</text></g>
+<g transform="translate(470, 330)">
+<line x1="30" y1="20" x2="70" y2="20" stroke="black" stroke-width="6"/>
+<line x1="30" y1="20" x2="30" y2="80" stroke="black" stroke-width="6"/>
+<line x1="70" y1="20" x2="70" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">bu</text></g>
+<g transform="translate(30, 460)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ta</text></g>
+<g transform="translate(140, 460)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">te</text></g>
+<g transform="translate(250, 460)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ti</text></g>
+<g transform="translate(360, 460)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">to</text></g>
+<g transform="translate(470, 460)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">tu</text></g>
+<g transform="translate(30, 590)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">da</text></g>
+<g transform="translate(140, 590)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">de</text></g>
+<g transform="translate(250, 590)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">di</text></g>
+<g transform="translate(360, 590)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">do</text></g>
+<g transform="translate(470, 590)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">du</text></g>
+<g transform="translate(30, 720)">
+<polyline points="66,18 34,50 66,82" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ka</text></g>
+<g transform="translate(140, 720)">
+<polyline points="66,18 34,50 66,82" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ke</text></g>
+<g transform="translate(250, 720)">
+<polyline points="66,18 34,50 66,82" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ki</text></g>
+<g transform="translate(360, 720)">
+<polyline points="66,18 34,50 66,82" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ko</text></g>
+<g transform="translate(470, 720)">
+<polyline points="66,18 34,50 66,82" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ku</text></g>
+<g transform="translate(30, 850)">
+<polyline points="66,18 34,50 66,82" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ga</text></g>
+<g transform="translate(140, 850)">
+<polyline points="66,18 34,50 66,82" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ge</text></g>
+<g transform="translate(250, 850)">
+<polyline points="66,18 34,50 66,82" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">gi</text></g>
+<g transform="translate(360, 850)">
+<polyline points="66,18 34,50 66,82" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">go</text></g>
+<g transform="translate(470, 850)">
+<polyline points="66,18 34,50 66,82" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">gu</text></g>
+<g transform="translate(30, 980)">
+<path d="M 62.0 55.0 A 17.0 30.0 0 0 1 45.0 25.0 A 17.0 30.0 0 0 1 28.0 55.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">fa</text></g>
+<g transform="translate(140, 980)">
+<path d="M 62.0 55.0 A 17.0 30.0 0 0 1 45.0 25.0 A 17.0 30.0 0 0 1 28.0 55.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">fe</text></g>
+<g transform="translate(250, 980)">
+<path d="M 62.0 55.0 A 17.0 30.0 0 0 1 45.0 25.0 A 17.0 30.0 0 0 1 28.0 55.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">fi</text></g>
+<g transform="translate(360, 980)">
+<path d="M 62.0 55.0 A 17.0 30.0 0 0 1 45.0 25.0 A 17.0 30.0 0 0 1 28.0 55.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">fo</text></g>
+<g transform="translate(470, 980)">
+<path d="M 62.0 55.0 A 17.0 30.0 0 0 1 45.0 25.0 A 17.0 30.0 0 0 1 28.0 55.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">fu</text></g>
+<g transform="translate(30, 1110)">
+<path d="M 62.0 55.0 A 17.0 30.0 0 0 1 45.0 25.0 A 17.0 30.0 0 0 1 28.0 55.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">va</text></g>
+<g transform="translate(140, 1110)">
+<path d="M 62.0 55.0 A 17.0 30.0 0 0 1 45.0 25.0 A 17.0 30.0 0 0 1 28.0 55.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ve</text></g>
+<g transform="translate(250, 1110)">
+<path d="M 62.0 55.0 A 17.0 30.0 0 0 1 45.0 25.0 A 17.0 30.0 0 0 1 28.0 55.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">vi</text></g>
+<g transform="translate(360, 1110)">
+<path d="M 62.0 55.0 A 17.0 30.0 0 0 1 45.0 25.0 A 17.0 30.0 0 0 1 28.0 55.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">vo</text></g>
+<g transform="translate(470, 1110)">
+<path d="M 62.0 55.0 A 17.0 30.0 0 0 1 45.0 25.0 A 17.0 30.0 0 0 1 28.0 55.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">vu</text></g>
+<g transform="translate(30, 1240)">
+<polyline points="64,24 40,38 64,52 40,66" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">sa</text></g>
+<g transform="translate(140, 1240)">
+<polyline points="64,24 40,38 64,52 40,66" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">se</text></g>
+<g transform="translate(250, 1240)">
+<polyline points="64,24 40,38 64,52 40,66" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">si</text></g>
+<g transform="translate(360, 1240)">
+<polyline points="64,24 40,38 64,52 40,66" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">so</text></g>
+<g transform="translate(470, 1240)">
+<polyline points="64,24 40,38 64,52 40,66" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">su</text></g>
+<g transform="translate(30, 1370)">
+<polyline points="64,24 40,38 64,52 40,66" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">za</text></g>
+<g transform="translate(140, 1370)">
+<polyline points="64,24 40,38 64,52 40,66" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ze</text></g>
+<g transform="translate(250, 1370)">
+<polyline points="64,24 40,38 64,52 40,66" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">zi</text></g>
+<g transform="translate(360, 1370)">
+<polyline points="64,24 40,38 64,52 40,66" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">zo</text></g>
+<g transform="translate(470, 1370)">
+<polyline points="64,24 40,38 64,52 40,66" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">zu</text></g>
+<g transform="translate(30, 1500)">
+<line x1="58" y1="22" x2="40" y2="34" stroke="black" stroke-width="6"/>
+<line x1="58" y1="44" x2="40" y2="56" stroke="black" stroke-width="6"/>
+<line x1="58" y1="66" x2="40" y2="78" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">sha</text></g>
+<g transform="translate(140, 1500)">
+<line x1="58" y1="22" x2="40" y2="34" stroke="black" stroke-width="6"/>
+<line x1="58" y1="44" x2="40" y2="56" stroke="black" stroke-width="6"/>
+<line x1="58" y1="66" x2="40" y2="78" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">she</text></g>
+<g transform="translate(250, 1500)">
+<line x1="58" y1="22" x2="40" y2="34" stroke="black" stroke-width="6"/>
+<line x1="58" y1="44" x2="40" y2="56" stroke="black" stroke-width="6"/>
+<line x1="58" y1="66" x2="40" y2="78" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">shi</text></g>
+<g transform="translate(360, 1500)">
+<line x1="58" y1="22" x2="40" y2="34" stroke="black" stroke-width="6"/>
+<line x1="58" y1="44" x2="40" y2="56" stroke="black" stroke-width="6"/>
+<line x1="58" y1="66" x2="40" y2="78" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">sho</text></g>
+<g transform="translate(470, 1500)">
+<line x1="58" y1="22" x2="40" y2="34" stroke="black" stroke-width="6"/>
+<line x1="58" y1="44" x2="40" y2="56" stroke="black" stroke-width="6"/>
+<line x1="58" y1="66" x2="40" y2="78" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">shu</text></g>
+<g transform="translate(30, 1630)">
+<line x1="58" y1="22" x2="40" y2="34" stroke="black" stroke-width="6"/>
+<line x1="58" y1="44" x2="40" y2="56" stroke="black" stroke-width="6"/>
+<line x1="58" y1="66" x2="40" y2="78" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ja</text></g>
+<g transform="translate(140, 1630)">
+<line x1="58" y1="22" x2="40" y2="34" stroke="black" stroke-width="6"/>
+<line x1="58" y1="44" x2="40" y2="56" stroke="black" stroke-width="6"/>
+<line x1="58" y1="66" x2="40" y2="78" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">je</text></g>
+<g transform="translate(250, 1630)">
+<line x1="58" y1="22" x2="40" y2="34" stroke="black" stroke-width="6"/>
+<line x1="58" y1="44" x2="40" y2="56" stroke="black" stroke-width="6"/>
+<line x1="58" y1="66" x2="40" y2="78" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ji</text></g>
+<g transform="translate(360, 1630)">
+<line x1="58" y1="22" x2="40" y2="34" stroke="black" stroke-width="6"/>
+<line x1="58" y1="44" x2="40" y2="56" stroke="black" stroke-width="6"/>
+<line x1="58" y1="66" x2="40" y2="78" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">jo</text></g>
+<g transform="translate(470, 1630)">
+<line x1="58" y1="22" x2="40" y2="34" stroke="black" stroke-width="6"/>
+<line x1="58" y1="44" x2="40" y2="56" stroke="black" stroke-width="6"/>
+<line x1="58" y1="66" x2="40" y2="78" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ju</text></g>
+<g transform="translate(30, 1760)">
+<path d="M 70.0 60.0 A 20.0 20.0 0 0 1 50.0 40.0 A 20.0 20.0 0 0 1 30.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ha</text></g>
+<g transform="translate(140, 1760)">
+<path d="M 70.0 60.0 A 20.0 20.0 0 0 1 50.0 40.0 A 20.0 20.0 0 0 1 30.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">he</text></g>
+<g transform="translate(250, 1760)">
+<path d="M 70.0 60.0 A 20.0 20.0 0 0 1 50.0 40.0 A 20.0 20.0 0 0 1 30.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">hi</text></g>
+<g transform="translate(360, 1760)">
+<path d="M 70.0 60.0 A 20.0 20.0 0 0 1 50.0 40.0 A 20.0 20.0 0 0 1 30.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ho</text></g>
+<g transform="translate(470, 1760)">
+<path d="M 70.0 60.0 A 20.0 20.0 0 0 1 50.0 40.0 A 20.0 20.0 0 0 1 30.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">hu</text></g>
+<g transform="translate(30, 1890)">
+<path d="M 50.0 60.0 A 11.0 18.0 0 0 1 39.0 42.0 A 11.0 18.0 0 0 1 28.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 72.0 60.0 A 11.0 18.0 0 0 1 61.0 42.0 A 11.0 18.0 0 0 1 50.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ma</text></g>
+<g transform="translate(140, 1890)">
+<path d="M 50.0 60.0 A 11.0 18.0 0 0 1 39.0 42.0 A 11.0 18.0 0 0 1 28.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 72.0 60.0 A 11.0 18.0 0 0 1 61.0 42.0 A 11.0 18.0 0 0 1 50.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">me</text></g>
+<g transform="translate(250, 1890)">
+<path d="M 50.0 60.0 A 11.0 18.0 0 0 1 39.0 42.0 A 11.0 18.0 0 0 1 28.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 72.0 60.0 A 11.0 18.0 0 0 1 61.0 42.0 A 11.0 18.0 0 0 1 50.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">mi</text></g>
+<g transform="translate(360, 1890)">
+<path d="M 50.0 60.0 A 11.0 18.0 0 0 1 39.0 42.0 A 11.0 18.0 0 0 1 28.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 72.0 60.0 A 11.0 18.0 0 0 1 61.0 42.0 A 11.0 18.0 0 0 1 50.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">mo</text></g>
+<g transform="translate(470, 1890)">
+<path d="M 50.0 60.0 A 11.0 18.0 0 0 1 39.0 42.0 A 11.0 18.0 0 0 1 28.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 72.0 60.0 A 11.0 18.0 0 0 1 61.0 42.0 A 11.0 18.0 0 0 1 50.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">mu</text></g>
+<g transform="translate(30, 2020)">
+<path d="M 68.0 60.0 A 18.0 18.0 0 0 1 50.0 42.0 A 18.0 18.0 0 0 1 32.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">na</text></g>
+<g transform="translate(140, 2020)">
+<path d="M 68.0 60.0 A 18.0 18.0 0 0 1 50.0 42.0 A 18.0 18.0 0 0 1 32.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ne</text></g>
+<g transform="translate(250, 2020)">
+<path d="M 68.0 60.0 A 18.0 18.0 0 0 1 50.0 42.0 A 18.0 18.0 0 0 1 32.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ni</text></g>
+<g transform="translate(360, 2020)">
+<path d="M 68.0 60.0 A 18.0 18.0 0 0 1 50.0 42.0 A 18.0 18.0 0 0 1 32.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">no</text></g>
+<g transform="translate(470, 2020)">
+<path d="M 68.0 60.0 A 18.0 18.0 0 0 1 50.0 42.0 A 18.0 18.0 0 0 1 32.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">nu</text></g>
+<g transform="translate(30, 2150)">
+<path d="M 68.0 60.0 A 18.0 18.0 0 0 1 50.0 42.0 A 18.0 18.0 0 0 1 32.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 78.0 27.0 A 12.0 11.0 0 0 1 66.0 16.0 A 12.0 11.0 0 0 1 54.0 27.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">nya</text></g>
+<g transform="translate(140, 2150)">
+<path d="M 68.0 60.0 A 18.0 18.0 0 0 1 50.0 42.0 A 18.0 18.0 0 0 1 32.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 78.0 27.0 A 12.0 11.0 0 0 1 66.0 16.0 A 12.0 11.0 0 0 1 54.0 27.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">nye</text></g>
+<g transform="translate(250, 2150)">
+<path d="M 68.0 60.0 A 18.0 18.0 0 0 1 50.0 42.0 A 18.0 18.0 0 0 1 32.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 78.0 27.0 A 12.0 11.0 0 0 1 66.0 16.0 A 12.0 11.0 0 0 1 54.0 27.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">nyi</text></g>
+<g transform="translate(360, 2150)">
+<path d="M 68.0 60.0 A 18.0 18.0 0 0 1 50.0 42.0 A 18.0 18.0 0 0 1 32.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 78.0 27.0 A 12.0 11.0 0 0 1 66.0 16.0 A 12.0 11.0 0 0 1 54.0 27.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">nyo</text></g>
+<g transform="translate(470, 2150)">
+<path d="M 68.0 60.0 A 18.0 18.0 0 0 1 50.0 42.0 A 18.0 18.0 0 0 1 32.0 60.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 78.0 27.0 A 12.0 11.0 0 0 1 66.0 16.0 A 12.0 11.0 0 0 1 54.0 27.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">nyu</text></g>
+<g transform="translate(30, 2280)">
+<path d="M 62.0 40.0 A 18.0 10.0 0 0 1 44.0 30.0 A 18.0 10.0 0 0 1 26.0 40.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 74.0 62.0 A 18.0 10.0 0 0 1 56.0 52.0 A 18.0 10.0 0 0 1 38.0 62.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">wa</text></g>
+<g transform="translate(140, 2280)">
+<path d="M 62.0 40.0 A 18.0 10.0 0 0 1 44.0 30.0 A 18.0 10.0 0 0 1 26.0 40.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 74.0 62.0 A 18.0 10.0 0 0 1 56.0 52.0 A 18.0 10.0 0 0 1 38.0 62.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">we</text></g>
+<g transform="translate(250, 2280)">
+<path d="M 62.0 40.0 A 18.0 10.0 0 0 1 44.0 30.0 A 18.0 10.0 0 0 1 26.0 40.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 74.0 62.0 A 18.0 10.0 0 0 1 56.0 52.0 A 18.0 10.0 0 0 1 38.0 62.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">wi</text></g>
+<g transform="translate(360, 2280)">
+<path d="M 62.0 40.0 A 18.0 10.0 0 0 1 44.0 30.0 A 18.0 10.0 0 0 1 26.0 40.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 74.0 62.0 A 18.0 10.0 0 0 1 56.0 52.0 A 18.0 10.0 0 0 1 38.0 62.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">wo</text></g>
+<g transform="translate(470, 2280)">
+<path d="M 62.0 40.0 A 18.0 10.0 0 0 1 44.0 30.0 A 18.0 10.0 0 0 1 26.0 40.0" fill="none" stroke="black" stroke-width="6"/>
+<path d="M 74.0 62.0 A 18.0 10.0 0 0 1 56.0 52.0 A 18.0 10.0 0 0 1 38.0 62.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">wu</text></g>
+<g transform="translate(30, 2410)">
+<path d="M 66.0 47.0 A 18.0 13.0 0 0 1 48.0 34.0 A 18.0 13.0 0 0 1 30.0 47.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="62" y1="47" x2="62" y2="82" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ra</text></g>
+<g transform="translate(140, 2410)">
+<path d="M 66.0 47.0 A 18.0 13.0 0 0 1 48.0 34.0 A 18.0 13.0 0 0 1 30.0 47.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="62" y1="47" x2="62" y2="82" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">re</text></g>
+<g transform="translate(250, 2410)">
+<path d="M 66.0 47.0 A 18.0 13.0 0 0 1 48.0 34.0 A 18.0 13.0 0 0 1 30.0 47.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="62" y1="47" x2="62" y2="82" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ri</text></g>
+<g transform="translate(360, 2410)">
+<path d="M 66.0 47.0 A 18.0 13.0 0 0 1 48.0 34.0 A 18.0 13.0 0 0 1 30.0 47.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="62" y1="47" x2="62" y2="82" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ro</text></g>
+<g transform="translate(470, 2410)">
+<path d="M 66.0 47.0 A 18.0 13.0 0 0 1 48.0 34.0 A 18.0 13.0 0 0 1 30.0 47.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="62" y1="47" x2="62" y2="82" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ru</text></g>
+<g transform="translate(30, 2540)">
+<line x1="50" y1="18" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="32" y1="40" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="68" y1="40" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ya</text></g>
+<g transform="translate(140, 2540)">
+<line x1="50" y1="18" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="32" y1="40" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="68" y1="40" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">ye</text></g>
+<g transform="translate(250, 2540)">
+<line x1="50" y1="18" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="32" y1="40" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="68" y1="40" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">yi</text></g>
+<g transform="translate(360, 2540)">
+<line x1="50" y1="18" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="32" y1="40" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="68" y1="40" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">yo</text></g>
+<g transform="translate(470, 2540)">
+<line x1="50" y1="18" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="32" y1="40" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="68" y1="40" x2="50" y2="58" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">yu</text></g>
+<g transform="translate(30, 2670)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="74" y1="58" x2="62" y2="70" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">tsa</text></g>
+<g transform="translate(140, 2670)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="74" y1="58" x2="62" y2="70" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">tse</text></g>
+<g transform="translate(250, 2670)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="74" y1="58" x2="62" y2="70" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">tsi</text></g>
+<g transform="translate(360, 2670)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="74" y1="58" x2="62" y2="70" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">tso</text></g>
+<g transform="translate(470, 2670)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="74" y1="58" x2="62" y2="70" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">tsu</text></g>
+<g transform="translate(30, 2800)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="74" y1="58" x2="62" y2="70" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">dza</text></g>
+<g transform="translate(140, 2800)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="74" y1="58" x2="62" y2="70" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">dze</text></g>
+<g transform="translate(250, 2800)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="74" y1="58" x2="62" y2="70" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">dzi</text></g>
+<g transform="translate(360, 2800)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="74" y1="58" x2="62" y2="70" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">dzo</text></g>
+<g transform="translate(470, 2800)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<line x1="74" y1="58" x2="62" y2="70" stroke="black" stroke-width="6"/>
+<circle cx="20" cy="88" r="7" fill="black"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">dzu</text></g>
+<g transform="translate(30, 2930)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<path d="M 62.0 20.0 A 12.0 10.0 0 0 1 50.0 10.0 A 12.0 10.0 0 0 1 38.0 20.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="40" y1="55" x2="60" y2="55" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">cha</text></g>
+<g transform="translate(140, 2930)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<path d="M 62.0 20.0 A 12.0 10.0 0 0 1 50.0 10.0 A 12.0 10.0 0 0 1 38.0 20.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="38" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">che</text></g>
+<g transform="translate(250, 2930)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<path d="M 62.0 20.0 A 12.0 10.0 0 0 1 50.0 10.0 A 12.0 10.0 0 0 1 38.0 20.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="62" cy="50" r="5" fill="black"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">chi</text></g>
+<g transform="translate(360, 2930)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<path d="M 62.0 20.0 A 12.0 10.0 0 0 1 50.0 10.0 A 12.0 10.0 0 0 1 38.0 20.0" fill="none" stroke="black" stroke-width="6"/>
+<circle cx="50" cy="62" r="7" fill="none" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">cho</text></g>
+<g transform="translate(470, 2930)">
+<line x1="28" y1="80" x2="50" y2="28" stroke="black" stroke-width="6"/>
+<line x1="50" y1="28" x2="72" y2="80" stroke="black" stroke-width="6"/>
+<path d="M 62.0 20.0 A 12.0 10.0 0 0 1 50.0 10.0 A 12.0 10.0 0 0 1 38.0 20.0" fill="none" stroke="black" stroke-width="6"/>
+<line x1="50" y1="58" x2="50" y2="74" stroke="black" stroke-width="6"/>
+<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">chu</text></g>
+<text x="30" y="3066" font-size="16">-n coda hook:</text>
+<line x1="180" y1="3130" x2="180" y2="3150" stroke="black" stroke-width="6"/>
+<line x1="180" y1="3150" x2="192" y2="3150" stroke="black" stroke-width="6"/>
+<line x1="192" y1="3150" x2="192" y2="3138" stroke="black" stroke-width="6"/>
+<text x="270" y="3066" font-size="16">punctuation: stop, question, exclaim, comma:</text>
+</svg>

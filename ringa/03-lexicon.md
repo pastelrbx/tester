@@ -347,7 +347,7 @@ Abbreviations: n noun, v verb, adj adjective, int interrogative, adv adverb, int
 - Comparison: **pusu ... ke** more...than, **masima** most
 - Locative prefix: **in-** (in)
 - Prepositions (10): **poru kontora sino anti posu supura subu toran intera** (+ locative in-)
-- Interjections: **chao** hello / bye (like Italian *ciao*), **gurashi** thanks, **benvena** welcome (*benvenuto/bienvenido*), **padon** sorry, **aa** ah, **vau** wow (wow → vau)
+- Interjections: **hayo** hello (Germanic *hallo*, Dutch *hoi*), **chao** bye (Italian *ciao*), **gurashi** thanks, **benvena** welcome (*benvenuto/bienvenido*), **padon** sorry, **aa** ah, **vau** wow (wow → vau)
 
 ## 12. Sample derivation (composition in action)
 

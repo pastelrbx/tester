@@ -79,7 +79,8 @@ Order on verbs: **ne- + tense + verb** (nepaveda — did not see).
 
 | Ringa | Meaning |
 |---|---|
-| Chao! | Hello! (and bye, like Italian *ciao*) |
+| Hayo! | Hello! (Germanic *hallo*) |
+| Chao! | Bye! (Italian *ciao*) |
 | Mati bon! | Good morning! (morning-good) |
 | Sera bon! | Good evening! |
 | Nota bon! | Good night! |

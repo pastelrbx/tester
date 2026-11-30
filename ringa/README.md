@@ -17,7 +17,7 @@
 | [PLAN.md](PLAN.md) | Design brief, the v2 rework rationale, research log, decisions, milestones |
 | [01-phonology.md](01-phonology.md) | Vowels, consonants, the complete 115-syllable grid, phonotactics, the l→r loan lens, orthography |
 | [02-grammar.md](02-grammar.md) | OSV order, 10 coined particles, tense/negation/plural prefixes, adjectives, prepositions, clauses |
-| [03-lexicon.md](03-lexicon.md) | 356-word core dictionary with etymologies, by semantic field |
+| [03-lexicon.md](03-lexicon.md) | 357-word core dictionary with etymologies, by semantic field |
 | [04-lessons.md](04-lessons.md) | 10-lesson course with exercises + answer key + graduation text |
 | [05-reference.md](05-reference.md) | One-page cheat sheet: grid, particles, prefixes, 40 power words, courtesy phrases |
 | [06-script.md](06-script.md) | Shibo: the native featural syllabary — 22 frames + 5 vowel marks + 1 coda hook |
@@ -41,4 +41,4 @@ Ringa is written in **Shibo** — a featural syllabary where a consonant's frame
 - Grammar: ~30 items (see 02-grammar.md §15).
 - Sounds: 22 consonants + 5 vowels, one reading rule each, plus the loan filter (l→r).
 - Core conversation: the top ~120 words.
-- A motivated learner can hold simple conversations after a weekend; the full 356-word core is a week of casual study.
+- A motivated learner can hold simple conversations after a weekend; the full 357-word core is a week of casual study.

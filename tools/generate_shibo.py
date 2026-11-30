@@ -19,10 +19,10 @@ OUT = os.path.join(ROOT, 'ringa')
 PAPER, INK, MUTED, RULE = '#faf7f0', '#1f1b16', '#8a8173', '#e6dfd1'
 PLACE = {  # colour per place of articulation
     'none':     ('#8a8173', 'no consonant'),
-    'labial':   ('#c4553b', 'labial · arch'),
-    'alveolar': ('#23807a', 'alveolar · tee'),
-    'palatal':  ('#5150a3', 'palatal · vee'),
-    'velar':    ('#b7862a', 'velar · chevron'),
+    'labial':   ('#c4553b', 'labial · bowl'),
+    'alveolar': ('#23807a', 'alveolar · dash'),
+    'palatal':  ('#5150a3', 'palatal · curl'),
+    'velar':    ('#b7862a', 'velar · angle'),
 }
 PLACE_OF = {'': 'none', 'p': 'labial', 'b': 'labial', 'f': 'labial', 'v': 'labial', 'm': 'labial', 'w': 'labial',
             't': 'alveolar', 'd': 'alveolar', 's': 'alveolar', 'z': 'alveolar', 'n': 'alveolar', 'r': 'alveolar',
@@ -82,7 +82,7 @@ def chart():
                 label = cons
             else:
                 cp = shibo.codepoint(cons, c)
-                p.append(glyph('syllable', cons, c, x=x0 + (CELL_W - 100 * G) / 2, y=y + 2))
+                p.append(glyph('syllable', cons, c, x=x0 + (CELL_W - 100 * G) / 2 + 3, y=y + 2))
                 label = cons + c
             p.append(text(x0 + CELL_W / 2, y + CELL_H - 18, label, 12, INK, 'middle', 600))
             p.append(text(x0 + CELL_W / 2, y + CELL_H - 5, f'{cp:04X}', 9, MUTED, 'middle',
@@ -110,8 +110,9 @@ def chart():
         p.append(text(lx + 18, y, label, 12, INK))
         lx += 150
     y += 24
-    p.append(text(LEFT, y, 'fricative = shape broken open  ·  nasal = shape closed  ·  approximant = soft curl  ·  '
-                  'affricate = slash  ·  voiced = dot', 12, MUTED))
+    p.append(text(LEFT, y, 'fricative = tick beside the stem  ·  nasal = head closed into a loop  ·  approximant = wavy head', 12, MUTED))
+    y += 20
+    p.append(text(LEFT, y, 'affricate = tick across the head  ·  voiced = two marks at the top right  ·  ring = nothing there', 12, MUTED))
     height = y + 36
     body = '\n'.join(p)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '

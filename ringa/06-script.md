@@ -1,85 +1,87 @@
 # 06 — Shibo: the Ringa Script
 
-> **Shibo** (from *skribo* → **shibo**, Ringa's own word for "write") is Ringa's native writing system: a **featural syllabary** with its own block of Unicode code points and its own font. Learn **4 base shapes, 4 ways to change them, 1 voicing dot and 5 vowel marks**, and you can read and write all 115 syllables and all 22 bare consonants.
+> **Shibo** (from *skribo* → **shibo**, Ringa's own word for "write") is Ringa's native writing system: a **featural syllabary** written in flowing brush strokes, with its own block of Unicode code points and its own font. At a glance it should pass for Japanese handwriting, yet no sign is a real kana. Learn **4 head shapes, 4 ways to change them, 1 voicing mark and 5 stem endings**, and you can read and write all 115 syllables and all 22 bare consonants.
 
 ![The Shibo code chart](shibo-chart.png)
 
-*Version 2 (2026-11-30). This replaces the first Shibo design, which was redrawn from scratch.*
+*Version 2 (2026-11-30). This replaces the first Shibo design, which was redrawn from scratch: first as a geometric script, then, on review, as the cursive brush script described here.*
 
 ---
 
 ## 1. Design principles
 
-1. **One sign = one mora.** A syllable is one sign, a bare consonant is one (small) sign, final *-n* is one hook sign. Nothing fuses, nothing changes shape in context.
-2. **Two tiers.** Every syllable sign has the **consonant on top** and the **vowel below**, always in the same places, like the two halves of a kana-sized square.
-3. **The shape is the sound.** The consonant sign is built from where the sound is made (its *base shape*) and how it is made (one regular *change*). Sounds that are related look related.
-4. **Written with a pen.** All signs are drawn with the same oval nib held at an angle, so down strokes are heavy and cross strokes are light. It looks written, not typed, at any size.
+1. **Looks like kana, is not kana.** Signs are written with a round brush that presses down and lifts off, so strokes swell and taper; they curve, hook and loop like hiragana. Every sign was checked by script against all hiragana and katakana, and the shapes that kana are built from (a bar crossing the top of the stem, a long falling sweep to the left) were taken out so that no sign reads as a real kana.
+2. **One sign = one mora.** A syllable is one sign, a bare consonant is one small sign, final *-n* is one hook sign. Nothing fuses, nothing changes shape in context.
+3. **Head and stem.** Every syllable sign is a small **head** at the upper left (the consonant) and a **stem** that falls from the top right and ends in one of five **endings** (the vowel).
+4. **The shape is the sound.** The head's shape shows where the consonant is made, and one regular change shows how. Sounds that are related look related.
 5. **The grid is the alphabet.** There are no gaps and no exceptions: every cell of the phonology grid (01-phonology.md §3) has a sign, and every sign is built by the rules below.
 
-## 2. The consonant: four base shapes
+## 2. The consonant: four head shapes
 
-The base shape is a picture of the place in the mouth where the sound is made.
+The head is a picture of the place in the mouth where the sound is made.
 
-| Place | Base shape | Picture | Stop |
+| Place | Head | Picture | Stop |
 |---|---|---|---|
-| **Labial** (lips) | an **arch** ∩ | two closed lips | **p** |
-| **Alveolar** (tongue tip) | a **tee** ⊤ | the tongue tip pressed to the ridge | **t** |
-| **Palatal** (tongue body) | a **vee** ∨ | the tongue body rising to the palate | — (only the changes below) |
-| **Velar** (back of tongue) | a **chevron** < | the back of the tongue meeting the soft palate | **k** |
+| **Labial** (lips) | a small **bowl** | the lower lip | **p** |
+| **Alveolar** (tongue tip) | a short rising **dash** | the tongue tip lifting | **t** |
+| **Palatal** (tongue body) | a **curl**, like a backwards c | the tongue body arching | — (only the changes below) |
+| **Velar** (back of tongue) | a sharp **angle** < | the back of the tongue meeting the soft palate | **k** |
 
-The plain base shape is the **stop**. Palatal has no stop in Ringa, so the plain vee is never used on its own.
+The plain head is the **stop**. Palatal has no stop in Ringa, so the plain curl never appears alone; it always carries one of the changes below.
 
-## 3. The consonant: four changes and a dot
+## 3. The consonant: four changes and the voicing mark
 
-Each manner of articulation changes the base shape in one way, the same way for every shape:
+Each manner of articulation changes the head the same way for every shape:
 
 | Manner | Change | Why | Signs |
 |---|---|---|---|
-| **Fricative** | the shape is **broken open** by a gap | the air leaks through the gap | f (arch split at the top), s (tee with its stem lifted off), sh (vee split at the point), h (chevron split at the point) |
-| **Nasal** | the shape is **closed** with a bar | the mouth is shut, the air goes out the nose | m (arch closed into a dome), n (tee closed at the foot: I), ny (vee closed into a triangle ▽) |
-| **Approximant** | the shape ends in a **soft curl** | the tongue or lips barely touch | w (arch, right foot curls out), r (tee, stem curls left), y (vee, right arm curls out) |
-| **Affricate** | the shape is **cut by a short slash** | a stop and its release in one | ts (tee + slash), ch (vee + slash) |
-| **Voiced** | **one dot** at the top right | voicing is added to the voiceless sign | b d g v z j dz |
+| **Fricative** | a short **tick beside the top of the stem** | a puff of air | f, s, sh, h |
+| **Nasal** | the head **closes into a loop** | the mouth is shut, the air goes round through the nose | m (bowl → loop), n (dash starts with a loop), ny (curl → loop) |
+| **Approximant** | the head becomes a **wave** | the tongue or lips barely touch | w (double bowl), r (wavy dash), y (curl with a flick) |
+| **Affricate** | a short **tick across the head** | a stop and its release in one | ts (dash + tick), ch (curl + tick) |
+| **Voiced** | **two short marks** at the top right | voicing added to the voiceless sign | b d g v z j dz |
 
-**Every voiced sound is its voiceless sign plus the dot**, with no exceptions: p/b, t/d, k/g, f/v, s/z, sh/j, ts/dz. This is the one idea kept from the old Japanese *dakuten*, made universal.
+**Every voiced sound is its voiceless sign plus the two marks**, with no exceptions: p/b, t/d, k/g, f/v, s/z, sh/j, ts/dz. This is Japanese *dakuten*, made universal.
 
-So the whole consonant row of the chart reads like this:
-
-| | Labial ∩ | Alveolar ⊤ | Palatal ∨ | Velar < |
+| | Labial (bowl) | Alveolar (dash) | Palatal (curl) | Velar (angle) |
 |---|---|---|---|---|
 | stop | p · b | t · d | | k · g |
-| fricative (broken) | f · v | s · z | sh · j | h |
-| nasal (closed) | m | n | ny | |
-| approximant (curl) | w | r | y | |
-| affricate (slash) | | ts · dz | ch | |
+| fricative (tick beside) | f · v | s · z | sh · j | h |
+| nasal (loop) | m | n | ny | |
+| approximant (wave) | w | r | y | |
+| affricate (tick across) | | ts · dz | ch | |
 
-## 4. The vowel: five marks below
+## 4. The vowel: five stem endings
 
-The vowel mark sits under the consonant, centred.
+The stem falls from the top right of the sign. How it ends is the vowel.
 
-| Vowel | Mark | Mnemonic |
+| Vowel | Ending | Mnemonic |
 |---|---|---|
-| **a** | a flat bar — | the open mouth, the ground |
-| **e** | a small peak ∧ | halfway between flat *a* and pointed *i* |
-| **i** | a dot • | the smallest, tightest vowel |
-| **o** | a ring ○ | lips rounded into an O |
-| **u** | a cup ◡ | lips pushed forward and rounded, a smaller round |
+| **a** | a **hook** turning back up to the left | the open, default ending |
+| **e** | a quick **zig** to the left, then a long sweep out to the right | a turn and a glide |
+| **i** | the stem stops plain, with a short **tick** low beside it | the small, tight vowel |
+| **o** | a round **loop** that crosses the stem, then exits right | lips rounded into an O |
+| **u** | a **curl** that swings right and back in over itself | lips pushed forward |
 
-## 5. Bare vowels, bare consonants, final -n
+The fricative tick sits high, beside the top of the stem; the *i* tick sits low, beside its foot.
 
-- **Bare vowel** (a, e, i, o, u with no consonant): the vowel mark under a small open **diamond** ◇, the "empty mouth". So *a* = ◇ over a bar.
-- **Bare consonant** (a consonant mora with no vowel, 01-phonology.md §4a): the consonant sign **alone and small**, standing on the baseline. *tak* = *ta* + small chevron; gemination writes itself: *takki* = *ta* + small chevron + *ki*.
-- **Final -n**: its own **hook** sign, a short stroke hanging below the line and turning right. It always follows the syllable it closes: *pan* = *pa* + hook. (A bare *n* written with the small I-sign is the same sound; the hook is the everyday spelling because final *-n* is so common.)
+## 5. Nothing: the ring. Bare vowels, bare consonants, final -n
+
+A small closed **ring** always means "nothing here".
+
+- **Bare vowel** (a, e, i, o, u with no consonant): a ring in the head's place, then the stem and its ending. So *o* = ring + looped stem.
+- **Bare consonant** (a consonant mora with no vowel, 01-phonology.md §4a): the head with a ring in place of the stem, written **small on the line**, like the small kana っ. *tak* = *ta* + small angle-and-ring; gemination writes itself: *takki* = *ta* + small *k* + *ki*.
+- **Final -n**: its own **hook** sign, a short stroke that falls and closes into a small curl low on the line. It always follows the syllable it closes: *pan* = *pa* + hook.
 
 ## 6. Punctuation
 
 | Mark | Shape | Use |
 |---|---|---|
-| full stop | a small ring on the baseline | `.` |
-| comma | a short slanted stroke | `,` |
-| question | the ring with a rising tail (the voice goes up) | `?` |
-| exclamation | a single upright stroke | `!` |
-| word space | **optional** — particles already mark the words, so spaces are a style choice | |
+| full stop | a small ring on the line | `.` |
+| comma | a short falling tick | `,` |
+| question | a hooked stroke over a small ring | `?` |
+| exclamation | a falling teardrop over a dot | `!` |
+| word space | **optional**: particles already mark the words, so spaces are a style choice | |
 
 ## 7. Writing direction
 
@@ -138,16 +140,16 @@ The converter enforces the phonology: a word with an *l* or a consonant cluster 
 
 | Sound | Sign | Built from |
 |---|---|---|
-| pa | U+EE08 | arch (labial stop) + bar (a) |
-| -n | U+EEB8 | the hook |
-| o | U+EE03 | diamond (no consonant) + ring (o) |
-| bu | U+EE14 | arch + voicing dot + cup (u) |
-| ni | U+EE7A | closed tee I (alveolar nasal) + dot (i) |
-| no | U+EE7B | closed tee + ring |
-| su | U+EE4C | tee with lifted stem (alveolar fricative) + cup |
-| e | U+EE01 | diamond + peak (e) |
-| da | U+EE20 | tee + voicing dot + bar |
-| ! | U+EEBC | exclamation stroke |
+| pa | U+EE08 | bowl (labial stop) + stem with hook (a) |
+| -n | U+EEB8 | the -n hook |
+| o | U+EE03 | ring (no consonant) + stem with loop (o) |
+| bu | U+EE14 | bowl + two voicing marks + stem with curl (u) |
+| ni | U+EE7A | dash starting in a loop (alveolar nasal) + plain stem and low tick (i) |
+| no | U+EE7B | looped dash + stem with loop |
+| su | U+EE4C | dash + high tick (alveolar fricative) + stem with curl |
+| e | U+EE01 | ring + stem with zig (e) |
+| da | U+EE20 | dash + voicing marks + stem with hook |
+| ! | U+EEBC | teardrop over a dot |
 
 ## 11. Learning load
 
@@ -155,4 +157,4 @@ The converter enforces the phonology: a word with an *l* or a consonant cluster 
 |---|---|
 | Japanese kana (with dakuten) | ~100 signs, irregular voicing, historical spellings |
 | Hangul | ~24 letters + block-building rules |
-| **Shibo** | **4 base shapes + 4 changes + 1 dot + 5 vowel marks + diamond + hook + 4 punctuation = 20 items**; every other sign is built from them |
+| **Shibo** | **4 heads + 4 changes + voicing marks + 5 stem endings + the ring + the -n hook + 4 punctuation = 20 items**; every other sign is built from them |

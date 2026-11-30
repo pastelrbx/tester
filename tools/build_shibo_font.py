@@ -22,8 +22,8 @@ OUT = os.path.join(ROOT, 'ringa', 'font')
 
 UPM = 1000
 K = 8.5                 # font units per design-box unit
-SYL_SHIFT = 8.0         # syllables: box x 8..92 becomes the 84-unit-wide advance
-SYL_ADV = 84.0
+SYL_SHIFT = -10.0       # syllables: box x -10..100 becomes the advance
+SYL_ADV = 110.0
 SIDE = 7.0              # side bearing of the narrow signs (bare morae, hook, punctuation)
 VERSION = '2.000'
 

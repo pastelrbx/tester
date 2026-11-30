@@ -20,7 +20,7 @@
 | [03-lexicon.md](03-lexicon.md) | 357-word core dictionary with etymologies, by semantic field |
 | [04-lessons.md](04-lessons.md) | 10-lesson course with exercises + answer key + graduation text |
 | [05-reference.md](05-reference.md) | One-page cheat sheet: grid, particles, prefixes, 40 power words, courtesy phrases |
-| [06-script.md](06-script.md) | Shibo: the native featural syllabary — 4 base shapes, 4 changes, a voicing dot, 5 vowel marks; its Unicode block U+EE00–U+EEFF |
+| [06-script.md](06-script.md) | Shibo: the native featural syllabary in brush strokes — 4 heads, 4 changes, voicing marks, 5 stem endings; its Unicode block U+EE00–U+EEFF |
 | [font/](font/) | The Shibo font (`Shibo-Regular.ttf`, `.woff2`) and `specimen.html`, a live romanization → Shibo converter |
 | `tools/shibo.py` | Single source of truth: every sign's drawing, its code point, and the spelling rules |
 | `tools/build_shibo_font.py` | Builds the font from `shibo.py` |
@@ -29,7 +29,7 @@
 
 ## The script
 
-Ringa is written in **Shibo** — a featural syllabary with its own Unicode block (U+EE00–U+EEFF, Private Use Area) and font. Each sign has the consonant on top and the vowel below. The consonant's base shape shows where it is made (arch = lips, tee = tongue tip, vee = palate, chevron = back of the tongue), and one regular change shows how (broken open = fricative, closed = nasal, curl = approximant, slash = affricate, dot = voiced). 4 shapes + 4 changes + 1 dot + 5 vowel marks build all 137 syllable and bare-consonant signs.
+Ringa is written in **Shibo** — a flowing, brush-written featural syllabary with its own Unicode block (U+EE00–U+EEFF, Private Use Area) and font. It is meant to pass for Japanese handwriting at a glance without containing a single real kana. Each sign is a small head (the consonant) and a falling stem whose ending is the vowel. The head's shape shows where the consonant is made (bowl = lips, dash = tongue tip, curl = palate, angle = back of the tongue), and one regular change shows how (tick beside = fricative, loop = nasal, wave = approximant, tick across = affricate, two marks = voiced).
 
 ![Shibo chart](shibo-chart.png)
 

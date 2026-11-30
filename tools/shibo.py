@@ -5,27 +5,28 @@ This one module is the single source of truth. The font builder, the chart and t
 text converter all import it, so the drawings, the code points and the spelling rules
 can never drift apart.
 
-Design (see ringa/06-script.md for the full description):
-  * every syllable glyph has two tiers: a CONSONANT SIGN on top and a VOWEL MARK below
-  * consonant signs are featural: one base shape per place of articulation,
-    and one regular change per manner
-        place   labial  arch      p      alveolar  tee   t      palatal  vee  (none)
-                velar   chevron   k
-        manner  stop        the plain base
-                fricative   the base broken open by a gap (air leaks through)
-                nasal       the base closed off with a bar (air goes out the nose)
-                approximant the base ending in a soft curl
-                affricate   the base cut by a short slash (stop + release)
-                voiced      one dot at the top right
-  * the null consonant (bare vowels) is a plain upright stem
-  * a bare consonant mora is the consonant sign alone, small, on the baseline
-  * final -n is a separate hook sign
+Design (see ringa/06-script.md for the full description): a cursive brush script that
+should pass for Japanese handwriting without any sign being a real kana.
+  * every syllable sign is a HEAD (the consonant, upper left) and a falling STEM
+    whose ending is the vowel: a hook, e zig, i plain stem + low tick, o loop, u curl
+  * heads are featural: one shape per place of articulation, one regular change per manner
+        place   labial bowl  p    alveolar dash  t    palatal curl  (no stop)    velar angle  k
+        manner  stop         the plain head
+                fricative    a tick beside the top of the stem
+                nasal        the head closed into a loop
+                approximant  the head turned into a wave
+                affricate    a tick across the head
+                voiced       two short marks at the top right (dakuten, made universal)
+  * a small ring means "nothing": in the head = bare vowel, instead of the stem = bare consonant
+    (written small on the line)
+  * final -n is its own hook sign
+  * every stroke is drawn with a round brush that swells and tapers (see _brush)
 
 Geometry lives in a 100 x 100 box, y pointing down, baseline at y = 90.
 """
 import math
 
-from shapely.geometry import LineString, MultiPoint, Point
+from shapely.geometry import LineString, Point
 from shapely.ops import unary_union
 
 # ------------------------------------------------------------------ inventory
@@ -76,11 +77,11 @@ def all_signs():
 
 
 # ------------------------------------------------------------------ geometry
-SW = 7.0          # stroke width
-HALF = SW / 2
-GAP = 11.0        # width of the fricative gap
-BASE = 90.0       # baseline
-VOICE_DOT = (79.0, 17.0, 5.0)
+# Every sign is written with a round brush whose width swells and tapers along each
+# stroke: a light entry, full pressure in the middle, a long thin exit. Strokes are
+# cubic Bezier curves, so the signs flow like handwriting.
+BASE = 90.0          # baseline
+BRUSH = 10.5         # full brush width
 
 
 def arc(cx, cy, rx, ry, a0, a1, step=4.0):
@@ -90,188 +91,194 @@ def arc(cx, cy, rx, ry, a0, a1, step=4.0):
              cy + ry * math.sin(math.radians(a0 + (a1 - a0) * k / (n - 1)))) for k in range(n)]
 
 
-# A sign is a list of primitives:
-#   ('s', [(x,y),...])   a stroke (polyline, round caps and joins)
-#   ('d', x, y, r)       a filled dot
-#   ('o', x, y, r)       a ring (r is the centre-line radius)
-
-# --- base shapes and their manner variants -------------------------------
-# Labial: an arch, the shape of closed lips.
-ARCH_TOP, ARCH_FOOT = 16.0, 58.0
-def _arch(l=30, r=70):
-    cx, rx = (l + r) / 2, (r - l) / 2
-    cy = ARCH_TOP + rx
-    return [(l, ARCH_FOOT)] + arc(cx, cy, rx, rx, 180, 360) + [(r, ARCH_FOOT)]
-
-
-def labial(manner):
-    if manner == 'stop':
-        return [('s', _arch())]
-    if manner == 'fric':      # arch split at the crown
-        cy = ARCH_TOP + 20
-        half = math.degrees(math.asin((GAP / 2 + HALF) / 20))
-        return [('s', [(30, ARCH_FOOT)] + arc(50, cy, 20, 20, 180, 270 - half)),
-                ('s', arc(50, cy, 20, 20, 270 + half, 360) + [(70, ARCH_FOOT)])]
-    if manner == 'nasal':     # arch closed at the feet: a dome
-        return [('s', _arch() + [(30, ARCH_FOOT)])]
-    if manner == 'approx':    # right foot curls outward
-        pts = _arch()[:-1] + [(70, ARCH_FOOT - 7)] + arc(77, ARCH_FOOT - 7, 7, 7, 180, 90, step=10)
-        return [('s', pts)]
-    raise KeyError(manner)
+def bez(start, *segs, step=0.04):
+    """A path of cubic Bezier segments: bez(p0, (c1, c2, p1), (c1, c2, p2), ...)."""
+    pts, p0 = [start], start
+    for c1, c2, p1 in segs:
+        n = max(4, int(1 / step))
+        for k in range(1, n + 1):
+            t = k / n
+            mt = 1 - t
+            pts.append((mt**3 * p0[0] + 3 * mt**2 * t * c1[0] + 3 * mt * t**2 * c2[0] + t**3 * p1[0],
+                        mt**3 * p0[1] + 3 * mt**2 * t * c1[1] + 3 * mt * t**2 * c2[1] + t**3 * p1[1]))
+        p0 = p1
+    return pts
 
 
-# Alveolar: a tee, the tongue tip touching the ridge.
-TEE_BAR, TEE_FOOT = 17.0, 58.0
-def alveolar(manner):
-    bar = ('s', [(29, TEE_BAR), (71, TEE_BAR)])
-    if manner == 'stop':
-        return [bar, ('s', [(50, TEE_BAR), (50, TEE_FOOT)])]
-    if manner == 'fric':      # stem lifted off the bar
-        return [bar, ('s', [(50, TEE_BAR + GAP + SW), (50, TEE_FOOT)])]
-    if manner == 'nasal':     # stem closed with a foot bar
-        return [bar, ('s', [(50, TEE_BAR), (50, TEE_FOOT)]), ('s', [(34, TEE_FOOT), (66, TEE_FOOT)])]
-    if manner == 'approx':    # stem curls to the left at the foot
-        return [bar, ('s', [(50, TEE_BAR), (50, TEE_FOOT - 9)] + arc(41, TEE_FOOT - 9, 9, 9, 0, 160, step=10))]
-    if manner == 'affr':      # tee cut by a slash
-        return [bar, ('s', [(50, TEE_BAR), (50, TEE_FOOT)]), ('s', [(42, 46), (58, 33)])]
-    raise KeyError(manner)
+# A sign is a list of strokes: ('b', points, width, entry, exit)
+#   width  full brush width at the stroke's heaviest point
+#   entry  share of the stroke spent pressing the brush down (0 = blunt start)
+#   exit   share of the stroke spent lifting it (the thin tail)
+# and ('d', x, y, r) for a dot.
+def S(points, w=BRUSH, entry=0.15, exit=0.35):
+    return ('b', points, w, entry, exit)
 
 
-# Palatal: a vee, the tongue body rising to the hard palate.
-VEE_TOP, VEE_FOOT = 17.0, 58.0
-def _vee_pts():
-    return [(30, VEE_TOP), (50, VEE_FOOT), (70, VEE_TOP)]
+# --- the main stroke: a body that falls from the top, and the vowel's tail ---------
+BODY_TOP = (58, 13)
+BODY_END = (50, 64)
+BODY = ((62, 32), (48, 48), BODY_END)
 
-
-def palatal(manner):
-    if manner == 'fric':      # vee split at the point
-        stop_y = VEE_FOOT - 11
-        fx = 20 * (stop_y - VEE_TOP) / (VEE_FOOT - VEE_TOP)
-        return [('s', [(30, VEE_TOP), (30 + fx, stop_y)]), ('s', [(70, VEE_TOP), (70 - fx, stop_y)])]
-    if manner == 'nasal':     # vee closed at the top: a triangle
-        return [('s', _vee_pts() + [(30, VEE_TOP)])]
-    if manner == 'approx':    # right arm curls outward at the top
-        return [('s', [(30, VEE_TOP), (50, VEE_FOOT), (66, VEE_TOP + 8)] + arc(73, VEE_TOP + 4, 8, 8, 150, 300, step=10))]
-    if manner == 'affr':      # vee cut by a slash
-        return [('s', _vee_pts()), ('s', [(32, 44), (48, 31)])]
-    raise KeyError(manner)
-
-
-# Velar: a chevron, the back of the tongue meeting the soft palate.
-def velar(manner):
-    if manner == 'stop':
-        return [('s', [(68, 16), (32, 37), (68, 58)])]
-    if manner == 'fric':      # chevron broken at the point
-        return [('s', [(68, 16), (41, 32)]), ('s', [(41, 42), (68, 58)])]
-    raise KeyError(manner)
-
-
-def null_cons():
-    # the empty consonant: a small open diamond, 'a mouth with nothing in it'
-    return [('s', [(50, 24), (63, 39), (50, 54), (37, 39), (50, 24)])]
-
-
-VOICED_OF = {'b': 'p', 'd': 't', 'g': 'k', 'v': 'f', 'z': 's', 'j': 'sh', 'dz': 'ts'}
-BASE_SIGN = {
-    'p': lambda: labial('stop'), 'f': lambda: labial('fric'),
-    'm': lambda: labial('nasal'), 'w': lambda: labial('approx'),
-    't': lambda: alveolar('stop'), 's': lambda: alveolar('fric'),
-    'n': lambda: alveolar('nasal'), 'r': lambda: alveolar('approx'),
-    'ts': lambda: alveolar('affr'),
-    'sh': lambda: palatal('fric'), 'ny': lambda: palatal('nasal'),
-    'y': lambda: palatal('approx'), 'ch': lambda: palatal('affr'),
-    'k': lambda: velar('stop'), 'h': lambda: velar('fric'),
-    '': null_cons,
+TAILS = {
+    # a: a hook that turns back up to the left
+    'a': [((51, 80), (46, 89), (34, 82))],
+    # e: a quick turn back to the left, then the sweep
+    'e': [((50, 72), (45, 76), (40, 71)), ((47, 80), (62, 90), (79, 85))],
+    # i: the body stops plain, with one short tick beside it
+    'i': [],
+    # o: a round loop, crossing the stem, then a short exit
+    'o': [((50, 80), (38, 88), (37, 79)), ((36, 68), (61, 68), (63, 80)), ((64, 86), (70, 88), (78, 84))],
+    # u: a cup that curls up and back in on itself
+    'u': [((47, 84), (70, 92), (75, 72)), ((77, 62), (70, 56), (64, 62))],
 }
 
 
-def consonant_sign(cons):
-    if cons in VOICED_OF:
-        return BASE_SIGN[VOICED_OF[cons]]() + [('d', *VOICE_DOT)]
-    return BASE_SIGN[cons]()
+def main_stroke(vowel):
+    if vowel == 'i':
+        return [S(bez(BODY_TOP, BODY, ((51, 72), (50, 78), (48, 84))), entry=0.08, exit=0.4),
+                S(bez((66, 62), ((69, 66), (72, 71), (74, 78))), 8.5, 0.05, 0.6)]
+    return [S(bez(BODY_TOP, BODY, *TAILS[vowel]), entry=0.08, exit=0.28)]
 
 
-VY = 80.0   # vowel tier centre line
-def vowel_mark(v):
-    if v == 'a':
-        return [('s', [(35, VY), (65, VY)])]
-    if v == 'e':
-        return [('s', [(37, VY + 6), (50, VY - 6), (63, VY + 6)])]
-    if v == 'i':
-        return [('d', 50, VY, 5.2)]
-    if v == 'o':
-        return [('o', 50, VY, 8.5)]
-    if v == 'u':
-        return [('s', arc(50, VY - 6, 12, 12, 0, 180, step=6))]
-    raise KeyError(v)
+def stub_stroke():
+    """No vowel: a small closed ring where the body would be (the ring always means 'nothing')."""
+    return [S(bez((58, 30), ((46, 30), (46, 48), (58, 48)), ((70, 48), (70, 30), (58, 30))), 7.0, 0.0, 0.0)]
 
 
-def transform(prims, s, ox, oy, px=50.0, py=58.0):
+# --- the consonant: a head stroke above the body ------------------------------------
+# The head's shape is where the sound is made; one regular change is how it is made.
+W_HEAD = 9.0
+
+def labial(manner):              # lips: a small bowl
+    if manner == 'nasal':        # the bowl closed into a loop
+        return [S(bez((44, 20), ((42, 32), (24, 34), (24, 22)), ((24, 12), (40, 10), (46, 20)), ((48, 24), (48, 26), (47, 28))), W_HEAD, 0.1, 0.2)]
+    if manner == 'approx':       # a double bowl, a wavy lip
+        return [S(bez((20, 18), ((20, 30), (32, 32), (34, 22)), ((36, 32), (46, 32), (47, 18))), W_HEAD, 0.15, 0.3)]
+    bowl = [S(bez((24, 16), ((24, 32), (42, 34), (46, 18))), W_HEAD, 0.2, 0.35)]
+    return bowl
+
+
+def alveolar(manner):            # tongue tip: a short rising dash, like the tongue lifting
+    if manner == 'nasal':        # the dash starts with a small loop
+        return [S(bez((28, 34), ((18, 40), (12, 28), (22, 27)), ((29, 26), (35, 24), (41, 20))), W_HEAD, 0.1, 0.4)]
+    if manner == 'approx':       # a wavy dash
+        return [S(bez((16, 32), ((22, 22), (28, 34), (34, 27)), ((37, 22), (39, 22), (42, 19))), W_HEAD, 0.15, 0.4)]
+    return [S(bez((16, 34), ((24, 30), (33, 26), (41, 20))), W_HEAD, 0.25, 0.45)]
+
+
+def palatal(manner):             # tongue body: a curl like a raised tongue
+    if manner == 'nasal':        # the curl closed into a loop
+        return [S(bez((42, 14), ((26, 12), (22, 34), (36, 34)), ((46, 34), (48, 20), (38, 20))), W_HEAD, 0.1, 0.25)]
+    if manner == 'approx':       # the curl with a flick out to the left
+        return [S(bez((44, 12), ((28, 14), (26, 32), (40, 34)), ((34, 38), (24, 40), (18, 46))), W_HEAD, 0.1, 0.35)]
+    return [S(bez((45, 12), ((28, 13), (25, 32), (42, 35))), W_HEAD, 0.15, 0.35)]
+
+
+def velar(manner):               # back of the tongue: a sharp turn
+    return [S(bez((44, 11), ((38, 16), (30, 21), (27, 24)), ((32, 28), (38, 32), (42, 37))), W_HEAD, 0.15, 0.35)]
+
+
+def null_head():                 # no consonant: a small open ring, an empty mouth
+    return [S(bez((38, 15), ((28, 13), (26, 27), (35, 28)), ((44, 29), (46, 17), (38, 15))), 6.0, 0.05, 0.05)]
+
+
+# (head coordinates, before the head is scaled up by HEAD_SCALE)
+FRIC_TICK = [S(bez((63, 28), ((64.2, 31), (65.4, 34), (66.6, 37))), 7.0, 0.05, 0.7)]   # breath: a tick beside the body
+AFFR_TICK_T = [S(bez((30, 18), ((29.5, 25), (29, 31), (28.5, 38))), 6.5, 0.1, 0.6)]        # release: a tick across the head
+AFFR_TICK_CH = [S(bez((36, 18), ((35, 26), (34, 33), (33, 40))), 6.5, 0.1, 0.6)]
+VOICED = [S(bez((73, 9), ((75, 12), (76, 15), (77, 19))), 6.0, 0.1, 0.6),       # two marks at the top right
+          S(bez((81, 7), ((83, 10), (84, 13), (85, 17))), 6.0, 0.1, 0.6)]
+
+VOICED_OF = {'b': 'p', 'd': 't', 'g': 'k', 'v': 'f', 'z': 's', 'j': 'sh', 'dz': 'ts'}
+HEAD = {
+    'p': lambda: labial('stop'), 'f': lambda: labial('stop') + FRIC_TICK,
+    'm': lambda: labial('nasal'), 'w': lambda: labial('approx'),
+    't': lambda: alveolar('stop'), 's': lambda: alveolar('stop') + FRIC_TICK,
+    'n': lambda: alveolar('nasal'), 'r': lambda: alveolar('approx'),
+    'ts': lambda: alveolar('stop') + AFFR_TICK_T,
+    'sh': lambda: palatal('stop') + FRIC_TICK, 'ny': lambda: palatal('nasal'),
+    'y': lambda: palatal('approx'), 'ch': lambda: palatal('stop') + AFFR_TICK_CH,
+    'k': lambda: velar('stop'), 'h': lambda: velar('stop') + FRIC_TICK,
+    '': null_head,
+}
+
+
+HEAD_SCALE = 1.42
+
+def head(cons):
+    base = VOICED_OF.get(cons, cons)
+    h = transform(HEAD[base](), HEAD_SCALE, 32.0, 24.0, 32.0, 24.0)
+    return h + (VOICED if cons in VOICED_OF else [])
+
+
+def transform(prims, s, ox, oy, px=50.0, py=60.0):
     """Scale prims by s about (px, py), then move that point to (ox, oy)."""
     T = lambda x, y: (ox + (x - px) * s, oy + (y - py) * s)
     out = []
     for p in prims:
-        if p[0] == 's':
-            out.append(('s', [T(x, y) for x, y in p[1]], s))
+        if p[0] == 'b':
+            out.append(('b', [T(x, y) for x, y in p[1]], p[2] * s, p[3], p[4]))
         else:
-            out.append((p[0], *T(p[1], p[2]), p[3] * s, s))
+            out.append(('d', *T(p[1], p[2]), p[3] * s))
     return out
 
 
-BARE_SCALE = 0.62
+BARE_SCALE = 0.6
+X_STRETCH = 1.22     # kana-like signs are about as wide as they are tall
+
+
+def stretch(prims, sx, cx=52.0):
+    out = []
+    for p in prims:
+        if p[0] == 'b':
+            out.append(('b', [(cx + (x - cx) * sx, y) for x, y in p[1]], p[2], p[3], p[4]))
+        else:
+            out.append(('d', cx + (p[1] - cx) * sx, p[2], p[3]))
+    return out
+
 
 def sign_prims(kind, cons=None, vowel=None, name=None):
-    """Primitives of one encoded sign, plus its advance width (box units)."""
+    """Brush strokes of one encoded sign, plus its advance width (box units)."""
     if kind == 'syllable':
-        return consonant_sign(cons) + vowel_mark(vowel), 100.0
-    if kind == 'bare':   # consonant sign alone, small, standing on the baseline
-        return transform(consonant_sign(cons), BARE_SCALE, 34.0, BASE), 70.0 * BARE_SCALE + 10
-    if name == 'n-hook':  # a short hanging stroke that turns right, under the line
-        return [('s', [(22, 64), (22, 84)] + arc(31, 84, 9, 9, 180, 90, step=10) + [(40, 93)])], 46.0
+        return stretch(head(cons) + main_stroke(vowel), X_STRETCH), 100.0
+    if kind == 'bare':   # head and stem alone, small, standing on the baseline
+        return transform(head(cons) + stub_stroke(), BARE_SCALE, 34.0, BASE - 2, 50.0, 48.0), 62.0
+    if name == 'n-hook':  # a falling stroke that ends in a small closed curl, low on the line
+        return [S(bez((24, 56), ((22, 70), (20, 84), (30, 86)), ((40, 88), (40, 76), (31, 78))), 7.5, 0.1, 0.3)], 48.0
     if name == '.':
-        return [('o', 24, 83, 7.5)], 48.0
+        return [S(bez((24, 76), ((15, 76), (15, 90), (24, 90)), ((33, 90), (33, 76), (24, 76))), 5.0, 0.0, 0.0)], 46.0
     if name == ',':
-        return [('s', [(26, 78), (18, 94)])], 40.0
-    if name == '?':   # the stop with a rising tail
-        return [('o', 22, 83, 7.5), ('s', [(29, 78), (40, 58)])], 50.0
-    if name == '!':   # a wedge standing on the line
-        return [('s', [(24, 86), (24, 56)]), ('d', 24, 86, 4.5)], 40.0
+        return [S(bez((18, 76), ((21, 80), (24, 85), (27, 91))), 7.5, 0.05, 0.6)], 40.0
+    if name == '?':   # the stop with a hook above it
+        return [S(bez((24, 78), ((16, 78), (16, 90), (24, 90)), ((32, 90), (32, 78), (24, 78))), 5.0, 0.0, 0.0),
+                S(bez((16, 50), ((22, 38), (38, 44), (30, 56)), ((27, 60), (25, 64), (25, 69))), 6.5, 0.15, 0.5)], 48.0
+    if name == '!':   # a falling teardrop over a dot
+        return [S(bez((25, 44), ((25, 56), (25, 64), (25, 74))), 8.0, 0.05, 0.85), ('d', 25, 85, 4.2)], 42.0
     raise KeyError((kind, cons, vowel, name))
 
 
-# The pen: an oval nib held at a fixed angle, like a broad brush-pen. Down strokes
-# come out heavier than cross strokes, which gives Shibo its calm, written look.
-NIB_LONG, NIB_SHORT, NIB_ANGLE = 5.0, 2.7, 28.0   # semi-axes and angle in degrees
-
-
-def _nib(x, y, s=1.0):
-    a = math.radians(-NIB_ANGLE)
-    pts = []
-    for k in range(24):
-        t = 2 * math.pi * k / 24
-        ex, ey = NIB_LONG * s * math.cos(t), NIB_SHORT * s * math.sin(t)
-        pts.append((x + ex * math.cos(a) - ey * math.sin(a), y + ex * math.sin(a) + ey * math.cos(a)))
-    return MultiPoint(pts)
-
-
-def _pen_stroke(points, s=1.0):
+def _brush(points, w, entry, exit):
     line = LineString(points)
-    n = max(2, int(line.length / 1.2) + 1)
-    dense = [line.interpolate(line.length * k / (n - 1)) for k in range(n)]
-    hulls = [_nib(a.x, a.y, s).union(_nib(b.x, b.y, s)).convex_hull for a, b in zip(dense, dense[1:])]
-    return unary_union(hulls)
+    L = line.length
+    n = max(3, int(L / 0.9) + 1)
+    pts = [line.interpolate(L * k / (n - 1)) for k in range(n)]
+    circles = []
+    for k, p in enumerate(pts):
+        t = k / (n - 1)
+        a = 1.0 if entry <= 0 else min(1.0, t / entry) ** 0.5
+        b = 1.0 if exit <= 0 else min(1.0, (1 - t) / exit) ** 0.75
+        r = (w / 2) * (0.3 + 0.7 * a * b)
+        circles.append(Point(p.x, p.y).buffer(r, quad_segs=8))
+    return unary_union([circles[k].union(circles[k + 1]).convex_hull for k in range(len(circles) - 1)])
 
 
 def prims_to_shape(prims):
     parts = []
     for p in prims:
-        if p[0] == 's':
-            parts.append(_pen_stroke(p[1], p[2] if len(p) == 3 else 1.0))
+        if p[0] == 'b':
+            parts.append(_brush(p[1], p[2], p[3], p[4]))
         elif p[0] == 'd':
             parts.append(Point(p[1], p[2]).buffer(p[3], quad_segs=16))
-        elif p[0] == 'o':
-            s = p[4] if len(p) == 5 else 1.0
-            parts.append(_pen_stroke(arc(p[1], p[2], p[3], p[3], 0, 360, step=6), s))
     return unary_union(parts).buffer(0)
 
 

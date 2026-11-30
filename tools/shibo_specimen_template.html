@@ -119,12 +119,12 @@ footer{color:var(--muted);font-size:13px}
         <div class="shapes" id="shapes"></div>
       </div>
       <div class="card">
-        <h3>Five vowel marks, always below</h3>
+        <h3>Five vowel endings on the stem</h3>
         <div class="vowels" id="vowels"></div>
       </div>
       <div class="card">
         <h3>Small things</h3>
-        <p>A <b>dot</b> at the top right makes any sound voiced: p→b, t→d, k→g, f→v, s→z, sh→j, ts→dz. A <b>diamond</b> is the empty consonant for bare vowels. A consonant drawn <b>small on the line</b> is a bare mora (<i>tak</i>, <i>takki</i>). Final <i>-n</i> is its own <b>hook</b>. Write <code>n'</code> for a final n before a vowel or y (<i>kan'ya</i>).</p>
+        <p><b>Two marks</b> at the top right make any sound voiced: p→b, t→d, k→g, f→v, s→z, sh→j, ts→dz. A small <b>ring</b> always means "nothing here": in the head it is a bare vowel, in place of the stem it is a bare consonant, written small on the line (<i>tak</i>, <i>takki</i>). Final <i>-n</i> is its own <b>hook</b>. Write <code>n'</code> for a final n before a vowel or y (<i>kan'ya</i>).</p>
       </div>
     </aside>
   </div>
@@ -206,10 +206,10 @@ $('chart').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;const s=$(
 $('signs').innerHTML=[['n','-n hook'],['.','full stop'],[',','comma'],['?','question'],['!','exclaim']].map(([k,l])=>`<div><span class="s">${ch(SIGN[k])}</span><small>${l}<br>U+${SIGN[k].toString(16).toUpperCase()}</small></div>`).join('');
 
 // rules: shapes x manners, shown with the vowel a
-const rows=[['stop',['p','t','','k']],['fricative · broken',['f','s','sh','h']],['nasal · closed',['m','n','ny','']],['approximant · curl',['w','r','y','']],['affricate · slash',['','ts','ch','']]];
-$('shapes').innerHTML='<span></span>'+['lips ∩','tip ⊤','palate ∨','back <'].map(h=>`<span class="h">${h}</span>`).join('')+
+const rows=[['stop',['p','t','','k']],['fricative · tick beside',['f','s','sh','h']],['nasal · loop',['m','n','ny','']],['approximant · wave',['w','r','y','']],['affricate · tick across',['','ts','ch','']]];
+$('shapes').innerHTML='<span></span>'+['lips','tongue tip','palate','back'].map(h=>`<span class="h">${h}</span>`).join('')+
   rows.map(([m,cs])=>`<span class="m">${m}</span>`+cs.map(c=>c?`<span class="s">${ch(cp(c,null))}<small>${c}</small></span>`:'<span></span>').join('')).join('');
-$('vowels').innerHTML=[...V].map((v,i)=>`<div><span class="s">${ch(cp('',v))}</span><small>${v} · ${['bar','peak','dot','ring','cup'][i]}</small></div>`).join('');
+$('vowels').innerHTML=[...V].map((v,i)=>`<div><span class="s">${ch(cp('',v))}</span><small>${v} · ${['hook','zig','tick','loop','curl'][i]}</small></div>`).join('');
 document.querySelector('h1 .sh').textContent=[...convert('Shibo')].map(x=>x.s).join('');
 render();
 }

@@ -65,7 +65,7 @@ Japanese. It just isn't.
 4. **03-lexicon.md** — ~350+ entry core dictionary, organized by semantic domain, each entry with pronunciation, part of speech, and etymology (which international word it descends from).
 5. **04-lessons.md** — a 10-lesson graded course with exercises (and answer key), so "stupidly simple to learn" is demonstrably true.
 6. **05-reference.md** — quick-reference cheat sheet: one-page grammar card, the full syllable grid, the 40 "power words" that cover most conversation.
-7. **06-script.md** — Shibo, the native featural syllabary (v2): 4 base shapes × 4 manner changes + voicing dot, 5 vowel marks, coda hook, bare-consonant forms; encoded at U+EE00–U+EEFF with a font in font/.
+7. **06-script.md** — Shibo, the native featural syllabary (v2, cursive brush strokes): 4 heads × 4 manner changes + voicing marks, 5 stem endings, coda hook, bare-consonant forms; encoded at U+EE00–U+EEFF with a font in font/.
 8. **tools/shibo.py**, **tools/build_shibo_font.py**, **tools/generate_shibo.py** and **tools/render_shibo_text.py** — the sign geometry and code points, the font build, the code chart, and the romanization ↔ Shibo converter.
 9. **README.md** — overview and file map.
 
@@ -121,7 +121,7 @@ Before writing 01–05, research and confirm (all done; findings in §7):
     - Every example sentence now uses dictionary words (*apo* not *apa* for apple, *pisu, cha, noma*); broken sentences fixed.
     - Rarely recognized clippings lengthened: *so → soru*, *fo → fogo*, *ote → hotere*, *abo → arubo*, *uso → uruso*, *nura → deveni*.
     - Tools: chart shows all 22 bare morae and all 4 punctuation marks, SVG matches the PNG, output goes to ringa/; the text renderer rejects illegal input instead of inventing vowels, reads *ny* correctly, and draws ? and !. New `tools/check_ringa.py` enforces all of the above.
-17. ✅ Shibo v2 (2026-11-30): the GLM-drawn script was replaced by a new design (06-script.md): base shape = place (arch, tee, vee, chevron), one regular change = manner (gap, closing bar, curl, slash), dot = voicing, vowel marks under the consonant, drawn with a broad oval nib. Encoded in the Private Use Area at U+EE00–U+EEFF (code point = EE00 + 8 × row + column; free in both CSUR and UCSUR), with a TrueType/WOFF2 font, a live specimen page and a romanization ↔ Shibo converter.
+17. ✅ Shibo v2 (2026-11-30): the GLM-drawn script was replaced by a new design (06-script.md). A first geometric version was rejected by Blue as runic; the shipped version is a cursive brush script meant to pass for Japanese handwriting while matching no real kana (checked by script against all hiragana and katakana). Head = consonant (bowl, dash, curl, angle by place; tick beside, loop, wave, tick across by manner; two marks = voiced), falling stem = vowel (hook, zig, tick, loop, curl), ring = nothing. Encoded in the Private Use Area at U+EE00–U+EEFF (code point = EE00 + 8 × row + column; free in both CSUR and UCSUR), with a TrueType/WOFF2 font, a live specimen page and a romanization ↔ Shibo converter.
 
 **v1 (superseded — built as Kotama; the files were later rewritten for v2):**
 

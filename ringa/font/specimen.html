@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shibo Script Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a learner's writing studio for an invented script
+   IDEA a calligraphy practice sheet: washi paper, sumi ink, squared practice cells, a vermilion seal
+   PICTURE the live Shibo line, drawn large on squared practice paper, changing as you type
+   COLOUR washi #f4eee2 ground, sumi #1d1a16 ink, vermilion #c8402c accent, indigo #3d4a86 support
+   TYPE Shippori Mincho (display) + Zen Kaku Gothic New (text); the Shibo font itself for all script
+   LAYOUT title row, then the practice sheet full width with the input under it; below, the chart grid and the build rules; phone stacks the same order */
+@font-face{font-family:"Shibo";src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
+:root{color-scheme:light dark;--bg:light-dark(#f4eee2,#15130f);--paper:light-dark(#fbf8f1,#1e1b16);--ink:light-dark(#1d1a16,#efe8da);--muted:light-dark(#6f665a,#a89f90);--line:light-dark(#e3dac8,#332e26);--grid:light-dark(#ead9cf,#3a2a25);--seal:light-dark(#c8402c,#e86a52);--indigo:light-dark(#3d4a86,#97a3e0);--soft:light-dark(#efe7d7,#26221c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.sh{font-family:"Shibo";font-feature-settings:normal}
+header.wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+h1{font:700 clamp(34px,5vw,50px)/1.05 "Shippori Mincho",Georgia,serif;letter-spacing:-.02em;margin:0}
+h1 .sh{color:var(--seal);font-size:.9em;margin-left:.25em}
+.lede{color:var(--muted);margin:.5em 0 0;max-width:60ch}
+.seal{border:2px solid var(--seal);color:var(--seal);border-radius:6px;padding:8px 12px;font:500 13px/1.3 "Zen Kaku Gothic New",sans-serif;text-align:right;white-space:nowrap}
+.seal b{display:block;font-size:17px}
+.sheet{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.page{position:relative;padding:26px clamp(16px,3vw,36px) 18px;min-height:230px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;background-position:-1px -1px}
+.out{font-family:"Shibo";font-size:clamp(46px,8vw,92px);line-height:1.45;overflow-wrap:anywhere;word-break:break-all;min-height:1.45em}
+.out .mora{display:inline-block;border-radius:6px;transition:background .15s}
+.out .mora:hover{background:color-mix(in srgb,var(--seal) 14%,transparent)}
+.gloss{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gloss span{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--muted);white-space:nowrap}
+.gloss span b{color:var(--ink);font-weight:500}
+.err{color:var(--seal);font-weight:500;margin-top:10px}
+.controls{border-top:1px solid var(--line);padding:16px clamp(16px,3vw,36px);display:grid;gap:12px}
+.inrow{display:flex;gap:10px;flex-wrap:wrap}
+#src{flex:1 1 280px;font:500 18px/1.4 "Zen Kaku Gothic New",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#src:focus{outline:none;border-color:var(--seal)}
+button{font:500 15px "Zen Kaku Gothic New",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:hover{filter:brightness(1.15)}
+button.ghost:hover{border-color:var(--ink)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
+.presets button{min-height:36px;font-size:14px;padding:0 12px}
+.codes{font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--muted);overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+h2{font:700 clamp(24px,3vw,30px)/1.15 "Shippori Mincho",Georgia,serif;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.scroll{overflow-x:auto}
+table.chart{border-collapse:collapse;width:100%;min-width:430px}
+.chart th{font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--muted);padding:4px;text-align:center}
+.chart th.row{text-align:left;color:var(--ink);font:700 16px "Shippori Mincho",serif;white-space:nowrap;padding-right:8px}
+.chart th.row i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.chart td{padding:2px;text-align:center}
+.cell{width:100%;background:transparent;color:var(--ink);border:1px solid transparent;border-radius:8px;padding:4px 0 2px;min-height:0;display:flex;flex-direction:column;align-items:center;font-weight:400}
+.cell:hover{border-color:var(--seal);background:var(--paper);filter:none}
+.cell .g{font-family:"Shibo";font-size:40px;line-height:1.25}
+.cell .l{font-size:11px;color:var(--muted);line-height:1.1}
+.chart tr:nth-child(even) td,.chart tr:nth-child(even) th{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.rules{display:grid;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 10px;font:700 18px "Shippori Mincho",serif}
+.shapes{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:4px 6px;align-items:center;font-size:13px}
+.shapes .h{color:var(--muted);text-align:center}
+.shapes .m{color:var(--muted);white-space:nowrap}
+.shapes .s{font-family:"Shibo";font-size:64px;line-height:1;text-align:center;line-height:1.2}
+.shapes .s small{display:block;font:11px "Zen Kaku Gothic New",sans-serif;color:var(--muted)}
+.vowels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+.vowels div{background:var(--soft);border-radius:8px;padding:6px 2px}
+.vowels .s{font-family:"Shibo";font-size:42px;line-height:1.2;display:block}
+.vowels small{font-size:12px;color:var(--muted)}
+.card p{margin:0;font-size:14.5px;color:var(--muted)}
+.card code{font:13px ui-monospace,Menlo,monospace;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px}
+footer{color:var(--muted);font-size:13px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.page{background-size:34px 34px}.seal{display:none}.cell .g{font-size:27px}}
+</style>
+</head>
+<body>
+
+<div class="band">
+  <header class="wrap">
+    <div>
+      <h1>Shibo <span class="sh" aria-hidden="true"></span></h1>
+      <p class="lede">Write Ringa in its own script. Type romanized Ringa and it comes out in Shibo as real Unicode text you can copy anywhere the Shibo font is installed.</p>
+    </div>
+    <div class="seal"><b>U+EE00–EEFF</b>Private Use Area · 142 signs</div>
+  </header>
+
+  <section class="wrap sheet" aria-label="Converter">
+    <div class="page">
+      <div class="out" id="out" aria-live="polite"></div>
+      <div class="gloss" id="gloss"></div>
+      <div class="err" id="err" hidden></div>
+    </div>
+    <div class="controls">
+      <div class="inrow">
+        <input id="src" type="text" autocomplete="off" spellcheck="false" value="Pan obu nino su eda!" aria-label="Romanized Ringa">
+        <button id="copy">Copy Shibo text</button>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+      <div class="presets" id="presets">Try:</div>
+      <div class="codes" id="codes"></div>
+    </div>
+  </section>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="wrap split">
+    <section>
+      <h2>Every sign in the script</h2>
+      <p class="sub">Rows are consonants, columns are vowels. Tap a sign to add it to the sheet. Code point = EE00 + 8 × row + column.</p>
+      <div class="scroll"><table class="chart" id="chart"></table></div>
+      <h2 style="margin-top:26px">Signs</h2>
+      <div class="vowels" id="signs" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+    </section>
+    <aside class="rules">
+      <div class="card">
+        <h3>Shape shows where, change shows how</h3>
+        <div class="shapes" id="shapes"></div>
+      </div>
+      <div class="card">
+        <h3>Five vowel marks, always below</h3>
+        <div class="vowels" id="vowels"></div>
+      </div>
+      <div class="card">
+        <h3>Small things</h3>
+        <p>A <b>dot</b> at the top right makes any sound voiced: p→b, t→d, k→g, f→v, s→z, sh→j, ts→dz. A <b>diamond</b> is the empty consonant for bare vowels. A consonant drawn <b>small on the line</b> is a bare mora (<i>tak</i>, <i>takki</i>). Final <i>-n</i> is its own <b>hook</b>. Write <code>n'</code> for a final n before a vowel or y (<i>kan'ya</i>).</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0"><footer class="wrap">Shibo v2 for the Ringa conlang. The font is <code>ringa/font/Shibo-Regular.ttf</code> in the repository; the same spelling rules run in <code>tools/shibo.py</code>.</footer></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const V='aeiou';
+const C=['','p','b','t','d','k','g','f','v','s','z','sh','j','h','m','n','ny','w','r','y','ts','dz','ch'];
+const PLACE={'':'#8a8173',p:'#c4553b',b:'#c4553b',f:'#c4553b',v:'#c4553b',m:'#c4553b',w:'#c4553b',t:'#23807a',d:'#23807a',s:'#23807a',z:'#23807a',n:'#23807a',r:'#23807a',ts:'#23807a',dz:'#23807a',sh:'#5150a3',j:'#5150a3',ny:'#5150a3',y:'#5150a3',ch:'#5150a3',k:'#b7862a',g:'#b7862a',h:'#b7862a'};
+const BASE=0xEE00, SIGN={'n':0xEEB8,'.':0xEEB9,',':0xEEBA,'?':0xEEBB,'!':0xEEBC};
+const GEMI={kk:'k',gg:'g',ss:'s',zz:'z',tt:'t',dd:'d',pp:'p',bb:'b',mm:'m',ff:'f',vv:'v',hh:'h',ww:'w',rr:'r',yy:'y',tts:'ts',ddz:'dz',ssh:'sh',tch:'ch',nny:'ny'};
+const GK=Object.keys(GEMI).sort((a,b)=>b.length-a.length);
+const CL=C.filter(Boolean).sort((a,b)=>b.length-a.length);
+const cp=(c,v)=>BASE+8*C.indexOf(c)+(v==null?5:V.indexOf(v));
+const ch=n=>String.fromCodePoint(n);
+
+function syllabify(word){
+  const w=word.toLowerCase(); if(!/^[a-z']+$/.test(w)) throw `“${word}”: only Ringa letters are allowed`;
+  const out=[]; let i=0;
+  while(i<w.length){
+    const hit=GK.find(g=>w.startsWith(g,i)&&i+g.length<w.length&&V.includes(w[i+g.length]));
+    if(hit){const b=GEMI[hit];out.push([b,null,'']);i+=hit.length-b.length;continue}
+    const c=CL.find(c=>w.startsWith(c,i))||'';
+    if(!c&&!V.includes(w[i])) throw `“${word}”: “${w[i]}” is not a Ringa letter`;
+    const j=i+c.length;
+    if(j===w.length&&c){out.push([c,null,'']);break}
+    if(j>=w.length||!V.includes(w[j])) throw `“${word}”: “${c}” needs a vowel after it (no clusters in Ringa)`;
+    const v=w[j]; i=j+1; let n='';
+    if(w[i]==='n'){const nx=w[i+1]||'';
+      if(nx==="'"){n='n';i+=2}
+      else if(nx===''||(!V.includes(nx)&&nx!=='y'&&nx!=='n')){n='n';i+=1}
+      else if(nx==='n'){ if(!(V+'y').includes(w[i+2]||'#')) throw `“${word}”: “nn” must be followed by a vowel`; n='n';i+=1 }}
+    out.push([c,v,n]);
+  }
+  return out;
+}
+function convert(text){
+  const units=[]; const toks=text.match(/[A-Za-z']+|[.,?!]|\s+|./g)||[];
+  for(const t of toks){
+    if(/^[A-Za-z']/.test(t)){for(const [c,v,n] of syllabify(t)){units.push({s:ch(cp(c,v)),l:v==null?c+' (bare)':c+v});if(n)units.push({s:ch(SIGN.n),l:'-n'})}}
+    else if(SIGN[t]&&t!=='n') units.push({s:ch(SIGN[t]),l:t});
+    else if(/^\s+$/.test(t)) units.push({s:' ',l:null});
+    else throw `“${t}” is not part of Ringa writing`;
+  }
+  return units;
+}
+const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+const $=id=>document.getElementById(id);
+let last='';
+function render(){
+  const t=$('src').value;
+  try{
+    const u=convert(t); last=u.map(x=>x.s).join('');
+    $('out').innerHTML=u.map(x=>x.l==null?' ':`<span class="mora" title="${esc(x.l)} · U+${x.s.codePointAt(0).toString(16).toUpperCase()}">${x.s}</span>`).join('');
+    $('gloss').innerHTML=u.filter(x=>x.l).map(x=>`<span><b>${esc(x.l)}</b></span>`).join('');
+    $('codes').textContent=u.filter(x=>x.l).map(x=>'U+'+x.s.codePointAt(0).toString(16).toUpperCase()).join(' ');
+    $('err').hidden=true;
+    if(!t.trim()){$('out').innerHTML='<span style="opacity:.25">'+ch(0xEE03)+ch(0xEE00)+ch(0xEE01)+'</span>';$('gloss').innerHTML='<span>Type some Ringa below</span>'}
+  }catch(e){$('err').textContent=e;$('err').hidden=false}
+}
+$('src').addEventListener('input',render);
+$('clear').onclick=()=>{$('src').value='';render();$('src').focus()};
+function toast(m){const el=$('toast');el.textContent=m;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,1800)}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last);toast('Copied '+[...last].filter(c=>c!==' ').length+' Shibo signs')}catch(e){toast('Copy is blocked here: select the code points instead')}};
+const P=['Pan obu nino su eda!','Hayo! Ringa shibo.','Apo obu mi su eda.','Kafe o cha?','takki issha kutta mats'];
+$('presets').innerHTML='Try:'+P.map((p,i)=>`<button class="ghost" data-i="${i}">${esc(p)}</button>`).join('');
+$('presets').onclick=e=>{const b=e.target.closest('button');if(b){$('src').value=P[b.dataset.i];render()}};
+
+// chart
+const head='<tr><th></th>'+[...V,'bare'].map(v=>`<th>${v}</th>`).join('')+'</tr>';
+$('chart').innerHTML=head+C.map(c=>`<tr><th class="row"><i style="background:${PLACE[c]}"></i>${c||'Ø'}</th>`+
+  [...V,null].map(v=>(v==null&&!c)?'<td></td>':`<td><button class="cell" data-r="${v==null?c:c+v}" data-x="${v==null?c:c+v}" title="U+${cp(c,v).toString(16).toUpperCase()}"><span class="g">${ch(cp(c,v))}</span><span class="l">${v==null?c:c+v}</span></button></td>`).join('')+'</tr>').join('');
+$('chart').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;const s=$('src');const r=b.dataset.r;
+  const bare=!V.includes(r.slice(-1));s.value=s.value+(bare?r:r);render()};
+$('signs').innerHTML=[['n','-n hook'],['.','full stop'],[',','comma'],['?','question'],['!','exclaim']].map(([k,l])=>`<div><span class="s">${ch(SIGN[k])}</span><small>${l}<br>U+${SIGN[k].toString(16).toUpperCase()}</small></div>`).join('');
+
+// rules: shapes x manners, shown with the vowel a
+const rows=[['stop',['p','t','','k']],['fricative · broken',['f','s','sh','h']],['nasal · closed',['m','n','ny','']],['approximant · curl',['w','r','y','']],['affricate · slash',['','ts','ch','']]];
+$('shapes').innerHTML='<span></span>'+['lips ∩','tip ⊤','palate ∨','back <'].map(h=>`<span class="h">${h}</span>`).join('')+
+  rows.map(([m,cs])=>`<span class="m">${m}</span>`+cs.map(c=>c?`<span class="s">${ch(cp(c,null))}<small>${c}</small></span>`:'<span></span>').join('')).join('');
+$('vowels').innerHTML=[...V].map((v,i)=>`<div><span class="s">${ch(cp('',v))}</span><small>${v} · ${['bar','peak','dot','ring','cup'][i]}</small></div>`).join('');
+document.querySelector('h1 .sh').textContent=[...convert('Shibo')].map(x=>x.s).join('');
+render();
+}
+</script>
+</body>
+</html>

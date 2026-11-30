@@ -1,0 +1,216 @@
+<title>Shibo Script Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a learner's writing studio for an invented script
+   IDEA a calligraphy practice sheet: washi paper, sumi ink, squared practice cells, a vermilion seal
+   PICTURE the live Shibo line, drawn large on squared practice paper, changing as you type
+   COLOUR washi #f4eee2 ground, sumi #1d1a16 ink, vermilion #c8402c accent, indigo #3d4a86 support
+   TYPE Shippori Mincho (display) + Zen Kaku Gothic New (text); the Shibo font itself for all script
+   LAYOUT title row, then the practice sheet full width with the input under it; below, the chart grid and the build rules; phone stacks the same order */
+@font-face{font-family:"Shibo";src:url(data:font/woff2;base64,/*SHIBO-WOFF2*/) format("woff2");font-display:block}
+:root{color-scheme:light dark;--bg:light-dark(#f4eee2,#15130f);--paper:light-dark(#fbf8f1,#1e1b16);--ink:light-dark(#1d1a16,#efe8da);--muted:light-dark(#6f665a,#a89f90);--line:light-dark(#e3dac8,#332e26);--grid:light-dark(#ead9cf,#3a2a25);--seal:light-dark(#c8402c,#e86a52);--indigo:light-dark(#3d4a86,#97a3e0);--soft:light-dark(#efe7d7,#26221c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.sh{font-family:"Shibo";font-feature-settings:normal}
+header.wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+h1{font:700 clamp(34px,5vw,50px)/1.05 "Shippori Mincho",Georgia,serif;letter-spacing:-.02em;margin:0}
+h1 .sh{color:var(--seal);font-size:.9em;margin-left:.25em}
+.lede{color:var(--muted);margin:.5em 0 0;max-width:60ch}
+.seal{border:2px solid var(--seal);color:var(--seal);border-radius:6px;padding:8px 12px;font:500 13px/1.3 "Zen Kaku Gothic New",sans-serif;text-align:right;white-space:nowrap}
+.seal b{display:block;font-size:17px}
+.sheet{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.page{position:relative;padding:26px clamp(16px,3vw,36px) 18px;min-height:230px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;background-position:-1px -1px}
+.out{font-family:"Shibo";font-size:clamp(46px,8vw,92px);line-height:1.45;overflow-wrap:anywhere;word-break:break-all;min-height:1.45em}
+.out .mora{display:inline-block;border-radius:6px;transition:background .15s}
+.out .mora:hover{background:color-mix(in srgb,var(--seal) 14%,transparent)}
+.gloss{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gloss span{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--muted);white-space:nowrap}
+.gloss span b{color:var(--ink);font-weight:500}
+.err{color:var(--seal);font-weight:500;margin-top:10px}
+.controls{border-top:1px solid var(--line);padding:16px clamp(16px,3vw,36px);display:grid;gap:12px}
+.inrow{display:flex;gap:10px;flex-wrap:wrap}
+#src{flex:1 1 280px;font:500 18px/1.4 "Zen Kaku Gothic New",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#src:focus{outline:none;border-color:var(--seal)}
+button{font:500 15px "Zen Kaku Gothic New",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:hover{filter:brightness(1.15)}
+button.ghost:hover{border-color:var(--ink)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
+.presets button{min-height:36px;font-size:14px;padding:0 12px}
+.codes{font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--muted);overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+h2{font:700 clamp(24px,3vw,30px)/1.15 "Shippori Mincho",Georgia,serif;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.scroll{overflow-x:auto}
+table.chart{border-collapse:collapse;width:100%;min-width:430px}
+.chart th{font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--muted);padding:4px;text-align:center}
+.chart th.row{text-align:left;color:var(--ink);font:700 16px "Shippori Mincho",serif;white-space:nowrap;padding-right:8px}
+.chart th.row i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.chart td{padding:2px;text-align:center}
+.cell{width:100%;background:transparent;color:var(--ink);border:1px solid transparent;border-radius:8px;padding:4px 0 2px;min-height:0;display:flex;flex-direction:column;align-items:center;font-weight:400}
+.cell:hover{border-color:var(--seal);background:var(--paper);filter:none}
+.cell .g{font-family:"Shibo";font-size:40px;line-height:1.25}
+.cell .l{font-size:11px;color:var(--muted);line-height:1.1}
+.chart tr:nth-child(even) td,.chart tr:nth-child(even) th{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.rules{display:grid;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 10px;font:700 18px "Shippori Mincho",serif}
+.shapes{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:4px 6px;align-items:center;font-size:13px}
+.shapes .h{color:var(--muted);text-align:center}
+.shapes .m{color:var(--muted);white-space:nowrap}
+.shapes .s{font-family:"Shibo";font-size:64px;line-height:1;text-align:center;line-height:1.2}
+.shapes .s small{display:block;font:11px "Zen Kaku Gothic New",sans-serif;color:var(--muted)}
+.vowels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+.vowels div{background:var(--soft);border-radius:8px;padding:6px 2px}
+.vowels .s{font-family:"Shibo";font-size:42px;line-height:1.2;display:block}
+.vowels small{font-size:12px;color:var(--muted)}
+.card p{margin:0;font-size:14.5px;color:var(--muted)}
+.card code{font:13px ui-monospace,Menlo,monospace;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px}
+footer{color:var(--muted);font-size:13px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.page{background-size:34px 34px}.seal{display:none}.cell .g{font-size:27px}}
+</style>
+
+<div class="band">
+  <header class="wrap">
+    <div>
+      <h1>Shibo <span class="sh" aria-hidden="true"></span></h1>
+      <p class="lede">Write Ringa in its own script. Type romanized Ringa and it comes out in Shibo as real Unicode text you can copy anywhere the Shibo font is installed.</p>
+    </div>
+    <div class="seal"><b>U+EE00–EEFF</b>Private Use Area · 142 signs</div>
+  </header>
+
+  <section class="wrap sheet" aria-label="Converter">
+    <div class="page">
+      <div class="out" id="out" aria-live="polite"></div>
+      <div class="gloss" id="gloss"></div>
+      <div class="err" id="err" hidden></div>
+    </div>
+    <div class="controls">
+      <div class="inrow">
+        <input id="src" type="text" autocomplete="off" spellcheck="false" value="Pan obu nino su eda!" aria-label="Romanized Ringa">
+        <button id="copy">Copy Shibo text</button>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+      <div class="presets" id="presets">Try:</div>
+      <div class="codes" id="codes"></div>
+    </div>
+  </section>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="wrap split">
+    <section>
+      <h2>Every sign in the script</h2>
+      <p class="sub">Rows are consonants, columns are vowels. Tap a sign to add it to the sheet. Code point = EE00 + 8 × row + column.</p>
+      <div class="scroll"><table class="chart" id="chart"></table></div>
+      <h2 style="margin-top:26px">Signs</h2>
+      <div class="vowels" id="signs" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+    </section>
+    <aside class="rules">
+      <div class="card">
+        <h3>Shape shows where, change shows how</h3>
+        <div class="shapes" id="shapes"></div>
+      </div>
+      <div class="card">
+        <h3>Five vowel marks, always below</h3>
+        <div class="vowels" id="vowels"></div>
+      </div>
+      <div class="card">
+        <h3>Small things</h3>
+        <p>A <b>dot</b> at the top right makes any sound voiced: p→b, t→d, k→g, f→v, s→z, sh→j, ts→dz. A <b>diamond</b> is the empty consonant for bare vowels. A consonant drawn <b>small on the line</b> is a bare mora (<i>tak</i>, <i>takki</i>). Final <i>-n</i> is its own <b>hook</b>. Write <code>n'</code> for a final n before a vowel or y (<i>kan'ya</i>).</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0"><footer class="wrap">Shibo v2 for the Ringa conlang. The font is <code>ringa/font/Shibo-Regular.ttf</code> in the repository; the same spelling rules run in <code>tools/shibo.py</code>.</footer></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const V='aeiou';
+const C=['','p','b','t','d','k','g','f','v','s','z','sh','j','h','m','n','ny','w','r','y','ts','dz','ch'];
+const PLACE={'':'#8a8173',p:'#c4553b',b:'#c4553b',f:'#c4553b',v:'#c4553b',m:'#c4553b',w:'#c4553b',t:'#23807a',d:'#23807a',s:'#23807a',z:'#23807a',n:'#23807a',r:'#23807a',ts:'#23807a',dz:'#23807a',sh:'#5150a3',j:'#5150a3',ny:'#5150a3',y:'#5150a3',ch:'#5150a3',k:'#b7862a',g:'#b7862a',h:'#b7862a'};
+const BASE=0xEE00, SIGN={'n':0xEEB8,'.':0xEEB9,',':0xEEBA,'?':0xEEBB,'!':0xEEBC};
+const GEMI={kk:'k',gg:'g',ss:'s',zz:'z',tt:'t',dd:'d',pp:'p',bb:'b',mm:'m',ff:'f',vv:'v',hh:'h',ww:'w',rr:'r',yy:'y',tts:'ts',ddz:'dz',ssh:'sh',tch:'ch',nny:'ny'};
+const GK=Object.keys(GEMI).sort((a,b)=>b.length-a.length);
+const CL=C.filter(Boolean).sort((a,b)=>b.length-a.length);
+const cp=(c,v)=>BASE+8*C.indexOf(c)+(v==null?5:V.indexOf(v));
+const ch=n=>String.fromCodePoint(n);
+
+function syllabify(word){
+  const w=word.toLowerCase(); if(!/^[a-z']+$/.test(w)) throw `“${word}”: only Ringa letters are allowed`;
+  const out=[]; let i=0;
+  while(i<w.length){
+    const hit=GK.find(g=>w.startsWith(g,i)&&i+g.length<w.length&&V.includes(w[i+g.length]));
+    if(hit){const b=GEMI[hit];out.push([b,null,'']);i+=hit.length-b.length;continue}
+    const c=CL.find(c=>w.startsWith(c,i))||'';
+    if(!c&&!V.includes(w[i])) throw `“${word}”: “${w[i]}” is not a Ringa letter`;
+    const j=i+c.length;
+    if(j===w.length&&c){out.push([c,null,'']);break}
+    if(j>=w.length||!V.includes(w[j])) throw `“${word}”: “${c}” needs a vowel after it (no clusters in Ringa)`;
+    const v=w[j]; i=j+1; let n='';
+    if(w[i]==='n'){const nx=w[i+1]||'';
+      if(nx==="'"){n='n';i+=2}
+      else if(nx===''||(!V.includes(nx)&&nx!=='y'&&nx!=='n')){n='n';i+=1}
+      else if(nx==='n'){ if(!(V+'y').includes(w[i+2]||'#')) throw `“${word}”: “nn” must be followed by a vowel`; n='n';i+=1 }}
+    out.push([c,v,n]);
+  }
+  return out;
+}
+function convert(text){
+  const units=[]; const toks=text.match(/[A-Za-z']+|[.,?!]|\s+|./g)||[];
+  for(const t of toks){
+    if(/^[A-Za-z']/.test(t)){for(const [c,v,n] of syllabify(t)){units.push({s:ch(cp(c,v)),l:v==null?c+' (bare)':c+v});if(n)units.push({s:ch(SIGN.n),l:'-n'})}}
+    else if(SIGN[t]&&t!=='n') units.push({s:ch(SIGN[t]),l:t});
+    else if(/^\s+$/.test(t)) units.push({s:' ',l:null});
+    else throw `“${t}” is not part of Ringa writing`;
+  }
+  return units;
+}
+const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+const $=id=>document.getElementById(id);
+let last='';
+function render(){
+  const t=$('src').value;
+  try{
+    const u=convert(t); last=u.map(x=>x.s).join('');
+    $('out').innerHTML=u.map(x=>x.l==null?' ':`<span class="mora" title="${esc(x.l)} · U+${x.s.codePointAt(0).toString(16).toUpperCase()}">${x.s}</span>`).join('');
+    $('gloss').innerHTML=u.filter(x=>x.l).map(x=>`<span><b>${esc(x.l)}</b></span>`).join('');
+    $('codes').textContent=u.filter(x=>x.l).map(x=>'U+'+x.s.codePointAt(0).toString(16).toUpperCase()).join(' ');
+    $('err').hidden=true;
+    if(!t.trim()){$('out').innerHTML='<span style="opacity:.25">'+ch(0xEE03)+ch(0xEE00)+ch(0xEE01)+'</span>';$('gloss').innerHTML='<span>Type some Ringa below</span>'}
+  }catch(e){$('err').textContent=e;$('err').hidden=false}
+}
+$('src').addEventListener('input',render);
+$('clear').onclick=()=>{$('src').value='';render();$('src').focus()};
+function toast(m){const el=$('toast');el.textContent=m;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,1800)}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last);toast('Copied '+[...last].filter(c=>c!==' ').length+' Shibo signs')}catch(e){toast('Copy is blocked here: select the code points instead')}};
+const P=['Pan obu nino su eda!','Hayo! Ringa shibo.','Apo obu mi su eda.','Kafe o cha?','takki issha kutta mats'];
+$('presets').innerHTML='Try:'+P.map((p,i)=>`<button class="ghost" data-i="${i}">${esc(p)}</button>`).join('');
+$('presets').onclick=e=>{const b=e.target.closest('button');if(b){$('src').value=P[b.dataset.i];render()}};
+
+// chart
+const head='<tr><th></th>'+[...V,'bare'].map(v=>`<th>${v}</th>`).join('')+'</tr>';
+$('chart').innerHTML=head+C.map(c=>`<tr><th class="row"><i style="background:${PLACE[c]}"></i>${c||'Ø'}</th>`+
+  [...V,null].map(v=>(v==null&&!c)?'<td></td>':`<td><button class="cell" data-r="${v==null?c:c+v}" data-x="${v==null?c:c+v}" title="U+${cp(c,v).toString(16).toUpperCase()}"><span class="g">${ch(cp(c,v))}</span><span class="l">${v==null?c:c+v}</span></button></td>`).join('')+'</tr>').join('');
+$('chart').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;const s=$('src');const r=b.dataset.r;
+  const bare=!V.includes(r.slice(-1));s.value=s.value+(bare?r:r);render()};
+$('signs').innerHTML=[['n','-n hook'],['.','full stop'],[',','comma'],['?','question'],['!','exclaim']].map(([k,l])=>`<div><span class="s">${ch(SIGN[k])}</span><small>${l}<br>U+${SIGN[k].toString(16).toUpperCase()}</small></div>`).join('');
+
+// rules: shapes x manners, shown with the vowel a
+const rows=[['stop',['p','t','','k']],['fricative · broken',['f','s','sh','h']],['nasal · closed',['m','n','ny','']],['approximant · curl',['w','r','y','']],['affricate · slash',['','ts','ch','']]];
+$('shapes').innerHTML='<span></span>'+['lips ∩','tip ⊤','palate ∨','back <'].map(h=>`<span class="h">${h}</span>`).join('')+
+  rows.map(([m,cs])=>`<span class="m">${m}</span>`+cs.map(c=>c?`<span class="s">${ch(cp(c,null))}<small>${c}</small></span>`:'<span></span>').join('')).join('');
+$('vowels').innerHTML=[...V].map((v,i)=>`<div><span class="s">${ch(cp('',v))}</span><small>${v} · ${['bar','peak','dot','ring','cup'][i]}</small></div>`).join('');
+document.querySelector('h1 .sh').textContent=[...convert('Shibo')].map(x=>x.s).join('');
+render();
+}
+</script>

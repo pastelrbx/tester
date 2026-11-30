@@ -20,13 +20,18 @@
 | [03-lexicon.md](03-lexicon.md) | 357-word core dictionary with etymologies, by semantic field |
 | [04-lessons.md](04-lessons.md) | 10-lesson course with exercises + answer key + graduation text |
 | [05-reference.md](05-reference.md) | One-page cheat sheet: grid, particles, prefixes, 40 power words, courtesy phrases |
-| [06-script.md](06-script.md) | Shibo: the native featural syllabary — 22 frames + 5 vowel marks + 1 coda hook |
-| `tools/generate_shibo.py` | Renders the complete 137-glyph chart (115 syllables + 22 bare morae) (`shibo-chart.svg` / `.png`) |
-| `tools/render_shibo_text.py` | Renders any romanized Ringa sentence in Shibo |
+| [06-script.md](06-script.md) | Shibo: the native featural syllabary — 4 base shapes, 4 changes, a voicing dot, 5 vowel marks; its Unicode block U+EE00–U+EEFF |
+| [font/](font/) | The Shibo font (`Shibo-Regular.ttf`, `.woff2`) and `specimen.html`, a live romanization → Shibo converter |
+| `tools/shibo.py` | Single source of truth: every sign's drawing, its code point, and the spelling rules |
+| `tools/build_shibo_font.py` | Builds the font from `shibo.py` |
+| `tools/generate_shibo.py` | Draws the code chart of all 142 signs (`shibo-chart.svg` / `.png`) |
+| `tools/render_shibo_text.py` | Converts romanized Ringa to Shibo text (Unicode) or a picture, and back |
 
 ## The script
 
-Ringa is written in **Shibo** — a featural syllabary where a consonant's frame encodes its articulation (stops are angular, fricatives curved, nasals humped) and a vowel mark sits inside. Voiced obstruents are voiceless frames plus one dot (dakuten, made universal). 22 frames + 5 marks + 1 coda hook = the entire writing system, and the parametric generator renders all 137 glyphs — the chart can't have a missing entry, ever.
+Ringa is written in **Shibo** — a featural syllabary with its own Unicode block (U+EE00–U+EEFF, Private Use Area) and font. Each sign has the consonant on top and the vowel below. The consonant's base shape shows where it is made (arch = lips, tee = tongue tip, vee = palate, chevron = back of the tongue), and one regular change shows how (broken open = fricative, closed = nasal, curl = approximant, slash = affricate, dot = voiced). 4 shapes + 4 changes + 1 dot + 5 vowel marks build all 137 syllable and bare-consonant signs.
+
+![Shibo chart](shibo-chart.png)
 
 ## The language in five lines
 

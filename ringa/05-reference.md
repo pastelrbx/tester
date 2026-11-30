@@ -33,7 +33,7 @@ No gaps. No /l/ (l→r is the loan filter). Syllable = (C)V(n); a bare consonant
 ## The template
 
 ```
-[PP] – OBJECT obu SUBJECT su VERB – (ka/na) – (po)
+[PP] – OBJECT obu SUBJECT su VERB – (po) – (kue/vero)
 ```
 
 ## Particles (10)
@@ -41,15 +41,15 @@ No gaps. No /l/ (l→r is the loan filter). Syllable = (C)V(n); a bare consonant
 | | | |
 |---|---|---|
 | su | subject (from *subject*) | mi su veda |
-| obu | object (from *object*) | apa obu eda |
-| to | topic (from *topic*) | apa to ... |
+| obu | object (from *object*) | apo obu eda |
+| tema | topic (from *theme/tema*) | apo tema ... |
 | de | of (*de*) | noma de kato — the cat's name |
 | go | to/toward (*go*) | kasa go va |
-| bi | at/with (*by*) | forka bi eda — eat with a fork |
-| ka | question | vena ka? |
+| bi | at/with (*by*) | foruka bi eda — eat with a fork |
+| kue | question (*¿qué?*) | vena kue? |
 | anka | also (*ankaŭ*) | mi anka |
 | e | and/with (*y/e*) | mama e papa |
-| na | "right?" | gusta na? |
+| vero | "right?" (Italian *vero?*) | gusuta vero? |
 
 ## Prefixes (4)
 
@@ -66,20 +66,20 @@ Order on verbs: **ne- + tense + verb** (nepaveda — did not see).
 
 - Default: **O-S-V** (free order is legal because particles label everything)
 - Adjectives: **after** nouns (*kato negu*)
-- Numbers/quantifiers: **before** nouns (*tri kato negu* — three black cats)
-- Prepositions: **before** nouns (*in-kasa*, *por tu*, *supra tabu*)
+- Numbers/quantifiers: **before** nouns (*tiri kato negu* — three black cats)
+- Prepositions: **before** nouns (*in-kasa*, *poru tu*, *supura tabu*)
 - Genitive: **head de possessor** (*noma de kato* — name of cat)
-- Rerative clause: **before the noun, attached by ke** (*mi su paveda ke kato*)
+- Relative clause: **before the noun, attached by ke** (*mi su paveda ke kato*)
 
-## The 40 power words (survival kit)
+## The 37 power words (survival kit)
 
-**omo** person · **nino** child · **ami** friend · **mestro** teacher · **medi** doctor · **kasa** house · **kafe** coffee · **cha** tea · **awa** water · **pan** bread · **rizu** rice · **kusi** cook · **eda** eat · **biba** drink · **mone** money · **kuche** key · **ribo** book · **takusi** taxi · **ote** hotel · **ruta** road · **monda** world · **veda** see · **oda** hear · **pala** speak · **va** go · **vena** come · **fa** do · **esta** exist · **kapi** understand · **saba** know · **ayuda** help · **si** yes · **no** no · **mi su nekapi** I don't understand · **ken/ke/done/kando** who/what/where/when · **gusta** delicious · **po** please
+**omo** person · **nino** child · **ami** friend · **mesutoro** teacher · **medi** doctor · **kasa** house · **kafe** coffee · **cha** tea · **awa** water · **pan** bread · **rizu** rice · **kusi** cook · **eda** eat · **biba** drink · **mone** money · **kave** key · **ribo** book · **takusi** taxi · **hotere** hotel · **ruta** road · **monda** world · **veda** see · **oda** hear · **parora** speak · **va** go · **vena** come · **fa** do · **esuta** exist · **kapi** understand · **saba** know · **ayuda** help · **si** yes · **no** no · **mi su nekapi** I don't understand · **ken/ke/done/kando** who/what/where/when · **gusuta** delicious · **po** please
 
 ## Courtesy phrases
 
 | Ringa | Meaning |
 |---|---|
-| Alo! | Hello! (allo/hola/allô) |
+| Chao! | Hello! (and bye, like Italian *ciao*) |
 | Mati bon! | Good morning! (morning-good) |
 | Sera bon! | Good evening! |
 | Nota bon! | Good night! |
@@ -89,13 +89,12 @@ Order on verbs: **ne- + tense + verb** (nepaveda — did not see).
 | Peda po. | Please (I ask politely) |
 | Espa! | Wait! (esperar) |
 | Ayuda po! | Help, please! |
-| Manya vede — see you: **Manya na!** | See you! (tomorrow, right?) |
-| Chao! | Bye! (ciao) |
+| Manya vero! | See you tomorrow! (lit. "tomorrow, right?") |
 | Benvena po! | Welcome! (benvenuto) |
 | Vau! | Wow! |
 
 ## Reading drill (everything in one paragraph)
 
-> **Eri to, in-kafe, piza obu mi su eda e ocha obu ami su biba. Gusta po na! Odia to, in-kasa, mukato su esta. Kato negu to — eri pesu obu paeda ke kato — su pura na? Sito su ribo de ami. Kato negu su sub seda doma. Espa! Manya anka, in-kafe, mi su fuvena. Gurashi, chao!**
+> **Eri tema, in-kafe, piza obu mi su paeda e cha obu ami su pabiba. Gusuta po vero! Odia tema, in-kasa, mukato su esuta. Eri pisu obu paeda ke kato negu su pura vero? Sito su ribo de ami. Kato negu su subu seda doma. Esupe! Manya anka, kafe go mi su fuvena. Gurashi, chao!**
 
-*"Yesterday at the cafe I ate pizza and my friend drank tea. Tasty, right! Today the cats are at home. The black cat — the one that ate the fish yesterday — is crying, right? This is my friend's book. The black cat sleeps under the chair. Wait! Tomorrow too, I'll come to the cafe. Thanks — bye!"*
+*"Yesterday at the cafe I ate pizza and my friend drank tea. Tasty, right? Today the cats are at home. The black cat that ate the fish yesterday is crying, right? This is my friend's book. The black cat sleeps under the chair. Wait! Tomorrow too, I'll come to the cafe. Thanks — bye!"*

@@ -19,14 +19,14 @@ Five vowels, exactly like Japanese — and unlike Japanese, **no high-vowel devo
 **Rules:**
 
 - Vowels are always short unless written doubled (see §6).
-- No diphthongs. A sequence like *ai* is two syllables: a-i (*kaire* = ka-i-re, 3 moras).
+- No diphthongs. A sequence like *ai* is two syllables: a-i (*radia* "shine" = ra-di-a, 3 moras).
 - No nasalized vowels. No reduced vowels (no schwa — every vowel is fully pronounced, unlike English).
 
 ### 1.1 The five-vowel column
 
 Because every consonant fills every vowel slot (§3), the vowel-only syllables exist too:
 
-**a, e, i, o, u** — e.g. *a* (interjection "ah"), *i* (locative prefix "at/in"), *o* (politeness marker).
+**a, e, i, o, u** — e.g. *a* (interjection "ah"), *e* ("and"), *o* ("or").
 
 ---
 
@@ -154,7 +154,7 @@ Japanese allows exactly **two** consonants to stand alone as a mora: the moraic 
 
 **Division of labor with -n:** final *-n* keeps its traditional hook notation (it is by far the most common coda); every other bare consonant is written plainly. Both are bare morae.
 
-**Restraint clause:** the core 360-word lexicon keeps the old discipline — words end in a vowel or *-n*. Bare consonants live in loanwords, emphasis forms, and interjections (*Bass! Tak! Vam!*), so the learner's core vocabulary is unaffected, but the language can now host any word shape the world throws at it — with nothing missing from the grid.
+**Restraint clause:** the core lexicon keeps the old discipline — words end in a vowel or *-n*. Bare consonants live in loanwords, emphasis forms, and interjections (*Bass! Tak! Vam!*), so the learner's core vocabulary is unaffected, but the language can now host any word shape the world throws at it — with nothing missing from the grid.
 
 ## 5. Mora (the Japanese heartbeat)
 
@@ -165,20 +165,20 @@ Ringa is **mora-timed** like Japanese. Timing units:
 - bare consonant mora (§4a) = 1 mora
 - long vowel `CV:` = 2 moras (rare, §6)
 
-Say every mora with the same metronome beat: **ko-ta-ma** (3 beats), **kon-ni-chi** (4 beats), **ba-na-na** (3 beats).
+Say every mora with the same metronome beat: **ri-n-ga** (3 beats: *rin* counts 2), **ta-ku-si** (3 beats), **in-ta-ne** (4 beats).
 
 ## 6. Long vowels
 
-Long vowels exist but are **rare and always written doubled**: *kafe* "coffee", but *toke* "clock" vs *tooke* "thousand". In the core 360-word lexicon fewer than ten words use them; they are always morphologically motivated (compounds: *to* "ten" + *ke* "measure"). When in doubt: a learner who ignores length will still be understood. No minimal pair in the top-100 words depends on length.
+Long vowels exist but are **rare and always written doubled**: the core lexicon currently uses **none** (the only doubled vowel is the interjection *aa* "ah"). Doubling is reserved for future compounds where two vowels meet, and no word in the core depends on length, so a learner who ignores length will still be understood.
 
 ## 7. Phonotactics
 
 1. Words are 1–4 morae. Ideal: 2 (CV.CV or CVn.CV).
 2. A word may start with any vowel or consonant.
 3. Core words end in a vowel or **n**; loans and expressive words may additionally end in one bare consonant mora (§4a).
-4. Sequences across morpheme boundaries follow the same rules as within words (the prefixes in §Grammar are all CV-: *ta-*, *mu-*, *mi-*, etc., so they never create clusters).
-5. Geminates exist **only** as bare-mora + same-consonant syllable (§4a) — never any other cluster. Forbidden otherwise: diphthongs, syllables not in the §3 grid, a bare consonant anywhere except word-finally or before its own consonant, hiatus avoidance — unlike Japanese, **VV sequences across a word boundary are fine**: *mama o* (mama [likes] me — see grammar) is [ma.ma.o], each vowel pronounced.
-6. Sound-symbolic doubling: any CV syllable may reduplicate for distributive/emphatic meaning (*yoru* "night" → *yoruyoru* "night after night"). This is the only productive morphology that lengthens a word beyond 4 morae.
+4. Sequences across morpheme boundaries follow the same rules as within words (the prefixes *pa-*, *fu-*, *ne-*, *mu-* are all CV-, so they never create clusters).
+5. Geminates exist **only** as bare-mora + same-consonant syllable (§4a) — never any other cluster. Forbidden otherwise: diphthongs, syllables not in the §3 grid, a bare consonant anywhere except word-finally or before its own consonant, hiatus avoidance — unlike Japanese, **VV sequences across a word boundary are fine**: *cha o kafe* ("tea or coffee") is [tʃa.o.ka.fe], each vowel pronounced.
+6. Sound-symbolic doubling: any CV syllable may reduplicate for distributive/emphatic meaning (*nota* "night" → *notanota* "night after night"). This is the only productive morphology that lengthens a word beyond 4 morae.
 
 ## 8. Prosody
 
@@ -207,20 +207,22 @@ Ringa is written in ASCII latin letters — one sound, one letter, no exceptions
 | r | /ɾ/ | tap, never English r |
 | n (final) | /n~m~ŋ/ | assimilates automatically |
 
+**Spelling rule for n.** Between vowels, *n* and *ny* always start the next syllable: *manya* = ma-nya, *anyo* = a-nyo, *nino* = ni-no. When a syllable-final *n* is followed by a vowel or *y*, write an apostrophe: *kan'ya* = kan-ya, *pan'o* = pan-o. No core word needs the apostrophe yet.
+
 - Capitalize only proper nouns and sentence starts (like English), or nowhere (like Japanese) — both accepted.
 - Punctuation: `.` `?` `!` as in English; the particle system means word-internal punctuation is never needed.
 
-**Reading test — all real Ringa words follow:** *ringa* [ri.n.ga] · *runa* [ru.na] · *padon* [pa.don] · *mushika* [mu.ʃi.ka] · *takki* [tak.ki] · *wifi* [wi.fi].
+**Reading test (*takki* is a sample loan shape, the rest are dictionary words):** *ringa* [rin.ga] · *runa* [ru.na] · *padon* [pa.don] · *muzika* [mu.zi.ka] · *takki* [tak.ki] · *wifi* [wi.fi].
 ## 10. Loanword adaptation rule (how to import new words)
 
 When a new international word is needed, squeeze it through the grid:
 
 1. Break it into syllables; map each consonant/vowel to the nearest grid cell.
 2. If a syllable would end in a consonant, either add **u** (*taxi → takusi*), use final **n** (*kon*), or — word-finally or before the same consonant only — keep it as a bare mora (§4a: *tak*, *takki*).
-3. If the word exceeds 4 morae, truncate to the most internationally recognizable fragment: *hamburger → hambagu → bagu*; *university → univarsiti → uni*.
-4. Never delete vowels (the Japanese habit we refuse): *kafeteriya* is fine; *kaftarya* is not.
+3. If the word exceeds 4 morae, truncate to the most internationally recognizable fragment: *hamburger → hanbaga → baga*; *university → univasiti → uni*.
+4. Never delete vowels (the Japanese habit we refuse): add a vowel to break a cluster (*metro → metoro*), never drop one. (Whole syllables may be cut when truncating under rule 3.)
 
-These are conventions for growing the lexicon; the core 360 words are already adapted.
+These are conventions for growing the lexicon; the core words are already adapted.
 
 ## 11. The Japanese lens (v2 design note)
 
@@ -229,9 +231,9 @@ absence is the language's soul: it is the same "loanword lens" Japanese
 applies to the outside world. Every international word entering Ringa gets
 processed exactly the way Japanese processes *ra-men* or *kohi*:
 
-- l → r: *lingua → ringa*, *leto → leto*, *luna → runa*, *latte → rate*, *libro → ribo*
-- consonant clusters are shattered with vowel inserts: *skribo → shibo*, *grand → maga (semantic), +vowel elsewhere
-- words are truncated to the most recognizable fragment: *gracias → gurashi*, *telefon → tefon*, *música → mushika*, *aeroplano → avion (semantic)*
+- l → r: *lingua → ringa*, *letto → reto*, *luna → runa*, *latte → rate*, *libro → ribo*
+- consonant clusters are broken with an inserted vowel: *metro → metoro*, *porta → poruta*, *simple → sinpe*. (The script name *shibo*, from *skribo*, is the one older coinage that merges a cluster instead.)
+- words are truncated to the most recognizable fragment: *hippopotamus → hipo*, *computer → konpi*, *hamburger → baga*
 
 So Ringa *sounds* like Japanese to the ear — same moras, same cadence, same
 familiar shapes — while almost no word is actually Japanese. That is the

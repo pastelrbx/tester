@@ -1,32 +1,34 @@
 #!/usr/bin/env python3
 """Generate the complete Shibo glyph chart (SVG + PNG) for Ringa.
 
-Every glyph is constructed from the rules in 06-script.md:
+Every glyph is constructed from the rules in ringa/06-script.md:
   consonant frame (per articulation class) + vowel mark (+ voicing dot).
-Because the chart is parametric, it provably covers every legal Ringa syllable.
+Because the chart is parametric, it covers every legal Ringa syllable:
+  23 rows (22 consonants + the bare-vowel cradle) x 5 vowels = 115 syllables,
+  plus the 22 bare consonant morae, the -n coda hook and 4 punctuation marks.
+
+The PNG and the SVG are drawn from the same list of shapes, so they always match.
+Output: ringa/shibo-chart.png and ringa/shibo-chart.svg
 """
+import math
 import os
 
-OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'ringa')
 BOX = 100          # glyph design space 100x100
 W = 6              # stroke width
+HALO = 3           # white gap drawn around vowel marks so they never merge into a frame
 
 # ---------------------------------------------------------------- frames
-# Each frame is a list of ops: ('l', x1,y1,x2,y2) line | ('a', x0,y0,x1,y1, s,e) arc
-def F(x): return int(round(x))
+# Ops: ('l', x1,y1,x2,y2) line | ('pl', [(x,y)...]) polyline |
+#      ('a', x0,y0,x1,y1, start,end) arc in PIL convention (degrees, clockwise from 3 o'clock) |
+#      ('dot',) voicing dot | ('fdot', x,y,r) filled dot | ('circ', x,y,r) ring
 
 def frame_p():   return [('l', 30,20, 70,20), ('l', 30,20, 30,80), ('l', 70,20, 70,80)]
-def frame_b():   return frame_p() + [('dot',)]
 def frame_t():   return [('l', 28,80, 50,28), ('l', 50,28, 72,80)]
-def frame_d():   return frame_t() + [('dot',)]
 def frame_k():   return [('pl', [(66,18), (34,50), (66,82)])]
-def frame_g():   return frame_k() + [('dot',)]
 def frame_f():   return [('a', 28,25, 62,85, 90, 270)]
-def frame_v():   return frame_f() + [('dot',)]
 def frame_s():   return [('pl', [(64,24), (40,38), (64,52), (40,66)])]
-def frame_z():   return frame_s() + [('dot',)]
 def frame_sh():  return [('l', 58,22, 40,34), ('l', 58,44, 40,56), ('l', 58,66, 40,78)]
-def frame_j():   return frame_sh() + [('dot',)]
 def frame_h():   return [('a', 30,40, 70,80, 180, 360)]
 def frame_m():   return [('a', 28,42, 50,78, 180, 360), ('a', 50,42, 72,78, 180, 360)]
 def frame_n():   return [('a', 32,42, 68,78, 180, 360)]
@@ -35,29 +37,24 @@ def frame_w():   return [('a', 26,30, 62,50, 180, 360), ('a', 38,52, 74,72, 180,
 def frame_r():   return [('a', 30,34, 66,60, 180, 360), ('l', 62,47, 62,82)]
 def frame_y():   return [('l', 50,18, 50,58), ('l', 32,40, 50,58), ('l', 68,40, 50,58)]
 def frame_ts():  return frame_t() + [('l', 74,58, 62,70)]
-def frame_dz():  return frame_ts() + [('dot',)]
 def frame_ch():  return frame_t() + [('a', 38,10, 62,30, 180, 360)]
 def frame_cradle(): return [('a', 30,62, 70,88, 180, 360)]  # bare vowels
 
+def voiced(fn):
+    return lambda: fn() + [('dot',)]
+
 FRAMES = [
-    ('',   frame_cradle, False), ('p', frame_p, False), ('b', frame_b, False),
-    ('t', frame_t, False), ('d', frame_d, False), ('k', frame_k, False),
-    ('g', frame_g, False), ('f', frame_f, False), ('v', frame_v, False),
-    ('s', frame_s, False), ('z', frame_z, False), ('sh', frame_sh, False),
-    ('j', frame_j, False), ('h', frame_h, False), ('m', frame_m, False),
-    ('n', frame_n, False), ('ny', frame_ny, False), ('w', frame_w, False),
-    ('r', frame_r, False), ('y', frame_y, False), ('ts', frame_ts, False),
-    ('dz', frame_dz, False), ('ch', frame_ch, False),
+    ('', frame_cradle), ('p', frame_p), ('b', voiced(frame_p)),
+    ('t', frame_t), ('d', voiced(frame_t)), ('k', frame_k), ('g', voiced(frame_k)),
+    ('f', frame_f), ('v', voiced(frame_f)), ('s', frame_s), ('z', voiced(frame_s)),
+    ('sh', frame_sh), ('j', voiced(frame_sh)), ('h', frame_h), ('m', frame_m),
+    ('n', frame_n), ('ny', frame_ny), ('w', frame_w), ('r', frame_r), ('y', frame_y),
+    ('ts', frame_ts), ('dz', voiced(frame_ts)), ('ch', frame_ch),
 ]
-
-VOWELS = {  # vowel marks inside the frame
-    'a': ('a-mark',), 'e': ('e-mark',), 'i': ('i-mark',),
-    'o': ('o-mark',), 'u': ('u-mark',),
-}
-
+FRAME = dict(FRAMES)
 VOICING_DOT = (20, 88, 7)  # x, y, r
 
-# extra marks drawn after the frame
+
 def vowel_ops(v):
     if v == 'a': return [('l', 40,55, 60,55)]
     if v == 'e': return [('fdot', 38,50, 5)]
@@ -66,137 +63,190 @@ def vowel_ops(v):
     if v == 'u': return [('l', 50,58, 50,74)]
     return []
 
-# ------------------------------------------------------------- rendering
-def draw_glyph(d, ox, oy, cons, vow, scale=1.0):
-    """PIL draw callback version. d must expose line/arc/ellipse.
-    vow=None draws the bare consonant mora (frame alone)."""
-    base = next(f for c, f, _ in FRAMES if c == cons)
-    ops = base() + (vowel_ops(vow) if vow else [])
-    for op in ops:
-        if op[0] == 'dot':
-            x, y, r = VOICING_DOT
-            d.ellipse([ox+F((x-r)*scale), oy+F((y-r)*scale),
-                       ox+F((x+r)*scale), oy+F((y+r)*scale)], fill=0)
-        elif op[0] == 'l':
-            d.line([ox+F(op[1]*scale), oy+F(op[2]*scale),
-                    ox+F(op[3]*scale), oy+F(op[4]*scale)], fill=0, width=W)
-        elif op[0] == 'pl':
-            pts = [(ox+F(px*scale), oy+F(py*scale)) for px, py in op[1]]
-            d.line(pts, fill=0, width=W)
-        elif op[0] == 'a':
-            x0, y0, x1, y1, s, e = op[1:]
-            d.arc([ox+F(x0*scale), oy+F(y0*scale), ox+F(x1*scale), oy+F(y1*scale)],
-                  s, e, fill=0, width=W)
-        elif op[0] == 'fdot':
-            x, y, r = op[1:]
-            d.ellipse([ox+F((x-r)*scale), oy+F((y-r)*scale),
-                       ox+F((x+r)*scale), oy+F((y+r)*scale)], fill=0)
-        elif op[0] == 'circ':
-            x, y, r = op[1:]
-            d.ellipse([ox+F((x-r)*scale), oy+F((y-r)*scale),
-                       ox+F((x+r)*scale), oy+F((y+r)*scale)], outline=0, width=W)
 
-def svg_glyph(cons, vow):
-    parts = []
-    base = next(f for c, f, _ in FRAMES if c == cons)
-    ops = base() + vowel_ops(vow)
-    for op in ops:
-        if op[0] == 'dot':
-            x, y, r = VOICING_DOT
-            parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="black"/>')
-        elif op[0] == 'l':
-            parts.append(f'<line x1="{op[1]}" y1="{op[2]}" x2="{op[3]}" y2="{op[4]}" stroke="black" stroke-width="{W}"/>')
-        elif op[0] == 'pl':
-            pts = ' '.join(f'{px},{py}' for px, py in op[1])
-            parts.append(f'<polyline points="{pts}" fill="none" stroke="black" stroke-width="{W}" stroke-linejoin="round"/>')
-        elif op[0] == 'a':
-            x0, y0, x1, y1, s, e = op[1:]
-            cx, cy = (x0+x1)/2, (y0+y1)/2
-            rx, ry = (x1-x0)/2, (y1-y0)/2
-            parts.append(f'<path d="M {cx+rx*1.0:.1f} {cy:.1f} A {rx:.1f} {ry:.1f} 0 0 1 {cx:.1f} {cy-ry:.1f} A {rx:.1f} {ry:.1f} 0 0 1 {cx-rx:.1f} {cy:.1f}" fill="none" stroke="black" stroke-width="{W}"/>')
-        elif op[0] == 'fdot':
-            x, y, r = op[1:]
-            parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="black"/>')
-        elif op[0] == 'circ':
-            x, y, r = op[1:]
-            parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="black" stroke-width="{W}"/>')
-    return parts
+def glyph_ops(cons, vow):
+    """Frame ops, then vowel-mark ops each preceded by a white halo."""
+    if cons not in FRAME:
+        raise ValueError(f'{cons!r} is not a Ringa consonant')
+    ops = [op + ('black',) if op[0] != 'dot' else op for op in FRAME[cons]()]
+    for op in vowel_ops(vow) if vow else []:
+        ops.append(op + ('halo',))
+        ops.append(op + ('black',))
+    return ops
+
+
+HOOK = [('l', 0,0, 0,14, 'black'), ('l', 0,14, 12,14, 'black'), ('l', 12,14, 12,4, 'black')]
+PUNCT = {  # drawn in a 20x40 box, baseline at y=30
+    '.': [('rect', 5,20, 15,30)],
+    '?': [('rect', 2,20, 12,30), ('l', 12,30, 12,38, 'black'), ('l', 12,38, 20,38, 'black')],
+    '!': [('l', 10,0, 10,16, 'black'), ('rect', 6,20, 14,28)],
+    ',': [('a', 2,18, 20,36, 200, 20, 'black')],
+}
+
+# ------------------------------------------------------------- backends
+def _arc_points(x0, y0, x1, y1, s, e):
+    cx, cy, rx, ry = (x0+x1)/2, (y0+y1)/2, (x1-x0)/2, (y1-y0)/2
+    if e < s:
+        e += 360
+    n = max(2, int((e - s) / 6) + 1)
+    return [(cx + rx*math.cos(math.radians(s + (e-s)*k/(n-1))),
+             cy + ry*math.sin(math.radians(s + (e-s)*k/(n-1)))) for k in range(n)]
+
+
+class PILCanvas:
+    def __init__(self, draw):
+        self.d = draw
+
+    def ops(self, ops, ox, oy, scale=1.0):
+        P = lambda x, y: (ox + x*scale, oy + y*scale)
+        w = max(2, round(W*scale))
+        hw = w + 2*max(1, round(HALO*scale))
+        for op in ops:
+            kind, color = op[0], (op[-1] if isinstance(op[-1], str) else 'black')
+            fill = 255 if color == 'halo' else 0
+            if kind == 'dot':
+                x, y, r = VOICING_DOT
+                self.d.ellipse([*P(x-r, y-r), *P(x+r, y+r)], fill=0)
+            elif kind == 'rect':
+                self.d.rectangle([*P(op[1], op[2]), *P(op[3], op[4])], fill=0)
+            elif kind == 'l':
+                self.d.line([*P(op[1], op[2]), *P(op[3], op[4])], fill=fill, width=hw if fill else w)
+            elif kind == 'pl':
+                self.d.line([P(x, y) for x, y in op[1]], fill=fill, width=hw if fill else w, joint='curve')
+            elif kind == 'a':
+                pts = [P(x, y) for x, y in _arc_points(*op[1:7])]
+                self.d.line(pts, fill=fill, width=hw if fill else w, joint='curve')
+            elif kind == 'fdot':
+                x, y, r = op[1:4]
+                r2 = r + (HALO if fill else 0)
+                self.d.ellipse([*P(x-r2, y-r2), *P(x+r2, y+r2)], fill=fill)
+            elif kind == 'circ':
+                x, y, r = op[1:4]
+                if fill:
+                    r2 = r + W/2 + HALO
+                    self.d.ellipse([*P(x-r2, y-r2), *P(x+r2, y+r2)], fill=255)
+                else:
+                    self.d.ellipse([*P(x-r, y-r), *P(x+r, y+r)], outline=0, width=w)
+
+    def text(self, x, y, s, size=16):
+        self.d.text((x, y), s, fill=0, font=_font(size))
+
+
+class SVGCanvas:
+    def __init__(self):
+        self.parts = []
+
+    def ops(self, ops, ox, oy, scale=1.0):
+        P = lambda x, y: f'{ox + x*scale:.1f},{oy + y*scale:.1f}'
+        w = W*scale
+        for op in ops:
+            kind, color = op[0], (op[-1] if isinstance(op[-1], str) else 'black')
+            col = 'white' if color == 'halo' else 'black'
+            sw = w + 2*HALO*scale if color == 'halo' else w
+            stroke = f'fill="none" stroke="{col}" stroke-width="{sw:.1f}" stroke-linecap="round" stroke-linejoin="round"'
+            if kind == 'dot':
+                x, y, r = VOICING_DOT
+                self.parts.append(f'<circle cx="{ox+x*scale:.1f}" cy="{oy+y*scale:.1f}" r="{r*scale:.1f}"/>')
+            elif kind == 'rect':
+                x0, y0, x1, y1 = op[1:5]
+                self.parts.append(f'<rect x="{ox+x0*scale:.1f}" y="{oy+y0*scale:.1f}" width="{(x1-x0)*scale:.1f}" height="{(y1-y0)*scale:.1f}"/>')
+            elif kind == 'l':
+                self.parts.append(f'<polyline points="{P(op[1], op[2])} {P(op[3], op[4])}" {stroke}/>')
+            elif kind == 'pl':
+                self.parts.append(f'<polyline points="{" ".join(P(x, y) for x, y in op[1])}" {stroke}/>')
+            elif kind == 'a':
+                pts = ' '.join(P(x, y) for x, y in _arc_points(*op[1:7]))
+                self.parts.append(f'<polyline points="{pts}" {stroke}/>')
+            elif kind == 'fdot':
+                x, y, r = op[1:4]
+                r2 = r + (HALO if color == 'halo' else 0)
+                self.parts.append(f'<circle cx="{ox+x*scale:.1f}" cy="{oy+y*scale:.1f}" r="{r2*scale:.1f}" fill="{col}"/>')
+            elif kind == 'circ':
+                x, y, r = op[1:4]
+                if color == 'halo':
+                    self.parts.append(f'<circle cx="{ox+x*scale:.1f}" cy="{oy+y*scale:.1f}" r="{(r+W/2+HALO)*scale:.1f}" fill="white"/>')
+                else:
+                    self.parts.append(f'<circle cx="{ox+x*scale:.1f}" cy="{oy+y*scale:.1f}" r="{r*scale:.1f}" {stroke}/>')
+
+    def text(self, x, y, s, size=16):
+        s = s.replace('&', '&amp;').replace('<', '&lt;')
+        self.parts.append(f'<text x="{x}" y="{y + size}" font-family="DejaVu Sans, sans-serif" font-size="{size}">{s}</text>')
+
+
+_FONTS = {}
+def _font(size):
+    from PIL import ImageFont
+    if size not in _FONTS:
+        try:
+            _FONTS[size] = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', size)
+        except Exception:
+            _FONTS[size] = ImageFont.load_default()
+    return _FONTS[size]
+
+
+def draw_glyph(d, ox, oy, cons, vow, scale=1.0):
+    """Draw one glyph on a PIL ImageDraw. vow=None draws the bare consonant mora."""
+    PILCanvas(d).ops(glyph_ops(cons, vow), ox, oy, scale)
+
+
+def draw_hook(d, ox, oy):
+    PILCanvas(d).ops(HOOK, ox, oy)
+
+
+def draw_punct(d, ch, ox, oy):
+    PILCanvas(d).ops(PUNCT[ch], ox, oy)
 
 # ---------------------------------------------------------------- chart
-def main():
-    from PIL import Image, ImageDraw, ImageFont
-    rows = FRAMES
-    cell, pad, lab = 110, 30, 26
-    gw = pad*2 + 5*cell
-    gh = 90 + (len(rows)+2)*130
-    img = Image.new('L', (gw, gh), 255)
-    d = ImageDraw.Draw(img)
-    try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20)
-        small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
-    except Exception:
-        font = small = ImageFont.load_default()
-    d.text((pad, 20), "SHIBO - the Ringa syllabary (complete chart: 115 syllables + 22 bare morae)", fill=0, font=font)
+CELL, PAD, ROW = 110, 30, 130
+BARE_STEP, BARE_SCALE, BARE_PER_ROW = 50, 0.45, 11
 
+
+def layout(c):
+    """Draw the whole chart on canvas c; return (width, height)."""
+    gw = PAD*2 + 5*CELL
+    c.text(PAD, 20, 'SHIBO - the Ringa syllabary: 115 syllables + 22 bare morae', 20)
     y = 70
-    for cons, fn, _ in rows:
+    for cons, _ in FRAMES:
         for ci, v in enumerate('aeiou'):
-            ox = pad + ci*cell + 5
-            draw_glyph(d, ox, y, cons, v, scale=1.0)
-            d.text((ox+30, y+BOX+8), (cons or 'Ø')+v, fill=0, font=small)
-        y += 130
+            ox = PAD + ci*CELL + 5
+            c.ops(glyph_ops(cons, v), ox, y)
+            c.text(ox + 30, y + BOX + 6, (cons or 'Ø') + v)
+        y += ROW
 
-    # bare consonant morae row (small frames, no vowel marks)
-    d.text((pad, y), "bare consonant morae (codas and geminates):", fill=0, font=small)
-    for ci, (cons, fn, _) in enumerate(FRAMES[1:]):
-        bx = pad + 5 + ci * (cell - 20)
-        draw_glyph(d, bx, y + 30, cons, None, scale=0.6)
-        d.text((bx + 20, y + 100), cons, fill=0, font=small)
+    c.text(PAD, y, 'bare consonant morae (codas and geminates):')
+    y += 30
+    for k, (cons, _) in enumerate(FRAMES[1:]):
+        row, col = divmod(k, BARE_PER_ROW)
+        bx, by = PAD + col*BARE_STEP, y + row*80
+        c.ops(glyph_ops(cons, None), bx, by, BARE_SCALE)
+        c.text(bx + 12, by + 50, cons)
+    y += 2*80 + 10
 
-    # coda -n hook + punctuation row
-    y += 130
-    d.text((pad, y), "-n coda hook:", fill=0, font=small)
-    d.line([pad+150, y+70, pad+150, y+90], fill=0, width=W)
-    d.line([pad+150, y+90, pad+162, y+90], fill=0, width=W)
-    d.line([pad+162, y+90, pad+162, y+78], fill=0, width=W)
-    d.text((pad+150, y+100), "-n", fill=0, font=small)
-    d.text((pad+240, y), "punctuation: stop, question, exclaim, comma:", fill=0, font=small)
-    px = pad+500
-    d.rectangle([px, y+60, px+10, y+70], fill=0)
-    d.rectangle([px+40, y+60, px+50, y+70], fill=0)
-    d.line([px+50, y+70, px+50, y+80], fill=0, width=W)
-    d.line([px+50, y+80, px+62, y+80], fill=0, width=W)
-    d.line([px+100, y+45, px+100, y+62], fill=0, width=W)
-    d.rectangle([px+96, y+66, px+104, y+74], fill=0)
-    d.arc([px+140, y+58, px+158, y+76], 200, 20, fill=0, width=W)
+    c.text(PAD, y, '-n coda hook:')
+    c.ops(HOOK, PAD + 140, y + 4)
+    c.text(PAD + 220, y, 'punctuation:')
+    for k, (ch, name) in enumerate([('.', 'stop'), ('?', 'question'), ('!', 'exclaim'), (',', 'comma')]):
+        px = PAD + 330 + k*60
+        c.ops(PUNCT[ch], px, y - 6)
+        c.text(px - 8, y + 40, name, 12)
+    return gw, y + 70
 
+
+def main():
+    from PIL import Image, ImageDraw
+    svg = SVGCanvas()
+    gw, gh = layout(svg)
+    img = Image.new('L', (gw, gh), 255)
+    layout(PILCanvas(ImageDraw.Draw(img)))
     png = os.path.join(OUT, 'shibo-chart.png')
     img.save(png)
     print('wrote', png)
-
-    # ---- SVG mirror
-    rows_svg = []
-    for ri, (cons, fn, _) in enumerate(rows):
-        cells = []
-        for ci, v in enumerate('aeiou'):
-            g = svg_glyph(cons, v)
-            cells.append(f'<g transform="translate({pad + ci*cell}, {70 + ri*130})">\n' +
-                         '\n'.join(g) +
-                         f'\n<text x="30" y="118" font-size="14" text-anchor="middle" fill="#666">{(cons or "Ø")+v}</text></g>')
-        rows_svg.append('\n'.join(cells))
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{gw}" height="{gh}">
-<rect width="100%" height="100%" fill="white"/>
-<text x="{pad}" y="40" font-size="20">SHIBO — the Ringa syllabary (complete chart: 115 syllables + 22 bare morae)</text>
-{chr(10).join(rows_svg)}
-<text x="{pad}" y="{70+len(rows)*130+6}" font-size="16">-n coda hook:</text>
-<line x1="{pad+150}" y1="{70+len(rows)*130+70}" x2="{pad+150}" y2="{70+len(rows)*130+90}" stroke="black" stroke-width="{W}"/>
-<line x1="{pad+150}" y1="{70+len(rows)*130+90}" x2="{pad+162}" y2="{70+len(rows)*130+90}" stroke="black" stroke-width="{W}"/>
-<line x1="{pad+162}" y1="{70+len(rows)*130+90}" x2="{pad+162}" y2="{70+len(rows)*130+78}" stroke="black" stroke-width="{W}"/>
-<text x="{pad+240}" y="{70+len(rows)*130+6}" font-size="16">punctuation: stop, question, exclaim, comma:</text>
-</svg>'''
     svgp = os.path.join(OUT, 'shibo-chart.svg')
-    open(svgp, 'w').write(svg)
+    with open(svgp, 'w', encoding='utf-8') as fh:
+        fh.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{gw}" height="{gh}" viewBox="0 0 {gw} {gh}">\n'
+                 f'<rect width="100%" height="100%" fill="white"/>\n' + '\n'.join(svg.parts) + '\n</svg>\n')
     print('wrote', svgp)
+
 
 if __name__ == '__main__':
     main()

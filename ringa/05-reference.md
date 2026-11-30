@@ -1,6 +1,6 @@
 # 05 — Ringa Quick Reference (the one-page cheat sheet, v2)
 
-## The grid (all 80 syllables)
+## The grid (all 115 syllables)
 
 | | a | e | i | o | u |
 |---|---|---|---|---|---|
@@ -28,7 +28,7 @@
 | dz | dza | dze | dzi | dzo | dzu |
 | ch | cha | che | chi | cho | chu |
 
-No gaps. No /l/ (l→r is the loan filter). Syllable = (C)V(n). No geminates, no clusters, no diphthongs, every vowel pronounced.
+No gaps. No /l/ (l→r is the loan filter). Syllable = (C)V(n); a bare consonant mora may also end a word or precede its own consonant (loans and expressives only: *tak*, *takki*). No other clusters, no diphthongs, every vowel pronounced.
 
 ## The template
 

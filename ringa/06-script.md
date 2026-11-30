@@ -1,12 +1,12 @@
 # 06 — Shibo: the Ringa Script
 
-> **Shibo** (from *skribo* → **shibo**, Ringa's own word for "write") is Ringa's native writing system: a **featural syllabary**. Every glyph is *constructed*, not memorized — learn 22 consonant frames and 5 vowel marks, and you can write (and read) all 80 syllables plus every possible word of the language. The design logic is Hangul-inspired (shapes encode articulation); the aesthetic target is kana (calm, brushy, syllabic rhythm).
+> **Shibo** (from *skribo* → **shibo**, Ringa's own word for "write") is Ringa's native writing system: a **featural syllabary**. Every glyph is *constructed*, not memorized — learn 22 consonant frames and 5 vowel marks, and you can write (and read) all 115 syllables, all 22 bare consonant morae, plus every possible word of the language. The design logic is Hangul-inspired (shapes encode articulation); the aesthetic target is kana (calm, brushy, syllabic rhythm).
 
 ---
 
 ## 1. Design principles
 
-1. **One glyph = one syllable.** Shibo is a syllabary, like kana — but unlike kana it has *zero* irregular or exceptional glyphs. Every cell of the 80-syllable grid has a glyph, and every glyph is transparently built.
+1. **One glyph = one syllable.** Shibo is a syllabary, like kana — but unlike kana it has *zero* irregular or exceptional glyphs. Every cell of the 115-syllable grid has a glyph, and every glyph is transparently built.
 2. **Featural construction.** The frame of a glyph encodes the consonant's articulation; the mark inside encodes the vowel. Related sounds look related:
    - voiceless/voiced pairs (p/b, t/d, ...) share a frame — the voiced member adds one **voicing dot** (bottom-left)
    - all fricatives use open, curved strokes; all stops use closed, angular frames; all nasals use rounded humps; all affricates combine a stop frame with a friction notch
@@ -86,12 +86,12 @@ Every other bare consonant (§ 4a of the phonology) is written as its **own plai
 
 The complete, canonical chart — every glyph of the language, generated from the construction rules above — is rendered by `tools/generate_shibo.py` into **`shibo-chart.svg`** and **`shibo-chart.png`**. The chart contains:
 
-- 23 rows (22 consonant frames + the bare-vowel cradle) × 5 vowels = **115 syllable glyphs** (the 80 canonical grid cells + voiced/affricate rows fully filled)
+- 23 rows (22 consonant frames + the bare-vowel cradle) × 5 vowels = **115 syllable glyphs** (every cell of the phonology §3 grid)
 - a **bare-consonant row**: all 22 frames drawn bare and small — the moraic consonants
 - the `-n` coda hook
 - the four punctuation marks
 
-Total: **137 glyphs, every sign the language can ever need.**
+Total: **137 syllabic glyphs** (115 syllables + 22 bare morae), plus the hook and the four punctuation marks: every sign the language can ever need.
 
 Because the glyphs are parametric, the chart is *provably complete*: the script renders every legal syllable of Ringa and can never be missing an entry. (A property the gojūon table never had — see 01-phonology.md §2.2.) The rendered chart was visually inspected: all rows are distinct, all five vowel marks are legible, and the only similar-looking row pairs are exactly the intended voicing-dot pairs (p/b, t/d, f/v, s/z, sh/j, ts/dz).
 

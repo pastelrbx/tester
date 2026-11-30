@@ -43,7 +43,7 @@ Because every consonant fills every vowel slot (§3), the vowel-only syllables e
 | **Affricate voiceless** | — | ts | ch /tʃ/ | — |
 | **Affricate voiced** | — | dz | — | — |
 
-**15 consonants: p b t d k g f v s z sh j h m n ny w r y ts dz**
+**22 consonants: p b t d k g f v s z sh j h m n ny w r y ts dz ch**
 
 ### 2.1 Pronunciation notes (fixed — no allophony, ever)
 
@@ -82,7 +82,7 @@ Because every consonant fills every vowel slot (§3), the vowel-only syllables e
 
 ## 3. The Complete Syllable Grid (the "no-gaps kana")
 
-Every consonant × every vowel. 15 consonants × 5 vowels = **75 consonant syllables**, plus 5 bare vowels = **80 syllables**, plus **22 bare-consonant morae** (§4a) = **102 signs total**. Every single cell is a legal, pronounceable, distinct syllable.
+Every consonant × every vowel. 22 consonants × 5 vowels = **110 consonant syllables**, plus 5 bare vowels = **115 syllables**, plus **22 bare-consonant morae** (§4a) = **137 signs total**. Every single cell is a legal, pronounceable, distinct syllable.
 
 | | a | e | i | o | u |
 |---|---|---|---|---|---|
@@ -110,7 +110,7 @@ Every consonant × every vowel. 15 consonants × 5 vowels = **75 consonant sylla
 | dz | dza | dze | dzi | dzo | dzu |
 | ch | cha | che | chi | cho | chu |
 
-**Read this table like a kana chart:** rows are consonants, columns are vowels. Unlike the real gojūon, there is not a single missing, merged, or repurposed entry. If you learn 15 consonants and 5 vowels, you can pronounce — and later write — every word in the language. This grid is the entire orthographic commitment of Ringa.
+**Read this table like a kana chart:** rows are consonants, columns are vowels. Unlike the real gojūon, there is not a single missing, merged, or repurposed entry. If you learn 22 consonants and 5 vowels, you can pronounce — and later write — every word in the language. This grid is the entire orthographic commitment of Ringa.
 
 ---
 
@@ -118,12 +118,13 @@ Every consonant × every vowel. 15 consonants × 5 vowels = **75 consonant sylla
 
 ```
 SYLLABLE → (CONSONANT) VOWEL (n)
+BARE MORA → CONSONANT          (§4a — word-final, or before the same consonant)
 ```
 
-- `(C)V` is the core: consonant optional, vowel mandatory. **A vowel can never be omitted** (anti-Japanese-devoicing by design).
-- A syllable-final **n** is allowed and is the *only* consonant that can close a syllable: *kon*, *pan*, *miren*. It is always written **n** and pronounced [n] before vowels/pauses, [m] before labials (p, b, f, v, m), [ŋ] before k/g — automatically, never contrastively.
-- **No geminates** in the core language. *koko* is two identical syllables, not one long one.
-- **No consonant clusters** anywhere except the fixed digraphs sh/j/ch/ts/dz/ny, which count as single consonants.
+- `(C)V` is the core: consonant optional, vowel mandatory. **A vowel can never be omitted from a syllable** (anti-Japanese-devoicing by design) — a consonant without a vowel is never a reduced syllable, it is a bare mora (§4a), a separate unit of its own.
+- A syllable-final **n** is the *only* consonant that attaches to a syllable as part of it: *kon*, *pan*, *miren*. It is always written **n** and pronounced [n] before vowels/pauses, [m] before labials (p, b, f, v, m), [ŋ] before k/g — automatically, never contrastively. Every other consonant that follows a vowel directly is a bare mora (§4a), allowed only word-finally or as the first half of a geminate.
+- **No geminates in the core lexicon.** *koko* is two identical syllables, not one long one. Geminates appear only in loans and expressive words (§4a).
+- **No consonant clusters** anywhere except the fixed digraphs sh/j/ch/ts/dz/ny (single consonants) and the geminate shape of §4a.
 
 ## 4a. Bare consonant morae (Japanese ん and っ, generalized)
 
@@ -176,7 +177,7 @@ Long vowels exist but are **rare and always written doubled**: *kafe* "coffee", 
 2. A word may start with any vowel or consonant.
 3. Core words end in a vowel or **n**; loans and expressive words may additionally end in one bare consonant mora (§4a).
 4. Sequences across morpheme boundaries follow the same rules as within words (the prefixes in §Grammar are all CV-: *ta-*, *mu-*, *mi-*, etc., so they never create clusters).
-5. Geminates exist **only** as bare-mora + same-consonant syllable (§4a) — never any other cluster. Forbidden otherwise: diphthongs, syllables not in the §3 grid, syllables ending in a non-n consonant, hiatus avoidance — unlike Japanese, **VV sequences across a word boundary are fine**: *mama o* (mama [likes] me — see grammar) is [ma.ma.o], each vowel pronounced.
+5. Geminates exist **only** as bare-mora + same-consonant syllable (§4a) — never any other cluster. Forbidden otherwise: diphthongs, syllables not in the §3 grid, a bare consonant anywhere except word-finally or before its own consonant, hiatus avoidance — unlike Japanese, **VV sequences across a word boundary are fine**: *mama o* (mama [likes] me — see grammar) is [ma.ma.o], each vowel pronounced.
 6. Sound-symbolic doubling: any CV syllable may reduplicate for distributive/emphatic meaning (*yoru* "night" → *yoruyoru* "night after night"). This is the only productive morphology that lengthens a word beyond 4 morae.
 
 ## 8. Prosody
@@ -209,13 +210,13 @@ Ringa is written in ASCII latin letters — one sound, one letter, no exceptions
 - Capitalize only proper nouns and sentence starts (like English), or nowhere (like Japanese) — both accepted.
 - Punctuation: `.` `?` `!` as in English; the particle system means word-internal punctuation is never needed.
 
-**Reading test — all real Ringa words follow:** *ringa* [ri.n.ga] · *runa* [ru.na] · *padon* [pa.don] · *mushika* [mu.ʃi.ka] · *vodka* [vod.ka] · *wifi* [wi.fi].
+**Reading test — all real Ringa words follow:** *ringa* [ri.n.ga] · *runa* [ru.na] · *padon* [pa.don] · *mushika* [mu.ʃi.ka] · *takki* [tak.ki] · *wifi* [wi.fi].
 ## 10. Loanword adaptation rule (how to import new words)
 
 When a new international word is needed, squeeze it through the grid:
 
 1. Break it into syllables; map each consonant/vowel to the nearest grid cell.
-2. If a syllable would end in a consonant, either add **u** (*taxi → takusi*) or use final **n** (*kon*).
+2. If a syllable would end in a consonant, either add **u** (*taxi → takusi*), use final **n** (*kon*), or — word-finally or before the same consonant only — keep it as a bare mora (§4a: *tak*, *takki*).
 3. If the word exceeds 4 morae, truncate to the most internationally recognizable fragment: *hamburger → hambagu → bagu*; *university → univarsiti → uni*.
 4. Never delete vowels (the Japanese habit we refuse): *kafeteriya* is fine; *kaftarya* is not.
 

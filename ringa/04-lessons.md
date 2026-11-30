@@ -6,7 +6,7 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 
 ## Lesson 1 — Sounds & the Grid
 
-**Learn:** the 5 vowels (a e i o u — pure, always fully pronounced) and the 15 consonants (p b t d k g f v s z sh j h m n ny w r y ts dz ch — digraphs sh, j, ch, ts, dz, ny count as single consonants). The grid: every consonant × every vowel = 75 syllables, all legal, no gaps. No /l/ anywhere — that absence is the Japanese lens: every borrowed word gets l→r (lingua → ringa, luna → runa, libro → ribo). Every syllable gets one beat.
+**Learn:** the 5 vowels (a e i o u — pure, always fully pronounced) and the 22 consonants (p b t d k g f v s z sh j h m n ny w r y ts dz ch — digraphs sh, j, ch, ts, dz, ny count as single consonants). The grid: every consonant × every vowel = 110 syllables (115 with the 5 bare vowels), all legal, no gaps. No /l/ anywhere — that absence is the Japanese lens: every borrowed word gets l→r (lingua → ringa, luna → runa, libro → ribo). Every syllable gets one beat.
 
 **Drill (say aloud):** ka ki ku ke ko · si ti tu zi (all four exist!) · fu hu (they're different!) · shi chi tsu ji · wi we wu · nya nyu nyo.
 

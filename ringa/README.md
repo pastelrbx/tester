@@ -20,16 +20,16 @@
 | [04-lessons.md](04-lessons.md) | 10-lesson course with exercises + answer key + graduation text |
 | [05-reference.md](05-reference.md) | One-page cheat sheet: grid, particles, prefixes, 40 power words, courtesy phrases |
 | [06-script.md](06-script.md) | Shibo: the native featural syllabary — 22 frames + 5 vowel marks + 1 coda hook |
-| `tools/generate_shibo.py` | Renders the complete 115-glyph chart (`shibo-chart.svg` / `.png`) |
+| `tools/generate_shibo.py` | Renders the complete 137-glyph chart (115 syllables + 22 bare morae) (`shibo-chart.svg` / `.png`) |
 | `tools/render_shibo_text.py` | Renders any romanized Ringa sentence in Shibo |
 
 ## The script
 
-Ringa is written in **Shibo** — a featural syllabary where a consonant's frame encodes its articulation (stops are angular, fricatives curved, nasals humped) and a vowel mark sits inside. Voiced obstruents are voiceless frames plus one dot (dakuten, made universal). 22 frames + 5 marks + 1 coda hook = the entire writing system, and the parametric generator renders all 115 glyphs — the chart can't have a missing entry, ever.
+Ringa is written in **Shibo** — a featural syllabary where a consonant's frame encodes its articulation (stops are angular, fricatives curved, nasals humped) and a vowel mark sits inside. Voiced obstruents are voiceless frames plus one dot (dakuten, made universal). 22 frames + 5 marks + 1 coda hook = the entire writing system, and the parametric generator renders all 137 glyphs — the chart can't have a missing entry, ever.
 
 ## The language in five lines
 
-1. **Grid:** every consonant (p b t d k g f v s z sh j h m n ny w r y ts dz ch) × every vowel (a e i o u) — 75 syllables + 5 bare vowels, no gaps, no allophony, no /l/.
+1. **Grid:** every consonant (p b t d k g f v s z sh j h m n ny w r y ts dz ch) × every vowel (a e i o u) — 110 syllables + 5 bare vowels, no gaps, no allophony, no /l/.
 2. **Order:** Object–Subject–Verb. *Apa obu mi su eda.* — "I eat an apple."
 3. **Particles:** su (subj), obu (obj), to (topic), de (of), go (to), bi (at/with), ka (?), anka (also), e (and), na (right?).
 4. **Prefixes:** pa- past, fu- future, ne- not, mu- plural. Verbs never conjugate; nouns never decline.
@@ -38,6 +38,6 @@ Ringa is written in **Shibo** — a featural syllabary where a consonant's frame
 ## What it takes to learn it
 
 - Grammar: ~30 items (see 02-grammar.md §15).
-- Sounds: 15 consonants + 5 vowels, one reading rule each, plus the loan filter (l→r).
+- Sounds: 22 consonants + 5 vowels, one reading rule each, plus the loan filter (l→r).
 - Core conversation: the top ~120 words.
 - A motivated learner can hold simple conversations after a weekend; the full ~360-word core is a week of casual study.

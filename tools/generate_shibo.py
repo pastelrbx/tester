@@ -186,7 +186,7 @@ def main():
         rows_svg.append('\n'.join(cells))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{gw}" height="{gh}">
 <rect width="100%" height="100%" fill="white"/>
-<text x="{pad}" y="40" font-size="20">SHIBO — the Ringa syllabary (complete chart, all 115 glyphs)</text>
+<text x="{pad}" y="40" font-size="20">SHIBO — the Ringa syllabary (complete chart: 115 syllables + 22 bare morae)</text>
 {chr(10).join(rows_svg)}
 <text x="{pad}" y="{70+len(rows)*130+6}" font-size="16">-n coda hook:</text>
 <line x1="{pad+150}" y1="{70+len(rows)*130+70}" x2="{pad+150}" y2="{70+len(rows)*130+90}" stroke="black" stroke-width="{W}"/>

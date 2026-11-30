@@ -40,7 +40,7 @@ Japanese. It just isn't.
 | Sound system based on Japanese | Japanese-style 5-vowel system, mora-timed rhythm, syllabary logic, romaji-like orthography |
 | Simpler grammar than Japanese | No conjugation classes, no verb inflection for person/agreement, no keigo (politeness registers), no clause-final particle stacking rules beyond a fixed small set |
 | Vocabulary from internationally understood words | Nursery words (mama/papa), widespread travel words (takusi/taxi, hotere/hotel, kafe/coffee), animal names chosen for maximum cross-language overlap (kato ← cat/gato/Katze), Romance numerals (un du tiri…) |
-| "Stupidly simple to learn, stupidly detailed" | Tiny closed grammar (10 particles; prefixes pa- / ∅ / fu- for tense, ne- for negation, mu- for plural), but exhaustively documented: full phoneme table with zero gaps, a no-allophony rule for every consonant, full orthography, 356-word lexicon, a native script (Shibo) |
+| "Stupidly simple to learn, stupidly detailed" | Tiny closed grammar (10 particles; prefixes pa- / ∅ / fu- for tense, ne- for negation, mu- for plural), but exhaustively documented: full phoneme table with zero gaps, a no-allophony rule for every consonant, full orthography, 357-word lexicon, a native script (Shibo) |
 | Word order: OSV | Object–Subject–Verb as the basic order |
 | Preposed adpositions | All adpositions are prepositions, none postpositions |
 | Prefix tense | Verbs take tense prefixes, never suffixes |

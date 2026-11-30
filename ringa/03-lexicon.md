@@ -1,4 +1,4 @@
-# 03 — Ringa Lexicon (core 356 words, v2)
+# 03 — Ringa Lexicon (core 357 words, v2)
 
 Every entry: **word** — part of speech — meaning — etymology (the international word it descends from). All words obey the phonology grid (01-phonology.md). The filter is Japanese-style (no /l/, clusters busted, 1–4 morae) but **not one entry is a Japanese word**: every root is international (mostly Latin/Romance, plus nursery universals and global travel words).
 
@@ -368,7 +368,7 @@ Abbreviations: n noun, v verb, adj adjective, int interrogative, adv adverb, int
 
 ### Lexicon statistics
 
-- Core entries: 356 distinct words, counted by `tools/check_ringa.py` (cross-references counted once).
+- Core entries: 357 distinct words, counted by `tools/check_ringa.py` (cross-references counted once).
 - Japanese-derived entries: **0**. International words that Japanese also borrowed (*pan, takusi, kamera, remon*) are kept; Japanese words and particles (*ocha, namae, mori* "forest", *ka, na*) were removed on 2026-11-30.
 - Every word: grid-legal, no /l/, no clusters, no geminates, no final consonant except n. `tools/check_ringa.py` enforces this and checks that every example sentence uses dictionary words.
 - Gender: neutral by default. Gendered forms exist only for family words and pronouns, each with a neutral -u partner (§1).

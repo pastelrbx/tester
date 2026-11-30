@@ -19,16 +19,16 @@ Japanese words.
 | Layer | v1 (wrong) | v2 (right) |
 |---|---|---|
 | Vocabulary | Japanese roots + a few loans | International roots (aqua, lingua, cane, edibile, petite, sol, luna...) pushed through a Japanese-style adaptation machine |
-| Particles | ga o wa no ni ka mo to ne | su obu to de go bi ka anka e na (coined, internationally mnemonizable) |
+| Particles | ga o wa no ni ka mo to ne | su obu tema de go bi kue anka e vero (coined, internationally mnemonizable; *ka, na, to* were dropped on 2026-11-30 because they are Japanese particles) |
 | Prefixes | ta- (Japanese past -ta!) | pa- (past), fu- (future), ne- (negation), mu- (plural) |
-| Numerals | ichi ni san... | un du tri kua kin se sete oto nove deka (Latin/Romance) |
-| Copula/existential | aru/iru/desu (Japanese) | esta (one verb — simpler than Japanese!) |
+| Numerals | ichi ni san... | un du tiri kua kin se sete oto nove deka (Latin/Romance) |
+| Copula/existential | aru/iru/desu (Japanese) | esuta (one verb — simpler than Japanese!) |
 | Name | Kotama (koto+tama, Japanese) | Ringa (lingua → ringa) |
-| Kept | nursery universals (mama papa tata baba nana — universal, not specifically Japanese), international travel words (takusi kafe choko piza banana wifi), the no-gaps grid, OSV, prefix grammar |
+| Kept | nursery universals (mama papa tata baba — universal, not specifically Japanese), international travel words (takusi kafe choko piza banana wifi), the no-gaps grid, OSV, prefix grammar |
 
 The Japanese ear-feel survives everywhere: every v2 word still ends in a
 vowel or -n, has 1–4 morae, uses the same familiar syllable shapes
-(kato, riva, runa, manya, gurashi, mushika). It *sounds* like
+(kato, riva, runa, manya, gurashi, muzika). It *sounds* like
 Japanese. It just isn't.
 
 ---
@@ -39,14 +39,14 @@ Japanese. It just isn't.
 |---|---|
 | Sound system based on Japanese | Japanese-style 5-vowel system, mora-timed rhythm, syllabary logic, romaji-like orthography |
 | Simpler grammar than Japanese | No conjugation classes, no verb inflection for person/agreement, no keigo (politeness registers), no clause-final particle stacking rules beyond a fixed small set |
-| Vocabulary from internationally understood words | Nursery words (mama/papa), widespread travel words (takusi/taxi, ote/hotel, kafe/coffee), animal names chosen for maximum cross-language overlap (kato ← cat/gato/katze/kato [Finnish]), Romance numerals (un du tri…) |
-| "Stupidly simple to learn, stupidly detailed" | Tiny closed grammar (10 particles; prefixes pa- / ∅ / fu- for tense, ne- for negation, mu- for plural), but exhaustively documented: full phoneme table with zero gaps, a no-allophony rule for every consonant, full orthography, ~360-word lexicon, a native script (Shibo) |
+| Vocabulary from internationally understood words | Nursery words (mama/papa), widespread travel words (takusi/taxi, hotere/hotel, kafe/coffee), animal names chosen for maximum cross-language overlap (kato ← cat/gato/Katze), Romance numerals (un du tiri…) |
+| "Stupidly simple to learn, stupidly detailed" | Tiny closed grammar (10 particles; prefixes pa- / ∅ / fu- for tense, ne- for negation, mu- for plural), but exhaustively documented: full phoneme table with zero gaps, a no-allophony rule for every consonant, full orthography, 356-word lexicon, a native script (Shibo) |
 | Word order: OSV | Object–Subject–Verb as the basic order |
 | Preposed adpositions | All adpositions are prepositions, none postpositions |
 | Prefix tense | Verbs take tense prefixes, never suffixes |
 | Prefix plurality | Nouns take a plural prefix, never suffixes |
 | Adjectives after nouns | Head-initial NP: NOUN + ADJ |
-| Particles | Grammatical particles carry case/topic/coordination: a Japanese-style *system*, but every particle is coined from international material (su, obu, to, de, go, bi, ka, anka, e, na), none is a Japanese particle |
+| Particles | Grammatical particles carry case/topic/coordination: a Japanese-style *system*, but every particle is coined from international material (su, obu, tema, de, go, bi, kue, anka, e, vero), none is a Japanese particle |
 | Full alphabet, no missing entries | The syllable table is completely filled: every consonant combines with every vowel; no Japanese-style holes (\*ti, \*tu, \*si, \*di, \*du, \*hu, \*wi, \*we, etc.); every consonant also has a bare (vowelless) mora |
 
 ## 2. Language Identity
@@ -90,10 +90,10 @@ Before writing 01–05, research and confirm (all done; findings in §7):
 - **No pitch accent, no tone, no vowel devoicing.**
 - **Word order:** OSV, made robust by particles.
 - **Prefixes:** tense pa- (past), ∅ (present/habitual), fu- (future); negation ne-, always before tense (NEG-TENSE-VERB); plural mu-. No aspect paradigms, no case affixes: case is 100% particles.
-- **Particles:** closed set of 10 (su obu to de go bi ka anka e na), each with exactly one function, at most one per noun. None are omissible in writing; omission only allowed in casual speech where context is unambiguous.
-- **Existence/copula:** one verb, *esta*.
-- **Adjectives:** follow the noun; a closed class capped at 60 roots (55–57 defined so far); anything else is a verb, or ADJ + *nura* "become".
-- **Numerals:** Romance-based (un du tri kua kin se sete oto nove deka; sento 100, kiro 1000), placed before the noun.
+- **Particles:** closed set of 10 (su obu tema de go bi kue anka e vero), each with exactly one function, at most one per noun. None are omissible in writing; omission only allowed in casual speech where context is unambiguous.
+- **Existence/copula:** one verb, *esuta*.
+- **Adjectives:** follow the noun; a closed class capped at 60 roots (55 defined so far); anything else is a verb, or ADJ + *deveni* "become".
+- **Numerals:** Romance-based (un du tiri kua kin se sete oto nove deka; sento 100, kiro 1000), placed before the noun.
 - **Politeness:** no registers. One speech level, plus the optional softener *po*.
 - **Every core word is ≤ 4 morae.** Ideal word: 2 morae.
 
@@ -104,16 +104,23 @@ Before writing 01–05, research and confirm (all done; findings in §7):
 9. ✅ v2 rework: all Japanese roots, particles, prefixes, numerals replaced with coined/international forms; language renamed Ringa.
 10. ✅ Shibo script: 06-script.md (featural syllabary), tools/generate_shibo.py (115-glyph chart, PNG+SVG, visually verified; later 137, see 11), tools/render_shibo_text.py (renders arbitrary sentences).
 11. ✅ Bare consonant morae (01-phonology §4a): all 22 consonants get a bare mora — final codas (unreleased) + geminates (bare mora + homorganic syllable, Hepburn romanization). Shibo writes them as small plain frames; chart extended to 137 glyphs.
-12. ✅ Pronoun fix (found by the script renderer crashing on the letter l): elo/ela/elu violated the no-/l/ filter — recast as ero/era/eru (muero/muera/mueru). Singular-they is now **eru**.
+12. ✅ Pronoun fix (found by the script renderer crashing on the letter l): elo/ela/elu violated the no-/l/ filter — recast as ero/era/eru (muero/muera/mueru). Singular-they was **eru**. (Later replaced by ono/ona/onu; see item 15.)
 13. ✅ Consistency pass: every example in every file uses v2 vocabulary; welded prefix forms mechanically verified (paeda, paveda, nedoma, needa, nepabiba, nefuvena); no draft artifacts remain.
 14. ✅ PLAN.md brought up to date with v2 (§2 identity, §5 locks, §7 research log no longer describe Kotama).
-15. ☐ Open loose ends (found while updating this plan, not yet fixed in the other files):
+15. ✅ Loose ends found while updating this plan (all fixed by item 16):
     - 01-phonology, 04-lessons, 05-reference, 06-script and README still say "15 consonants" and "75 / 80 syllables", but the grid lists 22 consonants (22 × 5 + 5 = 115 syllables, matching the Shibo chart; + 22 bare morae = 137, not the "102" in 01-phonology §3).
     - 01-phonology §4 still says *n* is the only consonant that can close a syllable and that there are no geminates; §4a (bare morae) overrides it.
     - 01-phonology §5 still uses *ko-ta-ma* and *kon-ni-chi* as rhythm examples; §6 has *tooke* "thousand" (from *to* "ten") but the numerals are *kiro* 1000 and *deka* 10; §7.4 refers to prefix *ta-*.
     - README.md still says 115 glyphs; the chart is now 137.
-    - "the cat's name" is *namae de kato* in 02-grammar but *noma de kato* in 03-lexicon (and *namae* is the Japanese word for "name").
+    - "the cat's name" was *namae de kato* in 02-grammar but *noma de kato* in 03-lexicon (and *namae* is the Japanese word for "name"). Fixed in item 15.
 
+16. ✅ Audit fixes (2026-11-30, from a full audit of the GLM-generated v2):
+    - Japanese words and particles removed: *ocha, namae, mori* "forest", *yoru, ereki*, particles *ka → kue*, *na → vero*, *to → tema*; *ero/era/eru* (ero is slang in Japanese) → *ono/ona/onu*; *busu* (an insult in Japanese) → *otobu*.
+    - 52 dictionary words that broke the phonology (/l/, clusters, letter x, consonant endings) re-coined, e.g. *pala → parora*, *tri → tiri*, *porta → poruta*, *dixa → dika*.
+    - Gender: neutral by default. Family words get o/a/u sets (*emano/emana/emanu*, *fiyo/fiya/fiyu*, *nono/nona/nonu*, *tiyo/tiya/tiyu*, *paren*); one word for partner (*amadu*); no gendered job titles.
+    - Every example sentence now uses dictionary words (*apo* not *apa* for apple, *pisu, cha, noma*); broken sentences fixed.
+    - Rarely recognized clippings lengthened: *so → soru*, *fo → fogo*, *ote → hotere*, *abo → arubo*, *uso → uruso*, *nura → deveni*.
+    - Tools: chart shows all 22 bare morae and all 4 punctuation marks, SVG matches the PNG, output goes to ringa/; the text renderer rejects illegal input instead of inventing vowels, reads *ny* correctly, and draws ? and !. New `tools/check_ringa.py` enforces all of the above.
 
 **v1 (superseded — built as Kotama; the files were later rewritten for v2):**
 
@@ -144,8 +151,8 @@ Key findings that shape our design:
 ### 7.2 OSV word order (Wikipedia: OSV word order; Tomlin 1986)
 
 - OSV is the rarest basic order: ~0% of a 1980s sample of ~1,000 languages; attested unmarked-OSV languages are mostly Amazonian (Xavante, Apurinã, Warao, Jamamadi, Nadëb) plus Mizo.
-- Japanese/Korean produce OSV surface strings via **topic-fronting of the object** — this is the naturalness trick we use: Ringa's OSV is stable precisely because every noun phrase is case-marked by a particle (*obu* object, *su* subject, *to* topic), so order is free for emphasis but the default template is O‑S‑V.
-- Decision confirmed: OSV default. *Apa obu mi su eda.* — I eat an apple.
+- Japanese/Korean produce OSV surface strings via **topic-fronting of the object** — this is the naturalness trick we use: Ringa's OSV is stable precisely because every noun phrase is case-marked by a particle (*obu* object, *su* subject, *tema* topic), so order is free for emphasis but the default template is O‑S‑V.
+- Decision confirmed: OSV default. *Apo obu mi su eda.* — I eat an apple.
 
 ### 7.3 Mama/papa nursery universals (Wikipedia: Mama and papa; Jakobson)
 
@@ -162,7 +169,7 @@ Key findings that shape our design:
 
 Near-universal words confirmed across 20+ languages: **taxi**, **hotel**, **coffee**, **tea** (the cha/te split), **banana**, **ananas** (pineapple — everywhere except English!), **pizza**, **chocolate**, **bar**, **metro**, **telefon**, **OK**, **bye**, **mama/papa**, **kangaroo**, **kiwi**, **hippopotamus**, **dinosaur**, **balloon**, **university**.
 
-Ringa forms (from 03-lexicon): *takusi* taxi, *ote* hotel, *kafe* coffee, *cha* tea (the cha/chai side of the split; shared with Japanese, but international in origin), *banana*, *ananas*, *piza*, *choko*, *tefon*, *wifi*.
+Ringa forms (from 03-lexicon): *takusi* taxi, *hotere* hotel, *kafe* coffee, *cha* tea (the cha/chai side of the split; shared with Japanese, but international in origin), *banana*, *anana*, *piza*, *choko*, *terefon*, *wifi*.
 
 - Animal names with wide overlap: **kato** "cat" (English cat, Spanish gato, Finnish kato), **kanu** "dog" (Latin canis; replaces v1's Japanese *inu*), **panda**.
 - **Numerals:** v1 adopted Japanese *ichi ni san…* wholesale. v2 replaces them with Latin/Romance numerals, recognizable across the Romance world and familiar elsewhere:
@@ -171,7 +178,7 @@ Ringa forms (from 03-lexicon): *takusi* taxi, *ote* hotel, *kafe* coffee, *cha* 
 |---|---|---|---|
 | 1 | un | 6 | se |
 | 2 | du | 7 | sete |
-| 3 | tri | 8 | oto |
+| 3 | tiri | 8 | oto |
 | 4 | kua | 9 | nove |
 | 5 | kin | 10 | deka |
 | 100 | sento | 1000 | kiro |

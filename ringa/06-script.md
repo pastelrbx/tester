@@ -27,6 +27,8 @@ A **bare consonant** (the consonant alone as a mora — see 01-phonology.md §4a
 | **o** | small circle low in the frame | `○` | a mouth making a round O |
 | **u** | short vertical stroke, low in the frame | `│` | u stands upright |
 
+Where a vowel mark touches a frame stroke, the stroke is broken by a thin white gap around the mark, so the mark always reads as separate (e.g. the i-dot of *ri* on the r-frame's tail).
+
 For **bare vowels** (a e i o u with no consonant), the vowel mark sits on a tiny cradle frame — a shallow underline `⌣` — the "empty consonant" frame.
 
 ## 3. The consonant frames
@@ -60,7 +62,7 @@ For **bare vowels** (a e i o u with no consonant), the vowel mark sits on a tiny
 
 ## 4. Codas: the syllable-final morae
 
-Final **-n** is by far the most common coda, so it keeps the traditional single **hook** glyph, placed after (never fused with) the preceding syllable glyph, slightly berow the baseline ≈ `⋌`. It does not combine, it attaches.
+Final **-n** is by far the most common coda, so it keeps the traditional single **hook** glyph, placed after (never fused with) the preceding syllable glyph, slightly below the baseline ≈ `⋌`. It does not combine, it attaches.
 
 - *pan* = `pa`-glyph + hook
 - *padon* = `pa` + `do` + hook on `do`
@@ -72,7 +74,7 @@ Every other bare consonant (§ 4a of the phonology) is written as its **own plai
 | Mark | Shape | Use |
 |---|---|---|
 | full stop | small filled square | `.`
-| question | small square + right-side hook (echoes the *ka* question particle... and looks like its own question) | `?` |
+| question | small square + right-side hook (echoes the *kue* question particle... and looks like its own question) | `?` |
 | exclamation | tall stroke above a small square | `!` |
 | comma | small open bow | `,` |
 | word separator | **none** — particles do the work; spacing is stylistic only | |
@@ -93,20 +95,20 @@ The complete, canonical chart — every glyph of the language, generated from th
 
 Total: **137 syllabic glyphs** (115 syllables + 22 bare morae), plus the hook and the four punctuation marks: every sign the language can ever need.
 
-Because the glyphs are parametric, the chart is *provably complete*: the script renders every legal syllable of Ringa and can never be missing an entry. (A property the gojūon table never had — see 01-phonology.md §2.2.) The rendered chart was visually inspected: all rows are distinct, all five vowel marks are legible, and the only similar-looking row pairs are exactly the intended voicing-dot pairs (p/b, t/d, f/v, s/z, sh/j, ts/dz).
+Because the glyphs are parametric, the chart is *provably complete*: the script renders every legal syllable of Ringa and can never be missing an entry. (A property the gojūon table never had — see 01-phonology.md §2.2.) The chart was checked by script: no two of the 115 syllable glyphs are pixel-identical, and every glyph fits its cell. The only similar-looking row pairs are the intended voicing-dot pairs (p/b, t/d, k/g, f/v, s/z, sh/j, ts/dz).
 
-There is also a text renderer: **`tools/render_shibo_text.py` "<any Ringa sentence>" out.png** syllabifies romanized Ringa and draws it in Shibo, coda hooks and all. The rendered sample `shibo-sample.png` ("Pan obu nino su eda.") is the reference handwriting model.
+There is also a text renderer: **`tools/render_shibo_text.py` "<any Ringa sentence>" out.png** syllabifies romanized Ringa and draws it in Shibo, coda hooks and punctuation included. It refuses words that break the phonology (an *l*, a cluster) instead of guessing, and `tools/check_ringa.py` checks the whole dictionary and every example sentence. The rendered sample `shibo-sample.png` ("Pan obu nino su eda!") is the reference handwriting model.
 
 ## 8. A sample, fully written out
 
-Sentence: **Apa obu mi su eda.** — "I eat an apple."
+Sentence: **Apo obu mi su eda.** — "I eat an apple."
 
 Syllable by syllable, glyph by glyph:
 
 | Syllable | Construction |
 |---|---|
 | a | cradle + ground stroke (bare vowel a) |
-| pa | open-box frame + ground stroke |
+| po | open-box frame + mouth-circle |
 | o | cradle + mouth-circle (bare vowel o) |
 | bu | open-box frame + voicing dot + upright stroke |
 | mi | double-hump frame + right dot |

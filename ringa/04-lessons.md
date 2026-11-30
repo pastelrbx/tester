@@ -1,6 +1,6 @@
 # 04 — Ringa: A 10-Lesson Course (v2)
 
-Each lesson: explanation → examples → exercises. Answer key at the bottom. Nothing is used before it's taught.
+Each lesson: explanation → examples → exercises. Answer key at the bottom. Every word comes from the dictionary (03-lexicon.md); a new word is glossed the first time it appears.
 
 ---
 
@@ -10,7 +10,7 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 
 **Drill (say aloud):** ka ki ku ke ko · si ti tu zi (all four exist!) · fu hu (they're different!) · shi chi tsu ji · wi we wu · nya nyu nyo.
 
-**Exercise 1.** Read aloud: *takusi, ringa, runa, mushika, avion, padon.*
+**Exercise 1.** Read aloud: *takusi, ringa, runa, muzika, avion, padon.*
 
 **Exercise 2.** Run these through the Ringa filter (l→r, bust clusters, ≤4 morae): *gracias, teléfono, música, hotel, star.*
 
@@ -18,7 +18,7 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 
 **Learn:** every sentence is OBJECT–SUBJECT–VERB. Particles tag every noun: **obu** = object, **su** = subject. Verbs end sentences, always.
 
-- **Apa obu mi su eda.** — I eat an apple.
+- **Apo obu mi su eda.** — I eat an apple.
 - **Awa obu kato su biba.** — The cat drinks water.
 - **Kato su doma.** — The cat sleeps. (no object → S-V)
 
@@ -29,13 +29,13 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 
 ## Lesson 3 — The Topic Particle to
 
-**Learn:** `to` replaces `su` or `obu` on a noun that's already known ("old information"). Everything else stays OSV.
+**Learn:** `tema` replaces `su` or `obu` on a noun that's already known ("old information"). Everything else stays OSV.
 
-- *Apa obu mi su eda.* — I eat an apple. (fresh apple, new info)
-- *Apa to mi su eda.* — As for that apple, I'll eat it.
-- *Mi to, kafe obu biba.* — Me? I drink coffee.
+- *Apo obu mi su eda.* — I eat an apple. (fresh apple, new info)
+- *Apo tema mi su eda.* — As for that apple, I'll eat it.
+- *Mi tema, kafe obu biba.* — Me? I drink coffee.
 
-**Exercise 4.** Translate: "As for the taxi, I ride it." (ride = **rija**, from *riden/reiten*, grid-adapted; bonus vocab)
+**Exercise 4.** Translate: "As for the taxi, I ride it." (ride = **rija**, from *ride/reiten*)
 
 ## Lesson 4 — Tense Prefixes
 
@@ -54,7 +54,7 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 
 **Learn:** **ne-** goes before the tense prefix: *neveda* not-see, *nepaveda* did-not-see, *nefuveda* will-not-see. Verbs beginning with ne- take ni- (rare).
 
-- **Pesu obu kanu su needa.** — The dog does not eat fish. (ne- + eda = needa)
+- **Pisu obu kanu su needa.** — The dog does not eat fish. (fish = *pisu*; ne- + eda = needa)
 - **Kato su nedoma.** — The cat isn't sleeping. (ne- + doma = nedoma)
 
 **Exercise 6.** Translate:
@@ -66,7 +66,7 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 **Learn:** NOUN + ADJ. With several adjectives: opinion → size → color → material (OSSCM). The particle attaches after the whole phrase.
 
 - *kato negu* — black cat · *kasa maga* — a big house · *kato kuti negu* — a cute black cat
-- **Pesu obu kato negu su paeda.** — The black cat ate the fish.
+- **Pisu obu kato negu su paeda.** — The black cat ate the fish.
 
 **Exercise 7.** Translate:
 1. big dog
@@ -77,10 +77,10 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 
 **Learn:**
 - **mu-** = plural, when number matters: *mukato* cats, *muomo* people, *mumi* we.
-- **X de Y** = "Y of X" — head first, like the whole language: *noma de kato* — the cat's name (the name of the cat).
+- **X de Y** = "X of Y" — head first, like the whole language: *noma de kato* — the cat's name (the name of the cat).
 
-- **Muapa obu munino su eda.** — The children eat apples.
-- *ribo de mestro* — the teacher's book.
+- **Muapo obu munino su eda.** — The children eat apples.
+- *ribo de mesutoro* — the teacher's book.
 
 **Exercise 8.** Translate:
 1. the friends' names
@@ -88,22 +88,22 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 
 ## Lesson 8 — Prepositions & the Locative in-
 
-**Learn:** prepositions come BEFORE the noun: **in-** at/in (a prefix on the noun), *por* for, *sino* without, *anti* before, *pos* after, *supra* above, *sub* under, *tra* through, *inter* between, *kontra* against. The PP slots in before the object.
+**Learn:** prepositions come BEFORE the noun: **in-** at/in (a prefix on the noun), *poru* for, *sino* without, *anti* before, *posu* after, *supura* above, *subu* under, *toran* through, *intera* between, *kontora* against. The PP slots in before the object.
 
-- **In-kafe to, ocha obu mi su biba.** — At the cafe, I drink tea.
-- **Supra tabu to, kato su doma.** — On (above) the table, a cat sleeps.
+- **In-kafe tema, cha obu mi su biba.** — At the cafe, I drink tea. (*kafe* = coffee or cafe, *cha* = tea)
+- **Supura tabu tema, kato su doma.** — On (above) the table, a cat sleeps. (*tabu* = table)
 
 **Exercise 9.** Translate:
 1. In the house, the baby sleeps.
-2. After night, the sun shines. (shine = *brila*, sun = *so*)
+2. After night, the sun shines. (shine = *radia*, sun = *soru*)
 
 ## Lesson 9 — Questions, anka, e, na
 
 **Learn:**
-- **ka** clause-final = yes/no question.
-- Wh-words sit where their answer would: *ken* who, *done* where, *ke* what, *kando* when, *porka* why, *komo* how.
-- **anka** also: *mi anka* — me too. **e** and/with: *mama e papa*. **na** "right?": *Gusta na?* — Tasty, right?
-- **po** politeness: *Gusta po na?* — Tasty, right? (polite)
+- **kue** clause-final = yes/no question.
+- Wh-words sit where their answer would: *ken* who, *done* where, *ke* what, *kando* when, *poruke* why, *komo* how.
+- **anka** also: *mi anka* — me too. **e** and/with: *mama e papa*. **vero** "right?": *Gusuta vero?* — Tasty, right?
+- **po** politeness: *Gusuta po vero?* — Tasty, right? (polite)
 
 **Exercise 10.** Translate:
 1. Who drinks tea?
@@ -114,8 +114,8 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 ## Lesson 10 — Relative Clauses, Comparison, po
 
 **Learn:**
-- Relative: **[clause] ke NOUN** — the clause comes before the noun, **ke** attaches it (the same word as "what/which"), the gap is left empty, and the clause keeps OSV: **Eri pesu obu paeda ke kato su pura.** — The cat that ate the fish yesterday is crying.
-- Comparison: **mas ... ke**: *Sito su mas karo ke sita.* — This is more expensive than that. **masima**: *masima karo* — most expensive. **memo**: *Sito su memo sita.* — same as.
+- Relative: **[clause] ke NOUN** — the clause comes before the noun, **ke** attaches it (the same word as "what/which"), the gap is left empty, and the clause keeps OSV: **Eri pisu obu paeda ke kato su pura.** — The cat that ate the fish yesterday is crying.
+- Comparison: **pusu ... ke**: *Sito su pusu karo ke sita.* — This is more expensive than that. **masima**: *masima karo* — most expensive. **memo**: *Sito su memo sita.* — same as.
 - **po** polite: *Sito su takusi po.* — This is a taxi (polite). Copula otherwise: none. *Sito su kato.* — This is a cat.
 
 **Exercise 11.** Translate:
@@ -128,13 +128,13 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 
 ## Answer Key
 
-**1.** *ta-ku-si · ri-n-ga → ri.n.ga (3 moras) · ru-na · mu-shi-ka · a-vi-on · pa-don.*
+**1.** *ta-ku-si · rin-ga (3 moras: *rin* counts 2) · ru-na · mu-zi-ka · a-vi-on · pa-don.*
 
-**2.** gracias → **gurashi** · teléfono → **tefon** · música → **mushika** · hotel → **ote** · star → **suta**.
+**2.** gracias → **gurashi** · teléfono → **terefon** · música → **muzika** · hotel → **hotere** · star → **suta**.
 
 **3.** 1. **Kato obu kanu su veda.** 2. **Kafe obu mi su biba.** 3. **Pan obu nino su eda.**
 
-**4.** **Takusi to mi su rija.**
+**4.** **Takusi tema mi su rija.**
 
 **5.** 1. **Kanu obu mi su paveda.** 2. **Kato su fudoma.** 3. **Piza obu tu su paeda.** (pa- + eda = paeda)
 
@@ -144,20 +144,16 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. N
 
 **8.** 1. *noma de muami* (plural optional: *noma de ami*) 2. **Muavi obu mukato su paveda.** (pl. cats saw pl. birds)
 
-**9.** 1. **In-kasa to, babu su doma.** 2. **Pos nota, so su brila.**
+**9.** 1. **In-kasa tema, babu su doma.** 2. **Posu nota, soru su radia.**
 
-**10.** 1. **Cha obu ken su biba ka?** 2. **Tu su manya fuvena ka?** 3. **Mi anka!** 4. **Tu su manya fuvena na?**
+**10.** 1. **Cha obu ken su biba kue?** 2. **Tu su manya fuvena kue?** 3. **Mi anka!** 4. **Tu su manya fuvena vero?**
 
-**11.** 1. **Sito su mi su paveda ke kato.** — This is the cat that I saw. (clause *mi su (gap) paveda* + *ke kato*) 2. **Kafe su mas karo ke awa.** 3. **Takusi su masima karo.** 4. **Sito su cha po.**
+**11.** 1. **Sito su mi su paveda ke kato.** — This is the cat that I saw. (clause *mi su (gap) paveda* + *ke kato*) 2. **Kafe su pusu karo ke awa.** 3. **Takusi su masima karo.** 4. **Sito su cha po.**
 
 ---
 
 ## Graduation text (read it — you know all of it)
 
-> **Eri to, in-kafe, piza obu mi su eda e ocha obu ami su biba. Gusta po na! Odia to, in-kasa, mukato su esta. Kato negu to — eri pesu obu paeda ke kato — su pura na? Sito su ribo de ami. Kato negu su sub seda doma. Espa! Manya anka, in-kafe, mi su fuvena. Gurashi, chao!**
+> **Eri tema, in-kafe, piza obu mi su paeda e cha obu ami su pabiba. Gusuta po vero! Odia tema, in-kasa, mukato su esuta. Eri pisu obu paeda ke kato negu su pura vero? Sito su ribo de ami. Kato negu su subu seda doma. Esupe! Manya anka, kafe go mi su fuvena. Gurashi, chao!**
 
-Clean version:
-
-> **Eri to, in-kafe, piza obu mi su eda e ocha obu ami su biba. Gusta po na! Odia to, in-kasa, mukato su esta. Kato negu to — eri pesu obu paeda ke kato — su pura na? Sito su ribo de ami. Kato negu su sub seda doma. Espa! Manya anka, in-kafe, mi su fuvena. Gurashi, chao!**
-
-*Translation: "Yesterday at the cafe I ate pizza and my friend drank tea. Tasty, right? Today the cats are at home. The black cat — the one that ate the fish yesterday — is crying, right? This is my friend's book. The black cat sleeps under the chair. Wait! Tomorrow too, I'll come to the cafe. Thanks — bye!"*
+*Translation: "Yesterday at the cafe I ate pizza and my friend drank tea. Tasty, right? Today the cats are at home. The black cat that ate the fish yesterday is crying, right? This is my friend's book. The black cat sleeps under the chair. Wait! Tomorrow too, I'll come to the cafe. Thanks — bye!"*

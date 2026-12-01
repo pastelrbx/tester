@@ -10,7 +10,7 @@ Checks, and exits non-zero on any failure:
   2. no word form is listed twice with unrelated meanings (allowlist below);
   3. every word in the bold example sentences of the grammar, lessons,
      reference and script docs is in the dictionary (after removing the
-     prefixes pa- fu- ne- ni- mu- in- and the ordinal suffix -esu).
+     prefixes zo- zi- nyu- ju- in- and the ordinal suffix -esu).
 Prints the dictionary size so the docs can quote a real number.
 """
 import os, re, sys
@@ -20,7 +20,7 @@ CONS = sorted('p b t d k g f v s z sh j h m n ny w r y ts dz ch'.split(), key=le
 VOWELS = 'aeiou'
 
 # Same spelling, two meanings, on purpose (documented in the lexicon).
-HOMOPHONES_OK = {'si', 'kafe'}
+HOMOPHONES_OK = {'ya', 'dato', 'kafe'}
 # Interjections allowed outside the core shape rules.
 SHAPE_OK = {'aa'}
 
@@ -90,13 +90,13 @@ def lexicon():
     sec = text[text.index('## 11.'):text.index('## 12.')]
     for bold in re.findall(r'\*\*([^*]+)\*\*', sec):
         for w in re.split(r'[\s/]+', bold.replace('-', ' ')):
-            if w and w not in ('ne', 'pa', 'fu', 'mu', 'in'):
+            if w and w not in ('nyu', 'zo', 'zi', 'ju', 'in'):
                 add(w, 'grammar word')
     return words
 
 
 STOP = {'a', 'an', 'the', 'to', 'up', 'be', 'of'}
-PREFIXES = ('ne', 'ni', 'pa', 'fu', 'mu')
+PREFIXES = ('nyu', 'zo', 'zi', 'ju')
 
 
 def known(tok, words):
@@ -121,7 +121,7 @@ def example_sentences():
             low = [t.lower() for t in toks]
             if '`' in span or any(len(t) > 1 and t.isupper() for t in toks):
                 continue      # templates and English rules, not Ringa
-            if any(p in low for p in ('su', 'obu', 'tema', 'kue', 'vero', 'po')) and len(toks) >= 2:
+            if any(p in low for p in ('su', 'obu', 'tema', 'kue', 'ya', 'po')) and len(toks) >= 2:
                 out.append((name, span, low))
     return out
 

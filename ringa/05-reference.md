@@ -33,7 +33,7 @@ No gaps. No /l/ (l→r is the loan filter). Syllable = (C)V(n); a bare consonant
 ## The template
 
 ```
-[PP] – OBJECT obu SUBJECT su VERB – (po) – (kue/vero)
+[PP] – OBJECT obu SUBJECT su VERB – (po) – (kue/ya)
 ```
 
 ## Particles (10)
@@ -44,36 +44,36 @@ No gaps. No /l/ (l→r is the loan filter). Syllable = (C)V(n); a bare consonant
 | obu | object (from *object*) | apo obu eda |
 | tema | topic (from *theme/tema*) | apo tema ... |
 | de | of (*de*) | noma de kato — the cat's name |
-| go | to/toward (*go*) | kasa go va |
+| go | to/toward (*go*) | hausu go va |
 | bi | at/with (*by*) | foruka bi eda — eat with a fork |
-| kue | question (*¿qué?*) | vena kue? |
+| kue | question (*question*) | komen kue? |
 | anka | also (*ankaŭ*) | mi anka |
 | e | and/with (*y/e*) | mama e papa |
-| vero | "right?" (Italian *vero?*) | gusuta vero? |
+| ya | "right?" (German/Dutch tag *..., ja?*) | gusuta ya? |
 
 ## Prefixes (4)
 
 | | | |
 |---|---|---|
-| pa- | past (*past*) | paveda — saw |
-| fu- | future (*future*) | fuveda — will see |
-| ne- | not (*ne/no*) | neveda — not see |
-| mu- | plural (*multi*) | mukato — cats |
+| zo- | past | zoveda — saw |
+| zi- | future | ziveda — will see |
+| nyu- | not | nyuveda — not see |
+| ju- | plural | jukato — cats |
 
-Order on verbs: **ne- + tense + verb** (nepaveda — did not see).
+Invented on purpose, from the *z, j, ny* rows that no root starts with. Back vowel *o* = behind (past), front vowel *i* = ahead (future). Order on verbs: **nyu- + tense + verb** (nyuzoveda — did not see).
 
 ## Word-order rules
 
 - Default: **O-S-V** (free order is legal because particles label everything)
-- Adjectives: **after** nouns (*kato negu*)
-- Numbers/quantifiers: **before** nouns (*tiri kato negu* — three black cats)
-- Prepositions: **before** nouns (*in-kasa*, *poru tu*, *supura tabu*)
+- Adjectives: **after** nouns (*kato suvato*)
+- Numbers/quantifiers: **before** nouns (*tiri kato suvato* — three black cats)
+- Prepositions: **before** nouns (*in-hausu*, *poru tu*, *supura tabu*)
 - Genitive: **head de possessor** (*noma de kato* — name of cat)
-- Relative clause: **before the noun, attached by ke** (*mi su paveda ke kato*)
+- Relative clause: **before the noun, attached by dato** (*mi su zoveda dato kato*)
 
 ## The 37 power words (survival kit)
 
-**omo** person · **nino** child · **ami** friend · **mesutoro** teacher · **medi** doctor · **kasa** house · **kafe** coffee · **cha** tea · **awa** water · **pan** bread · **rizu** rice · **kusi** cook · **eda** eat · **biba** drink · **mone** money · **kave** key · **ribo** book · **takusi** taxi · **hotere** hotel · **ruta** road · **monda** world · **veda** see · **oda** hear · **parora** speak · **va** go · **vena** come · **fa** do · **esuta** exist · **kapi** understand · **saba** know · **ayuda** help · **si** yes · **no** no · **mi su nekapi** I don't understand · **ken/ke/done/kando** who/what/where/when · **gusuta** delicious · **po** please
+**peson** person · **kindu** child · **furen** friend · **mesutoro** teacher · **dokuta** doctor · **hausu** house · **kafe** coffee · **cha** tea · **vata** water · **pan** bread · **rizu** rice · **koke** cook · **eda** eat · **dirinka** drink · **mone** money · **kave** key · **buku** book · **takusi** taxi · **hotere** hotel · **ruta** road · **weruto** world · **veda** see · **hore** hear · **taruku** speak · **va** go · **komen** come · **maka** do · **esuta** exist · **kapi** understand · **kena** know · **herupu** help · **ya** yes · **nei** no · **mi su nyukapi** I don't understand · **hu/wato/wea/wen** who/what/where/when · **gusuta** delicious · **po** please
 
 ## Courtesy phrases
 
@@ -81,21 +81,21 @@ Order on verbs: **ne- + tense + verb** (nepaveda — did not see).
 |---|---|
 | Hayo! | Hello! (Germanic *hallo*) |
 | Chao! | Bye! (Italian *ciao*) |
-| Mati bon! | Good morning! (morning-good) |
-| Sera bon! | Good evening! |
-| Nota bon! | Good night! |
+| Mogen gudo! | Good morning! (morning-good, like *Guten Morgen*) |
+| Aben gudo! | Good evening! |
+| Nota gudo! | Good night! |
 | Gurashi! | Thanks! (gracias, grid-adapted) |
-| Padon! | Sorry / excuse me! (pardon) |
-| Si / No | Yes / no |
-| Peda po. | Please (I ask politely) |
-| Espa! | Wait! (esperar) |
-| Ayuda po! | Help, please! |
-| Manya vero! | See you tomorrow! (lit. "tomorrow, right?") |
-| Benvena po! | Welcome! (benvenuto) |
+| Sori! | Sorry / excuse me! (sorry) |
+| Ya / Nei | Yes / no (*ja / nein, nee, nei*) |
+| Furaga po. | Please (I ask politely) |
+| Venta! | Wait! (Swedish *vänta*, Norwegian *vente*) |
+| Herupu po! | Help, please! |
+| Tumoro ya! | See you tomorrow! (lit. "tomorrow, right?") |
+| Verukon po! | Welcome! (*willkommen / welkom / välkommen*) |
 | Vau! | Wow! |
 
 ## Reading drill (everything in one paragraph)
 
-> **Eri tema, in-kafe, piza obu mi su paeda e cha obu ami su pabiba. Gusuta po vero! Odia tema, in-kasa, mukato su esuta. Eri pisu obu paeda ke kato negu su pura vero? Sito su ribo de ami. Kato negu su subu seda doma. Esupe! Manya anka, kafe go mi su fuvena. Gurashi, chao!**
+> **Gesuta tema, in-kafe, piza obu mi su zoeda e cha obu furen su zodirinka. Gusuta po ya! Hoite tema, in-hausu, jukato su esuta. Gesuta fisu obu zoeda dato kato suvato su pura ya? Dito su buku de furen. Kato suvato su subu sutoru doma. Venta! Tumoro anka, kafe go mi su zikomen. Gurashi, chao!**
 
 *"Yesterday at the cafe I ate pizza and my friend drank tea. Tasty, right? Today the cats are at home. The black cat that ate the fish yesterday is crying, right? This is my friend's book. The black cat sleeps under the chair. Wait! Tomorrow too, I'll come to the cafe. Thanks — bye!"*

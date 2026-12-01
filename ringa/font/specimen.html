@@ -101,7 +101,7 @@ footer{color:var(--muted);font-size:13px}
     </div>
     <div class="controls">
       <div class="inrow">
-        <input id="src" type="text" autocomplete="off" spellcheck="false" value="Pan obu nino su eda!" aria-label="Romanized Ringa">
+        <input id="src" type="text" autocomplete="off" spellcheck="false" value="Pan obu kindu su eda!" aria-label="Romanized Ringa">
         <button id="copy">Copy Shibo text</button>
         <button id="clear" class="ghost">Clear</button>
       </div>
@@ -200,7 +200,7 @@ $('src').addEventListener('input',render);
 $('clear').onclick=()=>{$('src').value='';render();$('src').focus()};
 function toast(m){const el=$('toast');el.textContent=m;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,1800)}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last);toast('Copied '+[...last].filter(c=>c!==' ').length+' Shibo signs')}catch(e){toast('Copy is blocked here: select the code points instead')}};
-const P=['Pan obu nino su eda!','Hayo! Ringa shibo.','Apo obu mi su eda.','Kafe o cha?','takki issha kutta mats'];
+const P=['Pan obu kindu su eda!','Hayo! Ringa shibo.','Apo obu mi su eda.','Kafe o cha?','takki issha kutta mats'];
 $('presets').innerHTML='Try:'+P.map((p,i)=>`<button class="ghost" data-i="${i}">${esc(p)}</button>`).join('');
 $('presets').onclick=e=>{const b=e.target.closest('button');if(b){$('src').value=P[b.dataset.i];render()}};
 

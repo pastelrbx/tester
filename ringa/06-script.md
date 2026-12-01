@@ -128,15 +128,15 @@ Word spaces, line breaks and digits stay ordinary Unicode characters.
 | `tools/shibo.py` | The single source of truth: the drawing of every sign, the code point table and the spelling rules. |
 | `tools/build_shibo_font.py` | Rebuilds the font from `shibo.py` (`pip install fonttools shapely brotli`). |
 | `tools/generate_shibo.py` | Redraws `shibo-chart.svg` / `.png`. |
-| `tools/render_shibo_text.py` | Converts text: `"Pan obu nino su eda!"` → Shibo text, `--codes` for code points, `--back` to romanize Shibo text, or give an output `.png` to draw it. |
+| `tools/render_shibo_text.py` | Converts text: `"Pan obu kindu su eda!"` → Shibo text, `--codes` for code points, `--back` to romanize Shibo text, or give an output `.png` to draw it. |
 
 The converter enforces the phonology: a word with an *l* or a consonant cluster is refused, not guessed at. Romanization rules it follows (01-phonology.md §4a and §9): geminates are spelled Hepburn-style (*takki*, *issha*, *mattsu*), and a syllable-final *n* before a vowel or *y* is written *n'* (*kan'ya*).
 
 ## 10. A sample, sign by sign
 
-![Pan obu nino su eda!](shibo-sample.png)
+![Pan obu kindu su eda!](shibo-sample.png)
 
-**Pan obu nino su eda!** — "The child eats bread!"
+**Pan obu kindu su eda!** — "The child eats bread!"
 
 | Sound | Sign | Built from |
 |---|---|---|
@@ -144,8 +144,9 @@ The converter enforces the phonology: a word with an *l* or a consonant cluster 
 | -n | U+EEB8 | the -n hook |
 | o | U+EE03 | ring (no consonant) + stem with loop (o) |
 | bu | U+EE14 | bowl + two voicing marks + stem with curl (u) |
-| ni | U+EE7A | dash starting in a loop (alveolar nasal) + plain stem and low tick (i) |
-| no | U+EE7B | looped dash + stem with loop |
+| ki | U+EE2A | angle (velar stop) + plain stem and low tick (i) |
+| -n | U+EEB8 | the -n hook |
+| du | U+EE24 | dash + voicing marks + stem with curl (u) |
 | su | U+EE4C | dash + high tick (alveolar fricative) + stem with curl |
 | e | U+EE01 | ring + stem with zig (e) |
 | da | U+EE20 | dash + voicing marks + stem with hook |

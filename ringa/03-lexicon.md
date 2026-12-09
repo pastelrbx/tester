@@ -330,7 +330,8 @@ Abbreviations: n noun, v verb, adj adjective, int interrogative, adv adverb, int
 | tenpo | n | time | *tempo* (cluster busted) |
 | ora | n | hour | *hour/Uhr/uur*, *hora* |
 | wen | int | when | *when*, *wann*, *wanneer* |
-| wai | int | why | *why* |
+| wa | int | why | *waarom*, *warum*, *why* (clipped) |
+| aga | conj | if (ends its clause) | Hindi/Urdu/Persian *agar*, Turkish *eğer*, Kazakh *eger* |
 | pusu | adv | more | *plus/più* |
 | masima | adv | most | *máximo* |
 
@@ -340,9 +341,9 @@ Abbreviations: n noun, v verb, adj adjective, int interrogative, adv adverb, int
 - Prefixes (invented, from the *z, j, ny* rows no root uses): **zo-** past, **zi-** future, **nyu-** not, **ju-** plural
 - Politeness: **po** (from *please / por favor / pozhaluysta*)
 - Yes/no: **ya / nei** (*ja / nein, nee, nei*); *ya* at the end of a sentence is the tag "right?" (German *..., ja?*)
-- Question words: **hu** who, **wea** where, **wato** what/which, **wen** when, **wai** why, **hau** how
+- Question words: **hu** who, **wea** where, **wato** what/which, **wen** when, **wa** why, **hau** how
 - Demonstratives: **dito** this, **dato** that (*dit / dat*)
-- Connectors: **e** and, **o** or, **aba** but (*aber*), **kauza** because, **ifu** if (ends its clause), **dato** that (relative: *[clause] dato NOUN*), **samu** same, **difera** differ
+- Connectors: **e** and, **o** or, **aba** but (*aber*), **kauza** because, **aga** if (ends its clause), **dato** that (relative: *[clause] dato NOUN*), **samu** same, **difera** differ
 - Comparison: **pusu ... dan** more...than (*than / dan*), **masima** most
 - Locative prefix: **in-** (in)
 - Prepositions (10): **poru kontora minu bifo posu supura subu toran intera** (+ locative in-); *minu* "without" from *minus*, *bifo* "before" from *before / vor / voor*

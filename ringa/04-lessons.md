@@ -101,7 +101,7 @@ Each lesson: explanation → examples → exercises. Answer key at the bottom. E
 
 **Learn:**
 - **kue** clause-final = yes/no question.
-- Wh-words sit where their answer would: *hu* who, *wea* where, *wato* what, *wen* when, *wai* why, *hau* how.
+- Wh-words sit where their answer would: *hu* who, *wea* where, *wato* what, *wen* when, *wa* why, *hau* how.
 - **anka** also: *mi anka* — me too. **e** and/with: *mama e papa*. **ya** "right?": *Gusuta ya?* — Tasty, right?
 - **po** politeness: *Gusuta po ya?* — Tasty, right? (polite)
 

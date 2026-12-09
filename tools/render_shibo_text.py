@@ -2,10 +2,10 @@
 """Convert romanized Ringa to Shibo: as Unicode (Private Use Area) text, or as a picture.
 
 Usage:
-  python3 tools/render_shibo_text.py "Pan obu nino su eda!"            print Shibo PUA text
-  python3 tools/render_shibo_text.py --codes "Pan obu nino su eda!"    print the code points
+  python3 tools/render_shibo_text.py "Pan obu kindu su eda!"            print Shibo PUA text
+  python3 tools/render_shibo_text.py --codes "Pan obu kindu su eda!"    print the code points
   python3 tools/render_shibo_text.py --back "<Shibo text>"             Shibo text -> romanization
-  python3 tools/render_shibo_text.py "Pan obu nino su eda!" out.png    draw it with the Shibo font
+  python3 tools/render_shibo_text.py "Pan obu kindu su eda!" out.png    draw it with the Shibo font
   python3 tools/render_shibo_text.py --self-test
 
 The printed text only looks like Shibo where the Shibo font (ringa/font/) is installed.

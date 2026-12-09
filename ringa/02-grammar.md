@@ -246,7 +246,7 @@ No verb ever changes for politeness. That's the whole system.
   - **wea** — where (from *where/waar*): *Wea go va kue?* — Going where?
   - **wato** — what, which (from *what/wat*): *Wato obu eda kue?* — Eating what?
   - **wen** — when (from *when/wann*): *Wen zikomen kue?* — When will (you) come?
-  - **wai** — why (from *why*): *Wai nyuzikomen kue?* — Why won't (you) come?
+  - **wa** — why (from *waarom/warum*): *Wa nyuzikomen kue?* — Why won't (you) come?
   - **hau** — how (from *how/hoe*): *Hau maka kue?* — How is it done / what do we do?
 - **Answers:** **ya** yes, **nei** no, **mi su nyukena** I don't know.
 
@@ -282,7 +282,7 @@ From the numerals that Germanic, Romance and Slavic share (*two/duo/dva, three/t
 | "or" (nouns) | **o** between nouns | *cha o kafe* — tea or coffee |
 | "but" | **aba** | *Aba mi su nyuzikomen.* — But I won't come. |
 | "because" | clause + **kauza** (causa) | *Regen su fare kauza* — because it rains |
-| "if" | clause + **ifu** | *Tu su komen ifu...* — if you come... |
+| "if" | clause + **aga** (*agar/eğer*) | *Tu su komen aga...* — if you come... |
 | "when" | clause + **wen** | *doma wen* — when sleeping |
 | relative clause | **[clause] dato NOUN**, clause before noun | *mi su veda dato peson* — the person whom I see |
 
@@ -309,6 +309,6 @@ Ringa is topic-prominent. The most natural speech pattern is:
 - 1 order: **O-S-V**
 - 1 adjective rule: **NOUN + ADJ**
 - 1 preposition rule: **PREP + NOUN**
-- ~16 question/relative/connective words: **hu wea wato wen wai hau dato dan aba kauza ifu pusu masima samu purima**
+- ~16 question/relative/connective words: **hu wea wato wen wa hau dato dan aba kauza aga pusu masima samu purima**
 
 **Everything else is vocabulary.** Total grammar to master: about 30 items. Not one of them is Japanese.

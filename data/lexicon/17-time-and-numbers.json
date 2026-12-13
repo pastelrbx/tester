@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/lexicon-section.schema.json",
+  "number": 17,
+  "title": "Time & numbers",
+  "part": 4,
+  "blocks": [
+    {"heading": "Numbers"},
+    {
+      "entries": [
+        {"word": "nuro", "pos": "num", "meaning": "zero", "etymology": {"de": "null", "nl": "nul", "sv": "noll", "ru": "nol'", "la": "nullus"}},
+        {"word": "un", "pos": "num", "meaning": "1", "etymology": {"en": "one", "fr": "un", "es": "uno", "la": "unus", "comment": "the numerals Germanic, Romance and Slavic share; *four* and *five* from the Germanic side (grid-adapted)"}},
+        {"word": "du", "pos": "num", "meaning": "2", "etymology": {"en": "two", "la": "duo", "it": "due", "ru": "dva", "comment": "the numerals Germanic, Romance and Slavic share; *four* and *five* from the Germanic side (grid-adapted)"}},
+        {"word": "tiri", "pos": "num", "meaning": "3", "etymology": {"en": "three", "la": "tres", "ru": "tri", "nl": "drie", "comment": "the numerals Germanic, Romance and Slavic share; *four* and *five* from the Germanic side (grid-adapted)"}},
+        {"word": "fia", "pos": "num", "meaning": "4", "etymology": {"de": "vier", "nl": "vier", "en": "four", "comment": "the numerals Germanic, Romance and Slavic share; *four* and *five* from the Germanic side (grid-adapted)"}},
+        {"word": "fifu", "pos": "num", "meaning": "5", "etymology": {"de": "fünf", "nl": "vijf", "en": "five", "comment": "the numerals Germanic, Romance and Slavic share; *four* and *five* from the Germanic side (grid-adapted)"}},
+        {"word": "se", "pos": "num", "meaning": "6", "etymology": {"en": "six", "de": "sechs", "ru": "shest'", "comment": "the numerals Germanic, Romance and Slavic share; *four* and *five* from the Germanic side (grid-adapted)"}},
+        {"word": "sete", "pos": "num", "meaning": "7", "etymology": {"en": "seven", "de": "sieben", "ru": "sem'", "it": "sette", "comment": "the numerals Germanic, Romance and Slavic share; *four* and *five* from the Germanic side (grid-adapted)"}},
+        {"word": "oto", "pos": "num", "meaning": "8", "etymology": {"en": "eight", "de": "acht", "it": "otto", "comment": "the numerals Germanic, Romance and Slavic share; *four* and *five* from the Germanic side (grid-adapted)"}},
+        {"word": "nove", "pos": "num", "meaning": "9", "etymology": {"en": "nine", "de": "neun", "it": "nove", "comment": "the numerals Germanic, Romance and Slavic share; *four* and *five* from the Germanic side (grid-adapted)"}},
+        {"word": "deka", "pos": "num", "meaning": "10", "etymology": {"en": "ten", "grc": "deka", "comment": "the numerals Germanic, Romance and Slavic share; *four* and *five* from the Germanic side (grid-adapted)"}},
+        {"word": "sento", "pos": "num", "meaning": "100", "etymology": {"it": "cento", "fr": "cent"}},
+        {"word": "kiro", "pos": "num", "meaning": "1000", "etymology": {"en": "kilo-", "el": "chili-"}},
+        {"word": "miriyon", "pos": "num", "meaning": "million", "etymology": {"ru": "million", "de": "Million", "comment": "international *million*"}},
+        {"word": "harufu", "pos": "num", "meaning": "half", "etymology": {"en": "half", "de": "halb", "nl": "half", "sv": "halv"}},
+        {"word": "-esu", "pos": "suf", "meaning": "ordinal: N-esu", "etymology": {"it": "-esimo"}},
+        {"word": "purima", "pos": "adj", "meaning": "first, best", "etymology": {"it": "prima / primo"}},
+        {"word": "numeru", "pos": "n", "meaning": "number", "etymology": {"de": "Nummer", "nl": "nummer", "sv": "nummer", "ru": "nomer", "la": "numerus"}},
+        {"word": "tsifura", "pos": "n", "meaning": "digit, figure (written number)", "etymology": {"de": "Ziffer", "nl": "cijfer", "sv": "siffra", "ru": "tsifra", "ar": "ṣifr"}}
+      ]
+    },
+    {"heading": "Times of day"},
+    {
+      "entries": [
+        {"word": "dagu", "pos": "n", "meaning": "day", "etymology": {"nl": "dag", "sv": "dag", "da": "dag", "no": "dag", "de": "Tag", "is": "dagur", "en": "day"}},
+        {"word": "mogen", "pos": "n", "meaning": "morning", "etymology": {"en": "morning", "de": "Morgen", "nl": "morgen"}},
+        {"word": "midagu", "pos": "n", "meaning": "noon, midday", "etymology": {"de": "Mittag", "nl": "middag", "sv": "middag", "en": "mid-day"}},
+        {"word": "aben", "pos": "n", "meaning": "evening", "etymology": {"de": "Abend", "nl": "avond", "da": "aften", "no": "aften"}},
+        {"word": "nota", "pos": "n", "meaning": "night", "etymology": {"en": "night", "de": "Nacht", "sv": "natt", "sla": "noch'", "es": "noche"}}
+      ]
+    },
+    {"heading": "Weeks, months & seasons"},
+    {
+      "entries": [
+        {"word": "wiku", "pos": "n", "meaning": "week", "etymology": {"en": "week", "nl": "week", "de": "Woche", "sv": "vecka"}},
+        {"see": "runa"},
+        {"word": "anyo", "pos": "n", "meaning": "year", "etymology": {"es": "año", "it": "anno"}},
+        {"word": "vesuna", "pos": "n", "meaning": "spring (season)", "etymology": {"sla": "vesna", "comment": "same root as Latin *ver*"}},
+        {"word": "soma", "pos": "n", "meaning": "summer", "etymology": {"en": "summer", "de": "Sommer", "nl": "zomer", "sv": "sommar"}},
+        {"word": "oton", "pos": "n", "meaning": "autumn", "etymology": {"es": "otoño"}},
+        {"word": "vinta", "pos": "n", "meaning": "winter", "etymology": {"en": "winter", "de": "Winter", "sv": "vinter", "da": "vinter", "no": "vinter"}},
+        {"word": "ferie", "pos": "n", "meaning": "holiday, vacation", "etymology": {"de": "Ferien", "sv": "ferie/ferier", "no": "ferie/ferier", "da": "ferie/ferier", "es": "feria", "la": "feriae"}}
+      ]
+    },
+    {"heading": "Measuring time"},
+    {
+      "entries": [
+        {"word": "tenpo", "pos": "n", "meaning": "time", "etymology": {"it": "tempo", "comment": "cluster busted"}},
+        {"word": "ora", "pos": "n", "meaning": "hour", "etymology": {"en": "hour", "de": "Uhr", "nl": "uur", "la": "hora", "es": "hora"}},
+        {"word": "minuta", "pos": "n", "meaning": "minute", "etymology": {"ru": "minuta", "de": "Minute", "pl": "minuta", "comment": "international *minute*"}},
+        {"word": "sekun", "pos": "n", "meaning": "second (of time)", "etymology": {"de": "Sekunde", "ru": "sekunda", "nl": "seconde", "comment": "international *second*"}},
+        {"word": "momen", "pos": "n", "meaning": "moment", "etymology": {"de": "Moment", "ru": "moment", "comment": "international *moment*"}}
+      ]
+    },
+    {"heading": "When"},
+    {
+      "entries": [
+        {"word": "nun", "pos": "adv", "meaning": "now", "etymology": {"de": "nun", "nl": "nu", "en": "now"}},
+        {"word": "hoite", "pos": "adv", "meaning": "today", "etymology": {"de": "heute", "nl": "heden", "en": "today"}},
+        {"word": "gesuta", "pos": "adv", "meaning": "yesterday", "etymology": {"de": "gestern", "nl": "gisteren", "en": "yester-"}},
+        {"word": "imogen", "pos": "adv", "meaning": "tomorrow", "etymology": {"sv": "i morgon", "da": "i morgen", "no": "i morgen", "is": "á morgun", "de": "morgen", "nl": "morgen", "comment": "\"in the morning\" → \"tomorrow\". One word, so it never clashes with *in-mogen* \"in the morning\""}},
+        {"word": "ime", "pos": "adv", "meaning": "always", "etymology": {"de": "immer", "nl": "immer (old)", "sv": "immer (old)", "da": "immer"}},
+        {"word": "nimere", "pos": "adv", "meaning": "never", "etymology": {"de": "nimmer", "nl": "nimmer", "en": "never", "ru": "nikogda"}},
+        {"word": "ofute", "pos": "adv", "meaning": "often", "etymology": {"de": "oft", "sv": "ofta", "en": "often"}},
+        {"word": "seruten", "pos": "adv", "meaning": "rarely, seldom", "etymology": {"de": "selten", "nl": "zelden", "sv": "sällan", "en": "seldom"}},
+        {"word": "vide", "pos": "adv", "meaning": "again", "etymology": {"de": "wieder", "nl": "weder (old), weer", "sv": "åter", "en": "with- (as in *withstand*)"}},
+        {"word": "shon", "pos": "adv", "meaning": "already", "etymology": {"de": "schon", "nl": "al", "gsw": "scho"}},
+        {"word": "noku", "pos": "adv", "meaning": "still, yet", "etymology": {"de": "noch", "nl": "nog", "sv": "ännu"}},
+        {"word": "barudu", "pos": "adv", "meaning": "soon", "etymology": {"de": "bald", "nl": "boud (old)", "en": "bold (old sense \"quickly\")"}},
+        {"word": "supeto", "pos": "adv", "meaning": "late", "etymology": {"de": "spät", "nl": "spade (old)", "comment": "Sv *sent* is the other branch"}},
+        {"word": "furoge", "pos": "adv", "meaning": "early", "etymology": {"nl": "vroeg", "de": "früh", "da": "fro (old)"}},
+        {"word": "dane", "pos": "adv", "meaning": "then, after that", "etymology": {"de": "dann", "nl": "dan", "sv": "då", "en": "then"}},
+        {"word": "gerade", "pos": "adv", "meaning": "just (now); straight", "etymology": {"de": "gerade", "comment": "German root, allowed"}},
+        {"word": "bisu", "pos": "prep", "meaning": "until, up to", "etymology": {"de": "bis", "comment": "Nl *tot* is the other branch (German root, allowed)"}}
+      ]
+    }
+  ]
+}

@@ -1,15 +1,48 @@
 {
   "$schema": "../schema/lexicon-index.schema.json",
-  "title": "03 — Ringa Lexicon ({{words}} words: core + Part 2, v2)",
-  "intro": "Every entry: **word** — part of speech — meaning — etymology (the international word it descends from). All words obey the phonology grid (01-phonology.md). The filter is Japanese-style (no /l/, clusters busted, 1–4 morae) but **not one entry is a Japanese word**: every root is international. Since 2026-12-01 the mix is balanced: global loanwords (*takusi, kafe, banana, radio*), roots that English, German, Dutch and Scandinavian share (*hausu, vata, buku, gudo, komen*), Latin roots that English also uses (*nashon, muzika, difi*), and Slavic roots where they reach further (*oko, vesuna, eda*). A root is kept only if speakers of more than one language family would recognize it.\n\nAbbreviations: n noun, v verb, adj adjective, int interrogative, adv adverb, interj interjection, num numeral.",
+  "title": "03 — Ringa Lexicon ({{words}} words)",
+  "intro": "Every entry: **word** — part of speech — meaning — etymology (the international word it descends from). All words obey the phonology grid (01-phonology.md). The filter is Japanese-style (no /l/, clusters busted, 1–4 morae) but **not one entry is a Japanese word**: every root is international. Since 2026-12-01 the mix is balanced: global loanwords (*takusi, kafe, banana, radio*), roots that English, German, Dutch and Scandinavian share (*hausu, vata, buku, gudo, komen*), Latin roots that English also uses (*nashon, muzika, difi*), and Slavic roots where they reach further (*oko, vesuna, eda*). A root is kept only if speakers of more than one language family would recognize it.\n\n**How it is arranged.** One section per topic, grouped into six parts. A word is listed in full once, in the section of its main sense; a word that also belongs to another topic is listed there too, as a cross-reference (\"see §N\"), so *kato* \"cat\" lives under Animals and also shows up under Sex & intimacy for its casual sense. Until 2026-12-13 the dictionary had a core (§1–§12) and a Part 2 of later additions with overflow sections such as \"More animals\"; those were merged by topic.\n\n**How it grew.** The core of 357 words was expanded on 2026-12-12 to about 1,000 words (1,001 after the 2026-12-13 core audit), then by the gender, sexuality, sex and presentation words of 2026-12-13. The rules are the same for every word (see the word suggester, `prompts/ringa-word-suggester.md`): roots that more than one language family recognizes, Germanic first, Slavic where it reaches further, global loans where the world already shares a word; no English-only roots (Dutch- or German-only roots are allowed); no Japanese words; grammar words invented; jobs and partners neutral; family words in -o / -a / -u sets. Every word passed `python3 tools/check_ringa.py --candidate`, and no root starts with the *z, j* or *ny* rows that the prefixes use.\n\n**Etymology key:** En English, De German, Nl Dutch, Sv Swedish, No Norwegian, Da Danish, Is Icelandic, Ru Russian, Pl Polish, Cs Czech, Uk Ukrainian, Sr Serbian, La Latin, Gr Greek, Fr French, Es Spanish, It Italian, Hu Hungarian, Ar Arabic, Fa Persian, Tr Turkish. \"the other branch\" names a language that uses an unrelated word.\n\n**Verbs as nouns.** Any verb can stand as a noun for its act or result, with no change: *herupu* \"help\", *ruhe* \"a rest\", *husuten* \"a cough\" (02-grammar §3.2). The rows below gloss the most useful noun readings.\n\nAbbreviations: n noun, v verb, adj adjective, int interrogative, adv adverb, interj interjection, num numeral.",
   "parts": [
-    {"number": 1, "title": "Core", "firstSection": 1},
-    {
-      "number": 2,
-      "title": "Part 2 — The 2026-12 expansion (toward 1,000 words)",
-      "firstSection": 13,
-      "intro": "Added 2026-12-12 to grow the dictionary from 357 to about 1,000 words (1,001 after the 2026-12-13 core audit). The rules are the same as for the core (see the word suggester, `prompts/ringa-word-suggester.md`): roots that more than one language family recognizes, Germanic first, Slavic where it reaches further, global loans where the world already shares a word; no English-only roots (Dutch- or German-only roots are allowed); no Japanese words; grammar words invented; jobs and partners neutral; family words in -o / -a / -u sets. Every word passed `python3 tools/check_ringa.py --candidate`, and no new root starts with the *z, j* or *ny* rows that the prefixes use.\n\n**Etymology key:** En English, De German, Nl Dutch, Sv Swedish, No Norwegian, Da Danish, Is Icelandic, Ru Russian, Pl Polish, Cs Czech, Uk Ukrainian, Sr Serbian, La Latin, Gr Greek, Fr French, Es Spanish, It Italian, Hu Hungarian, Ar Arabic, Fa Persian, Tr Turkish. \"the other branch\" names a language that uses an unrelated word.\n\n**Verbs as nouns.** Any verb can stand as a noun for its act or result, with no change: *herupu* \"help\", *ruhe* \"a rest\", *husuten* \"a cough\" (02-grammar §3.2). The rows below gloss the most useful noun readings."
-    }
+    {"number": 1, "title": "People", "firstSection": 1},
+    {"number": 2, "title": "The natural world", "firstSection": 4},
+    {"number": 3, "title": "Everyday life", "firstSection": 7},
+    {"number": 4, "title": "Describing and doing", "firstSection": 14},
+    {"number": 5, "title": "Gender, sexuality & intimacy", "firstSection": 20},
+    {"number": 6, "title": "Grammar", "firstSection": 22}
   ],
-  "footer": "### Lexicon statistics\n\n- Entries: {{words}} distinct words, counted by `tools/check_ringa.py` (cross-references counted once, prefixes and suffixes not counted): the core (§1–§12) plus the words added on 2026-12-12 (Part 2, §13–§31), the gender & sexuality words of 2026-12-13 (§32), the sex & intimacy words of 2026-12-13 (§33), and the presentation & style words of 2026-12-13 (§34), each with its etymology.\n- Japanese-derived entries: **0**. International words that Japanese also borrowed (*pan, takusi, kamera, remon*) are kept; Japanese words and particles (*ocha, namae, mori* \"forest\", *ka, na*) were removed on 2026-11-30. Since 2026-12-13 a word is judged only by its etymology, not by whether it looks Japanese, so the particle *na* \"to\" is back with a Slavic/Dutch source. Some short words happen to match unrelated Japanese words (*man* 10,000, *na*, *hara*, *sage*, *kan*, *taku*, *futo*); they are kept because their international source is clear.\n- Every word: grid-legal, no /l/, no clusters, no geminates, no final consonant except n. `tools/check_ringa.py` enforces this and checks that every example sentence uses dictionary words.\n- Gender: neutral by default. Gendered forms exist only for family words, pronouns and *man*/*fura*, each set with a neutral partner; see [07-gender.md](07-gender.md).\n- To coin a new word: take the most internationally recognizable root, run it through the grid (l→r, break clusters with a vowel, truncate to ≤4 morae). See 01-phonology.md §10–11.\n"
+  "footer": "### Lexicon statistics\n\n- Entries: {{words}} distinct words, counted by `tools/check_ringa.py` (cross-references counted once, prefixes and suffixes not counted): each with its etymology.\n- Japanese-derived entries: **0**. International words that Japanese also borrowed (*pan, takusi, kamera, remon*) are kept; Japanese words and particles (*ocha, namae, mori* \"forest\", *ka, na*) were removed on 2026-11-30. Since 2026-12-13 a word is judged only by its etymology, not by whether it looks Japanese, so the particle *na* \"to\" is back with a Slavic/Dutch source. Some short words happen to match unrelated Japanese words (*man* 10,000, *na*, *hara*, *sage*, *kan*, *taku*, *futo*); they are kept because their international source is clear.\n- Every word: grid-legal, no /l/, no clusters, no geminates, no final consonant except n. `tools/check_ringa.py` enforces this and checks that every example sentence uses dictionary words.\n- Gender: neutral by default. Gendered forms exist only for family words, pronouns and *man*/*fura*, each set with a neutral partner; see [07-gender.md](07-gender.md).\n- To coin a new word: take the most internationally recognizable root, run it through the grid (l→r, break clusters with a vowel, truncate to ≤4 morae). See 01-phonology.md §10–11.\n",
+  "formerSections": {
+    "People & family (§1)": "People & family",
+    "Animals (§2)": "Animals",
+    "Nature (§3)": "Nature & weather",
+    "Food & drink (§4)": "Food & drink",
+    "Body & health (§5)": "Body & health",
+    "Home & things (§6)": "Home & things",
+    "Travel & modern world (§7)": "Town & travel",
+    "Qualities (§8)": "Qualities",
+    "Verbs (§9)": "Verbs",
+    "Time & numbers (§10)": "Time & numbers",
+    "Grammar words (§11)": "Grammar words",
+    "People, society & work (§13)": "People & family",
+    "More animals (§14)": "Animals",
+    "Plants (§15)": "Plants",
+    "Land, sea & weather (§16)": "Nature & weather",
+    "Places & directions (§17)": "Place & direction",
+    "More food & cooking (§18)": "Food & drink",
+    "More home & things (§19)": "Home & things",
+    "More body & health (§20)": "Body & health",
+    "School, words & the arts (§21)": "Language, school & the arts",
+    "Mind, feelings & ideas (§22)": "Mind, feelings & ideas",
+    "More verbs (§23)": "Verbs",
+    "Time, amount & how (§24)": "Time & numbers",
+    "More qualities (§25)": "Qualities",
+    "Town, travel, work & society (§26)": "Society, law & belief",
+    "Home life, writing & everyday things (§27)": "Language, school & the arts",
+    "Nature & food, continued (§28)": "Food & drink",
+    "Verbs, continued (§29)": "Verbs",
+    "How, continued (§30)": "Amount & manner",
+    "Gender & sexuality (§32)": "Gender, sexuality & presentation",
+    "Sex & intimacy (§33)": "Sex & intimacy",
+    "Presentation & style (§34)": "Gender, sexuality & presentation"
+  }
 }

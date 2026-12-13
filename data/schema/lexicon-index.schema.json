@@ -28,6 +28,11 @@
         }
       }
     },
-    "footer": {"type": "string", "description": "Markdown shown after the last section."}
+    "footer": {"type": "string", "description": "Markdown shown after the last section."},
+    "formerSections": {
+      "type": "object",
+      "description": "Section labels used before the 2026-12-13 reorganisation (\"More animals (§14)\") -> the title of the section that now holds most of those words. tools/add_suggestion.py uses it so that old suggestion links and issues still land somewhere sensible.",
+      "additionalProperties": {"type": "string"}
+    }
   }
 }

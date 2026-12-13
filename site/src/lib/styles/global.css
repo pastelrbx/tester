@@ -1,0 +1,229 @@
+/* Ringa site: a two-ink risograph zine.
+   Paper, one dark ink, and spot inks that overprint: riso blue (Shibo, links),
+   fluorescent pink (grammar: particles), yellow (what to remember), green (verbs).
+   Bagel Fat One for display, Zen Maru Gothic for text, M PLUS 1 Code for glosses. */
+
+@font-face { font-family: "Shibo"; src: url("../generated/fonts/Shibo-Regular.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Shibo Sans"; src: url("../generated/fonts/Shibo-Sans.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Shibo Latin"; src: url("../generated/fonts/ShiboLatin-Regular.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Shibo Latin Sans"; src: url("../generated/fonts/ShiboLatin-Sans.woff2") format("woff2"); font-display: block; }
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ecede7, #15152a);
+  --sheet: light-dark(#f8f8f3, #1d1d37);
+  --ink: light-dark(#1d1a3a, #efedf7);
+  --muted: light-dark(#585670, #aeacc4);
+  --line: light-dark(#c9cac0, #393960);
+  --faint: light-dark(#dcddd4, #27274a);
+  --blue: light-dark(#2a55c0, #8eaaff);
+  --pink: light-dark(#c8237a, #ff86c2);        /* pink as text: darker, so it reads */
+  --pink-ink: light-dark(#ff5aac, #ff5aac);    /* pink as a flat fill */
+  --yellow: #ffd23f;
+  --on-yellow: #1d1a3a;
+  --green: light-dark(#0b7d48, #52d895);
+  --yellow-ink: light-dark(#946a00, #ffd23f);   /* yellow as text or a thin mark */
+  --blue-tint: light-dark(#dbe3f6, #232c55);
+  --pink-tint: light-dark(#f8dcea, #3a2142);
+  --yellow-tint: light-dark(#f7ecc0, #3a3423);
+  --overprint: light-dark(multiply, screen);
+
+  --display: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --text: "Zen Maru Gothic", system-ui, sans-serif;
+  --mono: "M PLUS 1 Code", ui-monospace, monospace;
+  --shibo: "Shibo";
+  --shibo-latin: "Shibo Latin";
+
+  --wrap: 1180px;
+  --gutter: max(20px, 4.5vw, env(safe-area-inset-left, 0px));
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-shibo-font="sans"] { --shibo: "Shibo Sans"; --shibo-latin: "Shibo Latin Sans"; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 17px/1.65 var(--text);
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+/* paper grain, printed once over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: .5;
+  mix-blend-mode: var(--overprint);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main { flex: 1 0 auto; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; letter-spacing: -.005em; margin: 0 0 .45em; text-wrap: balance; }
+h1 { font-size: clamp(40px, 7.2vw, 88px); }
+h2 { font-size: clamp(28px, 4vw, 44px); }
+h3 { font-size: clamp(20px, 2.2vw, 24px); line-height: 1.2; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+b, strong { font-weight: 700; }
+a { color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--blue) 45%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+code { font: 500 .88em var(--mono); background: var(--faint); padding: .05em .35em; border-radius: 4px; }
+small { font-size: .82em; }
+::selection { background: var(--yellow); color: var(--on-yellow); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; }
+input, select, textarea { font: inherit; color: inherit; }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.wrap.narrow { max-width: 860px; }
+.muted { color: var(--muted); }
+.sh { font-family: var(--shibo); font-weight: 400; font-style: normal; font-feature-settings: normal; letter-spacing: .02em; }
+.r { color: var(--pink); }
+.x { color: var(--blue); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* yellow highlighter behind a word */
+.hl {
+  background: var(--yellow);
+  color: var(--on-yellow);
+  padding: 0 .22em;
+  border-radius: .35em .12em .4em .18em;
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---------- buttons: a flat ink block with a second plate that slips on hover ---------- */
+.btn {
+  --fill: var(--yellow);
+  --plate: var(--blue);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--on-yellow);
+  font: 700 16px/1.2 var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .25s var(--ease-spring);
+}
+/* two plates: the fill, and a second ink printed a little off underneath it */
+.btn::before, .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transition: transform .3s var(--ease-spring); }
+.btn::before { z-index: -2; background: var(--plate); transform: translate(4px, 4px); }
+.btn::after { z-index: -1; background: var(--fill); }
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:hover::before { transform: translate(7px, 6px); }
+.btn:active { transform: translate(3px, 3px); }
+.btn:active::before { transform: translate(0, 0); }
+.btn.pink { --fill: var(--pink-ink); color: #1d1a3a; }
+.btn.ghost { --fill: var(--paper); color: var(--ink); }
+.btn.ghost::after { box-shadow: inset 0 0 0 2px var(--ink); }
+.btn.ghost::before { background: var(--line); }
+.btn.small { min-height: 36px; padding: 6px 14px; font-size: 14px; }
+.btn.small::before { transform: translate(3px, 3px); }
+.btn[aria-disabled="true"], .btn:disabled { cursor: not-allowed; transform: none; color: var(--muted); }
+.btn[aria-disabled="true"]::after, .btn:disabled::after { background: var(--faint); }
+.btn[aria-disabled="true"]::before, .btn:disabled::before { transform: translate(4px, 4px); background: var(--line); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: transparent;
+  font: 700 14px/1.2 var(--text);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s, color .15s, transform .2s var(--ease-spring);
+}
+.chip:hover { border-color: var(--ink); }
+.chip:active { transform: scale(.96); }
+.chip.on, .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip i { font: 500 12px var(--mono); font-style: normal; opacity: .7; }
+
+/* ---------- page head: big title, its Shibo spelling on its own line, lede ---------- */
+.pagehead { padding: clamp(36px, 6vw, 72px) 0 clamp(24px, 4vw, 44px); }
+.pagehead h1 { margin: 0; }
+.pagehead .shline {
+  display: block;
+  margin: .3em 0 0;
+  padding-top: .12em;
+  font-size: clamp(30px, 4.4vw, 50px);
+  line-height: 1.3;
+  color: var(--blue);
+}
+.pagehead .lede { margin: clamp(16px, 2vw, 22px) 0 0; max-width: 64ch; font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); }
+.pagehead .lede b { color: var(--ink); }
+
+/* the misregistered title: a pink plate printed slightly off the ink one, settling into place */
+.print {
+  text-shadow: .045em .04em 0 color-mix(in srgb, var(--pink-ink) 80%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .print { animation: register .9s var(--ease-out) both; }
+  .brush { animation: brush 1s .15s var(--ease-out) both; }
+}
+@keyframes register {
+  from { text-shadow: .2em -.06em 0 color-mix(in srgb, var(--pink-ink) 0%, transparent); }
+  to { text-shadow: .045em .04em 0 color-mix(in srgb, var(--pink-ink) 80%, transparent); }
+}
+/* Shibo written left to right, like a brush stroke */
+@keyframes brush {
+  from { clip-path: inset(-.3em 100% -.3em 0); }
+  to { clip-path: inset(-.3em -.2em -.3em 0); }
+}
+
+/* ---------- interlinear gloss: one column per word ---------- */
+.ilg { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: flex-start; }
+.ilg > span { display: flex; flex-direction: column; line-height: 1.25; }
+.ilg b { font-size: 1.05em; }
+.ilg small { font: 500 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .01em; }
+.ilg .p b, .ilg .p small { color: var(--pink); }
+.ilg .x small { color: var(--blue); }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; margin: 0 0 1.2em; -webkit-overflow-scrolling: touch; }
+.table, .prose table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+.table th, .table td, .prose th, .prose td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1.5px dashed var(--line); vertical-align: top; }
+.table th, .prose th { font: 700 13px/1.3 var(--mono); color: var(--muted); border-bottom: 2px solid var(--ink); }
+
+/* ---------- notes ---------- */
+.tip { background: var(--yellow-tint); border-radius: 4px 14px 6px 12px; padding: 16px 20px; margin: 1.2em 0; }
+.tip > b:first-child { display: block; font-family: var(--display); font-weight: 400; font-size: 19px; margin-bottom: 2px; }
+
+/* ---------- reduced motion: everything settles at once ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---------- page transitions (View Transitions API, see +layout.svelte) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(page) { animation: page-out .28s var(--ease-out) both; }
+  ::view-transition-new(page) { animation: page-in .5s .06s var(--ease-out) both; }
+  ::view-transition-group(navmark) { animation-duration: .45s; animation-timing-function: var(--ease-spring); }
+}
+@keyframes page-out { to { opacity: 0; transform: translateY(-14px) rotate(-.4deg); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(28px) rotate(.5deg); } }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

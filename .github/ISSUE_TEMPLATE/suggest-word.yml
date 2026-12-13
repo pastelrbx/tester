@@ -1,4 +1,4 @@
-# Word suggestions. The "Suggest a word" page (docs/suggest.html) opens this form with
+# Word suggestions. The "Suggest a word" page (site/src/routes/suggest/) opens this form with
 # every field filled in through query parameters named after the field ids below, so
 # keep the ids in step with that page if you rename one.
 name: Suggest a word

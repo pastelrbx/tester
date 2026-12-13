@@ -1,9 +1,11 @@
 # Checks the Ringa data and builds the website on every pull request,
-# and publishes docs/ to GitHub Pages on every push to main.
+# and publishes it to GitHub Pages on every push to main.
 #
-# data/ is the source of truth. Generated files (the reference docs in docs/ringa/,
-# the dictionary data, the translator page, font copies) are not kept in git:
-# this workflow makes them fresh from data/, ringa/ and tools/ each time.
+# data/ is the source of truth. The website is a SvelteKit app in site/, exported as
+# static files to site/build/. Its generated inputs (site/src/lib/generated/: dictionary,
+# reference pages, translator engine, font copies; site/static/ringa/: the reference
+# Markdown) are not kept in git: this workflow makes them fresh from data/, ringa/ and
+# tools/ each time, then builds the site.
 # Pages must be set to Settings > Pages > Source: GitHub Actions.
 name: Build and deploy site
 
@@ -34,6 +36,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
 
       - name: Install Python tools
         run: pip install jsonschema markdown fonttools uharfbuzz shapely
@@ -50,7 +54,7 @@ jobs:
       - name: Test the Shibo ligature fonts
         run: python3 tools/test_shibo_ligatures.py
 
-      - name: Build the reference docs (docs/ringa/)
+      - name: Build the reference docs
         run: python3 tools/build_docs.py
 
       - name: Build dictionary data and fonts
@@ -65,11 +69,27 @@ jobs:
       - name: Test the translator
         run: node tools/test_translator.js
 
+      - name: Find the Pages base path
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Install the site's packages
+        working-directory: site
+        run: npm ci
+
+      - name: Build the site (site/build/)
+        working-directory: site
+        env:
+          # e.g. /tester on https://<user>.github.io/tester/; empty on pull requests
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run build
+
       - name: Upload the site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: docs
+          path: site/build
 
   deploy:
     name: Deploy to GitHub Pages

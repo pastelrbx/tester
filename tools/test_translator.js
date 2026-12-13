@@ -31,6 +31,16 @@ const EN2R = [
   ['I write a letter.', 'Burefu obu mi su shibo.'],
   ['The child goes to school.', 'Kindu su shure na va.'],
   ['All cats sleep.', 'Aro kato su doma.'],
+  // negation together with tense (nyu- + zo-/zi-)
+  ["I didn't see.", 'Mi su nyuzoveda.'],
+  ["Didn't see.", 'Nyuzoveda.'],
+  ["I won't see the cat.", 'Kato obu mi su nyuziveda.'],
+  ["I haven't seen it.", 'Eto obu mi su nyuzoveda.'],
+  ["She hasn't eaten.", 'Ona su nyuzoeda.'],
+  ["The cats didn't sleep.", 'Jukato su nyuzodoma.'],
+  ["The cats weren't big.", 'Jukato su nyuzoguroto.'],
+  ["I couldn't come.", 'Mi su nyuzokan komen.'],
+  ["There won't be a cat in the house.", 'In-hausu, kato su nyuziesuta.'],
 ];
 const R2EN = [
   ['Apo obu mi su eda.', 'I eat an apple.'],
@@ -57,6 +67,23 @@ const R2EN = [
   ['Mi su apo eda.', 'I eat an apple.'],
   ['Apo obu eda.', 'Eat an apple.'],
   ['Mi tema, kafe dirinka.', 'I drink coffee.'],
+  // no subject: only a bare present verb is a command; with zo-/zi- it is a statement
+  ['Nyuzoveda.', "Didn't see."],
+  ['Nyuziveda.', "Won't see."],
+  ['Zoveda.', 'Saw.'],
+  ['Nyuveda.', "Don't see."],
+  ['Apo obu nyuzoeda.', "Didn't eat an apple."],
+  ['Nyuzokan komen.', "Couldn't come."],
+  ['Nyuzikan komen.', "Won't be able to come."],
+  ['Kan nyuzokomen.', "Couldn't come."],
+  ['Nyuzoveda po.', "Didn't see."],
+  ['Nyuzoveda kue?', "Didn't you see?"],
+  // plural and be with negation + tense
+  ['Jukato su nyuzodoma.', 'Cats did not sleep.'],
+  ['Jukato su nyuziguroto.', 'Cats will not be big.'],
+  ['Mi su nyuzoesuta.', 'I was not.'],
+  ['Kato su nyuziesuta.', 'The cat will not be.'],
+  ['In-hausu, kato su nyuziesuta.', 'There will be no cat at home.'],
 ];
 let fail = 0;
 // every grammar word the engine knows must be in the dictionary (data/lexicon/)

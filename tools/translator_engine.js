@@ -463,8 +463,10 @@ function clause(toks, isQ, notes, unknown) {
     if (EN.helper[w]) { st.helpers.push(EN.helper[w]); if (w === 'could') st.tense = st.tense || 'zo'; continue; }
     if ((w === 'have' || w === 'has' || w === 'had') && nx === 'to') { st.helpers.push('muse'); if (w === 'had') st.tense = 'zo'; i++; continue; }
     if ((w === 'want' || w === 'wants' || w === 'wanted') && nx === 'to') { st.helpers.push('vori'); if (w === 'wanted') st.tense = st.tense || 'zo'; i++; continue; }
-    if ((w === 'have' || w === 'has' || w === 'had') && nx && lemmas(nx).some(([b, inf]) => inf === 'part' || inf === 'past')) {
-      if (!seenVerb && classify(nx).kinds.has('v')) { st.tense = 'zo'; continue; }
+    // perfect: have/has/had (+ not/never) + participle = past (I haven't seen it = nyuzoveda)
+    const pv = EN.neg.has(nx) ? toks[i + 2] : nx;
+    if ((w === 'have' || w === 'has' || w === 'had') && pv && lemmas(pv).some(([b, inf]) => inf === 'part' || inf === 'past')) {
+      if (!seenVerb && classify(pv).kinds.has('v')) { st.tense = 'zo'; continue; }
     }
     if (EN.be.has(w)) {
       st.be = true; if (w === 'was' || w === 'were') st.tense = st.tense || 'zo';
@@ -813,11 +815,15 @@ function rClause(toks, isQ, notes, unknown) {
   }
   // verb / tense
   const first = st.helpers[0] || st.verbs[0];
-  const pres = first ? first.pre : [];
+  // nyu-/zo-/zi- belong on the first verb word, but read them from whichever verb carries them
+  const carrier = [...st.helpers, ...st.verbs].find(a => a.pre && a.pre.some(x => x === 'nyu' || x === 'zo' || x === 'zi'));
+  const pres = carrier ? carrier.pre : first ? first.pre : [];
   const tense = pres.includes('zo') ? 'past' : pres.includes('zi') ? 'fut' : 'pres';
   const neg = pres.includes('nyu');
   const subjInfo = npEn(st.subj, 'subj');
-  const person = subjInfo ? subjInfo.person : (st.verbs.length || st.helpers.length ? (st.q ? '2' : 'imp') : '3s');
+  // a bare present verb with no subject is a command (Eda po); with zo-/zi- or a helper it is a
+  // statement whose subject was left out (Nyuzoveda = didn't see), never a command
+  const person = subjInfo ? subjInfo.person : (st.verbs.length || st.helpers.length ? (st.q ? '2' : tense === 'pres' && !st.helpers.length ? 'imp' : 'none') : '3s');
   let subjText = subjInfo ? subjInfo.text : (person === '2' ? 'you' : '');
   const objText = st.obj ? npEn(st.obj, 'obj').text : '';
   const whWord = st.wh.length ? { wen: 'when', wa: 'why', hu: 'how', wara: 'where' }[st.wh[0]] : '';
@@ -836,12 +842,12 @@ function rClause(toks, isQ, notes, unknown) {
     const vp = verbPhrase(st, tense, neg, person, (st.q && !subjIsWh) || neg);
     // esuta with no object: "there is"
     if (!st.helpers.length && st.verbs.length === 1 && st.verbs[0].root === 'esuta' && !objText) {
-      const be = tense === 'past' ? (person === '3s' ? 'was' : 'were') : tense === 'fut' ? 'will be' : (subjInfo && subjInfo.person === '3p' ? 'are' : person === '1s' ? 'am' : person === '3s' ? 'is' : 'are');
+      const be = tense === 'past' ? (person === '3s' || person === '1s' ? 'was' : 'were') : tense === 'fut' ? 'will be' : (subjInfo && subjInfo.person === '3p' ? 'are' : person === '1s' ? 'am' : person === '3s' ? 'is' : 'are');
       const definite = subjInfo && (subjInfo.pron || subjInfo.text.startsWith('the '));
       if (whWord === 'where') clause = `where ${be} ${subjText}`;
       else if (st.q) clause = `${be} there ${subjText.replace(/^the /, subjInfo && subjInfo.plural ? 'some ' : 'a ')}`;
-      else if (definite && !st.locs.length) clause = `${subjText} ${neg ? be + ' not' : be}`.trim();
-      else clause = `there ${be}${neg ? ' no' : ''} ${subjText.replace(/^the /, subjInfo && subjInfo.plural ? '' : 'a ').replace(/^a ([aeiou])/, 'an $1')}`;
+      else if (definite && !st.locs.length) clause = `${subjText} ${neg ? be.replace(/^(\w+)/, '$1 not') : be}`.trim();
+      else clause = `there ${be}${neg ? ' no' : ''} ${neg ? subjText.replace(/^(the|an?) /, '') : subjText.replace(/^the /, subjInfo && subjInfo.plural ? '' : 'a ').replace(/^a ([aeiou])/, 'an $1')}`;
       if (whWord === 'where') return [clause, ...tail].join(' ').trim();
       return [clause, ...tail].join(' ').trim();
     }
@@ -856,6 +862,7 @@ function rClause(toks, isQ, notes, unknown) {
       const lead = whWord ? whWord + ' ' : '';
       const v = (aux ? aux + ' ' : '') + rest;
       if (person === 'imp') clause = `${st.please ? 'please ' : ''}${neg ? "don't " + rest : v}${ob}${ex}`;
+      else if (person === 'none') clause = `${lead}${(aux ? (CONTRACT[aux] || aux) + ' ' : '') + rest}${ob}${ex}`;
       else clause = `${lead}${subjText} ${v}${ob}${ex}`;
     }
   } else {
@@ -933,7 +940,7 @@ function finite(v, tense, neg, s3, needAux) {
   }
   return ['', tense === 'past' ? enPast(v) : s3 ? en3s(v) : v];
 }
-const CONTRACT = { 'will not': "won't", 'do not': "don't", 'does not': "doesn't", 'did not': "didn't", 'cannot': "can't", 'could not': "couldn't", 'must not': "mustn't" };
+const CONTRACT = { 'will not': "won't", 'do not': "don't", 'does not': "doesn't", 'did not': "didn't", 'cannot': "can't", 'could not': "couldn't", 'must not': "mustn't", 'will not be able to': "won't be able to", 'will not have to': "won't have to", 'did not have to': "didn't have to" };
 function vbase(a) {
   const e = a.entries.find(x => x.p === 'v') || a.entries[0];
   if (!e) return a.w;

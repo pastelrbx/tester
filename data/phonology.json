@@ -54,6 +54,7 @@
     "forbiddenLetters": ["l", "q", "x"],
     "syllableFinal": ["n"],
     "interjectionsOutsideShape": ["aa"],
+    "longWords": ["masukurin"],
     "prefixRows": ["z", "j", "ny"],
     "note": "Roots never start with the z, j or ny rows: those rows are kept for the grammar prefixes zo-, zi-, ju-, nyu-."
   }

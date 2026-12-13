@@ -5,6 +5,7 @@
   import PageHead from '#lib/components/PageHead.svelte';
   import { convert, convert as sh, hasShibo, toLatin } from '#lib/shibo.js';
   import { link, esc, calm } from '#lib/site.js';
+  import { countWords } from '#lib/count.js';
 
   let { data } = $props();
 
@@ -14,7 +15,9 @@
   const sections = [...new Set(L.map((e) => e.section))];
   // a word is shown in its home section and in any section that cross-references it (kato under Sex & intimacy)
   const inSec = (e, s) => e.section === s || (e.also || []).includes(s);
-  const counts = Object.fromEntries(sections.map((s) => [s, L.filter((e) => inSec(e, s)).length]));
+  // counted with the same rule as the home page and the translator (#lib/count.js): homonyms once, affixes apart
+  const fmt = (n) => n.toLocaleString('en');
+  const counts = Object.fromEntries(['All', ...sections].map((s) => [s, countWords(s === 'All' ? L : L.filter((e) => inSec(e, s))).words]));
 
   const PAGE = 60;
   let q = $state('');
@@ -46,6 +49,8 @@
     if (term) r.sort((a, b) => b[0] - a[0] || a[1].word.localeCompare(b[1].word));
     return r.map((x) => x[1]);
   });
+  const found = $derived(countWords(rows));   // what the count line says
+
   // a new search starts from the top of the list again
   $effect(() => { term; sec; shown = PAGE; });
   // the key that makes the first cards of a new result fly in
@@ -109,7 +114,7 @@
     </div>
     <div class="chips" role="group" aria-label="Sections">
       {#each ['All', ...sections] as s}
-        <button class="chip" aria-pressed={sec === s} onclick={() => (sec = s)}>{s}<i>{s === 'All' ? L.length : counts[s]}</i></button>
+        <button class="chip" aria-pressed={sec === s} onclick={() => (sec = s)}>{s}<i>{fmt(counts[s])}</i></button>
       {/each}
     </div>
   </div>
@@ -117,7 +122,7 @@
 
 <div class="wrap results">
   <p class="count" aria-live="polite">
-    <b>{rows.length}</b> {rows.length === 1 ? 'word' : 'words'}{#if term}{' '}matching “{#if isSh}<span class="sh">{typed}</span>{:else}{typed}{/if}”{/if}{#if isSh && term}{' '}(read as <b>{term}</b>){/if}{#if sec !== 'All'}{' '}in {sec}{/if}
+    <b>{fmt(found.words)}</b> {found.words === 1 ? 'word' : 'words'}{#if found.affixes}{' '}and <b>{found.affixes}</b> {found.affixes === 1 ? 'prefix or suffix' : 'prefixes and suffixes'}{/if}{#if term}{' '}matching “{#if isSh}<span class="sh">{typed}</span>{:else}{typed}{/if}”{/if}{#if isSh && term}{' '}(read as <b>{term}</b>){/if}{#if sec !== 'All'}{' '}in {sec}{/if}
   </p>
 
   {#if rows.length}

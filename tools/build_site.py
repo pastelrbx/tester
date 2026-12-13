@@ -81,7 +81,8 @@ def main():
     os.makedirs(FONT_OUT, exist_ok=True)
     with open(os.path.join(GEN, 'lexicon.json'), 'w', encoding='utf-8') as fh:
         fh.write(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
-    rules = {'phonology': rd.phonology(), 'languages': rd.languages(),
+    # the number of words every page shows: the rule of rd.lexicon().count() (site/src/lib/count.js is its JS copy)
+    rules = {'words': rd.lexicon().count(), 'phonology': rd.phonology(), 'languages': rd.languages(),
              'sections': [{'number': s['number'], 'title': s['title'], 'part': s['part'],
                            'partTitle': rd.part_title(s['part']), 'label': label}
                           for label, s in rd.categories().items()]}
@@ -89,7 +90,7 @@ def main():
         fh.write(json.dumps(rules, ensure_ascii=False) + '\n')
     for font in ('Shibo-Regular.woff2', 'Shibo-Sans.woff2', 'ShiboLatin-Regular.woff2', 'ShiboLatin-Sans.woff2'):
         shutil.copy(os.path.join(FONTS, font), os.path.join(FONT_OUT, font))
-    print(f'{len(data)} dictionary entries, {len({e["word"] for e in data})} distinct words -> site/src/lib/generated/')
+    print(f'{len(data)} dictionary entries, {rules["words"]} words -> site/src/lib/generated/')
 
 
 if __name__ == '__main__':

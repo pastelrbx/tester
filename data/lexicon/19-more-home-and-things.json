@@ -25,7 +25,7 @@
         {"word": "shirumu", "pos": "n", "meaning": "umbrella", "etymology": {"de": "(Regen)schirm", "nl": "scherm", "en": "screen"}},
         {"word": "handushu", "pos": "n", "meaning": "glove", "etymology": {"de": "Handschuh", "nl": "handschoen", "sv": "handske"}},
         {"word": "kuraide", "pos": "n", "meaning": "dress", "etymology": {"de": "Kleid", "nl": "kleed", "sv": "kläder (clothes)", "en": "cloth"}},
-        {"word": "yupe", "pos": "n", "meaning": "skirt", "etymology": {"ru": "yubka", "fr": "jupe", "ar": "jubba", "comment": "Swiss De *Jupe*"}},
+        {"word": "yupe", "pos": "n", "meaning": "skirt", "etymology": {"ru": "yubka", "fr": "jupe", "ar": "jubba", "gsw": "Jupe"}},
         {"word": "kisen", "pos": "n", "meaning": "pillow, cushion", "etymology": {"de": "Kissen", "nl": "kussen", "comment": "Sv *kudde* is the other branch"}},
         {"word": "deke", "pos": "n", "meaning": "blanket, cover", "etymology": {"de": "Decke", "nl": "deken", "sv": "täcke", "en": "deck"}},
         {"word": "sofa", "pos": "n", "meaning": "sofa, couch", "etymology": {"comment": "international *sofa* (Ar *ṣuffa*)"}},
@@ -54,7 +54,7 @@
         {"word": "sutoku", "pos": "n", "meaning": "stick, cane", "etymology": {"de": "Stock", "nl": "stok", "sv": "stock", "en": "stick/stock"}},
         {"word": "viru", "pos": "n", "meaning": "wheel", "etymology": {"en": "wheel", "nl": "wiel", "sv": "hjul", "is": "hjól"}},
         {"word": "motoru", "pos": "n", "meaning": "engine, motor", "etymology": {"comment": "international *motor*"}},
-        {"word": "vero", "pos": "n", "meaning": "bicycle", "etymology": {"fr": "vélo", "ru": "velosiped", "comment": "Swiss De *Velo*, Flemish *velo*"}}
+        {"word": "vero", "pos": "n", "meaning": "bicycle", "etymology": {"fr": "vélo", "ru": "velosiped", "gsw": "Velo", "comment": "Flemish *velo*"}}
       ]
     }
   ]

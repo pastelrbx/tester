@@ -10,7 +10,7 @@
         {"word": "nimere", "pos": "adv", "meaning": "never", "etymology": {"de": "nimmer", "nl": "nimmer", "en": "never", "ru": "nikogda"}},
         {"word": "ofute", "pos": "adv", "meaning": "often", "etymology": {"de": "oft", "sv": "ofta", "en": "often"}},
         {"word": "vide", "pos": "adv", "meaning": "again", "etymology": {"de": "wieder", "nl": "weder (old), weer", "sv": "åter", "en": "with- (as in *withstand*)"}},
-        {"word": "shon", "pos": "adv", "meaning": "already", "etymology": {"de": "schon", "nl": "al", "comment": "Swiss *scho*"}},
+        {"word": "shon", "pos": "adv", "meaning": "already", "etymology": {"de": "schon", "nl": "al", "gsw": "scho"}},
         {"word": "noku", "pos": "adv", "meaning": "still, yet", "etymology": {"de": "noch", "nl": "nog", "sv": "ännu"}},
         {"word": "barudu", "pos": "adv", "meaning": "soon", "etymology": {"de": "bald", "nl": "boud (old)", "en": "bold (old sense \"quickly\")"}},
         {"word": "supeto", "pos": "adv", "meaning": "late", "etymology": {"de": "spät", "nl": "spade (old)", "comment": "Sv *sent* is the other branch"}},

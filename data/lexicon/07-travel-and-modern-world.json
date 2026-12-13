@@ -27,7 +27,8 @@
         {"word": "metoro", "pos": "n", "meaning": "subway", "etymology": {"es": "metro", "it": "metro", "ru": "metro", "comment": "cluster split with o"}},
         {"word": "paruku", "pos": "n", "meaning": "park", "etymology": {"en": "park"}},
         {"word": "muzika", "pos": "n", "meaning": "music", "etymology": {"es": "música", "pt": "música", "comment": "the sc→sh filter!"}},
-        {"word": "gurashi", "pos": "interj", "meaning": "thanks", "etymology": {"es": "gracias", "it": "grazie", "pt": "graças", "la": "gratias"}}
+        {"word": "gurashi", "pos": "interj", "meaning": "thanks", "etymology": {"es": "gracias", "it": "grazie", "pt": "graças", "la": "gratias"}},
+        {"word": "karaoke", "pos": "v", "meaning": "karaoke", "etymology": {"en": "karaoke", "ja": "karaoke"}}
       ]
     }
   ]

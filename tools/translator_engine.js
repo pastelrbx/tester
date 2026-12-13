@@ -1,5 +1,5 @@
 // Ringa <-> English translation engine. Pure functions, no DOM.
-// tools/build_translator.py inlines this file into docs/translator.html.
+// tools/build_translator.py turns this file into an ES module for the site (site/src/lib/generated/translator.js).
 // Grammar source: ringa/02-grammar.md. Dictionary: data/lexicon/ (passed in as LEX by tools/build_translator.py).
 // FUNC below gives the parser each grammar word's role; tools/test_translator.js checks that every one
 // of them is a dictionary word, so the engine cannot invent grammar words the data does not have.

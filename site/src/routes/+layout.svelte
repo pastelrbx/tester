@@ -1,0 +1,43 @@
+<script>
+  import '@fontsource/bagel-fat-one/latin-400.css';
+  import '@fontsource/zen-maru-gothic/latin-500.css';
+  import '@fontsource/zen-maru-gothic/latin-700.css';
+  import '@fontsource/zen-maru-gothic/latin-ext-500.css';
+  import '@fontsource/zen-maru-gothic/latin-ext-700.css';
+  import '@fontsource/m-plus-1-code/latin-500.css';
+  import '#lib/styles/global.css';
+  import Header from '#lib/components/Header.svelte';
+  import Footer from '#lib/components/Footer.svelte';
+  import { onNavigate } from '$app/navigation';
+  import { calm } from '#lib/site.js';
+
+  let { children } = $props();
+
+  /* Page changes slide like a new sheet coming off the press (View Transitions API).
+     Same-page hash links and reduced motion skip it. */
+  onNavigate((nav) => {
+    if (!document.startViewTransition || calm()) return;
+    if (nav.from?.url.pathname === nav.to?.url.pathname) return;
+    const root = document.documentElement;
+    return new Promise((done) => {
+      root.classList.add('vt-page');
+      const t = document.startViewTransition(async () => { done(); await nav.complete; });
+      t.finished.finally(() => root.classList.remove('vt-page'));
+    });
+  });
+</script>
+
+<a class="skip" href="#main">Skip to the content</a>
+<Header />
+<main id="main" tabindex="-1">
+  {@render children()}
+</main>
+<Footer />
+
+<style>
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--yellow); color: var(--on-yellow); padding: 8px 14px; border-radius: 8px; font-weight: 700; }
+  .skip:focus { top: 12px; }
+  main { view-transition-name: page; outline: none; }
+  :global(:root.vt-flip) main { view-transition-name: none; }
+  :global(:root.vt-flip .mark) { view-transition-name: none; }
+</style>

@@ -12,7 +12,7 @@
 
 ## File map
 
-These files are **templates**: the prose is written by hand, and the `{{table:...}}`, `{{count:...}}` and `{{words}}` placeholders are filled from [`data/`](../data/) by `tools/build_docs.py`, which writes the finished pages to `docs/ringa/` (and the website). The dictionary itself has no template: it lives in [`data/lexicon/`](../data/lexicon/).
+These files are **templates**: the prose is written by hand, and the `{{table:...}}`, `{{count:...}}` and `{{words}}` placeholders are filled from [`data/`](../data/) by `tools/build_docs.py`, which writes the finished pages for the website (`site/static/ringa/*.md`, shown at `/ringa/` on the site). The dictionary itself has no template: it lives in [`data/lexicon/`](../data/lexicon/).
 
 | File | Contents |
 |---|---|
@@ -30,10 +30,10 @@ These files are **templates**: the prose is written by hand, and the `{{table:..
 | `tools/generate_shibo.py` | Draws the code chart of all 142 signs (`shibo-chart.svg` / `.png`) |
 | `tools/render_shibo_text.py` | Converts romanized Ringa to Shibo text (Unicode) or a picture, and back |
 | `tools/check_ringa.py` | Checks the whole dictionary and docs (phonology, etymology, gender, examples); `--candidate WORD ...` checks proposed new words |
-| `tools/build_docs.py` | Builds these docs into `docs/ringa/` (Markdown and HTML), filling the `{{...}}` placeholders from `data/` |
+| `tools/build_docs.py` | Builds these docs for the website (Markdown and HTML), filling the `{{...}}` placeholders from `data/` |
 | `tools/build_all.py` | Runs every check and generator, in the same order as CI |
 | [`../prompts/ringa-word-suggester.md`](../prompts/ringa-word-suggester.md) | Agent prompt that suggests new Ringa words by the rules and checks them for clashes |
-| [../docs/translator.html](../docs/translator.html) | English ↔ Ringa translator with word-by-word breakdown and Shibo output. Built on deploy by GitHub Actions (not kept in git); to preview locally run `python3 tools/build_translator.py`, test with `node tools/test_translator.js` |
+| [../site/src/routes/translator/](../site/src/routes/translator/) | English ↔ Ringa translator page with word-by-word breakdown and Shibo output; its engine is `tools/translator_engine.js`, packed for the site by `python3 tools/build_translator.py`, tested with `node tools/test_translator.js` |
 
 ## The script
 

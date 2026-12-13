@@ -2,8 +2,7 @@
 // Checks the translator against the example sentences of ringa/02-grammar.md.
 // Usage: python3 tools/build_translator.py && node tools/test_translator.js
 const fs = require('fs'), path = require('path');
-const html = fs.readFileSync(path.join(__dirname, '..', 'docs', 'translator.html'), 'utf8');
-const LEX = JSON.parse(html.match(/const LEX = (\[.*?\]);\n/s)[1]);
+const LEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'src', 'lib', 'generated', 'translator-lexicon.json'), 'utf8'));
 const R = require('./translator_engine.js')(LEX);
 const EN2R = [
   ['I eat an apple.', 'Apo obu mi su eda.'],

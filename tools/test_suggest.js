@@ -1,13 +1,16 @@
 #!/usr/bin/env node
-// Keeps the word checks on suggest.html (docs/assets/ringa-check.js) in step with
+// Keeps the word checks of the Suggest page (site/src/lib/ringa-check.js) in step with
 // tools/check_ringa.py: every dictionary word must pass the sound rules in both, and a
 // list of test candidates must get the same verdict and the same reasons from both.
 // Usage: python3 tools/build_site.py && node tools/test_suggest.js
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
-const LEX = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'data', 'lexicon.json'), 'utf8'));
+const LEX = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'src', 'lib', 'generated', 'lexicon.json'), 'utf8'));
 const PHON = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'phonology.json'), 'utf8'));
-const C = require(path.join(ROOT, 'docs', 'assets', 'ringa-check.js'))(PHON, LEX);
+const { pathToFileURL } = require('url');
+
+(async () => {
+const C = (await import(pathToFileURL(path.join(ROOT, 'site', 'src', 'lib', 'ringa-check.js')))).default(PHON, LEX);
 
 let bad = 0;
 const fail = msg => { bad++; console.log('FAIL', msg); };
@@ -52,3 +55,4 @@ for (const [m, w] of probe) {
 
 console.log(bad ? `${bad} problem(s)` : `OK: ${LEX.length} dictionary words and ${CANDS.length} candidates agree with check_ringa.py`);
 process.exit(bad ? 1 : 0);
+})();

@@ -6,11 +6,14 @@ Usage: python3 tools/build_all.py        (pip install jsonschema markdown)
   1. tools/format_data.py --check   data/ is in house JSON style
   2. tools/validate_data.py         every data file matches its JSON Schema
   3. tools/check_ringa.py           phonology, etymology, gender and example checks
-  4. tools/build_docs.py            docs/ringa/*.md and *.html (the reference)
-  5. tools/build_site.py            docs/data/lexicon.{json,js} and the fonts
-  6. tools/build_translator.py      docs/translator.html
-  7. node tools/test_translator.js  translator regression test (skipped without node)
-Stops at the first failure. Then preview with: cd docs && python3 -m http.server
+  4. tools/build_docs.py            the reference (site/static/ringa/*.md, site/src/lib/generated/reference.json)
+  5. tools/build_site.py            site/src/lib/generated/lexicon.json, rules.json and the fonts
+  6. tools/build_translator.py      site/src/lib/generated/translator.js and translator-lexicon.json
+  7. node tools/test_suggest.js     the Suggest page's checks agree with check_ringa.py
+  8. node tools/test_translator.js  translator regression test
+  9. npm run build (in site/)       the website, into site/build/ (runs npm ci first if needed)
+Steps 7-9 are skipped without node. Stops at the first failure.
+Then preview with: cd site && npm run preview   (or npm run dev while editing the pages)
 """
 import os, shutil, subprocess, sys
 
@@ -24,11 +27,20 @@ def main():
         print(f'== {step[0]}', flush=True)
         if subprocess.call([sys.executable, os.path.join(HERE, step[0])] + step[1:], cwd=HERE):
             return 1
-    if shutil.which('node'):
-        print('== test_translator.js', flush=True)
-        return subprocess.call(['node', os.path.join(HERE, 'test_translator.js')])
-    print('(node not found: translator test skipped)')
-    return 0
+    if not shutil.which('node'):
+        print('(node not found: JavaScript tests and the website build skipped)')
+        return 0
+    for test in ('test_suggest.js', 'test_translator.js'):
+        print(f'== {test}', flush=True)
+        if subprocess.call(['node', os.path.join(HERE, test)]):
+            return 1
+    site = os.path.join(os.path.dirname(HERE), 'site')
+    if not os.path.isdir(os.path.join(site, 'node_modules')):
+        print('== npm ci (site/)', flush=True)
+        if subprocess.call(['npm', 'ci'], cwd=site):
+            return 1
+    print('== npm run build (site/)', flush=True)
+    return subprocess.call(['npm', 'run', 'build'], cwd=site)
 
 
 if __name__ == '__main__':

@@ -1,9 +1,9 @@
 {
   "$schema": "../schema/lexicon-section.schema.json",
-  "number": 11,
+  "number": 22,
   "title": "Grammar words",
   "subtitle": "particles, prefixes, prepositions and other closed-class words",
-  "part": 1,
+  "part": 6,
   "blocks": [
     {
       "text": "The closed-class words. The particle, prefix and preposition tables in 02-grammar.md and 05-reference.md are generated from this section, so the two can never disagree."
@@ -37,7 +37,7 @@
     },
     {"heading": "Prepositions"},
     {
-      "text": "All prepositions come **before** the noun. The locative *in-* is written joined to its noun. *fon* \"from\" is listed in §24."
+      "text": "All prepositions come **before** the noun. The locative *in-* is written joined to its noun."
     },
     {
       "entries": [
@@ -50,7 +50,9 @@
         {"word": "supura", "pos": "prep", "meaning": "above, on", "gloss": "above", "etymology": {"la": "super"}, "example": {"ringa": "supura tabu", "english": "above the table"}},
         {"word": "subu", "pos": "prep", "meaning": "under", "gloss": "under", "etymology": {"la": "sub"}, "example": {"ringa": "subu tabu", "english": "under the table"}},
         {"word": "toran", "pos": "prep", "meaning": "through", "gloss": "through", "etymology": {"la": "trans"}, "example": {"ringa": "toran sutado", "english": "through the city"}},
-        {"word": "intera", "pos": "prep", "meaning": "between", "gloss": "between", "etymology": {"la": "inter"}, "example": {"ringa": "intera jumonta", "english": "between the mountains"}}
+        {"word": "intera", "pos": "prep", "meaning": "between", "gloss": "between", "etymology": {"la": "inter"}, "example": {"ringa": "intera jumonta", "english": "between the mountains"}},
+        {"word": "fon", "pos": "prep", "meaning": "from (place, time, source)", "etymology": {"de": "von", "nl": "van", "sv": "från", "en": "from"}, "example": {"ringa": "fon sutado", "english": "from the city"}, "gloss": "from"},
+        {"see": "bisu"}
       ]
     },
     {"heading": "Politeness, yes and no"},
@@ -82,11 +84,10 @@
     {"heading": "Connectors"},
     {
       "entries": [
-        {"see": "e"},
         {"word": "o", "pos": "conj", "meaning": "or", "gloss": "or", "etymology": {"es": "o", "it": "o", "pt": "ou", "la": "aut"}},
         {"word": "aba", "pos": "conj", "meaning": "but", "gloss": "but", "etymology": {"de": "aber"}},
         {"word": "kauza", "pos": "conj", "meaning": "because (ends its clause)", "gloss": "because", "etymology": {"la": "causa", "it": "causa", "en": "because"}},
-        {"see": "aga"},
+        {"word": "aga", "pos": "conj", "meaning": "if (ends its clause)", "etymology": {"hi": "agar", "ur": "agar", "fa": "agar", "tr": "eğer", "kk": "eger"}},
         {"word": "dato", "homonym": 2, "pos": "conj", "meaning": "that (relative: *[clause] dato NOUN*)", "gloss": "that", "etymology": {"nl": "dat", "de": "das", "en": "that"}},
         {"see": "samu"},
         {"see": "difera"}
@@ -95,9 +96,9 @@
     {"heading": "Comparison"},
     {
       "entries": [
-        {"see": "mera"},
+        {"word": "mera", "pos": "adv", "meaning": "more", "etymology": {"sv": "mer/mera", "da": "mere", "no": "mere", "nl": "meer", "de": "mehr", "en": "more"}},
         {"word": "dan", "pos": "conj", "meaning": "than (*mera ... dan* more ... than)", "gloss": "than", "etymology": {"nl": "dan"}},
-        {"see": "masima"}
+        {"word": "masima", "pos": "adv", "meaning": "most", "etymology": {"es": "máximo"}}
       ]
     },
     {"heading": "Interjections"},
@@ -105,12 +106,14 @@
       "entries": [
         {"word": "hayo", "pos": "interj", "meaning": "hello", "etymology": {"gem": "hallo", "nl": "hoi"}},
         {"word": "chao", "pos": "interj", "meaning": "bye", "etymology": {"it": "ciao"}},
-        {"see": "gurashi"},
+        {"word": "gurashi", "pos": "interj", "meaning": "thanks", "etymology": {"es": "gracias", "it": "grazie", "pt": "graças", "la": "gratias"}},
         {"word": "verukon", "pos": "interj", "meaning": "welcome", "etymology": {"de": "willkommen", "nl": "welkom", "sv": "välkommen"}},
         {"word": "padon", "pos": "interj", "meaning": "sorry", "etymology": {"fr": "pardon", "nl": "pardon", "de": "Pardon", "es": "perdón", "it": "perdono"}},
         {"see": "venta", "meaning": "wait! (the verb as an interjection)"},
         {"word": "aa", "pos": "interj", "meaning": "ah", "etymology": {"comment": "international *ah*"}},
-        {"word": "vau", "pos": "interj", "meaning": "wow", "etymology": {"en": "wow", "comment": "wow → vau"}}
+        {"word": "vau", "pos": "interj", "meaning": "wow", "etymology": {"en": "wow", "comment": "wow → vau"}},
+        {"word": "oke", "pos": "interj", "meaning": "okay, all right", "etymology": {"comment": "international *OK/okay* (spelled *oke* in Indonesian and Dutch chat)"}},
+        {"word": "buravo", "pos": "interj", "meaning": "bravo! well done!", "etymology": {"comment": "international *bravo*"}}
       ]
     }
   ]

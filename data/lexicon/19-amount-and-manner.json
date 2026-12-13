@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/lexicon-section.schema.json",
+  "number": 19,
+  "title": "Amount & manner",
+  "subtitle": "how, how much, which",
+  "part": 4,
+  "blocks": [
+    {"heading": "Question words"},
+    {
+      "entries": [
+        {"word": "wi", "pos": "int", "meaning": "who", "etymology": {"nl": "wie", "de": "wer", "sv": "vem", "da": "hvem", "no": "hvem", "is": "hver"}},
+        {"word": "wato", "pos": "int", "meaning": "what, which", "etymology": {"en": "what", "de": "was", "nl": "wat", "da": "hvad"}},
+        {"word": "wara", "pos": "int", "meaning": "where", "etymology": {"nl": "waar", "sv": "var", "da": "hvor", "no": "hvor", "is": "hvar", "en": "where"}},
+        {"word": "wen", "pos": "int", "meaning": "when", "etymology": {"en": "when", "de": "wann", "nl": "wanneer"}},
+        {"word": "wa", "pos": "int", "meaning": "why", "etymology": {"nl": "waarom", "de": "warum", "en": "why", "comment": "clipped"}},
+        {"word": "hu", "pos": "int", "meaning": "how", "etymology": {"nl": "hoe [hu]", "sv": "hur", "ang": "hū", "osx": "hū"}}
+      ]
+    },
+    {"heading": "How much"},
+    {
+      "entries": [
+        {"word": "aro", "pos": "det", "meaning": "all, every (before the noun, like a number)", "etymology": {"de": "all(e)", "nl": "al(le)", "sv": "all(a)", "en": "all"}},
+        {"word": "manige", "pos": "det", "meaning": "many, a lot of (before the noun)", "etymology": {"en": "many", "sv": "mange/många", "no": "mange/många", "da": "mange/många", "nl": "menig", "de": "manch"}},
+        {"word": "venigu", "pos": "det", "meaning": "few, little (before the noun)", "etymology": {"de": "wenig", "nl": "weinig", "ang": "wēnig"}},
+        {"word": "anda", "pos": "det", "meaning": "other, another", "etymology": {"de": "ander", "nl": "ander", "sv": "annan", "en": "other"}},
+        {"word": "sere", "pos": "adv", "meaning": "very", "etymology": {"de": "sehr", "nl": "zeer", "en": "sore (old sense \"very\")"}},
+        {"word": "aren", "pos": "adv", "meaning": "only, alone", "etymology": {"de": "allein", "nl": "alleen", "en": "alone", "sv": "allena"}},
+        {"word": "genu", "pos": "adv", "meaning": "enough", "etymology": {"de": "genug", "nl": "genoeg", "sv": "nog", "en": "enough"}},
+        {"word": "fasuto", "pos": "adv", "meaning": "almost, nearly", "etymology": {"de": "fast", "nl": "vast (old)", "comment": "Sv *nästan* is the other branch"}},
+        {"word": "gantsu", "pos": "adv", "meaning": "completely, quite, whole", "etymology": {"de": "ganz", "nl": "gans (old)", "sv": "ganska \"quite\""}}
+      ]
+    },
+    {"heading": "How"},
+    {
+      "entries": [
+        {"word": "mogu", "pos": "adv", "meaning": "maybe, perhaps", "etymology": {"ru": "mozhet", "pl": "może", "de": "mag/möglich", "en": "may"}},
+        {"word": "virukin", "pos": "adv", "meaning": "really, truly", "etymology": {"de": "wirklich", "nl": "werkelijk", "sv": "verkligen"}},
+        {"word": "samen", "pos": "adv", "meaning": "together", "etymology": {"nl": "samen", "de": "zusammen", "sv": "tillsammans", "is": "saman"}},
+        {"word": "geren", "pos": "adv", "meaning": "gladly, willingly", "etymology": {"de": "gern", "nl": "graag", "sv": "gärna"}},
+        {"word": "ribe", "pos": "adv", "meaning": "rather, preferably", "etymology": {"de": "lieber", "nl": "liever", "en": "lief (old, \"I had as lief\")"}},
+        {"word": "darumu", "pos": "conj", "meaning": "so, therefore", "etymology": {"de": "darum", "nl": "daarom", "sv": "därför"}}
+      ]
+    }
+  ]
+}

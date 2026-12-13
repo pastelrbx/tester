@@ -212,7 +212,7 @@ The prefixes do this only in the description slot, at the end of the sentence. B
 ### 6.1 Rules
 
 1. Adjectives never inflect. Invariable.
-2. Adjectives are an open class: the core ones are in lexicon §8, more are in Part 2 (§25), and new ones can be added. ADJ + **verude** = become ADJ: *guroto verude* — become big.
+2. Adjectives are an open class: they are listed under Qualities in the lexicon, and new ones can be added. ADJ + **verude** = become ADJ: *guroto verude* — become big.
 3. Multiple adjectives: opinion → size → color → material (mnemonic **OSSCM**): *kato sote suvato* — cute black cat.
 4. Particles attach after the **last element of the NP**, i.e. after the adjective: **Fisu obu kato suvato su zoeda.** — The black cat ate the fish. (NP = *kato suvato*; the particle trails the adjective; the verb is *zo- + eda → zoeda*.)
 

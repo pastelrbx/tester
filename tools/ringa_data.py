@@ -177,6 +177,18 @@ class Lexicon:
         return sum(1 for w in self.by_word if '-' not in w)
 
 
+GRAMMAR_TITLE = 'Grammar words'
+
+
+def grammar_section():
+    """The closed-class section (particles, prefixes, prepositions ...), found by its title, not its number."""
+    return next(s for s in lexicon().sections if s['title'] == GRAMMAR_TITLE)
+
+
+def part_title(number):
+    return next((p['title'] for p in lexicon().index['parts'] if p['number'] == number), f'Part {number}')
+
+
 def section_label(sec):
     """How a section is named as a word category on the Suggest page and in the issue form."""
     return f'{sec["title"]} (§{sec["number"]})'

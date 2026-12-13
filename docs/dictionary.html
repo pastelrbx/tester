@@ -51,9 +51,11 @@
   L.forEach((e, i) => { e.i = i; e.sh = S.convert(e.word.replace(/-$/, '')); e.hay = [norm(e.word), norm(e.meaning), norm(e.etym)]; });
 
   const sections = [...new Set(L.map(e => e.section))];
+  // a word is shown in its home section and in any section that cross-references it (kato under Sex & intimacy)
+  const inSec = (e, s) => e.section === s || (e.also || []).includes(s);
   let sec = 'All', q = '';
   $('chips').innerHTML = ['All', ...sections].map(s =>
-    `<button class="chip${s === 'All' ? ' on' : ''}" data-s="${esc(s)}">${esc(s)}<i>${s === 'All' ? L.length : L.filter(e => e.section === s).length}</i></button>`).join('');
+    `<button class="chip${s === 'All' ? ' on' : ''}" data-s="${esc(s)}">${esc(s)}<i>${s === 'All' ? L.length : L.filter(e => inSec(e, s)).length}</i></button>`).join('');
   $('chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; sec = b.dataset.s; [...$('chips').children].forEach(c => c.classList.toggle('on', c === b)); draw(); };
 
   function hl(html, term) {
@@ -84,7 +86,7 @@
   function draw() {
     // Shibo input (issue 20): read it back into letters, so “hayo” typed in Shibo finds hayo
     const typed = q.trim(), sh = S.hasShibo(typed), t = norm(sh ? S.toLatin(typed) : typed);
-    let rows = L.filter(e => sec === 'All' || e.section === sec).map(e => [score(e, t), e]).filter(r => r[0] > 0);
+    let rows = L.filter(e => sec === 'All' || inSec(e, sec)).map(e => [score(e, t), e]).filter(r => r[0] > 0);
     if (t) rows.sort((a, b) => b[0] - a[0] || a[1].word.localeCompare(b[1].word));
     $('count').innerHTML = `${rows.length} ${rows.length === 1 ? 'word' : 'words'}${t ? ` matching “${sh ? `<span class="sh">${esc(typed)}</span>` : esc(typed)}”` : ''}${sh && t ? ` (read as <b>${esc(t)}</b>)` : ''}${sec !== 'All' ? ` in ${esc(sec)}` : ''}`;
     $('list').innerHTML = rows.length ? rows.map(r => card(r[1], t)).join('')

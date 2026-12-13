@@ -6,6 +6,7 @@
      phonology: the object in data/phonology.json
      lexicon:   site/src/lib/generated/lexicon.json entries ({word, meaning, pos, ...}) */
 const PREFIXES = ['nyu', 'zo', 'zi', 'ju'];
+const SUFFIX = 'ji';      // the adjective ending NOUN-ji (02-grammar §6.2); no root may end in it
 
 function RingaCheck(PHON, LEX) {
   const RULES = PHON.rules;
@@ -65,6 +66,7 @@ function RingaCheck(PHON, LEX) {
     if (ws.has(tok)) return true;
     if (tok.startsWith('in-') && known(tok.slice(3))) return true;
     if (tok.endsWith('esu') && ws.has(tok.slice(0, -3))) return true;
+    if (tok.endsWith(SUFFIX) && tok.length > SUFFIX.length && known(tok.slice(0, -SUFFIX.length))) return true;
     return PREFIXES.some(p => tok.startsWith(p) && tok.length > p.length && known(tok.slice(p.length)));
   }
 
@@ -92,6 +94,8 @@ function RingaCheck(PHON, LEX) {
     }
     if (w.endsWith('esu') && ws.has(w.slice(0, -3)))
       fails.push({ kind: 'prefix', text: `reads as ${w.slice(0, -3)} + the ordinal ending -esu`, entries: ws.get(w.slice(0, -3)) });
+    if (w.endsWith(SUFFIX))
+      fails.push({ kind: 'prefix', text: `ends in -${SUFFIX}, the adjective ending (no root may end in it)` });
     for (const p of [...PREFIXES, 'in']) {
       if (w.startsWith(p) && !fails.some(f => f.kind === 'prefix'))
         warns.push({ kind: 'prefixlike', text: `starts with ${p}-, which learners may read as a prefix` });

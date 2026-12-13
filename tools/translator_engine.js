@@ -84,6 +84,36 @@ function enLookup(w) {
   }
   return list.sort((a, b) => a.rank - b.rank);
 }
+// Adjective ending -ji (grammar §6.2): NOUN-ji = "to do with NOUN", added to the whole word.
+// English relational adjectives that do not just add an ending to their noun:
+const REL_EN = {
+  anal: 'anus', oral: 'mouth', solar: 'sun', lunar: 'moon', cardiac: 'heart', dental: 'tooth', nasal: 'nose',
+  manual: 'hand', urban: 'city', marine: 'sea', maritime: 'sea', physical: 'body', bodily: 'body', mental: 'mind',
+  wooden: 'wood', golden: 'gold', global: 'world', worldly: 'world', familial: 'family', childish: 'child',
+  childlike: 'child', maternal: 'mother', paternal: 'father', national: 'country', nocturnal: 'night',
+  canine: 'dog', feline: 'cat', domestic: 'house', aquatic: 'water', fiery: 'fire', natural: 'nature',
+  musical: 'music', sexual: 'sex', historical: 'history', historic: 'history', vaginal: 'vagina', penile: 'penis',
+  royal: 'king', verbal: 'word', textual: 'text', artistic: 'art', scholastic: 'school', vocal: 'voice',
+};
+// Ringa noun -> the English adjective to show for NOUN-ji (first listed wins). These read as
+// judgements or are rare in English, so NOUN-ji is shown as a plain noun before the head instead.
+const REL_NOT_BACK = new Set(['childish', 'childlike', 'familial', 'feline', 'canine', 'domestic', 'fiery', 'worldly', 'royal', 'scholastic', 'textual', 'verbal', 'national', 'manual', 'mental']);
+const REL_R = {};
+function relNoun(en) {                 // English noun -> Ringa noun, or null
+  const n = enLookup(en).find(x => x.p === 'n' || (Array.isArray(x.p) && x.p.includes('n')));
+  return n ? n.r : null;
+}
+// English adjective -> Ringa NOUN-ji, when the dictionary has no adjective for it
+function enRelAdj(w) {
+  const bases = [];
+  if (REL_EN[w]) bases.push(REL_EN[w]);
+  const m = w.match(/^(.{4,}?)(ical|ial|ual|al|ic|ish|ous|ary|en|an|ian|y)$/);
+  if (m) { const b = m[1]; bases.push(b, b + 'e', b + 'y', b + 'a', b + 'um', b + 'us'); }
+  const ic = w.match(/^(.{3,})ic$/);        // Blue's own style: anusic, sunic
+  if (ic) bases.push(ic[1]);
+  for (const b of bases) { const r = relNoun(b); if (r) return { r: r + 'ji', noun: b }; }
+  return null;
+}
 function gloss1(r) {             // the first English sense of a Ringa word
   if (FUNC[r]) return FUNC[r].g;
   const e = byRinga[r];
@@ -119,7 +149,7 @@ const PL_IRR = { child: 'children', person: 'people', man: 'men', woman: 'women'
   money: 'money', wifi: 'wifi' };
 const COMP = { better: ['good', 'comp'], best: ['good', 'sup'], worse: ['bad', 'comp'], worst: ['bad', 'sup'],
   more: ['more', ''], most: ['most', ''] };
-const MASS = new Set('water coffee tea milk juice bread rice meat fruit sugar salt wine alcohol chocolate salad music money paper electricity fire rain snow wind time medicine pizza clothes wifi internet light love sky world family'.split(' '));
+const MASS = new Set('water coffee tea milk juice bread rice meat fruit sugar salt wine alcohol chocolate salad music money paper sex electricity fire rain snow wind time medicine pizza clothes wifi internet light love sky world family'.split(' '));
 const VOWEL_START = /^[aeiou]/;
 
 // Candidate (base, inflection) pairs for an English word form.
@@ -221,6 +251,10 @@ function classify(w) {
       c.cands.push({ r: x.r, p: x.p, base, infl, rank: x.rank + (infl ? 0.5 : 0) });
       c.kinds.add(x.p);
     }
+  }
+  if (!c.kinds.has('adj') && !c.kinds.has('v') && (!c.kinds.has('n') || REL_EN[w])) {
+    const d = enRelAdj(w);
+    if (d) { c.cands.push({ r: d.r, p: 'adj', base: w, infl: '', rank: 5, rel: d.noun }); c.kinds.add('adj'); }
   }
   c.cands.sort((a, b) => a.rank - b.rank);
   return c;
@@ -607,8 +641,22 @@ function analyze(word) {
   if (tryRoot(rest, [])) return res;
   steps.sort((x, y) => x[0].length - y[0].length);
   for (const [r, pres] of steps.reverse()) if (r && tryRoot(r, pres)) return res;
+  // NOUN-ji (grammar §6.2), with the description prefixes in front: nyu-natura-ji
+  if (rest.length > 2 && rest.endsWith('ji')) {
+    const sub = analyze(rest.slice(0, -2));
+    const noun = sub.entries.find(e => posList(e.p).some(p => p === 'n' || p === 'v'));
+    if (noun && !sub.loc && !sub.pre.includes('ju')) {
+      res.root = sub.root; res.pre = sub.pre; res.entries = sub.entries; res.suf = 'ji'; res.noun = noun;
+      return res;
+    }
+  }
   res.root = rest;
   return res;
+}
+function posList(p) { return Array.isArray(p) ? p : String(p).split('/'); }
+function relGloss(a, attributive) {    // English for a NOUN-ji word: musical; else "child" before a noun, "child-related" alone
+  const n = senses(a.noun.m)[0] || a.noun.m;
+  return relEnglish(a.root) || (attributive ? { adjunct: n } : n + '-related');
 }
 function isKnown(t) { const a = analyze(t); return !!(a.func || a.num !== null || a.entries.length); }
 function parseRingaNumber(w) {
@@ -626,12 +674,16 @@ function parseRingaNumber(w) {
   }
   return total + cur;
 }
+function relEnglish(root) {           // Ringa noun -> English adjective for NOUN-ji
+  if (!Object.keys(REL_R).length) for (const [adj, en] of Object.entries(REL_EN)) { if (REL_NOT_BACK.has(adj)) continue; const r = relNoun(en); if (r && !REL_R[r]) REL_R[r] = adj; }
+  return REL_R[root] || null;
+}
 function glossOf(a) {
   if (a.func) return a.func.g;
   if (a.num !== null) return (a.suf ? ordinal(a.num) : String(a.num));
   if (!a.entries.length) return '?';
   const e = a.entries.find(x => x.p !== 'gram') || a.entries[0];
-  let g = senses(e.m)[0] || e.m;
+  let g = a.suf === 'ji' ? relGloss(a) : (senses(e.m)[0] || e.m);
   if (e.r === 'onu') g = 'they (one)';
   if (e.r === 'juonu') g = 'they';
   if (g === 'i') g = 'I';
@@ -643,6 +695,7 @@ function ordinal(n) { return n === 1 ? 'first' : n === 2 ? 'second' : n === 3 ? 
 function posOf(a) {
   if (a.func) return a.func.p;
   if (a.num !== null) return 'num';
+  if (a.suf === 'ji') return 'adj';
   const e = a.entries.find(x => x.p !== 'gram') || a.entries[0];
   return e ? (e.p === 'adj/v' ? 'adj' : e.p) : '?';
 }
@@ -966,7 +1019,7 @@ function npEn(words, role) {
     const a = npEn(words.slice(0, ei), role), b = npEn(words.slice(ei + 1), role);
     if (a && b) return { text: `${a.text} ${words[ei].root === 'e' ? 'and' : 'or'} ${b.text}`, person: '3p', plural: true };
   }
-  const nums = [], adjs = [], nouns = [], other = [], qdet = [];
+  const nums = [], adjs = [], nouns = [], other = [], qdet = [], relMods = [];
   let plural = false, dem = null, comp = '', pron = null;
   for (const a of words) {
     if (a.w && a.w.startsWith('«')) { (other.length ? other : nouns).push(a.w.replace(/[«»]/g, '')); continue; }
@@ -983,6 +1036,7 @@ function npEn(words, role) {
     if (a.pre.includes('ju')) plural = true;
     const p = posOf(a);
     if (p === 'det') { qdet.push(a.entries.length ? senses(a.entries[0].m)[0] : a.w); if (a.root === 'aro' || a.root === 'manige' || a.root === 'venigu') plural = true; continue; }
+    if (a.suf === 'ji') { const rg = relGloss(a, true); if (rg.adjunct) relMods.push(rg.adjunct); else adjs.push(comp ? comp + ' ' + rg : rg), comp = ''; continue; }
     const g = a.entries.length ? (senses((a.entries.find(x => x.p !== 'gram') || a.entries[0]).m)[0]) : a.w;
     if (other.length) { other.push(PRON_EN[a.root] ? PRON_EN[a.root][1] : (p === 'n' ? 'the ' + g : g)); continue; }
     if (p === 'adj') adjs.push(comp ? (comp + ' ' + g) : g), comp = '';
@@ -995,6 +1049,7 @@ function npEn(words, role) {
     return { text: t, person: P[3], pron: true, poss: P[2] || P[0] };
   }
   if (!nouns.length && dem) return { text: dem, person: '3s' };
+  if (!nouns.length) adjs.push(...relMods.map(n => n + '-related'));
   if (!nouns.length) {
     const text = adjs.join(' and ') + (other.length ? ' ' + other.join(' ') : '');
     return { text: comp ? comp + ' ' + text : text, person: '3s', adj: true };
@@ -1009,7 +1064,7 @@ function npEn(words, role) {
   else if (n) det = n === 1 ? 'one' : (n <= 10 ? NUM_EN[n] : String(n));
   else if (qdet.length) det = qdet[0];
   else if (!plural && !MASS.has(head) && !/^[A-Z]/.test(head) && head !== 'home') det = role === 'obj' || role === 'pred' ? 'a' : 'the';
-  let text = [det, ...adjs, ...mods, head].filter(Boolean).join(' ');
+  let text = [det, ...adjs, ...relMods, ...mods, head].filter(Boolean).join(' ');
   text = text.replace(/^a ([aeiou])/, 'an $1');
   if (other.length) text += ' ' + other.join(' ');
   return { text, person: plural ? '3p' : '3s', plural };

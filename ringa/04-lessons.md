@@ -72,10 +72,13 @@ Among friends people often drop `su` and `obu`: **Apo mi eda.** "I eat an apple.
 - *kato suvato* — black cat · *hausu guroto* — a big house · *kato sote suvato* — a cute black cat
 - **Fisu obu kato suvato su zoeda.** — The black cat ate the fish.
 
+**Adjectives from nouns:** add **-ji** to the whole noun, without changing anything: *muzika* music → *muzikaji* musical, *houto* wood → *houtoji* wooden, *anuso* anus → *anusoji* anal. Use it like any adjective: *tabu houtoji* — a wooden table, *sangu kinduji* — a children's song.
+
 **Exercise 7.** Translate:
 1. big dog
 2. the red apple (as object of "I eat...")
 3. The cute baby sleeps. (baby = *bebe*)
+4. a family party (party = *fesuta*, family = *famiya*)
 
 ## Lesson 7 — Plural ju- and Genitive de
 
@@ -144,7 +147,7 @@ Among friends people often drop `su` and `obu`: **Apo mi eda.** "I eat an apple.
 
 **6.** 1. **Kafe obu mi su nyuzodirinka.** (nyu- + zo- + dirinka) 2. **Kato su nyuzikomen.** (nyu- + zi- + komen)
 
-**7.** 1. *hundo guroto* 2. **Apo roto obu mi su eda.** — I eat the red apple. 3. **Bebe sote su doma.**
+**7.** 1. *hundo guroto* 2. **Apo roto obu mi su eda.** — I eat the red apple. 3. **Bebe sote su doma.** 4. *fesuta famiyaji* (*famiya* + *-ji*, nothing dropped)
 
 **8.** 1. *noma de jufuren* (plural optional: *noma de furen*) 2. **Jufogu obu jukato su zoveda.** (pl. cats saw pl. birds)
 

@@ -7,14 +7,14 @@ Usage: python3 tools/build_docs.py          (pip install markdown, for the HTML)
   * Every other ringa/*.md is a hand-written template: its prose is copied as is,
     and these placeholders are filled from data/:
         {{words}}                  number of dictionary words
-        {{count:NAME}}             particles, prefixes, prepositions, consonants,
+        {{count:NAME}}             particles, prefixes, suffixes, prepositions, consonants,
                                    syllables (CV + V), bare (bare consonant morae),
                                    signs (Shibo syllabic glyphs), codepoints
-        {{list:NAME}}              particles, prefixes, prepositions, consonants:
+        {{list:NAME}}              particles, prefixes, suffixes, prepositions, consonants:
                                    the words in bold, space-separated
         {{table:NAME}}             (alone on a line) vowels, consonants, grid,
                                    particles, particles-short, prefixes,
-                                   prefixes-short, prepositions, pronouns,
+                                   prefixes-short, suffixes, prepositions, pronouns,
                                    gender-sets, gender-neutral
   * The Markdown goes to site/static/ringa/*.md (served as is, with the chart images).
   * Each page is also rendered to an HTML fragment in site/src/lib/generated/reference.json,
@@ -58,6 +58,10 @@ def particles():
 
 def prefixes():
     return [e for e in by_pos('pfx') if e['word'] != 'in-']
+
+
+def suffixes():
+    return by_pos('suf')
 
 
 def prepositions():
@@ -120,6 +124,11 @@ def t_prefixes_short():
     return table(['', '', ''], [[e['word'], e['meaning'], ex(e)] for e in prefixes()])
 
 
+def t_suffixes():
+    return table(['Suffix', 'From', 'Meaning', 'Example'],
+                 [[f'**{e["word"]}**', short_etym(e), e['meaning'], ex(e)] for e in suffixes()])
+
+
 def t_prepositions():
     return table(['Preposition', 'From', 'Meaning', 'Example'],
                  [[f'**{e["word"]}**', short_etym(e), e['meaning'], ex(e)] for e in prepositions()])
@@ -149,13 +158,13 @@ def t_gender_neutral():
 
 TABLES = {'vowels': t_vowels, 'consonants': t_consonants, 'grid': t_grid, 'grid-short': lambda: t_grid('Ø'),
           'particles': t_particles, 'particles-short': t_particles_short, 'prefixes': t_prefixes,
-          'prefixes-short': t_prefixes_short, 'prepositions': t_prepositions, 'pronouns': t_pronouns,
+          'prefixes-short': t_prefixes_short, 'suffixes': t_suffixes, 'prepositions': t_prepositions, 'pronouns': t_pronouns,
           'gender-sets': t_gender_sets, 'gender-neutral': t_gender_neutral}
 
 
 def counts():
     nc, nv = len(rd.consonants()), len(rd.vowels())
-    return {'particles': len(particles()), 'prefixes': len(prefixes()), 'prepositions': len(prepositions()),
+    return {'particles': len(particles()), 'prefixes': len(prefixes()), 'suffixes': len(suffixes()), 'prepositions': len(prepositions()),
             'consonants': nc, 'vowels': nv, 'syllables': nc * nv + nv, 'cv': nc * nv, 'bare': nc,
             'signs': nc * nv + nv + nc, 'codepoints': nc * nv + nv + nc + 5}
 
@@ -163,6 +172,7 @@ def counts():
 def lists():
     return {'particles': ' '.join(e['word'] for e in particles()),
             'prefixes': ' '.join(e['word'] for e in prefixes()),
+            'suffixes': ' '.join(e['word'] for e in suffixes()),
             'prepositions': ' '.join(e['word'] for e in prepositions() if e['word'] != 'in-'),
             'consonants': ' '.join(rd.consonants())}
 

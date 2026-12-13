@@ -134,7 +134,7 @@ Long vowels exist but are **rare and always written doubled**: the core lexicon 
 
 ## 7. Phonotactics
 
-1. Words are 1–4 morae. Ideal: 2 (CV.CV or CVn.CV).
+1. Words are 1–4 morae. Ideal: 2 (CV.CV or CVn.CV). A few words approved one by one may be longer; they are listed under `longWords` in `data/phonology.json` (*masukurin* "masculine").
 2. A word may start with any vowel or consonant.
 3. Core words end in a vowel or **n**; loans and expressive words may additionally end in one bare consonant mora (§4a).
 4. Sequences across morpheme boundaries follow the same rules as within words (the prefixes *zo-*, *zi-*, *nyu-*, *ju-* are all CV-, so they never create clusters).

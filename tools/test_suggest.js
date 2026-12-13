@@ -14,10 +14,11 @@ const fail = msg => { bad++; console.log('FAIL', msg); };
 
 // 1. the dictionary itself obeys the rules
 const shapeOk = new Set(PHON.rules.interjectionsOutsideShape || []);
+const longOk = new Set(PHON.rules.longWords || []);  // approved one by one, may pass maxMorae
 for (const e of LEX) {
   const w = e.word.replace(/^-+|-+$/g, '');
   if (shapeOk.has(w)) continue;
-  const why = C.shapeError(w) || (C.morae(w) > PHON.rules.maxMorae && 'too long');
+  const why = C.shapeError(w) || (!longOk.has(w) && C.morae(w) > PHON.rules.maxMorae && 'too long');
   if (why) fail(`dictionary word ${w}: ${why}`);
 }
 

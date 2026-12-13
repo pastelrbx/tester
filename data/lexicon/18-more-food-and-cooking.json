@@ -44,10 +44,10 @@
         {"word": "vafuru", "pos": "n", "meaning": "waffle", "etymology": {"de": "Waffel", "nl": "wafel", "sv": "våffla", "en": "waffle"}},
         {"word": "rimonade", "pos": "n", "meaning": "lemonade, soft drink", "etymology": {"de": "Limonade", "ru": "limonad", "comment": "international *lemonade*"}},
         {"word": "yoguruto", "pos": "n", "meaning": "yogurt", "etymology": {"comment": "international *yogurt* (Tr *yoğurt*)"}},
-        {"word": "kakao", "pos": "n", "meaning": "cocoa", "etymology": {"comment": "international *cacao/cocoa* (Nahuatl *cacahuatl*)"}},
+        {"word": "kakao", "pos": "n", "meaning": "cocoa", "etymology": {"nah": "cacahuatl", "comment": "through international *cacao/cocoa*"}},
         {"word": "vanira", "pos": "n", "meaning": "vanilla", "etymology": {"comment": "international *vanilla*"}},
         {"word": "kaneru", "pos": "n", "meaning": "cinnamon", "etymology": {"nl": "kaneel", "sv": "kanel", "no": "kanel", "da": "kanel", "fr": "cannelle"}},
-        {"word": "chiri", "pos": "n", "meaning": "chili pepper", "etymology": {"comment": "international *chili* (Nahuatl *chīlli*)"}},
+        {"word": "chiri", "pos": "n", "meaning": "chili pepper", "etymology": {"nah": "chīlli", "comment": "through international *chili*"}},
         {"word": "kebabu", "pos": "n", "meaning": "kebab, grilled meat", "etymology": {"comment": "international *kebab* (Ar/Tr *kebap*)"}},
         {"word": "eruberi", "pos": "n", "meaning": "strawberry", "etymology": {"de": "Erdbeere", "nl": "aardbei", "da": "jordbær", "no": "jordbær", "sv": "jordgubbe", "ru": "zemlyanika (wild strawberry, from *zemlya* \"earth\")", "comment": "\"earth-berry\": *eru(de)* + *beri*; *erude* clipped to *eru* to keep 4 morae"}},
         {"word": "arukoru", "pos": "n", "meaning": "alcohol (as a substance or drinks in general)", "etymology": {"de": "Alkohol", "nl": "alcohol", "sv": "alkohol", "ru": "alkogol'", "pl": "alkohol", "tr": "alkol", "comment": "international *alcohol* (Ar *al-kuḥl*), l→r"}}

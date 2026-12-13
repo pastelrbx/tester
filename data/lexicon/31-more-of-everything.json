@@ -12,7 +12,7 @@
         {"word": "bibere", "pos": "n", "meaning": "beaver", "etymology": {"de": "Biber", "nl": "bever", "sv": "bäver", "ru": "bobr", "en": "beaver"}},
         {"word": "otere", "pos": "n", "meaning": "otter", "etymology": {"de": "Otter", "nl": "otter", "sv": "utter", "en": "otter", "ru": "vydra (same root)"}},
         {"word": "pantera", "pos": "n", "meaning": "panther, leopard", "etymology": {"de": "Panther", "ru": "pantera", "pl": "pantera", "comment": "international *panther*"}},
-        {"word": "rama", "pos": "n", "meaning": "llama", "etymology": {"comment": "international *llama* (Quechua; ll→r)"}},
+        {"word": "rama", "pos": "n", "meaning": "llama", "etymology": {"qu": "llama", "comment": "through international *llama*; ll→r"}},
         {"word": "runge", "pos": "n", "meaning": "lung", "etymology": {"de": "Lunge", "nl": "long", "sv": "lunga", "en": "lung"}},
         {"word": "niere", "pos": "n", "meaning": "kidney", "etymology": {"de": "Niere", "nl": "nier", "sv": "njure"}},
         {"word": "vunde", "pos": "n", "meaning": "wound, injury", "etymology": {"de": "Wunde", "nl": "wond", "en": "wound"}},

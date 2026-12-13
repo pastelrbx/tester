@@ -10,8 +10,10 @@
   import S from '#lib/shibo.js';
   import PageHead from '#lib/components/PageHead.svelte';
   import { calm } from '#lib/site.js';
+  import { countWords } from '#lib/count.js';
 
   const R = makeRinga(LEX);
+  const WORDS = countWords(LEX).words.toLocaleString('en');   // same count as the Dictionary page
 
   const EX = {
     en: ['I eat an apple.', 'The black cat ate the fish.', 'Do you drink coffee?', 'Where are you going?', 'I will not come tomorrow.', 'If you come, I will cook.', 'My friend reads three books.', 'Hello! How are you?'],
@@ -194,9 +196,9 @@
     <input class="search" type="search" bind:value={q} placeholder="cat, kato, water, eat, or Shibo…" autocomplete="off" spellcheck="false" aria-label="Search the dictionary" />
     <ul class="dict">
       {#if !dq.trim()}
-        <li class="empty">{R.size} words. Try <i>family</i>, <i>red</i>, <i>go</i> or <i>hausu</i>.</li>
+        <li class="empty">{WORDS} words. Try <i>family</i>, <i>red</i>, <i>go</i> or <i>hausu</i>.</li>
       {:else if !hits.length}
-        <li class="empty">No match for “{#if S.hasShibo(q)}<span class="sh">{q}</span>” (read as {dq.trim()}){:else}{q}”{/if}. The dictionary has {R.size} core words; new ones are added in data/lexicon/.</li>
+        <li class="empty">No match for “{#if S.hasShibo(q)}<span class="sh">{q}</span>” (read as {dq.trim()}){:else}{q}”{/if}. The dictionary has {WORDS} words; new ones are added in data/lexicon/.</li>
       {:else}
         {#each hits as e (e.r + e.m)}
           <li><button onclick={() => addWord(e)}>

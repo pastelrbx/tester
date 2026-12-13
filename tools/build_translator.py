@@ -32,14 +32,14 @@ def plain(md):
 
 def lexicon():
     """The dictionary for the engine: {r: word, p: part of speech, m: meaning, e: etymology, s: section}.
-    Closed-class words of section 11 get p "gram" (the engine's grammar table FUNC knows their roles);
+    Closed-class words of the Grammar words section get p "gram" (the engine's grammar table FUNC knows their roles);
     prefixes and suffixes are left out (the engine handles them itself)."""
-    out = []
+    out, gram = [], rd.grammar_section()['number']
     for e in rd.lexicon().entries:
         if '-' in e['word']:
             continue
         pos = rd.pos_list(e['pos'])[0]
-        if e['section'] == 11:
+        if e['section'] == gram:
             pos = 'gram'
         out.append({'r': e['word'], 'p': pos, 'm': plain(e['meaning']), 'e': rd.etym_text(e['etymology']),
                     's': e['sectionTitle']})

@@ -14,7 +14,8 @@ Run it after any edit in data/ (after tools/check_ringa.py passes).
 
 Each entry: word, pos, posName, meaning and etym (HTML, <i> for italics),
 etymology (the source object from data/, language code -> word), section,
-group (the sub-heading inside the section, if any), related (the other words of
+group (the sub-heading inside the section, if any), also (other sections that
+list it as a cross-reference, e.g. kato under Sex & intimacy), related (the other words of
 its gender set), and gender when it has one.
 """
 import json, os, re, shutil
@@ -41,6 +42,13 @@ def entries():
     for e in lex.entries:
         if e.get('genderSet'):
             sets.setdefault(e['genderSet'], []).append(e['word'])
+    also = {}                                 # word -> other sections that list it as a cross-reference
+    for sec in lex.sections:
+        for e in lex.section_entries(sec):
+            if 'see' in e:
+                k = (e['see'], e.get('homonym'))
+                if sec['title'] not in also.setdefault(k, []):
+                    also[k].append(sec['title'])
     out = []
     for sec in lex.sections:
         group = None
@@ -58,6 +66,9 @@ def entries():
                             related=[w for w in sets.get(e.get('genderSet'), []) if w != e['word']])
                 if group:
                     item['group'] = group
+                more = [t for t in also.get((e['word'], e.get('homonym')), []) if t != sec['title']]
+                if more:
+                    item['also'] = more
                 if e.get('gender'):
                     item['gender'] = e['gender']
                 out.append(item)
@@ -71,7 +82,8 @@ def main():
     with open(os.path.join(GEN, 'lexicon.json'), 'w', encoding='utf-8') as fh:
         fh.write(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
     rules = {'phonology': rd.phonology(), 'languages': rd.languages(),
-             'sections': [{'number': s['number'], 'title': s['title'], 'part': s['part'], 'label': label}
+             'sections': [{'number': s['number'], 'title': s['title'], 'part': s['part'],
+                           'partTitle': rd.part_title(s['part']), 'label': label}
                           for label, s in rd.categories().items()]}
     with open(os.path.join(GEN, 'rules.json'), 'w', encoding='utf-8') as fh:
         fh.write(json.dumps(rules, ensure_ascii=False) + '\n')

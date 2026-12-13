@@ -33,11 +33,10 @@
     byId('morePos').onclick = () => { byId('pos').classList.add('all'); byId('morePos').remove(); };
 
     /* ----- category: the dictionary sections, grouped by part ----- */
-    const PARTS = { 1: 'Core', 2: 'Part 2' };
     const labelOf = Object.fromEntries(SECTIONS.map(s => [s.title, s.label]));
     for (const part of [...new Set(SECTIONS.map(s => s.part))]) {
       const g = document.createElement('optgroup');
-      g.label = PARTS[part] || `Part ${part}`;
+      g.label = SECTIONS.find(x => x.part === part).partTitle || `Part ${part}`;
       for (const s of SECTIONS.filter(x => x.part === part)) g.append(new Option(`${s.title} (§${s.number})`, s.label));
       byId('cat').append(g);
     }

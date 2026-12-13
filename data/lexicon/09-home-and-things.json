@@ -1,0 +1,101 @@
+{
+  "$schema": "../schema/lexicon-section.schema.json",
+  "number": 9,
+  "title": "Home & things",
+  "part": 3,
+  "blocks": [
+    {"heading": "House & rooms"},
+    {
+      "entries": [
+        {"word": "hausu", "pos": "n", "meaning": "house, home", "etymology": {"en": "house", "de": "Haus", "nl": "huis", "sv": "hus", "da": "hus", "no": "hus"}},
+        {"word": "doa", "pos": "n", "meaning": "door", "etymology": {"en": "door", "de": "Tür", "nl": "deur", "da": "dør", "no": "dør", "sla": "dver'"}},
+        {"word": "kave", "pos": "n", "meaning": "key", "etymology": {"pt": "chave", "es": "clave"}},
+        {"word": "shuroso", "pos": "n", "meaning": "lock (on a door, box or bike)", "etymology": {"de": "Schloss (lock)", "nl": "slot (lock)"}},
+        {"word": "fene", "pos": "n", "meaning": "window", "etymology": {"la": "fenestra", "fr": "fenêtre", "de": "Fenster", "nl": "venster", "sv": "fönster"}},
+        {"word": "raumu", "pos": "n", "meaning": "room", "etymology": {"de": "Raum", "nl": "ruimte", "sv": "rum", "en": "room"}},
+        {"word": "muro", "pos": "n", "meaning": "wall", "etymology": {"la": "murus", "es": "muro", "it": "muro", "de": "Mauer", "nl": "muur", "sv": "mur"}},
+        {"word": "boden", "pos": "n", "meaning": "floor", "etymology": {"de": "Boden", "nl": "bodem", "en": "bottom"}},
+        {"word": "daha", "pos": "n", "meaning": "roof", "etymology": {"de": "Dach", "nl": "dak", "sv": "tak", "en": "thatch"}},
+        {"word": "torepe", "pos": "n", "meaning": "stairs, staircase", "etymology": {"de": "Treppe", "nl": "trap", "sv": "trappa"}},
+        {"word": "korido", "pos": "n", "meaning": "hallway, corridor", "etymology": {"de": "Korridor", "ru": "koridor", "comment": "international *corridor*"}},
+        {"word": "kerura", "pos": "n", "meaning": "cellar, basement", "etymology": {"de": "Keller", "nl": "kelder", "sv": "källare", "en": "cellar"}},
+        {"word": "barukon", "pos": "n", "meaning": "balcony", "etymology": {"de": "Balkon", "ru": "balkon", "comment": "international *balcony*"}},
+        {"word": "hofu", "pos": "n", "meaning": "yard, courtyard", "etymology": {"de": "Hof", "nl": "hof", "sv": "hov (court)"}},
+        {"word": "garuten", "pos": "n", "meaning": "garden", "etymology": {"de": "Garten", "nl": "gaard", "sv": "gård", "en": "garden", "ru": "gorod (cognate)"}},
+        {"word": "tsaun", "pos": "n", "meaning": "fence", "etymology": {"de": "Zaun", "nl": "tuin (garden)", "en": "town (originally \"fenced place\")"}}
+      ]
+    },
+    {"heading": "Furniture & household"},
+    {
+      "entries": [
+        {"word": "tabu", "pos": "n", "meaning": "table", "etymology": {"la": "tabula", "en": "table", "fr": "table"}},
+        {"word": "sutoru", "pos": "n", "meaning": "chair", "etymology": {"de": "Stuhl", "nl": "stoel", "sv": "stol", "da": "stol", "no": "stol", "sla": "stul", "en": "stool"}},
+        {"word": "beto", "pos": "n", "meaning": "bed", "etymology": {"en": "bed", "de": "Bett", "nl": "bed", "sv": "bädd"}},
+        {"word": "sofa", "pos": "n", "meaning": "sofa, couch", "etymology": {"comment": "international *sofa* (Ar *ṣuffa*)"}},
+        {"word": "shuranku", "pos": "n", "meaning": "cupboard, wardrobe, cabinet", "etymology": {"de": "Schrank", "nl": "schrank (old)", "ru": "shkaf", "pl": "szafa"}},
+        {"word": "tepi", "pos": "n", "meaning": "carpet, rug", "etymology": {"de": "Teppich", "nl": "tapijt", "sv": "tapet (wallpaper)", "fr": "tapis"}},
+        {"word": "kisen", "pos": "n", "meaning": "pillow, cushion", "etymology": {"de": "Kissen", "nl": "kussen", "comment": "Sv *kudde* is the other branch"}},
+        {"word": "deke", "pos": "n", "meaning": "blanket, cover", "etymology": {"de": "Decke", "nl": "deken", "sv": "täcke", "en": "deck"}},
+        {"word": "garudin", "pos": "n", "meaning": "curtain", "etymology": {"de": "Gardine", "nl": "gordijn", "sv": "gardin", "fr": "gardine (old)"}},
+        {"word": "ranpu", "pos": "n", "meaning": "lamp", "etymology": {"en": "lamp", "de": "Lampe", "nl": "lamp", "sv": "lampa", "ru": "lampa"}},
+        {"word": "rumo", "pos": "n", "meaning": "light (noun)", "etymology": {"it": "lume", "la": "lumen", "comment": "l→r"}},
+        {"word": "keruze", "pos": "n", "meaning": "candle", "etymology": {"de": "Kerze", "nl": "kaars"}},
+        {"word": "supige", "pos": "n", "meaning": "mirror", "etymology": {"de": "Spiegel", "nl": "spiegel", "sv": "spegel", "la": "speculum"}},
+        {"word": "dushu", "pos": "n", "meaning": "shower", "etymology": {"de": "Dusche", "nl": "douche", "sv": "dusch", "ru": "dush", "fr": "douche"}},
+        {"word": "seife", "pos": "n", "meaning": "soap", "etymology": {"de": "Seife", "nl": "zeep", "sv": "såpa", "en": "soap"}},
+        {"word": "beze", "pos": "n", "meaning": "broom", "etymology": {"de": "Besen", "nl": "bezem", "en": "besom"}},
+        {"word": "eima", "pos": "n", "meaning": "bucket", "etymology": {"de": "Eimer", "nl": "emmer", "sv": "ämbar"}}
+      ]
+    },
+    {"heading": "Clothes"},
+    {
+      "entries": [
+        {"word": "vesuti", "pos": "n", "meaning": "clothes", "etymology": {"es": "vestido, vestir"}},
+        {"word": "shato", "pos": "n", "meaning": "shirt", "etymology": {"en": "shirt", "no": "skjorte"}},
+        {"word": "hoze", "pos": "n", "meaning": "trousers, pants", "etymology": {"de": "Hose", "nl": "hoos (old)", "sv": "hosa (stocking)", "en": "hose"}},
+        {"word": "kuraide", "pos": "n", "meaning": "dress", "etymology": {"de": "Kleid", "nl": "kleed", "sv": "kläder (clothes)", "en": "cloth"}},
+        {"word": "yupe", "pos": "n", "meaning": "skirt", "etymology": {"ru": "yubka", "fr": "jupe", "ar": "jubba", "gsw": "Jupe"}},
+        {"word": "manteru", "pos": "n", "meaning": "coat", "etymology": {"de": "Mantel", "nl": "mantel", "ru": "mantel'", "en": "mantle"}},
+        {"word": "hatu", "pos": "n", "meaning": "hat", "etymology": {"en": "hat", "de": "Hut", "nl": "hoed", "sv": "hatt"}},
+        {"word": "soku", "pos": "n", "meaning": "sock", "etymology": {"en": "sock", "de": "Socke", "nl": "sok", "sv": "socka"}},
+        {"word": "shu", "pos": "n", "meaning": "shoes", "etymology": {"en": "shoe", "de": "Schuh", "nl": "schoen", "sv": "sko", "da": "sko", "no": "sko"}},
+        {"word": "handushu", "pos": "n", "meaning": "glove", "etymology": {"de": "Handschuh", "nl": "handschoen", "sv": "handske"}},
+        {"word": "shirumu", "pos": "n", "meaning": "umbrella", "etymology": {"de": "(Regen)schirm", "nl": "scherm", "en": "screen"}},
+        {"word": "burire", "pos": "n", "meaning": "glasses", "etymology": {"de": "Brille", "nl": "bril", "da": "briller", "no": "briller"}},
+        {"word": "tasha", "pos": "n", "meaning": "bag", "etymology": {"de": "Tasche", "nl": "tas", "cs": "taška", "hu": "táska", "it": "tasca (pocket)"}}
+      ]
+    },
+    {"heading": "Tools"},
+    {
+      "entries": [
+        {"word": "hamere", "pos": "n", "meaning": "hammer", "etymology": {"de": "Hammer", "nl": "hamer", "sv": "hammare", "en": "hammer"}},
+        {"word": "beiru", "pos": "n", "meaning": "axe", "etymology": {"de": "Beil", "nl": "bijl", "ru": "bila (old)"}},
+        {"word": "shaufe", "pos": "n", "meaning": "shovel, spade", "etymology": {"de": "Schaufel", "nl": "schoffel", "en": "shovel"}},
+        {"word": "shere", "pos": "n", "meaning": "scissors", "etymology": {"de": "Schere", "nl": "schaar", "en": "shears"}},
+        {"word": "tsange", "pos": "n", "meaning": "tongs, pliers", "etymology": {"de": "Zange", "nl": "tang", "sv": "tång", "en": "tongs"}},
+        {"word": "nadere", "pos": "n", "meaning": "needle", "etymology": {"de": "Nadel", "nl": "naald", "sv": "nål", "en": "needle"}},
+        {"word": "faden", "pos": "n", "meaning": "thread", "etymology": {"de": "Faden", "en": "fathom", "comment": "Nl *draad* is the other branch"}},
+        {"word": "kunopu", "pos": "n", "meaning": "button, knob", "etymology": {"de": "Knopf", "nl": "knoop", "sv": "knapp", "en": "knob"}},
+        {"word": "seiru", "pos": "n", "meaning": "rope", "etymology": {"de": "Seil", "nl": "zeel", "sv": "sele (harness)"}},
+        {"word": "kete", "pos": "n", "meaning": "chain", "etymology": {"de": "Kette", "nl": "keten", "sv": "kedja", "en": "chain", "la": "catena"}},
+        {"word": "sutoku", "pos": "n", "meaning": "stick, cane", "etymology": {"de": "Stock", "nl": "stok", "sv": "stock", "en": "stick/stock"}}
+      ]
+    },
+    {"heading": "Things"},
+    {
+      "entries": [
+        {"word": "dingu", "pos": "n", "meaning": "thing", "etymology": {"en": "thing", "de": "Ding", "nl": "ding", "sv": "ting"}},
+        {"word": "teiru", "pos": "n", "meaning": "part, piece", "etymology": {"de": "Teil", "nl": "deel", "sv": "del", "en": "deal (share)"}},
+        {"word": "bokusu", "pos": "n", "meaning": "box", "etymology": {"en": "box", "de": "Box/Büchse", "nl": "bus", "ru": "boks"}},
+        {"word": "kisute", "pos": "n", "meaning": "crate, chest, box", "etymology": {"de": "Kiste", "nl": "kist", "sv": "kista", "en": "chest"}},
+        {"word": "baru", "homonym": 2, "pos": "n", "meaning": "ball, sphere; balls, nuts (testicles; casual)", "etymology": {"en": "ball", "de": "Ball", "nl": "bal", "sv": "boll", "es": "bola", "pt": "bola", "ja": "bōru (ボール)", "comment": "l → r; a homonym of *baru* \"bear\", told apart by context; casual sense \"testicles\" as in En *balls*, Nl *ballen*, Sv *ballar*, It *palle*, Cs *koule*; De *Eier*, Es *huevos*, Ru *yaytsa* say \"eggs\" instead"}},
+        {"word": "gabe", "pos": "n", "meaning": "gift, present", "etymology": {"de": "Gabe", "sv": "gåva", "nl": "gave", "en": "give", "comment": "same root as *gibu*"}},
+        {"word": "sukatu", "pos": "n", "meaning": "treasure", "etymology": {"de": "Schatz", "nl": "schat", "sv": "skatt", "en": "scot (as in *scot-free*)"}},
+        {"word": "kuroke", "pos": "n", "meaning": "bell", "etymology": {"de": "Glocke", "nl": "klok", "sv": "klocka", "en": "clock", "comment": "same root as *kuro*"}},
+        {"word": "shirudo", "pos": "n", "meaning": "sign, signboard; shield", "etymology": {"de": "Schild", "nl": "schild", "sv": "skylt", "en": "shield"}},
+        {"word": "kuro", "pos": "n", "meaning": "clock, watch", "etymology": {"sv": "klocka", "nl": "klok", "da": "klokke", "no": "klokke", "en": "clock", "de": "Glocke (bell)"}},
+        {"word": "karenda", "pos": "n", "meaning": "calendar", "etymology": {"de": "Kalender", "nl": "Kalender", "sv": "Kalender", "ru": "kalendar'", "comment": "international *calendar*"}}
+      ]
+    }
+  ]
+}

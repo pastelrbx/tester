@@ -39,8 +39,8 @@ body:
     id: category
     attributes:
       label: Category
-      description: "The dictionary section the word goes in. The Suggest a word page fills this in. By hand: a section title with its number, as in the dictionary, for example *Animals (§2)*."
-      placeholder: Animals (§2)
+      description: "The dictionary section the word goes in. The Suggest a word page fills this in. By hand: a section title with its number, as in the dictionary, for example *Animals (§4)*."
+      placeholder: Animals (§4)
     validations:
       required: true
   - type: textarea

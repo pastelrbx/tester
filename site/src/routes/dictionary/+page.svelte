@@ -12,7 +12,9 @@
   const norm = (s) => strip(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const L = data.entries.map((e, i) => ({ ...e, i, sh: convert(e.word.replace(/-$/, '')), hay: [norm(e.word), norm(e.meaning), norm(e.etym)] }));
   const sections = [...new Set(L.map((e) => e.section))];
-  const counts = Object.fromEntries(sections.map((s) => [s, L.filter((e) => e.section === s).length]));
+  // a word is shown in its home section and in any section that cross-references it (kato under Sex & intimacy)
+  const inSec = (e, s) => e.section === s || (e.also || []).includes(s);
+  const counts = Object.fromEntries(sections.map((s) => [s, L.filter((e) => inSec(e, s)).length]));
 
   const PAGE = 60;
   let q = $state('');
@@ -40,7 +42,7 @@
   const isSh = $derived(hasShibo(typed));
   const term = $derived(norm(isSh ? toLatin(typed) : typed));
   const rows = $derived.by(() => {
-    let r = L.filter((e) => sec === 'All' || e.section === sec).map((e) => [score(e, term), e]).filter((x) => x[0] > 0);
+    let r = L.filter((e) => sec === 'All' || inSec(e, sec)).map((e) => [score(e, term), e]).filter((x) => x[0] > 0);
     if (term) r.sort((a, b) => b[0] - a[0] || a[1].word.localeCompare(b[1].word));
     return r.map((x) => x[1]);
   });

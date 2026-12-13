@@ -38,6 +38,7 @@ CONS = sorted(rd.consonants(), key=len, reverse=True)
 VOWELS = rd.vowels()
 RULES = PHON['rules']
 SHAPE_OK = set(RULES.get('interjectionsOutsideShape', []))
+LONG_OK = set(RULES.get('longWords', []))  # approved one by one, may pass maxMorae
 PREFIXES = ('nyu', 'zo', 'zi', 'ju')
 
 
@@ -164,7 +165,7 @@ def check_phonology(lex, errors):
         bare = w.strip('-')
         if bare in SHAPE_OK:
             continue
-        why = shape_error(bare) or (morae(bare) > RULES['maxMorae'] and f'{morae(bare)} morae (max {RULES["maxMorae"]})')
+        why = shape_error(bare) or (bare not in LONG_OK and morae(bare) > RULES['maxMorae'] and f'{morae(bare)} morae (max {RULES["maxMorae"]})')
         if why:
             errors.append(f'lexicon: {w!r} breaks the phonology ({why})')
 

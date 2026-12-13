@@ -7,7 +7,7 @@ Reads the body of an issue made from .github/ISSUE_TEMPLATE/suggest-word.yml, ta
 ready-made JSON line under "Dictionary entry" (or, when that is empty, builds one from
 the word, meaning, part of speech and etymology fields), checks it, and appends it in
 house style to the dictionary section named under "Category" (filled in by the Suggest
-a word page; a section number like "§2" or a bare title is enough). If that field is
+a word page; a section number like "§4", a bare title, or a section name from before the 2026-12-13 reorganisation is enough). If that field is
 empty, the "- category: ..." line the page writes under "Checks from the website" is used. Run tools/build_all.py afterwards for the full checks.
 
 The .github/workflows/word-suggestion.yml workflow runs this on every suggestion issue.
@@ -80,12 +80,20 @@ def category(f):
         raise Unusable('No **Category** was chosen. Pick the dictionary section the word belongs in.')
     if wanted in cats:
         return wanted, cats[wanted]
+    by_title = {sec['title'].lower(): (label, sec) for label, sec in cats.items()}
+    title = re.sub(r'\s*\(?§\s*\d+\)?\s*$', '', wanted).strip().lower()
+    # a label from before the 2026-12-13 reorganisation ("More animals (§14)"): its numbers mean other sections now
+    former = {k.lower(): v.lower() for k, v in rd.lexicon().index.get('formerSections', {}).items()}
+    former_titles = {re.sub(r'\s*\(§\d+\)$', '', k): v for k, v in former.items()}
+    for t in (former.get(wanted.lower()), title, former_titles.get(title)):
+        if t and t in by_title:
+            return by_title[t]
     m = re.search(r'§\s*(\d+)', wanted)
     for label, sec in cats.items():
-        if (m and sec['number'] == int(m.group(1))) or sec['title'].lower() == wanted.lower():
+        if m and sec['number'] == int(m.group(1)):
             return label, sec
     raise Unusable(f'"{wanted}" is not a dictionary section. Write one as it appears in the dictionary, '
-                   'for example "Animals (§2)". The sections are: ' + ', '.join(cats) + '.')
+                   'for example "Animals (§4)". The sections are: ' + ', '.join(cats) + '.')
 
 
 def parse(body):

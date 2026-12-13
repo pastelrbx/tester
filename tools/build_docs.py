@@ -49,11 +49,11 @@ def by_pos(pos, section=None):
 
 
 def grammar_section():
-    return next(s for s in rd.lexicon().sections if s['number'] == 11)
+    return rd.grammar_section()
 
 
 def particles():
-    return [e for e in rd.lexicon().entries if e['section'] == 11 and e['pos'] == 'part' and e['word'] != 'po']
+    return [e for e in rd.lexicon().entries if e['section'] == rd.grammar_section()['number'] and e['pos'] == 'part' and e['word'] != 'po']
 
 
 def prefixes():
@@ -198,11 +198,13 @@ def lexicon_md():
     words = f'{lex.count():,}'
     sub = lambda s: s.replace('{{words}}', words)
     out = [f'# {sub(idx["title"])}', '', sub(idx['intro']), '', '---', '']
-    parts = {p['firstSection']: p for p in idx['parts'] if p['number'] > 1}
+    parts = {p['firstSection']: p for p in idx['parts']}
     for sec in lex.sections:
         if sec['number'] in parts:
             p = parts[sec['number']]
-            out += [f'## {p["title"]}', '', sub(p.get('intro', '')), '']
+            out += [f'## Part {p["number"]}: {p["title"]}', '']
+            if p.get('intro'):
+                out += [sub(p['intro']), '']
         out += [f'## {sec["number"]}. {sec["title"]}' + (f' ({sec["subtitle"]})' if sec.get('subtitle') else ''), '']
         for b in sec['blocks']:
             if 'text' in b:

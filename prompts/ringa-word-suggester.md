@@ -112,7 +112,7 @@ End with a short list of anything you were unsure of (a cognate you could not co
 
 Only when the user says so:
 
-1. Add each entry to the `"entries"` list of the right file in `data/lexicon/` (new words go in Part 2, §13 onward), with every source word in its etymology object. A word for people that is gendered in English (king, waiter ...) needs `"gender": "n"`, or a gender set if it is a family word (see `ringa/07-gender.md`).
+1. Add each entry to the `"entries"` list of the right file in `data/lexicon/` (the section of its topic, such as Animals or Verbs; there are no "more ..." or catch-all sections), with every source word in its etymology object. A word for people that is gendered in English (king, waiter ...) needs `"gender": "n"`, or a gender set if it is a family word (see `ringa/07-gender.md`).
 2. Word counts in the docs are filled in by the build (`{{words}}`): do not type numbers.
 3. Run `python3 tools/build_all.py` (format check, schema validation, `check_ringa.py`, all generators, translator test) and make it pass. `python3 tools/format_data.py` fixes the JSON layout.
 4. Do not change existing words unless the user asked. If you think one should change, say so instead.

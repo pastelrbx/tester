@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/lexicon-section.schema.json",
+  "number": 13,
+  "title": "Sport & games",
+  "part": 3,
+  "blocks": [
+    {
+      "entries": [
+        {"word": "suporutu", "pos": "n", "meaning": "sport", "etymology": {"comment": "international *sport*"}},
+        {"word": "timu", "pos": "n", "meaning": "team", "etymology": {"de": "Team", "nl": "team", "sv": "team", "ru": "tim (slang)", "fr": "team", "comment": "international *team*"}},
+        {"word": "tenisu", "pos": "n", "meaning": "tennis", "etymology": {"comment": "international *tennis*"}},
+        {"word": "gorufu", "pos": "n", "meaning": "golf", "etymology": {"comment": "international *golf*"}},
+        {"word": "shahu", "pos": "n", "meaning": "chess", "etymology": {"de": "Schach", "nl": "schaak", "sv": "schack", "ru": "shakhmaty", "fa": "shāh"}},
+        {"word": "arena", "pos": "n", "meaning": "arena, stadium", "etymology": {"comment": "international *arena*"}},
+        {"word": "pokaru", "pos": "n", "meaning": "trophy, goblet", "etymology": {"de": "Pokal", "sv": "pokal", "ru": "bokal"}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/lexicon-section.schema.json",
+  "number": 3,
+  "title": "Society, law & belief",
+  "part": 1,
+  "blocks": [
+    {"heading": "Society & government"},
+    {
+      "entries": [
+        {"word": "nashon", "pos": "n", "meaning": "country", "etymology": {"en": "nation", "fr": "nation", "es": "nación"}},
+        {"word": "gurupe", "pos": "n", "meaning": "group", "etymology": {"en": "group", "de": "Gruppe", "nl": "groep", "sv": "grupp", "ru": "gruppa"}},
+        {"word": "kurubu", "pos": "n", "meaning": "club, society", "etymology": {"en": "club", "de": "Klub", "ru": "Klub", "nl": "club", "sv": "klubb"}},
+        {"word": "fesuta", "pos": "n", "meaning": "party, celebration, festival", "etymology": {"de": "Fest", "nl": "feest", "sv": "fest", "no": "fest", "it": "festa", "es": "fiesta", "en": "feast"}},
+        {"word": "kuningu", "pos": "n", "meaning": "monarch, king or queen (one neutral word)", "etymology": {"de": "König", "nl": "koning", "sv": "kung", "no": "konge", "ru": "knyaz'", "en": "king"}, "gender": "n"},
+        {"word": "keisa", "pos": "n", "meaning": "emperor, empress (one neutral word)", "etymology": {"de": "Kaiser", "nl": "keizer", "sv": "kejsare", "ru": "tsar'", "la": "Caesar"}, "gender": "n"},
+        {"word": "kurone", "pos": "n", "meaning": "crown", "etymology": {"de": "Krone", "nl": "kroon", "sv": "krona", "ru": "korona", "en": "crown"}},
+        {"word": "purezide", "pos": "n", "meaning": "president", "etymology": {"de": "Präsident", "ru": "prezident", "fr": "président", "comment": "international *president*"}},
+        {"word": "parutei", "pos": "n", "meaning": "political party", "etymology": {"de": "Partei", "nl": "partij", "sv": "parti", "ru": "partiya"}},
+        {"word": "buruge", "pos": "n", "meaning": "citizen", "etymology": {"de": "Bürger", "nl": "burger", "sv": "borgare", "en": "burgher"}},
+        {"word": "mahuto", "pos": "n", "meaning": "might, power (political)", "etymology": {"de": "Macht", "nl": "macht", "sv": "makt", "en": "might"}}
+      ]
+    },
+    {"heading": "Law & order"},
+    {
+      "entries": [
+        {"word": "ragu", "pos": "n", "meaning": "law", "etymology": {"sv": "lag", "no": "lag", "en": "law", "da": "lov", "is": "lög (Old Norse *lǫg*)"}},
+        {"word": "reguru", "pos": "n", "meaning": "rule", "etymology": {"de": "Regel", "nl": "regel", "sv": "regel", "en": "rule", "la": "regula"}},
+        {"word": "orudo", "pos": "n", "meaning": "order (tidiness; a command)", "etymology": {"de": "Ordnung/Order", "nl": "orde", "sv": "ordning", "en": "order"}},
+        {"word": "rehuto", "pos": "n", "meaning": "a right; justice", "etymology": {"de": "Recht", "nl": "recht", "sv": "rätt", "en": "right"}},
+        {"word": "shurudu", "pos": "n", "meaning": "guilt; debt; fault", "etymology": {"de": "Schuld", "nl": "schuld", "sv": "skuld", "en": "should"}},
+        {"word": "eido", "pos": "n", "meaning": "oath, solemn promise", "etymology": {"de": "Eid", "nl": "eed", "sv": "ed", "en": "oath"}},
+        {"word": "sutorafu", "pos": "n", "meaning": "punishment, penalty, fine", "etymology": {"de": "Strafe", "nl": "straf", "sv": "straff", "ru": "shtraf"}},
+        {"word": "dibu", "pos": "n", "meaning": "thief", "etymology": {"de": "Dieb", "nl": "dief", "sv": "tjuv", "en": "thief"}}
+      ]
+    },
+    {"heading": "War & peace"},
+    {
+      "entries": [
+        {"word": "voina", "pos": "n", "meaning": "war", "etymology": {"ru": "voyna", "pl": "wojna", "cs": "vojna (archaic)", "uk": "viyna"}},
+        {"word": "furido", "pos": "n", "meaning": "peace", "etymology": {"de": "Frieden", "nl": "vrede", "sv": "fred", "no": "fred", "en": "frith (Old English)"}},
+        {"word": "furaihe", "pos": "n", "meaning": "freedom, liberty", "etymology": {"de": "Freiheit", "nl": "vrijheid", "sv": "frihet", "en": "free"}},
+        {"word": "gurenze", "pos": "n", "meaning": "border, frontier", "etymology": {"de": "Grenze", "nl": "grens", "sv": "gräns", "ru": "granitsa", "pl": "granica (a Slavic word German borrowed)"}},
+        {"word": "vafe", "pos": "n", "meaning": "weapon", "etymology": {"de": "Waffe", "nl": "wapen", "sv": "vapen", "en": "weapon"}},
+        {"word": "suveru", "pos": "n", "meaning": "sword", "etymology": {"de": "Schwert", "nl": "zwaard", "sv": "svärd", "en": "sword"}},
+        {"word": "bonbu", "pos": "n", "meaning": "bomb", "etymology": {"de": "Bombe", "nl": "bom", "ru": "bomba", "fr": "bombe", "comment": "international *bomb*"}}
+      ]
+    },
+    {"heading": "Belief & legend"},
+    {
+      "entries": [
+        {"word": "godu", "pos": "n", "meaning": "god, deity", "etymology": {"en": "god", "de": "Gott", "nl": "god", "sv": "gud", "no": "gud"}, "gender": "n"},
+        {"word": "engeru", "pos": "n", "meaning": "angel", "etymology": {"de": "Engel", "nl": "engel", "sv": "ängel", "en": "angel", "ru": "angel"}},
+        {"word": "geisu", "pos": "n", "meaning": "spirit, mind, ghost", "etymology": {"de": "Geist", "nl": "geest", "en": "ghost"}},
+        {"word": "heru", "pos": "n", "meaning": "hell", "etymology": {"en": "hell", "de": "Hölle", "nl": "hel", "sv": "helvete", "is": "hel"}},
+        {"word": "pasutoru", "pos": "n", "meaning": "priest, pastor, minister (any gender)", "etymology": {"de": "Pastor", "nl": "pastoor", "sv": "pastor", "ru": "pastor"}, "gender": "n"},
+        {"word": "magi", "pos": "n", "meaning": "magic", "etymology": {"de": "Magie", "nl": "magie", "sv": "magi", "ru": "magiya", "el": "mageia"}},
+        {"word": "riteru", "pos": "n", "meaning": "knight", "etymology": {"de": "Ritter", "nl": "ridder", "sv": "riddare", "ru": "rytsar'"}},
+        {"word": "hekuse", "pos": "n", "meaning": "witch, sorcerer (any gender)", "etymology": {"de": "Hexe", "nl": "heks", "sv": "häxa", "en": "hag"}, "gender": "n"},
+        {"word": "riese", "pos": "n", "meaning": "giant", "etymology": {"de": "Riese", "nl": "reus", "sv": "rese (old)", "is": "risi"}},
+        {"word": "duverugu", "pos": "n", "meaning": "dwarf", "etymology": {"de": "Zwerg", "nl": "dwerg", "sv": "dvärg", "en": "dwarf"}},
+        {"word": "dorake", "pos": "n", "meaning": "dragon", "etymology": {"nl": "draak", "sv": "drake", "de": "Drache", "ru": "drakon", "en": "dragon"}}
+      ]
+    }
+  ]
+}

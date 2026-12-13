@@ -1,0 +1,112 @@
+{
+  "$schema": "../schema/lexicon-section.schema.json",
+  "number": 6,
+  "title": "Nature & weather",
+  "part": 2,
+  "blocks": [
+    {
+      "entries": [
+        {"word": "natura", "pos": "n", "meaning": "nature", "etymology": {"de": "Natur", "nl": "natuur", "ru": "natura", "la": "natura", "comment": "international *nature*"}},
+        {"word": "weruto", "pos": "n", "meaning": "world", "etymology": {"en": "world", "de": "Welt", "nl": "wereld"}},
+        {"word": "erude", "pos": "n", "meaning": "earth, ground, soil; the Earth", "etymology": {"de": "Erde", "nl": "aarde", "sv": "jord", "en": "earth"}}
+      ]
+    },
+    {"heading": "Land & water"},
+    {
+      "entries": [
+        {"word": "monta", "pos": "n", "meaning": "mountain", "etymology": {"es": "monte, montaña", "it": "monte"}},
+        {"word": "hugeru", "pos": "n", "meaning": "hill", "etymology": {"de": "Hügel", "nl": "heuvel", "en": "hill", "sv": "hög \"mound\""}},
+        {"word": "doru", "pos": "n", "meaning": "valley", "etymology": {"ru": "dol \"vale\"", "de": "Tal", "nl": "dal", "sv": "dal", "en": "dale"}},
+        {"word": "kuripe", "pos": "n", "meaning": "cliff, rock face", "etymology": {"de": "Klippe", "nl": "klip", "sv": "klippa", "en": "cliff"}},
+        {"word": "hohure", "pos": "n", "meaning": "cave", "etymology": {"de": "Höhle", "nl": "hol", "sv": "håla", "en": "hollow/hole"}},
+        {"word": "wusute", "pos": "n", "meaning": "desert", "etymology": {"de": "Wüste", "nl": "woestijn", "en": "waste", "la": "vastus"}},
+        {"word": "sando", "pos": "n", "meaning": "sand", "etymology": {"en": "sand/Sand/zand", "de": "sand/Sand/zand", "nl": "sand/Sand/zand", "sv": "sand/Sand/zand"}},
+        {"word": "fore", "pos": "n", "meaning": "forest", "etymology": {"en": "forest", "fr": "forêt", "it": "foresta"}},
+        {"word": "akuru", "pos": "n", "meaning": "field (farmland)", "etymology": {"de": "Acker", "nl": "akker", "sv": "åker", "en": "acre", "la": "ager"}},
+        {"word": "vata", "pos": "n", "meaning": "water", "etymology": {"en": "water", "de": "Wasser", "sv": "vatten", "sla": "voda"}},
+        {"word": "riva", "pos": "n", "meaning": "river", "etymology": {"nl": "rivier", "fr": "rivière", "en": "river (from La *ripa* \"bank\")"}},
+        {"word": "beke", "pos": "n", "meaning": "stream, brook", "etymology": {"nl": "beek", "de": "Bach", "sv": "bäck", "en": "beck"}},
+        {"word": "kuvere", "pos": "n", "meaning": "spring (of water), source", "etymology": {"de": "Quelle", "sv": "källa", "nl": "wel", "en": "well"}},
+        {"word": "rako", "pos": "n", "meaning": "lake", "etymology": {"la": "lacus", "en": "lake", "it": "lago", "es": "lago", "fr": "lac", "comment": "Ru *ozero* is the other branch"}},
+        {"word": "mare", "pos": "n", "meaning": "sea", "etymology": {"la": "mare", "it": "mare", "es": "mar", "pt": "mar", "fr": "mer", "ru": "more", "pl": "morze", "de": "Meer", "nl": "meer (lake)"}},
+        {"word": "okean", "pos": "n", "meaning": "ocean", "etymology": {"de": "Ozean", "nl": "oceaan", "ru": "okean", "pl": "ocean", "comment": "international *ocean*"}},
+        {"word": "voge", "pos": "n", "meaning": "wave (of water)", "etymology": {"de": "Woge", "sv": "våg", "en": "wave"}},
+        {"word": "kusuto", "pos": "n", "meaning": "coast, shore, beach", "etymology": {"de": "Küste", "nl": "kust", "sv": "kust", "en": "coast", "la": "costa"}},
+        {"word": "sutoran", "pos": "n", "meaning": "beach", "etymology": {"de": "Strand", "nl": "strand", "sv": "strand", "en": "strand"}},
+        {"word": "ufe", "pos": "n", "meaning": "bank (of a river), shore", "etymology": {"de": "Ufer", "nl": "oever", "en": "-over (in place names)"}},
+        {"word": "eiran", "pos": "n", "meaning": "island", "etymology": {"nl": "eiland", "en": "island", "is": "eyland"}},
+        {"word": "suten", "pos": "n", "meaning": "stone", "etymology": {"en": "stone", "de": "Stein", "nl": "steen", "sv": "sten", "da": "sten"}}
+      ]
+    },
+    {"heading": "Sky & space"},
+    {
+      "entries": [
+        {"word": "himeru", "pos": "n", "meaning": "sky, heaven", "etymology": {"de": "Himmel", "nl": "hemel", "sv": "himmel (each means both \"sky\" and \"heaven\")", "da": "himmel (each means both \"sky\" and \"heaven\")", "no": "himmel (each means both \"sky\" and \"heaven\")", "is": "himinn"}},
+        {"word": "soru", "pos": "n", "meaning": "sun", "etymology": {"la": "sol", "es": "sol", "sv": "sol", "da": "sol", "no": "sol", "it": "sole", "ru": "solntse", "comment": "l→r"}},
+        {"word": "runa", "pos": "n", "meaning": "moon, month", "etymology": {"la": "luna", "es": "luna", "it": "luna", "comment": "l→r; \"month\" is the moon-month calque"}},
+        {"word": "suta", "pos": "n", "meaning": "star", "etymology": {"en": "star", "de": "Stern", "nl": "ster", "da": "stjerne", "no": "stjerne"}},
+        {"word": "komete", "pos": "n", "meaning": "comet", "etymology": {"de": "Komet", "nl": "komeet", "ru": "kometa", "comment": "international *comet*"}},
+        {"word": "puraneto", "pos": "n", "meaning": "planet", "etymology": {"comment": "international *planet*"}},
+        {"word": "kosumosu", "pos": "n", "meaning": "outer space, the cosmos", "etymology": {"ru": "kosmos", "de": "Kosmos", "el": "kosmos", "comment": "international *cosmos*"}},
+        {"word": "rufuto", "pos": "n", "meaning": "air", "etymology": {"de": "Luft", "nl": "lucht", "sv": "luft", "en": "loft"}}
+      ]
+    },
+    {"heading": "Weather"},
+    {
+      "entries": [
+        {"word": "veteru", "pos": "n", "meaning": "weather", "etymology": {"de": "Wetter", "nl": "weer", "sv": "väder", "en": "weather"}},
+        {"word": "kurima", "pos": "n", "meaning": "climate", "etymology": {"de": "Klima", "nl": "klimaat", "sv": "klimat", "ru": "klimat"}},
+        {"word": "regen", "pos": "n", "meaning": "rain", "etymology": {"de": "Regen", "nl": "regen", "sv": "regn", "da": "regn", "no": "regn", "en": "rain"}},
+        {"word": "sunegu", "pos": "n", "meaning": "snow", "etymology": {"en": "snow", "de": "Schnee", "nl": "sneeuw", "no": "snø", "sla": "sneg"}},
+        {"word": "hagere", "pos": "n", "meaning": "hail", "etymology": {"de": "Hagel", "nl": "hagel", "sv": "hagel", "en": "hail"}},
+        {"word": "aisu", "pos": "n", "meaning": "ice; ice cream", "etymology": {"de": "Eis", "nl": "ijs", "sv": "is", "en": "ice"}},
+        {"word": "vindo", "pos": "n", "meaning": "wind", "etymology": {"en": "wind / Wind", "de": "wind / Wind", "sv": "vind", "da": "vind", "no": "vind"}},
+        {"word": "voruke", "pos": "n", "meaning": "cloud", "etymology": {"de": "Wolke", "nl": "wolk", "en": "welkin (old)", "comment": "Ru *oblako* is the other branch"}},
+        {"word": "nebe", "pos": "n", "meaning": "fog, mist", "etymology": {"de": "Nebel", "nl": "nevel", "la": "nebula", "ru": "nebo \"sky\""}},
+        {"word": "sutorumu", "pos": "n", "meaning": "storm", "etymology": {"en": "storm", "de": "Sturm", "nl": "storm", "sv": "storm", "ru": "shtorm"}},
+        {"word": "donaru", "pos": "n", "meaning": "thunder", "etymology": {"de": "Donner", "nl": "donder", "sv": "dunder", "en": "thunder"}},
+        {"word": "buritsu", "pos": "n", "meaning": "lightning", "etymology": {"de": "Blitz", "nl": "bliksem", "sv": "blixt"}},
+        {"word": "hitse", "pos": "n", "meaning": "heat", "etymology": {"de": "Hitze", "nl": "hitte", "sv": "hetta", "en": "heat"}},
+        {"word": "shaten", "pos": "n", "meaning": "shadow, shade", "etymology": {"de": "Schatten", "nl": "schaduw", "en": "shadow"}}
+      ]
+    },
+    {"heading": "Fire, smoke & dust"},
+    {
+      "entries": [
+        {"word": "fuya", "pos": "n", "meaning": "fire", "etymology": {"en": "fire", "de": "Feuer", "nl": "vuur"}},
+        {"word": "rauku", "pos": "n", "meaning": "smoke", "etymology": {"de": "Rauch", "nl": "rook", "sv": "rök", "en": "reek"}},
+        {"word": "sutaubu", "pos": "n", "meaning": "dust", "etymology": {"de": "Staub", "nl": "stof", "sv": "stoft"}}
+      ]
+    },
+    {"heading": "Natural disasters"},
+    {
+      "entries": [
+        {"word": "disasuta", "pos": "n", "meaning": "disaster, catastrophe", "etymology": {"it": "disastro", "en": "disaster", "de": "Desaster", "es": "desastre", "fr": "désastre", "pt": "desastre", "comment": "from La *dis-* + *astrum* \"ill-starred\"; De *Katastrophe* is the other common branch"}},
+        {"word": "tonado", "pos": "n", "meaning": "tornado", "etymology": {"es": "tornado (from tronada \"thunderstorm\")", "en": "tornado", "de": "Tornado", "nl": "tornado", "sv": "tornado", "ru": "tornado (торнадо)", "pl": "tornado", "it": "tornado", "pt": "tornado", "fr": "tornade", "ja": "torunēdo (トルネード)", "comment": "international *tornado*; clipped to 3 morae (the r is lost)"}},
+        {"word": "orukan", "pos": "n", "meaning": "hurricane", "etymology": {"nl": "orkaan", "sv": "orkan", "no": "orkan", "da": "orkan", "de": "Hurrikan", "en": "hurricane", "fr": "ouragan", "it": "uragano", "es": "huracán", "ru": "uragan (ураган)", "pl": "huragan", "comment": "international *hurricane*; the Dutch/Scandinavian shape *orkan*"}},
+        {"word": "tsunami", "pos": "n", "meaning": "tsunami", "etymology": {"ja": "tsunami (津波) \"harbour wave\"", "en": "tsunami", "de": "Tsunami", "nl": "tsunami", "sv": "tsunami", "ru": "tsunami (цунами)", "pl": "tsunami", "es": "tsunami", "it": "tsunami", "fr": "tsunami", "pt": "tsunami", "comment": "the international word, borrowed from Japanese"}},
+        {"word": "furudo", "pos": "n", "meaning": "flood", "etymology": {"en": "flood", "de": "Flut", "nl": "vloed", "sv": "flod", "no": "flod", "da": "flod", "comment": "Germanic *flōduz*; unrelated one-letter neighbours *burudo* brother, *furido* peace, *furuto* fruit"}},
+        {"word": "ravina", "pos": "n", "meaning": "avalanche", "etymology": {"de": "Lawine", "nl": "lawine", "sv": "lavin", "no": "lavine", "ru": "lavina (лавина)", "pl": "lawina", "cs": "lavina", "comment": "l→r; from Late La *labina*, which also gave Fr/En *avalanche* (reshaped by Fr *avaler*)"}},
+        {"word": "vurukan", "pos": "n", "meaning": "volcano", "etymology": {"de": "Vulkan", "nl": "vulkaan", "sv": "vulkan", "ru": "vulkan"}}
+      ]
+    },
+    {
+      "text": "Meanings without a dedicated noun use these phrases: **shute de erude** earthquake, **veteru toroke** drought, **fare de erude** landslide, **fuya de fore** wildfire, **sutorumu de sunegu** blizzard, **hitse guroto** heatwave, **sutorumu de sando** sandstorm, **sutorumu de sutaubu** dust storm, **hunga guroto** famine."
+    },
+    {"heading": "Materials"},
+    {
+      "entries": [
+        {"word": "houto", "pos": "n", "meaning": "wood (the material)", "etymology": {"nl": "hout", "de": "Holz", "sv": "holt (grove)", "en": "holt"}},
+        {"word": "metaru", "pos": "n", "meaning": "metal", "etymology": {"de": "Metall", "nl": "metaal", "ru": "metall", "comment": "international *metal*"}},
+        {"word": "aizen", "pos": "n", "meaning": "iron", "etymology": {"de": "Eisen", "nl": "ijzer", "en": "iron", "sv": "järn"}},
+        {"word": "gorudo", "pos": "n", "meaning": "gold", "etymology": {"en": "gold", "de": "Gold", "nl": "goud", "sv": "guld", "ru": "zoloto"}},
+        {"word": "siruba", "pos": "n", "meaning": "silver", "etymology": {"en": "silver", "de": "Silber", "nl": "zilver", "sv": "silver", "ru": "serebro"}},
+        {"word": "guraze", "pos": "n", "meaning": "glass (material and drinking glass)", "etymology": {"de": "Glas", "nl": "glas", "sv": "glas", "en": "glass"}},
+        {"word": "purasuti", "pos": "n", "meaning": "plastic", "etymology": {"de": "Plastik", "ru": "plastik", "comment": "international *plastic*"}},
+        {"word": "sutofu", "pos": "n", "meaning": "material, fabric, stuff", "etymology": {"de": "Stoff", "nl": "stof", "sv": "stoff", "en": "stuff"}},
+        {"word": "kohure", "pos": "n", "meaning": "coal", "etymology": {"de": "Kohle", "nl": "kool", "sv": "kol", "en": "coal"}},
+        {"word": "gasu", "pos": "n", "meaning": "gas", "etymology": {"de": "Gas", "nl": "gas", "ru": "gaz", "comment": "international *gas*"}}
+      ]
+    }
+  ]
+}

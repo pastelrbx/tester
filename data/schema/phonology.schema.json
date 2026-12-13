@@ -71,6 +71,11 @@
           "items": {"type": "string"},
           "description": "Consonants that may close a syllable."
         },
+        "longWords": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Dictionary words allowed past maxMorae, each approved by name."
+        },
         "interjectionsOutsideShape": {
           "type": "array",
           "items": {"type": "string"}

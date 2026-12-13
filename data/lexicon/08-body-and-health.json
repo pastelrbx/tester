@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/lexicon-section.schema.json",
+  "number": 8,
+  "title": "Body & health",
+  "part": 3,
+  "blocks": [
+    {"heading": "The body"},
+    {
+      "entries": [
+        {"word": "koropu", "pos": "n", "meaning": "body", "etymology": {"de": "Körper", "sv": "kropp", "la": "corpus"}},
+        {"word": "kapo", "pos": "n", "meaning": "head", "etymology": {"de": "Kopf", "nl": "kop", "la": "caput"}},
+        {"word": "gezi", "pos": "n", "meaning": "face", "etymology": {"de": "Gesicht", "nl": "gezicht (from *sehen/zien* \"see\")"}},
+        {"word": "hara", "pos": "n", "meaning": "hair", "etymology": {"de": "Haar", "nl": "haar", "sv": "hår", "da": "hår", "no": "hår", "is": "hár", "en": "hair"}},
+        {"word": "oko", "pos": "n", "meaning": "eye", "etymology": {"sla": "oko", "de": "Auge", "nl": "oog", "no": "øye"}},
+        {"word": "ore", "pos": "n", "meaning": "ear", "etymology": {"en": "ear", "de": "Ohr", "nl": "oor", "no": "øre", "da": "øre"}},
+        {"word": "naso", "pos": "n", "meaning": "nose", "etymology": {"en": "nose", "de": "Nase", "nl": "neus", "sla": "nos"}},
+        {"word": "mun", "pos": "n", "meaning": "mouth", "etymology": {"de": "Mund", "nl": "mond", "no": "munn", "en": "mouth"}},
+        {"word": "ripe", "pos": "n", "meaning": "lip", "etymology": {"de": "Lippe", "nl": "lip", "sv": "läpp", "en": "lip", "la": "labium"}},
+        {"word": "tungu", "pos": "n", "meaning": "tongue", "etymology": {"en": "tongue", "de": "Zunge", "nl": "tong", "sv": "tunga"}},
+        {"word": "denta", "pos": "n", "meaning": "tooth", "etymology": {"it": "dente"}},
+        {"word": "barute", "pos": "n", "meaning": "beard", "etymology": {"de": "Bart", "nl": "baard", "ru": "boroda", "la": "barba", "en": "beard"}},
+        {"word": "neke", "pos": "n", "meaning": "neck", "etymology": {"en": "neck", "nl": "nek", "sv": "nacke", "de": "Nacken"}},
+        {"word": "kehure", "pos": "n", "meaning": "throat", "etymology": {"de": "Kehle", "nl": "keel"}},
+        {"word": "shurute", "pos": "n", "meaning": "shoulder", "etymology": {"de": "Schulter", "nl": "schouder", "sv": "skuldra", "en": "shoulder"}},
+        {"word": "arumu", "pos": "n", "meaning": "arm", "etymology": {"en": "arm", "de": "Arm", "nl": "arm", "sv": "arm", "la": "armus (shoulder)"}},
+        {"word": "erubo", "pos": "n", "meaning": "elbow", "etymology": {"de": "Ellbogen", "nl": "elleboog", "sv": "armbåge", "en": "elbow"}},
+        {"word": "hando", "pos": "n", "meaning": "hand", "etymology": {"en": "hand", "de": "Hand", "nl": "hand", "da": "hånd", "no": "hånd"}},
+        {"word": "fingu", "pos": "n", "meaning": "finger", "etymology": {"en": "finger", "de": "Finger", "nl": "finger", "sv": "finger"}},
+        {"word": "nagu", "pos": "n", "meaning": "nail (finger, toe)", "etymology": {"de": "Nagel", "nl": "nagel", "sv": "nagel", "ru": "nogot'", "en": "nail"}},
+        {"word": "burusuto", "pos": "n", "meaning": "chest, breast", "etymology": {"de": "Brust", "nl": "borst", "sv": "bröst", "en": "breast"}},
+        {"word": "bauku", "pos": "n", "meaning": "belly", "etymology": {"de": "Bauch", "nl": "buik", "sv": "buk"}},
+        {"word": "rukun", "pos": "n", "meaning": "back (of the body)", "etymology": {"de": "Rücken", "nl": "rug", "sv": "rygg", "en": "ridge"}},
+        {"word": "bein", "pos": "n", "meaning": "leg", "etymology": {"de": "Bein", "nl": "been", "sv": "ben", "en": "bone (same root)"}},
+        {"word": "kunie", "pos": "n", "meaning": "knee", "etymology": {"en": "knee", "de": "Knie", "nl": "knie", "sv": "knä"}},
+        {"word": "futo", "pos": "n", "meaning": "foot", "etymology": {"en": "foot", "de": "Fuß", "nl": "voet", "sv": "fot", "no": "fot"}},
+        {"word": "tsehe", "pos": "n", "meaning": "toe", "etymology": {"de": "Zeh(e)", "nl": "teen", "sv": "tå", "en": "toe"}},
+        {"word": "hudu", "pos": "n", "meaning": "skin", "etymology": {"sv": "hud", "no": "hud", "da": "hud", "de": "Haut", "nl": "huid", "en": "hide"}}
+      ]
+    },
+    {"heading": "Inside the body"},
+    {
+      "entries": [
+        {"word": "harutsu", "pos": "n", "meaning": "heart", "etymology": {"en": "heart", "de": "Herz", "nl": "hart", "sv": "hjärta"}},
+        {"word": "burein", "pos": "n", "meaning": "brain", "etymology": {"en": "brain", "nl": "brein", "fy": "brein"}},
+        {"word": "runge", "pos": "n", "meaning": "lung", "etymology": {"de": "Lunge", "nl": "long", "sv": "lunga", "en": "lung"}},
+        {"word": "magen", "pos": "n", "meaning": "stomach", "etymology": {"de": "Magen", "nl": "maag", "sv": "mage", "en": "maw"}},
+        {"word": "rebere", "pos": "n", "meaning": "liver", "etymology": {"de": "Leber", "nl": "lever", "sv": "lever", "en": "liver"}},
+        {"word": "niere", "pos": "n", "meaning": "kidney", "etymology": {"de": "Niere", "nl": "nier", "sv": "njure"}},
+        {"word": "kurevu", "pos": "n", "meaning": "blood", "etymology": {"ru": "krov'", "pl": "krew", "cs": "krev", "sr": "krv", "la": "cruor"}},
+        {"word": "kosuti", "pos": "n", "meaning": "bone", "etymology": {"ru": "kost'", "pl": "kość", "cs": "kost", "la": "costa (rib)"}},
+        {"word": "musukeru", "pos": "n", "meaning": "muscle", "etymology": {"de": "Muskel", "sv": "muskel", "ru": "muskul", "comment": "international *muscle*"}}
+      ]
+    },
+    {"heading": "Health"},
+    {
+      "entries": [
+        {"word": "sunda", "pos": "adj", "meaning": "healthy", "etymology": {"de": "gesund", "nl": "gezond", "sv": "sund", "da": "sund", "no": "sund", "en": "sound"}},
+        {"word": "siku", "pos": ["adj", "v"], "meaning": "sick, hurt", "etymology": {"en": "sick", "nl": "ziek", "no": "syk", "de": "siech"}},
+        {"word": "sumerutsu", "pos": "n", "meaning": "pain, ache", "etymology": {"de": "Schmerz", "nl": "smart", "sv": "smärta", "en": "smart (to sting)"}},
+        {"word": "fiba", "pos": "n", "meaning": "fever", "etymology": {"en": "fever", "de": "Fieber", "sv": "feber", "la": "febris"}},
+        {"word": "vunde", "pos": "n", "meaning": "wound, injury", "etymology": {"de": "Wunde", "nl": "wond", "en": "wound"}},
+        {"word": "virusu", "pos": "n", "meaning": "virus", "etymology": {"comment": "international *virus*"}},
+        {"word": "husuten", "pos": "v", "meaning": "cough; a cough", "etymology": {"de": "husten/Husten", "nl": "hoesten", "sv": "hosta"}},
+        {"word": "taren", "pos": "n", "meaning": "tear (from the eye)", "etymology": {"de": "Träne", "nl": "traan", "sv": "tår", "en": "tear"}},
+        {"word": "atemu", "pos": "v", "meaning": "breathe; breath", "etymology": {"de": "Atem/atmen", "nl": "adem", "sv": "anda", "el": "atmos"}},
+        {"word": "sutemu", "pos": "n", "meaning": "voice", "etymology": {"de": "Stimme", "nl": "stem", "sv": "stämma"}},
+        {"word": "faruma", "pos": "n", "meaning": "medicine", "etymology": {"en": "pharma", "fr": "pharmacie"}},
+        {"word": "taburete", "pos": "n", "meaning": "pill, tablet", "etymology": {"de": "Tablette", "nl": "tablet", "sv": "tablett", "ru": "tabletka"}},
+        {"word": "vitamin", "pos": "n", "meaning": "vitamin", "etymology": {"comment": "international *vitamin*"}},
+        {"word": "kurire", "pos": "v", "meaning": "heal, cure", "etymology": {"de": "kurieren", "nl": "kureren", "sv": "kurera", "en": "cure", "la": "curare"}},
+        {"word": "hosupi", "pos": "n", "meaning": "hospital", "etymology": {"en": "hospital", "de": "Hospital/Spital", "ru": "gospital'"}},
+        {"word": "apoteke", "pos": "n", "meaning": "pharmacy", "etymology": {"de": "Apotheke", "nl": "apotheek", "sv": "apotek", "ru": "apteka"}}
+      ]
+    },
+    {"heading": "Sleep, life & death"},
+    {
+      "entries": [
+        {"word": "doma", "pos": "v", "meaning": "sleep", "etymology": {"es": "dormir", "fr": "dormir", "it": "dormire"}},
+        {"word": "veka", "pos": "v", "meaning": "wake up, wake", "etymology": {"en": "wake", "de": "wecken", "nl": "wekken", "no": "vekke"}},
+        {"word": "doromu", "pos": "n", "meaning": "dream", "etymology": {"en": "dream", "de": "Traum", "nl": "droom", "da": "drøm", "no": "drøm"}},
+        {"word": "fati", "pos": "adj", "meaning": "tired", "etymology": {"fr": "fatigué", "es": "fatigado", "it": "affaticato", "en": "fatigue"}},
+        {"word": "viva", "pos": "v", "meaning": "live", "etymology": {"la": "vivere", "it": "vivere"}},
+        {"word": "mori", "pos": "v", "meaning": "die", "etymology": {"la": "mori", "fr": "mourir"}}
+      ]
+    }
+  ]
+}

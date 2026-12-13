@@ -672,6 +672,78 @@ function ringaGloss(text) {
   return out;
 }
 
+
+// ------------------------------------------------------------------ Shibo -> romanized Ringa
+// Shibo text lives in the Private Use Area: code point = U+EE00 + 8*row + column, where row is
+// the consonant (C below), column 0-4 the vowel, column 5 a bare consonant, and row 23 holds the
+// -n hook and the punctuation (same table as tools/shibo.py). Shibo may be written with or
+// without spaces, and hyphens (in-hausu, du-deka) are not written, so each run of signs is
+// split back into dictionary words when it is not one word already.
+const SH_V = 'aeiou';
+const SH_C = ['', 'p', 'b', 't', 'd', 'k', 'g', 'f', 'v', 's', 'z', 'sh', 'j', 'h', 'm', 'n', 'ny', 'w', 'r', 'y', 'ts', 'dz', 'ch'];
+const SH_PUNCT = { 1: '.', 2: ',', 3: '?', 4: '!' };
+const isShibo = ch => { const c = ch.codePointAt(0); return c >= 0xEE00 && c <= 0xEEFF; };
+function shiboSign(ch) {
+  const k = ch.codePointAt(0) - 0xEE00, row = k >> 3, col = k & 7;
+  if (row === 23) return col === 0 ? { hook: true } : SH_PUNCT[col] ? { punct: SH_PUNCT[col] } : null;
+  if (row >= SH_C.length) return null;
+  if (col < 5) return { c: SH_C[row], v: SH_V[col] };
+  if (col === 5 && row > 0) return { c: SH_C[row], bare: true };
+  return null;
+}
+// signs of one word -> romanized letters (gemination and n' as in tools/shibo.py from_shibo)
+function romanizeSigns(signs) {
+  let out = '';
+  signs.forEach((s, k) => {
+    const nx = signs[k + 1];
+    if (s.hook) out += nx && !nx.bare && !nx.hook && ['', 'y', 'ny'].includes(nx.c) ? "n'" : 'n';
+    else if (s.bare) out += nx && !nx.bare && !nx.hook && nx.c === s.c ? ({ ch: 't', ts: 't', dz: 'd', sh: 's', ny: 'n' })[s.c] || s.c : s.c;
+    else out += s.c + s.v;
+  });
+  return out;
+}
+// one unbroken run of syllable signs -> one or more Ringa words
+function shiboWord(signs) {
+  const whole = romanizeSigns(signs);
+  if (isKnown(whole)) return whole;
+  // cut points: before a syllable sign, never right after a geminate bare consonant or inside "n" + hook
+  const cuts = [0];
+  for (let k = 1; k < signs.length; k++) if (!signs[k].hook && !signs[k - 1].bare && !signs[k].bare) cuts.push(k);
+  cuts.push(signs.length);
+  const best = new Array(cuts.length).fill(null); best[0] = [];
+  for (let j = 1; j < cuts.length; j++) for (let i = 0; i < j; i++) {
+    if (!best[i]) continue;
+    const w = romanizeSigns(signs.slice(cuts[i], cuts[j]));
+    const ok = isKnown(w) || (i === 0 && w === 'in');
+    if (ok && (!best[j] || best[i].length + 1 < best[j].length)) best[j] = best[i].concat([w]);
+  }
+  const parts = best[cuts.length - 1];
+  if (!parts || parts.length < 2) return whole;
+  const out = [];
+  for (let k = 0; k < parts.length; k++) {
+    const w = parts[k], prev = out[out.length - 1];
+    if (prev === 'in') out[out.length - 1] = 'in-' + w;
+    else if (prev && analyze(prev).num !== null && analyze(w).num !== null && !analyze(prev).suf) out[out.length - 1] = prev + '-' + w;
+    else out.push(w);
+  }
+  if (out[out.length - 1] === 'in') return whole;
+  return out.join(' ');
+}
+function fromShibo(text) {
+  let out = '', run = [];
+  const flush = () => { if (run.length) { out += shiboWord(run); run = []; } };
+  for (const ch of text) {
+    const s = isShibo(ch) ? shiboSign(ch) : null;
+    if (s && !s.punct) { run.push(s); continue; }
+    flush();
+    out += s ? s.punct : ch;
+    if (s && s.punct) out += ' ';             // unspaced Shibo: put the space back after . , ? !
+  }
+  flush();
+  // capitalise each sentence, as the romanization is written
+  return out.replace(/ +/g, ' ').replace(/ +([.,?!])/g, '$1').trim().replace(/(^|[.!?]\s*)([a-z])/g, (m, a, b) => a + b.toUpperCase());
+}
+
 // ------------------------------------------------------------------ Ringa -> English
 function ringaToEn(text) {
   const notes = new Set(), unknown = new Set();
@@ -966,6 +1038,6 @@ function search(q) {
   return hits.sort((a, b) => a[0] - b[0]).map(x => x[1]).slice(0, 40);
 }
 
-return { enToRinga, ringaToEn, ringaGloss, analyze, search, size: new Set(LEX.map(e => e.r).concat(Object.keys(FUNC))).size };
+return { enToRinga, ringaToEn, ringaGloss, analyze, search, fromShibo, hasShibo: t => /[\uEE00-\uEEFF]/.test(t), size: new Set(LEX.map(e => e.r).concat(Object.keys(FUNC))).size };
 }
 if (typeof module !== 'undefined') module.exports = makeRinga;

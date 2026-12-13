@@ -13,7 +13,7 @@
 /* Uses the site's look from assets/site.css (header, footer, colours, fonts); the
    rules below are the translator's own. The palette is repeated here so the page still
    reads well when opened on its own, without assets/. */
-@font-face{font-family:"Shibo";src:url(data:font/woff2;base64,/*SHIBO-WOFF2*/) format("woff2");font-display:block}
+@font-face{font-family:"Shibo";src:url(data:font/woff2;base64,/*SHIBO-WOFF2*/) format("woff2");font-display:block;unicode-range:U+EE00-EEFF}
 :root{color-scheme:light dark;--bg:light-dark(#f3f2ed,#15161c);--paper:light-dark(#fbfbf8,#1c1e26);--ink:light-dark(#1b1e2e,#ebeae3);--muted:light-dark(#5c5f70,#a2a4b2);--line:light-dark(#d8d7cd,#30323d);--grid:light-dark(#e8e7df,#23252e);--seal:light-dark(#cf3a24,#ff7c66);--indigo:light-dark(#2c45c4,#93a5ff);--teal:light-dark(#16805a,#55c99c);--ochre:light-dark(#9c6700,#e4b44e);--soft:light-dark(#e8e7df,#23252e);--marker:#ffd94a;--on-marker:#1b1e2e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -50,11 +50,11 @@ h1 .sh{color:var(--indigo);font-size:.85em;margin-left:.25em;font-weight:400}
 .pane{padding:18px clamp(14px,2.4vw,26px) 18px;display:flex;flex-direction:column;gap:12px}
 .pane+.pane{border-left:1px solid var(--line)}
 .label{font:500 12px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
-textarea{width:100%;min-height:190px;resize:vertical;font:500 21px/1.5 "Zen Kaku Gothic New",sans-serif;padding:0;border:0;background:transparent;color:var(--ink)}
+textarea{width:100%;min-height:190px;resize:vertical;font:500 21px/1.5 "Shibo","Zen Kaku Gothic New",sans-serif;padding:0;border:0;background:transparent;color:var(--ink)}
 textarea:focus{outline:none}
 textarea::placeholder{color:var(--muted);opacity:.6}
 .examples{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:500 13px "Zen Kaku Gothic New",sans-serif;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip{font:500 13px "Shibo","Zen Kaku Gothic New",sans-serif;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--seal);color:var(--seal)}
 .out-pane{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px}
 .result{font:700 clamp(24px,2.8vw,32px)/1.35 "Zen Kaku Gothic New",sans-serif;letter-spacing:-.005em;min-height:1.35em;overflow-wrap:anywhere}
@@ -260,19 +260,21 @@ function toShibo(text) {
   return parts;
 }
 
+const shiboText = s => toShibo(s).map(p => p.t).join('');
+
 // ---- state
 let dir = 'en';     // 'en' = English -> Ringa, 'ri' = Ringa -> English
 let lastOut = '', lastShibo = '';
 const EX = {
   en: ['I eat an apple.', 'The black cat ate the fish.', 'Do you drink coffee?', 'Where are you going?', 'I will not come tomorrow.', 'If you come, I will cook.', 'My friend reads three books.', 'Hello! How are you?'],
-  ri: ['Apo obu mi su eda.', 'Vata obu kato su dirinka.', 'Tu su zikomen kue?', 'In-hausu, kato su esuta.', 'Kafe obu mi su vori dirinka.', 'Dito su pusu dure dan dato.', 'Mi tema, kafe obu dirinka.', 'Hayo! Tu su hau kue?'],
+  ri: [shiboText('Hayo! Tu su hau kue?'), 'Apo obu mi su eda.', 'Vata obu kato su dirinka.', 'Tu su zikomen kue?', 'In-hausu, kato su esuta.', 'Kafe obu mi su vori dirinka.', 'Dito su pusu dure dan dato.', 'Mi tema, kafe obu dirinka.', 'Hayo! Tu su hau kue?'],
 };
 function setDir(d, keep) {
   dir = d;
   const en = d === 'en';
   $('from-lang').textContent = $('in-label').textContent = en ? 'English' : 'Ringa';
   $('to-lang').textContent = $('out-label').textContent = en ? 'Ringa' : 'English';
-  $('src').placeholder = en ? 'Type an English sentence…' : 'Type Ringa, e.g. Apo obu mi su eda.';
+  $('src').placeholder = en ? 'Type an English sentence…' : 'Type or paste Ringa, in letters or in Shibo, e.g. Apo obu mi su eda.';
   $('examples').innerHTML = EX[d].map((e, i) => `<button class="chip" data-i="${i}">${esc(e)}</button>`).join('');
   if (!keep) render();
 }
@@ -301,6 +303,10 @@ function render() {
     return;
   }
   res.className = 'result';
+  // Shibo input is always Ringa: read it back into letters first, then translate as usual
+  const fromSh = R.hasShibo(text);
+  if (fromSh && dir === 'en') { setDir('ri', true); }
+  const typed = fromSh ? R.fromShibo(text) : text;
   let ringa, notes, unknown;
   if (dir === 'en') {
     const r = R.enToRinga(text);
@@ -310,12 +316,12 @@ function render() {
     const back = R.ringaToEn(ringa).english;
     $('back').innerHTML = back ? `Reads back as: <b>${esc(back)}</b>` : '';
   } else {
-    ringa = text;
-    const r = R.ringaToEn(text);
+    ringa = typed;
+    const r = R.ringaToEn(typed);
     notes = r.notes; unknown = r.unknown;
     lastOut = r.english;
     res.textContent = r.english;
-    $('back').innerHTML = '';
+    $('back').innerHTML = fromSh ? `Read from Shibo as: <b>${esc(typed)}</b>` : '';
   }
   // Shibo line: always of the Ringa side
   const parts = toShibo(ringa);

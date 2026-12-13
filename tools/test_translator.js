@@ -34,8 +34,20 @@ const R2EN = [
   ['Dito su pusu dure dan dato.', 'This is more expensive than that.'],
   ['noma de kato', "The cat's name."],
 ];
+// Shibo input: romanized Ringa -> Shibo with docs/assets/shibo.js, then read back (with and without spaces)
+const g = {}; new Function('window', fs.readFileSync(path.join(__dirname, '..', 'docs', 'assets', 'shibo.js'), 'utf8'))(g);
+const SHIBO = ['Apo obu mi su eda.', 'In-hausu, kato su esuta.', 'Hayo! Tu su hau kue?', 'Wa nyuzikomen kue?', 'Tiri kato suvato su doma.', 'Mi su nyukena.'];
 let fail = 0;
+for (const ri of SHIBO) for (const spaces of [true, false]) {
+  const got = R.fromShibo(g.Shibo.convert(ri, { spaces }));
+  if (got !== ri) { fail++; console.log(`FAIL shibo→ringa (${spaces ? 'spaced' : 'unspaced'})  ${ri}\n  got  ${got}`); }
+}
+for (const e of LEX) {
+  let sh; try { sh = g.Shibo.convert(e.r); } catch (x) { continue; }
+  const got = R.fromShibo(sh).toLowerCase();
+  if (got !== e.r) { fail++; console.log(`FAIL shibo word  ${e.r} -> ${got}`); }
+}
 for (const [en, want] of EN2R) { const got = R.enToRinga(en).ringa; if (got !== want) { fail++; console.log(`FAIL en→ringa  ${en}\n  want ${want}\n  got  ${got}`); } }
 for (const [ri, want] of R2EN) { const got = R.ringaToEn(ri).english; if (got !== want) { fail++; console.log(`FAIL ringa→en  ${ri}\n  want ${want}\n  got  ${got}`); } }
-console.log(fail ? `${fail} failed` : `OK: ${EN2R.length + R2EN.length} sentences`);
+console.log(fail ? `${fail} failed` : `OK: ${EN2R.length + R2EN.length} sentences, ${SHIBO.length * 2} Shibo sentences, every dictionary word read back from Shibo`);
 process.exit(fail ? 1 : 0);

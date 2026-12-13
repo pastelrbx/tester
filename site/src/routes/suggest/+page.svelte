@@ -196,7 +196,7 @@
         }
         for (const p of f.fails.filter(x => x.kind === 'prefix')) {
           out.push(item('fail', 'Reads as a grammar form', `<p>${esc(p.text)}.</p>${p.entries ? list(p.entries, 3) : ''}`));
-          checks.push(`- ✗ ${p.text}`); todo.push('a word that does not read as a prefix + word'); worse('fail');
+          checks.push(`- ✗ ${p.text}`); todo.push('a word that does not read as a grammar form'); worse('fail');
         }
         for (const w of f.warns) {
           if (w.kind === 'near') {

@@ -26,6 +26,7 @@ Ringa is meant to be small. Before coining, try to build the meaning from words 
 - adjective + *verude* "become": *guroto verude* "grow big"
 - reduplication for "again and again / every": *nota nota* "night after night"
 - the prefixes: *ju-* plural, *zo-* past, *zi-* future, *nyu-* not, *in-* at/in
+- the endings: *-ji* (noun → adjective: *anusoji* anal) and *-esu* (ordinal). No root may end in *-ji*, and an adjective that only means "to do with NOUN" needs no new word: use NOUN-ji
 
 If a clear phrase does the job, offer it as option 0 next to your coined words, and say which one you recommend.
 
@@ -66,7 +67,7 @@ For every candidate, run:
 python3 tools/check_ringa.py --candidate word1 word2 ...
 ```
 
-- **FAIL** means you must drop or change the candidate: it breaks the phonology, is longer than 4 morae, is already in the dictionary, or reads as a prefix + an existing word (*zovata* = *zo-* + *vata*, "watered") or as a word + ordinal *-esu*.
+- **FAIL** means you must drop or change the candidate: it breaks the phonology, is longer than 4 morae, is already in the dictionary, or reads as a prefix + an existing word (*zovata* = *zo-* + *vata*, "watered") or as a word + ordinal *-esu*, or ends in the adjective ending *-ji*.
 - **WARN** lists dictionary words one letter away and other risks. A one-letter neighbour is fine when the meanings are far apart and cannot appear in the same place in a sentence. It is not fine when both are the same part of speech in the same field (two colours, two animals, two family words), or when the neighbour is a particle or a very common word (*su, obu, tema, de, go, bi, kue, anka, e, ya, po, dito, dato, wato*). Say in your answer why you kept or dropped each neighbour.
 - Also check by eye that the word does not collide with a **gender set** (a word ending in -o/-a/-u whose other vowels make existing words), and does not start with *zo-, zi-, nyu-, ju-* or *in-* in a way learners could misparse.
 

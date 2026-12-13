@@ -22,11 +22,17 @@ No gaps. No /l/ (l→r is the loan filter). Syllable = (C)V(n); a bare consonant
 
 Invented on purpose, from the *z, j, ny* rows that no root starts with. Back vowel *o* = behind (past), front vowel *i* = ahead (future). Order on verbs: **nyu- + tense + verb** (nyuzoveda — did not see).
 
+## Suffixes ({{count:suffixes}})
+
+{{table:suffixes}}
+
+Only ever added to the whole word, never changing it: *anuso* → *anusoji* (anal), *muzika* → *muzikaji* (musical).
+
 ## Word-order rules
 
 - Default: **O-S-V**. Any order is legal while particles label the nouns (*Mi su apo obu eda*, *Mi su eda apo obu*); the verb is the word with no particle
 - Casual speech may drop `su`/`obu`: then keep OSV with the verb last (*Apo mi eda*), and keep `su` in descriptions
-- Adjectives: **after** nouns (*kato suvato*)
+- Adjectives: **after** nouns (*kato suvato*); NOUN-**ji** makes an adjective from a noun (*sekusu anusoji* — anal sex)
 - Numbers/quantifiers: **before** nouns (*tiri kato suvato* — three black cats)
 - Prepositions: **before** nouns (*in-hausu*, *poru tu*, *supura tabu*)
 - Genitive: **head de possessor** (*noma de kato* — name of cat)

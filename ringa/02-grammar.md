@@ -1,6 +1,6 @@
 # 02 — Ringa Grammar (v2)
 
-> Everything is a particle or a prefix. Nothing conjugates. Nothing declines. One speech level. 10 particles, 4 prefixes, 1 default word order. Grammar words come from widely known international words; the four prefixes are invented on purpose so they lean on no language at all. None is Japanese.
+> Everything is a particle, a prefix or a plain ending. Nothing conjugates. Nothing declines. One speech level. 10 particles, 4 prefixes, 1 adjective ending, 1 default word order. Grammar words come from widely known international words; the four prefixes are invented on purpose so they lean on no language at all. None is Japanese.
 
 ---
 
@@ -216,6 +216,40 @@ The prefixes do this only in the description slot, at the end of the sentence. B
 3. Multiple adjectives: opinion → size → color → material (mnemonic **OSSCM**): *kato sote suvato* — cute black cat.
 4. Particles attach after the **last element of the NP**, i.e. after the adjective: **Fisu obu kato suvato su zoeda.** — The black cat ate the fish. (NP = *kato suvato*; the particle trails the adjective; the verb is *zo- + eda → zoeda*.)
 
+### 6.2 Adjectives from nouns: -ji
+
+Add **-ji** to any noun and it becomes an adjective meaning "to do with that noun": the job English does with *-al, -ic, -ish, -en* (anal, musical, childish, wooden).
+
+{{table:suffixes}}
+
+**-ji is only ever added.** The noun stays whole and nothing in it changes, and the ending is the same on every word. English bends *anus* into *anal* and *sun* into *solar*; Ringa just says *anuso-ji* "anus-ic" and *soru-ji* "sun-ic".
+
+| Noun | + -ji | Example | Meaning |
+|---|---|---|---|
+| *anuso* anus | **anusoji** | *sekusu anusoji* | anal sex |
+| *mun* mouth | **munji** | *sekusu munji* | oral sex |
+| *muzika* music | **muzikaji** | *peso muzikaji* | a musical person |
+| *soru* sun | **soruji** | *vindo soruji* | solar wind |
+| *famiya* family | **famiyaji** | *fesuta famiyaji* | a family party |
+| *houto* wood | **houtoji** | *tabu houtoji* | a wooden table |
+| *kindu* child | **kinduji** | *sangu kinduji* | a children's song |
+| *hisutori* history | **hisutoriji** | *buku hisutoriji* | a history book |
+
+Rules:
+
+1. **Whole word + ji**, always written joined: *mun* → *munji*, *natura* → *naturaji*. Never shorten the noun, never change a vowel. The 4-mora limit is for roots, not for built words, so *hisutoriji* is fine.
+2. **A NOUN-ji word is an ordinary adjective.** It goes after the noun, never changes, and the particle comes after it: **Sekusu anusoji obu juonu su zomaka.** — They had anal sex. It can stand next to other adjectives (*tabu houtoji guroto* — a big wooden table).
+3. **In a description it takes the verb prefixes** like any adjective (§5.1): **Dito su naturaji.** "This is natural." **Dito su nyunaturaji.** "This is not natural." The prefixes go in front of the whole word: *nyu-natura-ji*.
+4. **Only nouns take -ji**, including verbs used as nouns (§3.2): *herupu* help → *herupuji* "to do with help". An adjective already describes, so it never takes -ji. The plural prefix *ju-* never goes inside it: *sangu kinduji* covers one child or many.
+5. **The meaning is broad:** "of, about, made of, typical of". Context picks the reading, as with English *gold ring* or *family party*. If a -ji word settles into a special meaning of its own, it gets its own dictionary entry with *NOUN + -ji* as its etymology.
+6. No root ends in *-ji* (the *j* row is kept for grammar), so a word ending in *-ji* always splits cleanly: *anusoji* can only be *anuso + ji*.
+
+**-ji, de, or a bare noun?** All three are correct:
+
+- **NOUN-ji** describes a kind: *noma katoji* — a cat name (the sort of name cats get).
+- **de** points at one owner: *noma de kato* — the cat's name (this cat's).
+- **A bare noun after a noun** still works as a loose compound: *sekusu anuso*. It is fine in full sentences, but in casual speech without particles (§1.5) two bare nouns before the verb read as *object, subject*, so *sekusu anuso zomaka* could mean "the anus had sex". *Sekusu anusoji* can never be read that way.
+
 ## 7. Prepositions (preposed adpositions)
 
 Ringa has **prepositions**: they come *before* the noun phrase — a deliberate typological rebellion (OV languages are usually postpositional; we break the Greenberg correlation on purpose, per the design brief).
@@ -332,9 +366,10 @@ Ringa is topic-prominent. The most natural speech pattern is:
 - 3 tense prefixes: **zo-** (past), **∅** (present), **zi-** (future)
 - 1 negation prefix: **nyu-** (also on a description: *Kato su nyuguroto*, §5.1)
 - 1 plural prefix: **ju-**
+- 1 adjective ending: **-ji**, added whole to a noun (*anuso* → *anusoji* anal, §6.2); plus the ordinal *-esu* on numbers (§11)
 - 1 politeness word: **po**
 - 1 default order: **O-S-V** (free while particles mark the roles; casual speech without `su`/`obu` keeps OSV, §1.5)
-- 1 adjective rule: **NOUN + ADJ**
+- 1 adjective rule: **NOUN + ADJ** (and NOUN-ji makes an adjective from any noun)
 - 1 preposition rule: **PREP + NOUN**
 - ~16 question/relative/connective words: **wi wara wato wen wa hu dato dan aba kauza aga mera masima samu purima**
 

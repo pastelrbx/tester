@@ -35,6 +35,16 @@
         {"word": "ju-", "pos": "pfx", "meaning": "plural", "gloss": "PL", "etymology": {"comment": "invented, from the *j* row that no root starts with"}, "example": {"ringa": "jukato", "english": "cats"}}
       ]
     },
+    {"heading": "Suffixes"},
+    {
+      "text": "Endings that are added to a whole word, never replacing or changing any of it, and that look the same on every word. *-ji* makes a describing word from a noun; *-esu* makes an ordinal from a number. No root ends in *-ji*, so it always splits off cleanly."
+    },
+    {
+      "entries": [
+        {"word": "-ji", "pos": "suf", "meaning": "of, to do with, made of, typical of (turns a noun into an adjective: NOUN-ji)", "gloss": "-ic", "etymology": {"comment": "invented, from the grammar-only *j* row; the *i* echoes adjective endings such as En -ic, De -isch, Ru -iy, Hi -ī without copying any"}, "example": {"ringa": "sekusu anusoji", "english": "anal sex (lit. anus-ic sex)"}},
+        {"see": "-esu"}
+      ]
+    },
     {"heading": "Prepositions"},
     {
       "text": "All prepositions come **before** the noun. The locative *in-* is written joined to its noun."

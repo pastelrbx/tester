@@ -28,7 +28,8 @@ for (const e of LEX) {
 // 2. same verdicts as check_ringa.py --candidate
 const CANDS = ['kato', 'mivo', 'rinpa', 'sakura', 'tsunami', 'akuranto', 'kanpankan', 'lamo', 'strasa', 'pat',
   'nyukato', 'zoeda', 'juranu', 'inbaru', 'kanesu', 'shabe', 'dzoro', 'nyako', 'yanyo', 'chiyo', 'hon', 'aa',
-  'baru', 'vata', 'vato', 'kakato', 'onsen', 'xeno', 'qa', 'mi', 'ummo', 'amn', 'nna', 'ninon'];
+  'baru', 'vata', 'vato', 'kakato', 'onsen', 'xeno', 'qa', 'mi', 'ummo', 'amn', 'nna', 'ninon',
+  'muzikaji', 'kaji', 'anusoji'];
 let py;
 try {
   py = execFileSync('python3', [path.join(__dirname, 'check_ringa.py'), '--candidate', ...CANDS], { encoding: 'utf8' });

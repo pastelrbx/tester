@@ -40,6 +40,7 @@ RULES = PHON['rules']
 SHAPE_OK = set(RULES.get('interjectionsOutsideShape', []))
 LONG_OK = set(RULES.get('longWords', []))  # approved one by one, may pass maxMorae
 PREFIXES = ('nyu', 'zo', 'zi', 'ju')
+SUFFIX = 'ji'      # the adjective suffix NOUN-ji (02-grammar §6.2); no root may end in it
 
 
 def shape_error(word):
@@ -89,6 +90,8 @@ def known(tok, ws):
         return True
     if tok.endswith('esu') and tok[:-3] in ws:
         return True
+    if tok.endswith(SUFFIX) and len(tok) > len(SUFFIX) and known(tok[:-len(SUFFIX)], ws):
+        return True       # NOUN-ji, also with prefixes in a description: nyumuzikaji
     for p in PREFIXES:
         if tok.startswith(p) and len(tok) > len(p) and known(tok[len(p):], ws):
             return True
@@ -141,6 +144,8 @@ def check_candidates(cands):
                 fails.append(f'reads as {p}- + {w[len(p):]!r} (a grammar prefix on an existing word)')
         if w.endswith('esu') and w[:-3] in ws:
             fails.append(f'reads as {w[:-3]!r} + ordinal -esu')
+        if w.endswith(SUFFIX):
+            fails.append(f'ends in -{SUFFIX}, the adjective suffix (no root may end in it)')
         for p in PREFIXES + ('in',):
             if w.startswith(p) and not any(f.startswith('reads as') for f in fails):
                 warns.append(f'starts with {p}-, which learners may parse as a prefix')
@@ -168,6 +173,8 @@ def check_phonology(lex, errors):
         why = shape_error(bare) or (bare not in LONG_OK and morae(bare) > RULES['maxMorae'] and f'{morae(bare)} morae (max {RULES["maxMorae"]})')
         if why:
             errors.append(f'lexicon: {w!r} breaks the phonology ({why})')
+        if not w.startswith('-') and bare.endswith(SUFFIX):
+            errors.append(f'lexicon: {w!r} ends in -{SUFFIX}, the adjective suffix: no root may end in it')
 
 
 def check_structure(lex, errors):

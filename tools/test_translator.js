@@ -41,6 +41,15 @@ const EN2R = [
   ["The cats weren't big.", 'Jukato su nyuzoguroto.'],
   ["I couldn't come.", 'Mi su nyuzokan komen.'],
   ["There won't be a cat in the house.", 'In-hausu, kato su nyuziesuta.'],
+  // adjective ending -ji (grammar §6.2): whole noun + ji
+  ['I like anal sex.', 'Sekusu anusoji obu mi su mage.'],
+  ['I like anusic sex.', 'Sekusu anusoji obu mi su mage.'],
+  ['The musical child sings.', 'Kindu muzikaji su singa.'],
+  ['The wooden table is big.', 'Tabu houtoji su guroto.'],
+  ['The solar wind is hot.', 'Vindo soruji su heisu.'],
+  ['This is natural.', 'Dito su naturaji.'],
+  ['This is not natural.', 'Dito su nyunaturaji.'],
+  ['This was not natural.', 'Dito su nyuzonaturaji.'],
 ];
 const R2EN = [
   ['Apo obu mi su eda.', 'I eat an apple.'],
@@ -84,6 +93,16 @@ const R2EN = [
   ['Mi su nyuzoesuta.', 'I was not.'],
   ['Kato su nyuziesuta.', 'The cat will not be.'],
   ['In-hausu, kato su nyuziesuta.', 'There will be no cat at home.'],
+  // adjective ending -ji (grammar §6.2)
+  ['Sekusu anusoji obu mi su mage.', 'I like anal sex.'],
+  ['Sekusu munji obu mi su mage.', 'I like oral sex.'],
+  ['Tabu houtoji su guroto.', 'The wooden table is big.'],
+  ['Dito su naturaji.', 'This is natural.'],
+  ['Dito su nyunaturaji.', 'This is not natural.'],
+  ['Kato su zomuzikaji.', 'The cat was musical.'],
+  ['Fesuta famiyaji su gudo.', 'The family party is good.'],
+  ['Dito su kinduji.', 'This is child-related.'],
+  ['Sekusu anusoji mi mage.', 'I like anal sex.'],
 ];
 let fail = 0;
 // every grammar word the engine knows must be in the dictionary (data/lexicon/)

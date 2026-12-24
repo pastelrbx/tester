@@ -94,7 +94,7 @@
 </svelte:head>
 
 <PageHead title="Every Ringa word" shibo="buku">
-  Search in English or in Ringa, in letters or in Shibo. Each word shows where it comes from and how to write it in Shibo. Press the speaker to hear it, and again to hear it slowly. Click a Shibo spelling to copy it.
+  Search in English or in Ringa, in letters or in Shibo. Click a word for its own page, with example sentences. Press the speaker to hear it, and again to hear it slowly. Click a Shibo spelling to copy it.
 </PageHead>
 
 <div class="tools-row">
@@ -130,7 +130,7 @@
     <div class="entries" class:list>
       {#each rows.slice(0, shown) as e, n (gen + e.i)}
         <article class="entry" class:spot={spot === e.i} id="w-{e.i}" in:fly={enter(n)}>
-          <div class="w"><span>{@html hl(esc(e.word), term)}</span><Say text={e.word} class="hear" /><span class="pos">{e.posName}</span></div>
+          <div class="w"><a href={link('/word/' + e.word)} title="Open the page of {e.word}">{@html hl(esc(e.word), term)}</a><Say text={e.word} class="hear" /><span class="pos">{e.posName}</span></div>
           <button class="g sh" title="Copy the Shibo spelling" aria-label="Copy the Shibo spelling of {e.word}" onclick={() => copy(e)}>
             {e.sh}
             {#if copied === e.i}<span class="copied" in:fly={{ y: 6, duration: 200 }}>copied</span>{/if}
@@ -148,7 +148,7 @@
   {:else}
     <div class="empty" in:fly={{ y: 10, duration: 300 }}>
       <span class="sh" aria-hidden="true">{sh('nyu')}</span>
-      <p>No word for that yet. Ringa coins new words by running an international root through the sound filter: see <a href={link('/learn') + '#l1'}>lesson 1</a>.</p>
+      <p>No word for that yet. Ringa coins new words by running an international root through the sound filter: see <a href={link('/learn/sounds')}>lesson 1</a>.</p>
       <a class="btn pink" href={link('/suggest') + (term ? '#meaning=' + encodeURIComponent(term) : '')}>Suggest a word{term ? ` for “${term}”` : ''}</a>
     </div>
   {/if}
@@ -181,6 +181,8 @@
   .entry.spot { animation: spot 1.1s var(--ease-out); background: var(--yellow-tint); }
   @keyframes spot { 0% { transform: scale(1.06) rotate(-2deg); box-shadow: 0 0 0 6px var(--yellow); } 100% { transform: none; box-shadow: 0 0 0 0 var(--yellow); } }
   .w { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font: 400 25px/1.15 var(--display); overflow-wrap: anywhere; }
+  .w a { color: inherit; text-decoration-color: var(--line); }
+  .w a:hover { text-decoration-color: var(--pink-ink); }
   .w :global(.hear) { width: 32px; height: 32px; }
   .pos { font: 500 12px var(--mono); color: var(--muted); }
   .g { position: relative; grid-row: span 2; align-self: start; padding: 0; border: 0; background: none; cursor: copy; font-size: 38px; line-height: 1.15; color: var(--blue); text-align: right; max-width: min(220px, 48vw); overflow-wrap: anywhere; transition: transform .3s var(--ease-spring); }

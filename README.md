@@ -30,7 +30,7 @@ Everything about the language is **data first**. The JSON files in [`data/`](dat
 ### After editing
 
 ```sh
-pip install jsonschema markdown genanki reportlab fonttools   # once
+pip install jsonschema markdown genanki reportlab fonttools pillow brotli   # once
 python3 tools/format_data.py           # tidy the JSON layout
 python3 tools/build_all.py             # validate, check the language, build everything, run the translator test
 cd site && npm run preview             # preview the site (npm run dev while editing pages), reference under /ringa/
@@ -58,7 +58,7 @@ Word suggestions from the website's **Suggest a word** page arrive as GitHub iss
 
 The **Origins** page ([`site/src/routes/origins/`](site/src/routes/origins/), parts in [`site/src/lib/origins/`](site/src/lib/origins/)) maps the languages behind the vocabulary. Its numbers and words come straight from the dictionary's etymologies. A language added to `data/languages.json` also needs a line in [`places.js`](site/src/lib/origins/places.js) (its family and where it sits on the map); [`tools/test_origins.js`](tools/test_origins.js) says so if it is missing.
 
-Commit only sources (`data/`, `ringa/`, `tools/`, `site/` without its generated folders): the site rebuilds on deploy. To work on the site: `pip install jsonschema markdown genanki reportlab fonttools`, `python3 tools/build_all.py` once (it also runs `npm ci` and the build), then `cd site && npm run dev`.
+Commit only sources (`data/`, `ringa/`, `tools/`, `site/` without its generated folders): the site rebuilds on deploy. To work on the site: `pip install jsonschema markdown genanki reportlab fonttools pillow brotli`, `python3 tools/build_all.py` once (it also runs `npm ci` and the build), then `cd site && npm run dev`.
 
 ### Spoken Ringa
 

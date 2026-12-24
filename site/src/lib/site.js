@@ -17,6 +17,10 @@ export const PAGES = [
 
 export const REPO = 'https://github.com/pastelrbx/tester';
 
+/** where the site is published, for the few links that have to be absolute (preview pictures);
+    set by SITE_URL in vite.config.js */
+export const SITE_URL = __SITE_URL__;
+
 /** a route ('/dictionary', '/ringa/02-grammar') -> a link that works under the site's base path */
 export const link = (route) => resolve(route);
 

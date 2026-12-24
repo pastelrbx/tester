@@ -43,7 +43,7 @@
         {"word": "ofisu", "pos": "n", "meaning": "office", "etymology": {"en": "office", "ru": "ofis", "fr": "office", "it": "ufficio", "es": "oficina", "la": "officium \"duty\""}},
         {"word": "firuma", "pos": "n", "meaning": "company, firm, business", "etymology": {"de": "Firma", "nl": "firma", "sv": "firma", "ru": "firma", "en": "firm"}},
         {"word": "geshefu", "pos": "n", "meaning": "business, deal, trade", "etymology": {"de": "Geschäft", "yi": "gesheft", "pl": "geszeft"}},
-        {"word": "kamerado", "pos": "n", "meaning": "colleague, comrade (one neutral word; the -o is not gendered)", "etymology": {"de": "Kamerad", "nl": "kameraad", "sv": "kamrat", "ru": "kamrad"}},
+        {"word": "kamerado", "pos": "n", "meaning": "colleague, comrade (one neutral word; the -o is not gendered)", "etymology": {"de": "Kamerad", "nl": "kameraad", "sv": "kamrat"}},
         {"word": "kunde", "pos": "n", "meaning": "customer, client", "etymology": {"de": "Kunde", "sv": "kund", "no": "kunde", "da": "kunde"}}
       ]
     },

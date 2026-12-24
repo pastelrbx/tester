@@ -12,7 +12,7 @@
         {"word": "konpi", "pos": "n", "meaning": "computer", "etymology": {"en": "computer", "de": "Computer", "nl": "computer", "ru": "komp'yuter", "pl": "komputer", "comment": "truncated"}},
         {"word": "tasutatu", "pos": "n", "meaning": "keyboard", "etymology": {"de": "Tastatur", "it": "tastiera", "da": "tastatur", "no": "tastatur", "comment": "from *tasute* \"touch\""}},
         {"word": "intane", "pos": "n", "meaning": "internet", "etymology": {"en": "internet", "de": "Internet", "nl": "internet", "ru": "internet", "es": "internet", "comment": "final t dropped"}},
-        {"word": "wifi", "pos": "n", "meaning": "wifi", "etymology": {"comment": "international *wifi*"}},
+        {"word": "wifi", "pos": "n", "meaning": "wifi", "etymology": {"es": "wifi", "nl": "wifi", "en": "wifi", "comment": "international *wifi*"}},
         {"word": "netse", "pos": "n", "meaning": "network, net; the web", "etymology": {"de": "Netz", "nl": "net", "sv": "nät", "en": "net", "da": "net", "no": "nett"}},
         {"word": "kode", "pos": "n", "meaning": "code, password", "etymology": {"de": "Code", "nl": "code", "sv": "kod", "ru": "kod", "comment": "international *code*"}},
         {"word": "meiru", "pos": "n", "meaning": "email", "etymology": {"en": "mail", "de": "Mail", "nl": "mail", "sv": "mejl", "no": "mail", "tr": "mail", "comment": "international *e-mail*"}},
@@ -23,14 +23,14 @@
     {"heading": "Media"},
     {
       "entries": [
-        {"word": "tivi", "pos": "n", "meaning": "television", "etymology": {"it": "tivù", "comment": "the letters T-V read aloud"}},
+        {"word": "tivi", "pos": "n", "meaning": "television", "etymology": {"it": "tivù", "en": "TV", "comment": "the letters T-V read aloud"}},
         {"word": "radio", "pos": "n", "meaning": "radio", "etymology": {"en": "radio", "de": "Radio", "ru": "radio", "es": "radio", "la": "radius \"ray\""}},
         {"word": "gazeta", "pos": "n", "meaning": "newspaper", "etymology": {"ru": "gazeta", "pl": "gazeta", "pt": "gazeta", "it": "gazzetta"}},
         {"word": "neusu", "pos": "n", "meaning": "news", "etymology": {"nl": "nieuws", "en": "news", "de": "Neues", "ru": "novosti"}},
         {"word": "kamera", "pos": "n", "meaning": "camera", "etymology": {"en": "camera", "de": "Kamera", "nl": "camera", "ru": "kamera", "sv": "kamera", "la": "camera \"room\""}},
-        {"word": "foto", "pos": "n", "meaning": "photo", "etymology": {"comment": "international *photo*"}},
-        {"word": "video", "pos": "n", "meaning": "video", "etymology": {"comment": "international *video*"}},
-        {"word": "firumu", "pos": "n", "meaning": "film, movie", "etymology": {"comment": "international *film*"}}
+        {"word": "foto", "pos": "n", "meaning": "photo", "etymology": {"de": "Foto", "nl": "foto", "ru": "foto", "es": "foto", "it": "foto", "sv": "foto", "grc": "phōs \"light\"", "comment": "international *photo*"}},
+        {"word": "video", "pos": "n", "meaning": "video", "etymology": {"la": "video", "de": "Video", "nl": "video", "ru": "video", "es": "vídeo", "it": "video", "tr": "video", "comment": "international *video*"}},
+        {"word": "firumu", "pos": "n", "meaning": "film, movie", "etymology": {"de": "Film", "nl": "film", "ru": "film", "fr": "film", "tr": "film", "pl": "film", "sv": "film", "comment": "international *film*"}}
       ]
     },
     {"heading": "Machines & power"},

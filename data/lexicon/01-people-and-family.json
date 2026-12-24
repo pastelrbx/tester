@@ -10,8 +10,8 @@
     {"heading": "Family"},
     {
       "entries": [
-        {"word": "mama", "pos": "n", "meaning": "mother, mom", "etymology": {"comment": "universal nursery word (Jakobson)"}, "gender": "f", "genderSet": "parent"},
-        {"word": "papa", "pos": "n", "meaning": "father, dad", "etymology": {"comment": "universal nursery word"}, "gender": "m", "genderSet": "parent"},
+        {"word": "mama", "pos": "n", "meaning": "mother, mom", "etymology": {"de": "Mama", "es": "mamá", "ru": "mama", "pl": "mama", "nl": "mama", "it": "mamma", "comment": "universal nursery word (Jakobson)"}, "gender": "f", "genderSet": "parent"},
+        {"word": "papa", "pos": "n", "meaning": "father, dad", "etymology": {"de": "Papa", "es": "papá", "ru": "papa", "fr": "papa", "nl": "papa", "it": "papà", "comment": "universal nursery word"}, "gender": "m", "genderSet": "parent"},
         {"word": "paren", "pos": "n", "meaning": "parent (neutral)", "etymology": {"fr": "parent", "it": "parente \"relative\"", "la": "parens", "en": "parent"}, "gender": "n", "genderSet": "parent"},
         {"word": "kindo", "pos": "n", "meaning": "son", "etymology": {"de": "Kind", "nl": "kind", "comment": "international via *kindergarten*"}, "gender": "m", "genderSet": "child"},
         {"word": "kinda", "pos": "n", "meaning": "daughter", "etymology": {"de": "Kind", "nl": "kind", "comment": "international via *kindergarten*"}, "gender": "f", "genderSet": "child"},

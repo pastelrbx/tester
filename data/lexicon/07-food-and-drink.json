@@ -9,16 +9,13 @@
         {"word": "eda", "pos": "v", "meaning": "eat", "etymology": {"ru": "eda \"food\", est' \"eat\"", "pl": "jeść", "la": "edere", "de": "essen", "nl": "eten", "sv": "äta", "en": "eat", "comment": "one root"}},
         {"word": "dirinka", "pos": "v", "meaning": "drink", "etymology": {"en": "drink", "de": "trinken", "nl": "drinken", "sv": "dricka"}},
         {"word": "koke", "pos": "v", "meaning": "cook", "etymology": {"en": "cook", "de": "kochen", "nl": "koken", "sv": "koka"}},
-        {"word": "maruti", "pos": "n", "meaning": "meal", "etymology": {"nl": "maaltijd", "sv": "måltid", "de": "Mahlzeit", "en": "meal"}},
+        {"word": "maruti", "pos": "n", "meaning": "meal (breakfast, lunch and dinner are *maruti de mogen*, *maruti de midagu* and *maruti de aben*)", "etymology": {"nl": "maaltijd", "sv": "måltid", "de": "Mahlzeit", "en": "meal"}},
         {"word": "sumaku", "pos": "v", "meaning": "taste (have a flavour; try a flavour)", "etymology": {"ru": "smak", "pl": "smak", "sv": "smak", "no": "smak", "da": "smak", "de": "schmecken/Geschmack", "nl": "smaak"}},
         {"word": "geruhu", "pos": "v", "meaning": "smell (give off or sense a smell); a smell", "etymology": {"de": "Geruch/riechen", "nl": "reuk/ruiken", "sv": "röka \"to smoke\"", "en": "reek"}},
         {"word": "gusuta", "pos": "adj", "meaning": "delicious", "etymology": {"es": "gusto", "it": "gusto, gustoso", "pt": "gostoso \"tasty\"", "fr": "goût"}},
         {"word": "ekeru", "pos": "adj", "meaning": "gross, disgusting", "etymology": {"de": "ekelig", "sv": "äcklig", "da": "ækel", "nl": "akelig (nasty)"}},
         {"word": "hunga", "pos": "adj", "meaning": "hungry (the noun \"hunger\" is *hunga* too)", "etymology": {"en": "hunger", "de": "Hunger", "nl": "honger", "sv": "hunger"}},
         {"word": "dorusu", "pos": "adj", "meaning": "thirsty (the noun \"thirst\" is *dorusu* too)", "etymology": {"de": "Durst", "nl": "dorst", "sv": "törst", "en": "thirst"}},
-        {"word": "furukosu", "pos": "n", "meaning": "breakfast", "etymology": {"sv": "frukost", "no": "frokost", "de": "Frühstück", "comment": "Da *frokost* is lunch"}},
-        {"word": "runchi", "pos": "n", "meaning": "lunch", "etymology": {"en": "lunch", "de": "Lunch", "nl": "lunch", "sv": "lunch", "no": "lunsj", "ru": "lanch", "es": "lonche", "comment": "international *lunch*"}},
-        {"word": "dine", "pos": "n", "meaning": "dinner", "etymology": {"fr": "dîner", "nl": "diner", "de": "Diner", "en": "dinner"}},
         {"word": "bake", "pos": "v", "meaning": "bake", "etymology": {"de": "backen", "nl": "bakken", "sv": "baka", "da": "bage", "no": "bake", "en": "bake"}},
         {"word": "burade", "pos": "v", "meaning": "fry, roast", "etymology": {"nl": "braden", "de": "braten"}},
         {"word": "siede", "pos": "v", "meaning": "boil", "etymology": {"de": "sieden", "nl": "zieden", "da": "syde", "sv": "sjuda", "en": "seethe"}},
@@ -37,18 +34,17 @@
       "entries": [
         {"word": "pan", "pos": "n", "meaning": "bread", "etymology": {"es": "pan", "it": "pane", "pt": "pão", "fr": "pain", "la": "panis", "comment": "pan-European; cf. Japanese *pan*, which borrowed it from the same source"}},
         {"word": "rizu", "pos": "n", "meaning": "rice", "etymology": {"it": "riso", "en": "rice", "de": "Reis", "nl": "rijst", "fr": "riz", "ru": "ris"}},
-        {"word": "pasuta", "pos": "n", "meaning": "pasta, noodles (Italian style)", "etymology": {"comment": "international *pasta*"}},
+        {"word": "pasuta", "pos": "n", "meaning": "pasta, noodles (Italian style)", "etymology": {"it": "pasta", "de": "Pasta", "nl": "pasta", "ru": "pasta", "es": "pasta", "sv": "pasta", "comment": "international *pasta*"}},
         {"word": "nuduru", "pos": "n", "meaning": "noodle", "etymology": {"de": "Nudel", "nl": "noedel", "sv": "nudel", "en": "noodle"}},
         {"word": "egu", "pos": "n", "meaning": "egg", "etymology": {"en": "egg", "de": "Ei", "nl": "ei", "sv": "ägg"}},
         {"word": "sopa", "pos": "n", "meaning": "soup", "etymology": {"sv": "soppa", "es": "sopa", "pt": "sopa", "de": "Suppe", "nl": "soep", "ru": "sup", "en": "soup"}},
         {"word": "sarata", "pos": "n", "meaning": "salad", "etymology": {"en": "salad", "de": "Salat", "nl": "salade", "fr": "salade", "ru": "salat", "sv": "sallad"}},
-        {"word": "piza", "pos": "n", "meaning": "pizza", "etymology": {"comment": "international *pizza*"}},
+        {"word": "piza", "pos": "n", "meaning": "pizza", "etymology": {"it": "pizza", "de": "Pizza", "ru": "pitstsa", "es": "pizza", "tr": "pizza", "pl": "pizza", "comment": "international *pizza*"}},
         {"word": "kasha", "pos": "n", "meaning": "porridge, cooked grain", "etymology": {"ru": "kasha", "pl": "kasza", "cs": "kaše"}},
         {"word": "kebabu", "pos": "n", "meaning": "kebab, grilled meat", "etymology": {"ar": "kabāb", "tr": "kebap", "ru": "kebab", "comment": "international *kebab* (Ar/Tr *kebap*)"}},
         {"word": "pirogu", "pos": "n", "meaning": "pie, pastry", "etymology": {"ru": "pirog", "pl": "pieróg", "uk": "pyrih"}},
         {"word": "burin", "pos": "n", "meaning": "pancake", "etymology": {"ru": "blin", "pl": "blin", "uk": "mlynets'", "comment": "l→r"}},
-        {"word": "sanvichi", "pos": "n", "meaning": "sandwich", "etymology": {"en": "sandwich", "de": "Sandwich", "es": "sándwich", "ru": "sendvich", "pl": "sandwicz", "tr": "sandviç", "comment": "international *sandwich*"}},
-        {"word": "hanburu", "pos": "n", "meaning": "hamburger, burger", "etymology": {"de": "Hamburger", "en": "hamburger", "nl": "hamburger", "sv": "hamburgare", "ru": "gamburger", "es": "hamburguesa", "tr": "hamburger", "comment": "international, from the city of *Hamburg*"}}
+        {"word": "sanvichi", "pos": "n", "meaning": "sandwich", "etymology": {"en": "sandwich", "de": "Sandwich", "es": "sándwich", "ru": "sendvich", "pl": "sandwicz", "tr": "sandviç", "comment": "international *sandwich*"}}
       ]
     },
     {"heading": "Meat & dairy"},
@@ -69,10 +65,10 @@
     {"heading": "Fruit & nuts"},
     {
       "entries": [
-        {"word": "furuto", "pos": "n", "meaning": "fruit", "etymology": {"en": "fruit", "de": "Frucht", "nl": "vrucht", "sv": "frukt", "no": "frukt", "da": "frukt", "ru": "frukt"}},
+        {"word": "furuto", "pos": "n", "meaning": "fruit", "etymology": {"en": "fruit", "de": "Frucht", "nl": "vrucht", "sv": "frukt", "no": "frukt", "da": "frugt", "ru": "frukt"}},
         {"word": "apo", "pos": "n", "meaning": "apple", "etymology": {"en": "apple", "de": "Apfel", "nl": "appel", "sv": "äpple", "ru": "yabloko", "comment": "one northern European root"}},
-        {"word": "banana", "pos": "n", "meaning": "banana", "etymology": {"comment": "international *banana*"}},
-        {"word": "anana", "pos": "n", "meaning": "pineapple", "etymology": {"comment": "international *ananas* (final s dropped)"}},
+        {"word": "banana", "pos": "n", "meaning": "banana", "etymology": {"es": "banana", "it": "banana", "de": "Banane", "ru": "banan", "pl": "banan", "pt": "banana", "comment": "international *banana*"}},
+        {"word": "anana", "pos": "n", "meaning": "pineapple", "etymology": {"de": "Ananas", "fr": "ananas", "ru": "ananas", "tr": "ananas", "nl": "ananas", "pl": "ananas", "comment": "international *ananas* (final s dropped)"}},
         {"word": "orani", "pos": ["n", "adj"], "meaning": "orange (fruit and colour)", "etymology": {"en": "orange", "de": "Orange", "fr": "orange", "es": "naranja", "ar": "nāranj"}},
         {"word": "remon", "pos": "n", "meaning": "lemon", "etymology": {"it": "limone", "en": "lemon", "es": "limón", "ru": "limon", "ar": "laymūn", "comment": "l→r"}},
         {"word": "duruva", "pos": "n", "meaning": "grape", "etymology": {"sv": "druva", "da": "drue", "no": "drue", "nl": "druif", "de": "Traube"}},
@@ -81,14 +77,14 @@
         {"word": "keresu", "pos": "n", "meaning": "cherry", "etymology": {"de": "Kirsche", "nl": "kers", "sv": "körsbär", "en": "cherry", "fr": "cerise"}},
         {"word": "birune", "pos": "n", "meaning": "pear", "etymology": {"de": "Birne", "nl": "peer", "sv": "päron", "en": "pear", "la": "pirum"}},
         {"word": "purumu", "pos": "n", "meaning": "plum", "etymology": {"en": "plum", "de": "Pflaume", "nl": "pruim", "sv": "plommon"}},
-        {"word": "meron", "pos": "n", "meaning": "melon; boobs (breasts; casual)", "etymology": {"comment": "international *melon*; casual sense \"breasts\" as in En *melons*, De *Melonen*, Es *melones*, It *meloni*"}},
-        {"word": "mango", "pos": "n", "meaning": "mango", "etymology": {"ta": "mānkāy", "comment": "through international *mango*"}},
-        {"word": "kiwi", "pos": "n", "meaning": "kiwi (fruit and bird)", "etymology": {"comment": "international *kiwi* (Māori)"}},
+        {"word": "meron", "pos": "n", "meaning": "melon; boobs (breasts; casual)", "etymology": {"de": "Melone", "fr": "melon", "es": "melón", "nl": "meloen", "pl": "melon", "it": "melone", "comment": "international *melon*; casual sense \"breasts\" as in En *melons*, De *Melonen*, Es *melones*, It *meloni*"}},
+        {"word": "mango", "pos": "n", "meaning": "mango", "etymology": {"ta": "mānkāy", "de": "Mango", "es": "mango", "ru": "mango", "tr": "mango", "nl": "mango", "fr": "mangue", "comment": "through international *mango*"}},
+        {"word": "kiwi", "pos": "n", "meaning": "kiwi (fruit and bird)", "etymology": {"de": "Kiwi", "nl": "kiwi", "ru": "kivi", "tr": "kivi", "es": "kiwi", "pl": "kiwi", "comment": "international *kiwi* (Māori)"}},
         {"word": "feige", "pos": "n", "meaning": "fig", "etymology": {"de": "Feige", "nl": "vijg", "sv": "fikon", "en": "fig"}},
         {"word": "orive", "pos": "n", "meaning": "olive", "etymology": {"de": "Olive", "nl": "olijf", "sv": "oliv", "ru": "olivka", "la": "oliva"}},
         {"word": "nusu", "pos": "n", "meaning": "nut", "etymology": {"de": "Nuss", "nl": "noot", "sv": "nöt", "en": "nut"}},
         {"word": "manderu", "pos": "n", "meaning": "almond", "etymology": {"de": "Mandel", "nl": "amandel", "sv": "mandel", "ru": "mindal'"}},
-        {"word": "perusiku", "pos": "n", "meaning": "peach", "etymology": {"ru": "persik", "la": "persicum", "sv": "persika", "nl": "perzik", "de": "Pfirsich", "tr": "persik", "comment": "\"Persian (apple)\""}},
+        {"word": "perusiku", "pos": "n", "meaning": "peach", "etymology": {"ru": "persik", "la": "persicum", "sv": "persika", "nl": "perzik", "de": "Pfirsich", "comment": "\"Persian (apple)\""}},
         {"word": "kokosu", "pos": "n", "meaning": "coconut", "etymology": {"de": "Kokos", "nl": "kokos", "sv": "kokos", "ru": "kokos", "pl": "kokos", "es": "coco", "en": "coco"}}
       ]
     },
@@ -96,7 +92,7 @@
     {
       "entries": [
         {"word": "gemuse", "pos": "n", "meaning": "vegetable(s)", "etymology": {"de": "Gemüse", "comment": "Nl *groente* is the other branch (German root, allowed)"}},
-        {"word": "tomato", "pos": "n", "meaning": "tomato", "etymology": {"nah": "tomatl", "comment": "through international *tomato*"}},
+        {"word": "tomato", "pos": "n", "meaning": "tomato", "etymology": {"nah": "tomatl", "es": "tomate", "de": "Tomate", "fr": "tomate", "ru": "tomat", "comment": "through international *tomato*"}},
         {"word": "karutofu", "pos": "n", "meaning": "potato", "etymology": {"de": "Kartoffel", "ru": "kartofel'", "pl": "kartofel", "comment": "Sv *potatis* is the other branch"}},
         {"word": "morotu", "pos": "n", "meaning": "carrot", "etymology": {"sv": "morot", "ru": "morkov'", "pl": "marchew", "de": "Möhre"}},
         {"word": "maisu", "pos": "n", "meaning": "corn, maize", "etymology": {"de": "Mais", "nl": "maïs", "sv": "majs", "ru": "mais", "tnq": "mahiz"}},
@@ -121,7 +117,7 @@
         {"word": "torute", "pos": "n", "meaning": "tart, layer cake", "etymology": {"de": "Torte", "nl": "taart", "sv": "tårta", "ru": "tort"}},
         {"word": "vafuru", "pos": "n", "meaning": "waffle", "etymology": {"de": "Waffel", "nl": "wafel", "sv": "våffla", "en": "waffle"}},
         {"word": "mehuru", "pos": "n", "meaning": "flour, meal", "etymology": {"de": "Mehl", "nl": "meel", "sv": "mjöl", "en": "meal"}},
-        {"word": "vanira", "pos": "n", "meaning": "vanilla", "etymology": {"comment": "international *vanilla*"}},
+        {"word": "vanira", "pos": "n", "meaning": "vanilla", "etymology": {"es": "vainilla", "de": "Vanille", "ru": "vanil", "nl": "vanille", "tr": "vanilya", "pl": "wanilia", "it": "vaniglia", "comment": "international *vanilla*"}},
         {"word": "marumera", "pos": "n", "meaning": "jam, marmalade", "etymology": {"de": "Marmelade", "es": "mermelada", "pt": "marmelada", "ru": "marmelad", "fr": "marmelade", "en": "marmalade", "comment": "clipped; l→r"}},
         {"word": "dege", "pos": "n", "meaning": "dough", "etymology": {"nl": "deeg", "sv": "deg", "da": "dej", "de": "Teig", "en": "dough"}}
       ]
@@ -131,7 +127,7 @@
       "entries": [
         {"word": "sara", "pos": "n", "meaning": "salt", "etymology": {"la": "sal", "es": "sal", "it": "sale", "en": "salt", "de": "Salz", "sv": "salt", "ru": "sol'", "comment": "one Indo-European root"}},
         {"word": "pefa", "pos": "n", "meaning": "pepper", "etymology": {"en": "pepper", "de": "Pfeffer", "nl": "peper", "sv": "peppar", "ru": "perets"}},
-        {"word": "chiri", "pos": "n", "meaning": "chili pepper", "etymology": {"nah": "chīlli", "comment": "through international *chili*"}},
+        {"word": "chiri", "pos": "n", "meaning": "chili pepper", "etymology": {"nah": "chīlli", "es": "chile", "nl": "chili", "ru": "chili", "comment": "through international *chili*"}},
         {"word": "kaneru", "pos": "n", "meaning": "cinnamon", "etymology": {"nl": "kaneel", "sv": "kanel", "no": "kanel", "da": "kanel", "fr": "cannelle"}},
         {"word": "senefu", "pos": "n", "meaning": "mustard", "etymology": {"de": "Senf", "sv": "senap", "no": "sennep", "da": "sennep", "el": "sinapi"}},
         {"word": "esige", "pos": "n", "meaning": "vinegar", "etymology": {"de": "Essig", "nl": "azijn", "sv": "ättika", "la": "acetum"}},
@@ -145,7 +141,7 @@
       "entries": [
         {"word": "kafe", "pos": "n", "meaning": "coffee; cafe", "etymology": {"ar": "qahwa", "tr": "kahve", "fr": "café", "de": "Kaffee", "ru": "kofe", "comment": "international *cafe/kahve*"}},
         {"word": "cha", "pos": "n", "meaning": "tea", "etymology": {"zh": "chá", "ru": "chay", "pt": "chá", "tr": "çay", "hi": "chāy", "comment": "international *cha/chai* (the cha side of the world tea split)"}},
-        {"word": "kakao", "pos": "n", "meaning": "cocoa", "etymology": {"nah": "cacahuatl", "comment": "through international *cacao/cocoa*"}},
+        {"word": "kakao", "pos": "n", "meaning": "cocoa", "etymology": {"nah": "cacahuatl", "es": "cacao", "de": "Kakao", "ru": "kakao", "tr": "kakao", "comment": "through international *cacao/cocoa*"}},
         {"word": "sapu", "pos": "n", "meaning": "juice", "etymology": {"nl": "sap (juice)", "de": "Saft", "sv": "saft", "da": "saft", "no": "saft", "en": "sap"}},
         {"word": "rimonade", "pos": "n", "meaning": "lemonade, soft drink", "etymology": {"de": "Limonade", "ru": "limonad", "comment": "international *lemonade*"}},
         {"word": "vina", "pos": "n", "meaning": "wine (for alcohol in general see *arukoru*)", "etymology": {"it": "vino", "es": "vino", "fr": "vin", "en": "wine"}},

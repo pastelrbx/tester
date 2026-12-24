@@ -23,7 +23,7 @@
         {"word": "miriyon", "pos": "num", "meaning": "million", "etymology": {"ru": "million", "de": "Million", "comment": "international *million*"}},
         {"word": "harufu", "pos": "num", "meaning": "half", "etymology": {"en": "half", "de": "halb", "nl": "half", "sv": "halv"}},
         {"word": "-esu", "pos": "suf", "meaning": "ordinal: N-esu", "etymology": {"it": "-esimo"}},
-        {"word": "purima", "pos": "adj", "meaning": "first, best", "etymology": {"it": "prima / primo"}},
+        {"word": "purima", "pos": "adj", "meaning": "first, best", "etymology": {"it": "prima / primo", "la": "prima", "de": "prima", "nl": "prima", "sv": "prima"}},
         {"word": "numeru", "pos": "n", "meaning": "number", "etymology": {"de": "Nummer", "nl": "nummer", "sv": "nummer", "ru": "nomer", "la": "numerus"}},
         {"word": "tsifura", "pos": "n", "meaning": "digit, figure (written number)", "etymology": {"de": "Ziffer", "nl": "cijfer", "sv": "siffra", "ru": "tsifra", "ar": "ṣifr"}}
       ]
@@ -82,8 +82,7 @@
         {"word": "vinta", "pos": "n", "meaning": "winter", "etymology": {"en": "winter", "de": "Winter", "sv": "vinter", "da": "vinter", "no": "vinter"}},
         {"word": "ferie", "pos": "n", "meaning": "holiday, vacation", "etymology": {"de": "Ferien", "sv": "ferie/ferier", "no": "ferie/ferier", "da": "ferie/ferier", "es": "feria", "la": "feriae"}},
         {"word": "sezon", "pos": "n", "meaning": "season", "etymology": {"ru": "sezon", "pl": "sezon", "tr": "sezon", "fr": "saison", "de": "Saison", "nl": "seizoen", "sv": "säsong", "en": "season"}},
-        {"word": "datumu", "pos": "n", "meaning": "date (on the calendar)", "etymology": {"de": "Datum", "nl": "datum", "sv": "datum", "pl": "data", "ru": "data", "la": "datum"}},
-        {"word": "gebodagu", "pos": "n", "meaning": "birthday", "etymology": {"de": "Geburtstag", "nl": "geboortedag", "da": "fødselsdag", "en": "birthday", "comment": "*gebore* \"be born\" + *dagu* \"day\", clipped"}}
+        {"word": "datumu", "pos": "n", "meaning": "date (on the calendar)", "etymology": {"de": "Datum", "nl": "datum", "sv": "datum", "pl": "data", "ru": "data", "la": "datum"}}
       ]
     },
     {"heading": "Measuring time"},

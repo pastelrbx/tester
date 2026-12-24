@@ -24,7 +24,7 @@
     {
       "entries": [
         {"word": "idea", "pos": "n", "meaning": "idea", "etymology": {"de": "Idee", "ru": "ideya", "comment": "international *idea*"}},
-        {"word": "puran", "pos": "n", "meaning": "plan", "etymology": {"comment": "international *plan*"}},
+        {"word": "puran", "pos": "n", "meaning": "plan", "etymology": {"de": "Plan", "ru": "plan", "fr": "plan", "es": "plan", "tr": "plan", "pl": "plan", "nl": "plan", "comment": "international *plan*"}},
         {"word": "sinu", "pos": "n", "meaning": "sense, meaning", "etymology": {"de": "Sinn", "nl": "zin", "sv": "sinne", "en": "sense"}},
         {"word": "gurunto", "pos": "n", "meaning": "reason, cause", "etymology": {"de": "Grund", "nl": "grond", "sv": "grund", "en": "ground (\"on the grounds that\")"}},
         {"word": "soruto", "pos": "n", "meaning": "kind, type, sort", "etymology": {"de": "Sorte", "nl": "soort", "sv": "sort", "ru": "sort", "en": "sort"}},

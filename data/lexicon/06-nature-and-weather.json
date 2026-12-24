@@ -33,13 +33,12 @@
         {"word": "voge", "pos": "n", "meaning": "wave (of water)", "etymology": {"de": "Woge", "sv": "våg", "enm": "wawe", "comment": "En *wave* replaced the older *wawe*"}},
         {"word": "kusuto", "pos": "n", "meaning": "coast, shore, beach", "etymology": {"de": "Küste", "nl": "kust", "sv": "kust", "en": "coast", "la": "costa"}},
         {"word": "sutoran", "pos": "n", "meaning": "beach", "etymology": {"de": "Strand", "nl": "strand", "sv": "strand", "en": "strand"}},
-        {"word": "ufe", "pos": "n", "meaning": "bank (of a river), shore", "etymology": {"de": "Ufer", "nl": "oever", "en": "-over (in place names)"}},
+        {"word": "ufe", "pos": "n", "meaning": "bank (of a river), shore", "etymology": {"de": "Ufer", "nl": "oever", "ang": "ōfer"}},
         {"word": "eiran", "pos": "n", "meaning": "island", "etymology": {"nl": "eiland", "en": "island", "is": "eyland"}},
         {"word": "suten", "pos": "n", "meaning": "stone", "etymology": {"en": "stone", "de": "Stein", "nl": "steen", "sv": "sten", "da": "sten"}},
         {"word": "modere", "pos": "n", "meaning": "mud", "etymology": {"nl": "modder", "da": "mudder", "no": "mudder", "de": "Moder \"mould, decay\"", "en": "mud"}},
         {"word": "kurei", "pos": "n", "meaning": "clay", "etymology": {"nl": "klei", "en": "clay", "de": "Klei", "comment": "l→r"}},
-        {"word": "sunpu", "pos": "n", "meaning": "swamp, marsh", "etymology": {"de": "Sumpf", "sv": "sump", "da": "sump", "no": "sump"}},
-        {"word": "vatafare", "pos": "n", "meaning": "waterfall", "etymology": {"de": "Wasserfall", "nl": "waterval", "sv": "vattenfall", "da": "vandfald", "en": "waterfall", "comment": "compound of *vata* \"water\" + *fare* \"fall\""}}
+        {"word": "sunpu", "pos": "n", "meaning": "swamp, marsh", "etymology": {"de": "Sumpf", "sv": "sump", "da": "sump", "no": "sump"}}
       ]
     },
     {"heading": "Sky & space"},
@@ -50,7 +49,7 @@
         {"word": "runa", "pos": "n", "meaning": "moon, month", "etymology": {"la": "luna", "es": "luna", "it": "luna", "comment": "l→r; \"month\" is the moon-month calque"}},
         {"word": "suta", "pos": "n", "meaning": "star", "etymology": {"en": "star", "de": "Stern", "nl": "ster", "da": "stjerne", "no": "stjerne"}},
         {"word": "komete", "pos": "n", "meaning": "comet", "etymology": {"de": "Komet", "nl": "komeet", "ru": "kometa", "comment": "international *comet*"}},
-        {"word": "puraneto", "pos": "n", "meaning": "planet", "etymology": {"comment": "international *planet*"}},
+        {"word": "puraneto", "pos": "n", "meaning": "planet", "etymology": {"grc": "planētēs \"wanderer\"", "de": "Planet", "nl": "planeet", "ru": "planeta", "es": "planeta", "pl": "planeta", "comment": "international *planet*"}},
         {"word": "kosumosu", "pos": "n", "meaning": "outer space, the cosmos", "etymology": {"ru": "kosmos", "de": "Kosmos", "el": "kosmos", "comment": "international *cosmos*"}},
         {"word": "rufuto", "pos": "n", "meaning": "air", "etymology": {"de": "Luft", "nl": "lucht", "sv": "luft", "en": "loft"}}
       ]

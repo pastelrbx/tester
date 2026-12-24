@@ -34,7 +34,7 @@
     {"heading": "Vehicles & roads"},
     {
       "entries": [
-        {"word": "auto", "pos": "n", "meaning": "car", "etymology": {"de": "auto", "nl": "auto", "it": "auto", "es": "auto", "pt": "auto(móvel)", "sv": "auto(mobil)", "pl": "auto"}},
+        {"word": "auto", "pos": "n", "meaning": "car", "etymology": {"de": "auto", "nl": "auto", "it": "auto", "es": "auto", "pt": "auto(móvel)", "sv": "automobil", "pl": "auto"}},
         {"word": "takusi", "pos": "n", "meaning": "taxi", "etymology": {"de": "Taxi", "en": "taxi", "ru": "taksi", "tr": "taksi", "es": "taxi", "comment": "international *taxi* (grid-adapted)"}},
         {"word": "otobu", "pos": "n", "meaning": "bus", "etymology": {"fr": "autobus", "it": "autobus", "nl": "autobus", "pl": "autobus", "es": "autobús", "ru": "avtobus"}},
         {"word": "metoro", "pos": "n", "meaning": "subway", "etymology": {"es": "metro", "it": "metro", "ru": "metro", "comment": "cluster split with o"}},
@@ -46,13 +46,12 @@
         {"word": "vero", "pos": "n", "meaning": "bicycle", "etymology": {"fr": "vélo", "ru": "velosiped", "gsw": "Velo", "comment": "Flemish *velo*"}},
         {"word": "torakuta", "pos": "n", "meaning": "tractor", "etymology": {"de": "Traktor", "ru": "traktor", "comment": "international *tractor*"}},
         {"word": "rakete", "pos": "n", "meaning": "rocket", "etymology": {"de": "Rakete", "nl": "raket", "sv": "raket", "ru": "raketa", "en": "rocket"}},
-        {"word": "motoru", "pos": "n", "meaning": "engine, motor", "etymology": {"comment": "international *motor*"}},
+        {"word": "motoru", "pos": "n", "meaning": "engine, motor", "etymology": {"la": "motor", "de": "Motor", "nl": "motor", "ru": "motor", "tr": "motor", "es": "motor", "sv": "motor", "comment": "international *motor*"}},
         {"word": "viru", "pos": "n", "meaning": "wheel", "etymology": {"en": "wheel", "nl": "wiel", "sv": "hjul", "is": "hjól"}},
         {"word": "anpere", "pos": "n", "meaning": "traffic light", "etymology": {"de": "Ampel", "comment": "German root, allowed; l→r"}},
         {"word": "benzin", "pos": "n", "meaning": "petrol, gasoline", "etymology": {"de": "Benzin", "nl": "benzine", "sv": "bensin", "ru": "benzin", "pl": "benzyna"}},
         {"word": "punpu", "pos": "n", "meaning": "pump", "etymology": {"en": "pump", "de": "Pumpe", "nl": "pomp", "sv": "pump", "ru": "pompa"}},
         {"word": "toramu", "pos": "n", "meaning": "tram", "etymology": {"en": "tram", "de": "Tram", "nl": "tram", "fr": "tram", "ru": "tramvay", "pl": "tramwaj"}},
-        {"word": "moto", "pos": "n", "meaning": "motorcycle", "etymology": {"fr": "moto", "es": "moto", "it": "moto", "ru": "mototsikl", "de": "Motorrad"}},
         {"word": "rasuta", "pos": "n", "meaning": "truck, lorry", "etymology": {"de": "Laster/Lastwagen", "sv": "lastbil", "da": "lastbil", "no": "lastebil", "nl": "last \"load\"", "comment": "l→r"}},
         {"word": "anbura", "pos": "n", "meaning": "ambulance", "etymology": {"en": "ambulance", "fr": "ambulance", "de": "Ambulanz", "nl": "ambulance", "sv": "ambulans", "es": "ambulancia", "comment": "clipped; l→r"}},
         {"word": "herikopu", "pos": "n", "meaning": "helicopter", "etymology": {"de": "Helikopter", "nl": "helikopter", "sv": "helikopter", "fr": "hélicoptère", "es": "helicóptero", "tr": "helikopter", "comment": "clipped; l→r"}}

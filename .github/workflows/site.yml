@@ -60,6 +60,9 @@ jobs:
       - name: Build dictionary data and fonts
         run: python3 tools/build_site.py
 
+      - name: Check the Origins page's map and word counts
+        run: node tools/test_origins.js
+
       - name: Test the Suggest a word checks against check_ringa.py
         run: node tools/test_suggest.js
 

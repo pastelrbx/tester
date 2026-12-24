@@ -9,9 +9,9 @@ Reads the dictionary from data/lexicon/ (via tools/ringa_data.py) and writes:
                                         dictionary sections ({phonology, languages, sections}),
                                         for the Suggest page (site/src/lib/ringa-check.js and
                                         its category list)
-and copies the Shibo fonts into site/src/lib/generated/fonts/, then runs tools/build_words.py for
-the word pages. None of it is kept in git.
+and copies the Shibo fonts into site/src/lib/generated/fonts/. None of it is kept in git.
 Run it after any edit in data/ (after tools/check_ringa.py passes).
+At the end it runs tools/build_words.py, which makes the data of the word pages.
 
 Each entry: word, pos, posName, meaning and etym (HTML, <i> for italics),
 etymology (the source object from data/, language code -> word), section,
@@ -21,7 +21,6 @@ its gender set), and gender when it has one.
 """
 import json, os, re, shutil
 
-import build_words
 import ringa_data as rd
 
 SITE = os.path.join(rd.ROOT, 'site')
@@ -93,6 +92,7 @@ def main():
     for font in ('Shibo-Regular.woff2', 'Shibo-Sans.woff2', 'ShiboLatin-Regular.woff2', 'ShiboLatin-Sans.woff2'):
         shutil.copy(os.path.join(FONTS, font), os.path.join(FONT_OUT, font))
     print(f'{len(data)} dictionary entries, {rules["words"]} words -> site/src/lib/generated/')
+    import build_words                        # here, because it uses html() from this file
     build_words.main()
 
 

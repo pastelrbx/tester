@@ -14,9 +14,8 @@
   let navEl, menuBtn;
 
   const current = $derived.by(() => {
-    const here = page.route.id || '/';
+    const here = (page.route.id || '/').replace(/^\/word\/.*/, '/dictionary');   // a word's page is part of the dictionary
     if (here.startsWith('/ringa')) return '/ringa/';
-    if (here.startsWith('/word')) return '/dictionary';
     return here;
   });
 

@@ -663,6 +663,24 @@ const R2EN = [
 ];
 const hasRule = LEX.some(e => e.r === 'omu');
 for (const [en, before, after] of NESTED) EN2R.push([en, hasRule ? after : before]);
+// grammar and words that came with omu: about, less, times, although, after
+if (hasRule) {
+  EN2R.push(
+    ['The book is about a cat.', 'Buku su omu kato.'],
+    ['I read a book about cats.', 'Omu jukato, buku obu mi su rese.'],
+    ['He has less money than me.', 'Minda mone obu ono su habe dan mi.'],
+    ["I'm thinking of you.", 'Omu tu, mi su denke.'],
+    ['I called him twice.', 'Du kere ono obu mi su zorope.'],
+    ['Although he was tired, he worked.', 'Ono su zofati aga anka, ono su zoroba.'],
+    ['To learn a language, you must speak it.', 'Poru ringa obu apuna dato tema, eto obu tu su muse tara.'],
+  );
+  R2EN.push(
+    ['Ono su rihuti dato obu mi su denke.', 'I think that he is right.'],
+    ['Posu mi su zoeda dato tema, mi su zodoma.', 'I slept after I ate.'],
+    ['Omu tu, mi su denke.', 'I think about you.'],
+    ['Minda mone obu mi su habe.', 'I have less money.'],
+  );
+}
 let fail = 0;
 // every grammar word the engine knows must be in the dictionary (data/lexicon/)
 for (const w of Object.keys(R.FUNC)) if (!LEX.some(e => e.r === w)) { fail++; console.log(`FAIL engine grammar word ${w} is not in data/lexicon/`); }

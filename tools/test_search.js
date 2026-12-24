@@ -40,7 +40,7 @@ const index = JSON.parse(fs.readFileSync(path.join(BUILD, 'search.json'), 'utf8'
   for (const [w] of index.words) if (!fs.existsSync(path.join(BUILD, 'word', w + '.html'))) fail(`“${w}” has no page`);
   const page = (q, h) => { if (search(q).pages[0]?.h !== h) fail(`“${q}”: first page is ${search(q).pages[0]?.h}, wanted ${h}`); };
   page('translater', '/translator'); page('dictionary', '/dictionary'); page('shibo script', '/script');
-  page('write', '/write'); page('your name', '/name'); page('origins', '/origins'); page('games', '/games'); page('downloads', '/downloads'); page('review', '/learn/practice');
+  page('write', '/write'); page('your name', '/name'); page('origins', '/origins'); page('games', '/games'); page('playground', '/playground'); page('downloads', '/downloads'); page('review', '/learn/practice');
   if (search('xqzvwk').total || search('').total) fail('nonsense or nothing should find nothing');
   if (distance('freind', 'friend') !== 1) fail('swapped letters should be one typo');
 

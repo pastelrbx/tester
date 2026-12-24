@@ -11,6 +11,7 @@ Everything about the language is **data first**. The JSON files in [`data/`](dat
 | [`data/languages.json`](data/languages.json) | Language codes used in etymologies (`es`, `no`, `sla` ...) | yes |
 | [`data/phonology.json`](data/phonology.json) | Vowels, consonants and the syllable grid (also drives the Shibo code chart) | yes |
 | [`data/gender.json`](data/gender.json) | The gender policy: which word sets may be gendered (see [`ringa/07-gender.md`](ringa/07-gender.md)) | yes |
+| [`data/texts/`](data/texts/) | The reading texts for the Texts page: one JSON file per text, line by line with English. `tools/build_texts.py` checks every word against the dictionary and writes the glosses | yes |
 | [`data/schema/`](data/schema/) | JSON Schemas for every data file (editors such as VS Code use them for autocomplete) | yes |
 | [`ringa/`](ringa/) | The hand-written docs (grammar, lessons, script ...). `{{table:...}}` and `{{words}}` placeholders are filled from `data/` | yes |
 | [`tools/`](tools/) | Checkers, generators and tests | yes |

@@ -9,18 +9,19 @@ Usage: python3 tools/build_all.py        (pip install jsonschema markdown)
   4. tools/build_docs.py            the reference (site/static/ringa/*.md, site/src/lib/generated/reference.json)
   5. tools/build_site.py            site/src/lib/generated/lexicon.json, rules.json and the fonts
   6. tools/build_translator.py      site/src/lib/generated/translator.js and translator-lexicon.json
-  7. node tools/test_suggest.js     the Suggest page's checks agree with check_ringa.py
-  8. node tools/test_translator.js  translator regression test
-  9. node tools/test_counts.js      every page shows the same number of words
-  10. npm run build (in site/)      the website, into site/build/ (runs npm ci first if needed)
-Steps 7-10 are skipped without node. Stops at the first failure.
+  7. tools/build_texts.py          checks the reading texts, site/src/lib/generated/texts.json
+  8. node tools/test_suggest.js     the Suggest page's checks agree with check_ringa.py
+  9. node tools/test_translator.js  translator regression test
+  10. node tools/test_counts.js     every page shows the same number of words
+  11. npm run build (in site/)      the website, into site/build/ (runs npm ci first if needed)
+Steps 8-11 are skipped without node. Stops at the first failure.
 Then preview with: cd site && npm run preview   (or npm run dev while editing the pages)
 """
 import os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEPS = [['format_data.py', '--check'], ['validate_data.py'], ['check_ringa.py'], ['build_docs.py'],
-         ['build_site.py'], ['build_translator.py']]
+         ['build_site.py'], ['build_translator.py'], ['build_texts.py']]
 
 
 def main():

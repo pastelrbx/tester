@@ -11,7 +11,7 @@
     ['/dictionary', 'Dictionary', 'buku', 'Every word, where it comes from, and how it looks in Shibo. Search in English, Ringa or Shibo.'],
     ['/translator', 'Translator', 'tara', 'English in, Ringa out, and back again, with a word-by-word breakdown.'],
     ['/script', 'Shibo script', 'shibo', 'The shape is the sound: 4 heads, 4 changes and 5 endings spell all 137 signs.'],
-    ['/texts', 'Texts', 'rese', 'Greetings, a day at the café and a short story, glossed word by word.'],
+    ['/texts', 'Texts', 'rese', 'Stories, dialogues, poems, a lullaby and a recipe, from easy to hard.'],
     ['/suggest', 'Suggest a word', 'nova', 'Missing a word? The page checks your idea and files it for review.'],
   ];
 

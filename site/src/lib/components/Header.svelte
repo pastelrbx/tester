@@ -16,6 +16,7 @@
   const current = $derived.by(() => {
     const here = page.route.id || '/';
     if (here.startsWith('/ringa')) return '/ringa/';
+    if (here.startsWith('/texts')) return '/texts';
     return here;
   });
 

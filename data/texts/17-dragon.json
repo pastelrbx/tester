@@ -1,0 +1,90 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "dragon",
+  "title": "Dorake e buku",
+  "english": "Interview with a dragon",
+  "kind": "dialogue",
+  "level": 4,
+  "intro": "A reporter climbs up to a cave to ask about gold, and gets a different answer.",
+  "practises": "Quotes, “when” and longer questions",
+  "names": {"A": "the reporter", "B": "the dragon"},
+  "gloss": {"supura": "on", "rano": "lend", "dato": "that", "burase": "blow"},
+  "blocks": [
+    {
+      "lines": [
+        {
+          "who": "A",
+          "ri": "Aben gudo! Poru gazeta, mi su shibo.",
+          "en": "Good evening! I write for the newspaper."
+        },
+        {
+          "who": "B",
+          "ri": "Verukon po. Sitsu po. Padon, sutoru su heisu.",
+          "en": "Welcome. Please sit. Sorry, the chair is hot."
+        },
+        {
+          "who": "A",
+          "ri": "Aro peso su sage: “Gorudo obu dorake su ribu.” Dito su vare kue?",
+          "en": "Everyone says: “Dragons love gold.” Is this true?"
+        },
+        {
+          "who": "B",
+          "ri": "Nei. Supura gorudo, niman su kan gudo doma.",
+          "en": "No. Nobody can sleep well on gold."
+        },
+        {
+          "who": "A",
+          "ri": "Dane in-hohure de tu, wato su esuta kue?",
+          "en": "Then what is there in your cave?"
+        },
+        {
+          "who": "B",
+          "ri": "Buku! In-hohure de mi, kiro buku su esuta.",
+          "en": "Books! In my cave there are a thousand books."
+        },
+        {
+          "who": "A",
+          "ri": "Aba tu su dorake. Fuya obu tu su burase!",
+          "en": "But you are a dragon. You breathe fire!"
+        },
+        {
+          "who": "B",
+          "ri": "Ya. Mi su raha wen, buku su burene. Darumu, buku amusa obu mi su nyurese.",
+          "en": "Yes. When I laugh, books burn. So I don't read funny books."
+        },
+        {
+          "who": "A",
+          "ri": "Un riteru su zosage: “Dorake obu mi su zotode.”",
+          "en": "A knight said: “I killed the dragon.”"
+        },
+        {
+          "who": "B",
+          "ri": "Aa, dato riteru! Un buku obu mi su onu na zorano. Sento anyo mi su zoventa.",
+          "en": "Ah, that knight! I lent them a book. I have waited a hundred years.",
+          "gloss": {"rano": "lend", "zorano": "PAST-lend"}
+        },
+        {"who": "A", "ri": "Wato buku kue?", "en": "What book?"},
+        {"who": "B", "ri": "“Hu furen obu peso su finde kue?”", "en": "“How Does a Person Find Friends?”"},
+        {
+          "who": "A",
+          "ri": "Tu su aren vone kue?",
+          "en": "Do you live alone?",
+          "gloss": {"aren": "alone"}
+        },
+        {
+          "who": "B",
+          "ri": "Ya. Mi obu peso su veda wen, onu su ran.",
+          "en": "Yes. When people see me, they run."
+        },
+        {"who": "A", "ri": "Mi su nyuran.", "en": "I'm not running."},
+        {
+          "who": "B",
+          "ri": "Nei. Supura sutoru heisu, tu su noku sitsu!",
+          "en": "No. You are still sitting on the hot chair!"
+        },
+        {"who": "A", "ri": "Un buku obu tu su mi na kan rano kue?", "en": "Can you lend me a book?"},
+        {"who": "B", "ri": "Ya! Aba vide komen po.", "en": "Yes! But please come again."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "$schema": "schema/phrasebook.schema.json",
+  "title": "Ringa phrasebook",
+  "description": "Everyday sentences by situation. [Square brackets] mark the part of a sentence that can be swapped for any word in \"swap\"; the English of those words comes from the dictionary unless it is given here. tools/build_downloads.py checks every word and makes the printed phrasebook, the phrase cards of the Anki deck and /api/v1/phrases.json from this file.",
+  "names": ["Ana"],
+  "themes": [
+    {
+      "id": "hello",
+      "title": "Hello and goodbye",
+      "ringa": "Hayo e chao",
+      "phrases": [
+        {"id": "hello", "ringa": "Hayo!", "english": "Hello!"},
+        {"id": "good-morning", "ringa": "Mogen gudo!", "english": "Good morning!"},
+        {"id": "good-evening", "ringa": "Aben gudo!", "english": "Good evening!"},
+        {"id": "good-night", "ringa": "Nota gudo!", "english": "Good night!"},
+        {"id": "welcome", "ringa": "Verukon!", "english": "Welcome!"},
+        {"id": "how-are-you", "ringa": "Tu su hu kue?", "english": "How are you?"},
+        {"id": "i-am-good", "ringa": "Mi su [gudo].", "english": "I'm [good]."},
+        {"id": "see-you-tomorrow", "ringa": "Imogen ya!", "english": "See you tomorrow!"},
+        {"id": "bye", "ringa": "Chao!", "english": "Bye!"}
+      ],
+      "swap": [
+        {
+          "for": "i-am-good",
+          "words": [
+            "gurado",
+            "fati",
+            "hunga",
+            "siku",
+            {"word": "torisuto", "english": "sad"}
+          ]
+        }
+      ],
+      "tip": "Greetings put the noun first: *mogen gudo* is “morning good”, because Ringa adjectives always follow the noun."
+    },
+    {
+      "id": "polite",
+      "title": "Being polite",
+      "ringa": "Miri",
+      "phrases": [
+        {"id": "yes-no", "ringa": "Ya. Nei.", "english": "Yes. No."},
+        {"id": "okay", "ringa": "Oke.", "english": "Okay, all right."},
+        {"id": "please", "ringa": "Furaga po.", "english": "Please."},
+        {"id": "thanks", "ringa": "Gurashi!", "english": "Thanks!"},
+        {"id": "very-kind", "ringa": "Tu su sere miri.", "english": "You're very kind."},
+        {"id": "sorry", "ringa": "Padon!", "english": "Sorry! Excuse me!"},
+        {"id": "dont-worry", "ringa": "Nyusorugu.", "english": "Don't worry."},
+        {"id": "wait-please", "ringa": "Venta po!", "english": "Wait, please!"},
+        {"id": "may-i-come-in", "ringa": "Mi su kan [intora] kue?", "english": "May I [come in]?"}
+      ],
+      "swap": [
+        {
+          "for": "may-i-come-in",
+          "words": [
+            {"word": "sitsu", "english": "sit"},
+            {"word": "herupu", "english": "help"},
+            {"word": "buribe", "english": "stay"}
+          ]
+        }
+      ],
+      "tip": "*Po* at the end makes any sentence polite. Nothing else changes."
+    },
+    {
+      "id": "meeting",
+      "title": "Getting to know someone",
+      "ringa": "Noma de tu",
+      "phrases": [
+        {"id": "whats-your-name", "ringa": "Noma de tu su wato kue?", "english": "What's your name?"},
+        {"id": "my-name-is", "ringa": "Noma de mi su [Ana].", "english": "My name is [Ana]."},
+        {"id": "this-is-my-friend", "ringa": "Dito su [furen] de mi.", "english": "This is my [friend]."},
+        {"id": "where-do-you-live", "ringa": "Tu su wara vone kue?", "english": "Where do you live?"},
+        {"id": "i-live-here", "ringa": "Mi su in-dito vone.", "english": "I live here."},
+        {"id": "whats-your-job", "ringa": "Aruba de tu su wato kue?", "english": "What's your job?"},
+        {"id": "i-am-a-teacher", "ringa": "Mi su [mesutoro].", "english": "I'm a [teacher]."},
+        {"id": "how-old-are-you", "ringa": "Tu su hu aruto kue?", "english": "How old are you?"},
+        {"id": "i-am-twenty", "ringa": "Mi su [du-deka] anyo.", "english": "I'm [twenty]."},
+        {"id": "what-do-you-like", "ringa": "Wato obu tu su mage kue?", "english": "What do you like?"},
+        {"id": "i-like-music", "ringa": "[Muzika] obu mi su mage.", "english": "I like [music]."}
+      ],
+      "swap": [
+        {
+          "for": "this-is-my-friend",
+          "words": [
+            {"word": "patonu", "english": "partner"},
+            {"word": "burudu", "english": "sibling"},
+            {"word": "paren", "english": "parent"},
+            {"word": "kindu", "english": "child"},
+            {"word": "kamerado", "english": "colleague"}
+          ]
+        },
+        {
+          "for": "i-am-a-teacher",
+          "words": [
+            "sutuden",
+            "dokuta",
+            "muzikan",
+            {"word": "shofe", "english": "driver"},
+            "turisu"
+          ]
+        },
+        {
+          "for": "i-like-music",
+          "words": [
+            {"word": "buku", "english": "books"},
+            {"word": "suporutu", "english": "sport"},
+            {"word": "firumu", "english": "films"},
+            {"word": "kato", "english": "cats"}
+          ]
+        }
+      ],
+      "tip": "Words for people say nothing about gender unless you want them to. *Patonu* is any partner, and *onu* is any one person."
+    },
+    {
+      "id": "understanding",
+      "title": "When you don't understand",
+      "ringa": "Mi su nyukapi",
+      "phrases": [
+        {"id": "i-dont-understand", "ringa": "Mi su nyukapi.", "english": "I don't understand."},
+        {"id": "i-dont-know", "ringa": "Mi su nyukena.", "english": "I don't know."},
+        {"id": "say-it-again", "ringa": "Vide sage po.", "english": "Please say it again."},
+        {"id": "speak-slowly", "ringa": "Rangusa tara po.", "english": "Please speak slowly."},
+        {"id": "write-it-down", "ringa": "Eto obu shibo po.", "english": "Please write it down."},
+        {"id": "what-is-this", "ringa": "Dito su wato kue?", "english": "What is this?"},
+        {
+          "id": "what-does-it-mean",
+          "ringa": "Wato obu dito voruto su mene kue?",
+          "english": "What does this word mean?"
+        },
+        {"id": "do-you-speak-ringa", "ringa": "Ringa obu tu su tara kue?", "english": "Do you speak Ringa?"},
+        {
+          "id": "i-am-learning-ringa",
+          "ringa": "Ringa obu mi su nun apuna.",
+          "english": "I'm learning Ringa."
+        }
+      ],
+      "tip": "*Nyu-* on the front of a word means “not”: *kapi* understand, *nyukapi* not understand."
+    },
+    {
+      "id": "cafe",
+      "title": "At the cafe",
+      "ringa": "In-kafe",
+      "phrases": [
+        {
+          "id": "a-table-please",
+          "ringa": "Tabu obu jumi su vori po.",
+          "english": "We'd like a table, please."
+        },
+        {
+          "id": "id-like-a-coffee",
+          "ringa": "[Kafe] obu mi su vori po.",
+          "english": "I'd like [coffee], please."
+        },
+        {"id": "whats-good-here", "ringa": "In-dito, wato su gudo kue?", "english": "What's good here?"},
+        {"id": "without-sugar", "ringa": "Minu [suka] po.", "english": "Without [sugar], please."},
+        {"id": "i-dont-eat-meat", "ringa": "[Meso] obu mi su nyueda.", "english": "I don't eat [meat]."},
+        {"id": "i-am-hungry", "ringa": "Mi su [hunga].", "english": "I'm [hungry]."},
+        {"id": "delicious", "ringa": "Dito su gusuta!", "english": "This is delicious!"},
+        {"id": "too-hot", "ringa": "Eto su mera heisu dan genu.", "english": "It's too hot."},
+        {"id": "the-bill-please", "ringa": "Reken po.", "english": "The bill, please."}
+      ],
+      "swap": [
+        {
+          "for": "id-like-a-coffee",
+          "words": ["cha", "vata", "sapu", "bire", "pan", "sopa", "sarata", "kuken"]
+        },
+        {
+          "for": "without-sugar",
+          "words": [
+            "meruku",
+            {"word": "aisu", "english": "ice"},
+            "sara",
+            {"word": "chiri", "english": "chili"}
+          ]
+        },
+        {
+          "for": "i-dont-eat-meat",
+          "words": [
+            "fisu",
+            {"word": "egu", "english": "eggs"},
+            "kese",
+            {"word": "nusu", "english": "nuts"}
+          ]
+        },
+        {
+          "for": "i-am-hungry",
+          "words": ["dorusu"]
+        }
+      ],
+      "tip": "Name the thing first, then who wants it: *kafe obu* the coffee, *mi su* me, *vori* want."
+    },
+    {
+      "id": "shopping",
+      "title": "Shopping",
+      "ringa": "In-shopu",
+      "phrases": [
+        {"id": "how-much", "ringa": "Dito su hu dure kue?", "english": "How much is this?"},
+        {"id": "do-you-have", "ringa": "[Pan] obu tu su habe kue?", "english": "Do you have [bread]?"},
+        {
+          "id": "i-am-looking-for",
+          "ringa": "[Gabe] obu mi su soka.",
+          "english": "I'm looking for [a present]."
+        },
+        {"id": "too-expensive", "ringa": "Eto su mera dure dan genu.", "english": "It's too expensive."},
+        {
+          "id": "something-cheaper",
+          "ringa": "Dingu mera [birigu] obu tu su habe kue?",
+          "english": "Do you have something [cheaper]?"
+        },
+        {"id": "ill-take-this", "ringa": "Dito obu mi su zikupa.", "english": "I'll buy this."},
+        {"id": "pay-by-card", "ringa": "Mi su karuta bi kan betara kue?", "english": "Can I pay by card?"},
+        {"id": "i-need-a-bag", "ringa": "[Tasha] obu mi su nodi.", "english": "I need [a bag]."},
+        {"id": "when-open", "ringa": "Shopu su wen open kue?", "english": "When does the shop open?"}
+      ],
+      "swap": [
+        {
+          "for": "i-am-looking-for",
+          "words": [
+            {"word": "karuta", "english": "a map"},
+            {"word": "shirumu", "english": "an umbrella"},
+            {"word": "seife", "english": "soap"}
+          ]
+        },
+        {
+          "for": "do-you-have",
+          "words": [
+            {"word": "furuto", "english": "fruit"},
+            "meruku",
+            {"word": "batari", "english": "batteries"},
+            {"word": "maruke", "english": "stamps"}
+          ]
+        },
+        {
+          "for": "something-cheaper",
+          "words": [
+            {"word": "piti", "english": "smaller"},
+            {"word": "guroto", "english": "bigger"},
+            {"word": "varumu", "english": "warmer"}
+          ]
+        },
+        {
+          "for": "i-need-a-bag",
+          "words": [
+            {"word": "birete", "english": "a ticket"},
+            {"word": "soku", "english": "socks"},
+            {"word": "kaberu", "english": "a cable"}
+          ]
+        }
+      ],
+      "tip": "*Mera ... dan genu* is “more than enough”, which is how Ringa says “too”."
+    },
+    {
+      "id": "directions",
+      "title": "Finding the way",
+      "ringa": "Wara?",
+      "phrases": [
+        {
+          "id": "where-is-the-station",
+          "ringa": "[Sutashon] su wara esuta kue?",
+          "english": "Where is [the station]?"
+        },
+        {"id": "is-it-far", "ringa": "Eto su feren kue?", "english": "Is it far?"},
+        {"id": "it-is-near", "ringa": "Eto su nahe.", "english": "It's near."},
+        {"id": "turn-left", "ringa": "[Rinku] vende.", "english": "Turn [left]."},
+        {"id": "go-straight-on", "ringa": "Gerade va.", "english": "Go straight on."},
+        {
+          "id": "show-me-the-map",
+          "ringa": "Karuta obu mi na vise po.",
+          "english": "Please show me the map."
+        },
+        {"id": "i-am-lost", "ringa": "Vegu obu mi su zoferiru.", "english": "I've lost my way."},
+        {
+          "id": "it-is-behind",
+          "ringa": "Eto su [hinta] kiruke esuta.",
+          "english": "It's [behind] the church."
+        }
+      ],
+      "swap": [
+        {
+          "for": "where-is-the-station",
+          "words": [
+            {"word": "hotere", "english": "the hotel"},
+            {"word": "shopu", "english": "a shop"},
+            {"word": "banka", "english": "a bank"},
+            {"word": "apoteke", "english": "a pharmacy"},
+            {"word": "muzeumu", "english": "the museum"},
+            {"word": "sutoran", "english": "the beach"}
+          ]
+        },
+        {
+          "for": "turn-left",
+          "words": [
+            {"word": "rehitsu", "english": "right"}
+          ]
+        },
+        {
+          "for": "it-is-behind",
+          "words": [
+            {"word": "forune", "english": "in front of"},
+            {"word": "nahe", "english": "near"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "Getting around",
+      "ringa": "Reize",
+      "phrases": [
+        {"id": "i-am-going-to", "ringa": "Mi su [hotere] na va.", "english": "I'm going to [the hotel]."},
+        {
+          "id": "when-does-it-leave",
+          "ringa": "[Vagon] su wen va kue?",
+          "english": "When does [the train] leave?"
+        },
+        {
+          "id": "does-this-bus-go",
+          "ringa": "Dito otobu su [sutado] na va kue?",
+          "english": "Does this bus go to [the city]?"
+        },
+        {
+          "id": "i-want-a-ticket",
+          "ringa": "Birete obu mi su vori kupa.",
+          "english": "I want to buy a ticket."
+        },
+        {"id": "two-tickets", "ringa": "[Du] birete po.", "english": "[Two] tickets, please."},
+        {"id": "i-need-a-taxi", "ringa": "Takusi obu mi su nodi.", "english": "I need a taxi."},
+        {"id": "stop-here", "ringa": "In-dito sutopu po.", "english": "Please stop here."},
+        {
+          "id": "train-is-late",
+          "ringa": "Vagon su supeto ankomu.",
+          "english": "The train is arriving late."
+        },
+        {"id": "i-come-from", "ringa": "Mi su fon [sutado] komen.", "english": "I come from [the city]."}
+      ],
+      "swap": [
+        {
+          "for": "i-am-going-to",
+          "words": [
+            {"word": "hausu", "english": "home"},
+            {"word": "muzeumu", "english": "the museum"}
+          ]
+        },
+        {
+          "for": "when-does-it-leave",
+          "words": [
+            {"word": "otobu", "english": "the bus"},
+            {"word": "avion", "english": "the plane"},
+            {"word": "boto", "english": "the boat"},
+            {"word": "metoro", "english": "the subway"}
+          ]
+        },
+        {
+          "for": "does-this-bus-go",
+          "words": [
+            {"word": "hafen", "english": "the harbour"},
+            {"word": "sutashon", "english": "the station"},
+            {"word": "sutoran", "english": "the beach"}
+          ]
+        },
+        {
+          "for": "i-come-from",
+          "words": [
+            {"word": "eiran", "english": "an island"},
+            {"word": "dorupu", "english": "a village"}
+          ]
+        }
+      ],
+      "tip": "Where you go, *na* comes after the place: *hotere na*. Where you come from, *fon* comes before it: *fon hotere*."
+    },
+    {
+      "id": "hotel",
+      "title": "At the hotel",
+      "ringa": "In-hotere",
+      "phrases": [
+        {
+          "id": "room-free",
+          "ringa": "Raumu vaki obu tu su habe kue?",
+          "english": "Do you have a free room?"
+        },
+        {"id": "for-two-nights", "ringa": "Poru [du] nota po.", "english": "For [two] nights, please."},
+        {
+          "id": "key-to-room-four",
+          "ringa": "Kave de raumu [fia] po.",
+          "english": "The key to room [four], please."
+        },
+        {
+          "id": "wifi-password",
+          "ringa": "Kode de wifi su wato kue?",
+          "english": "What's the wifi password?"
+        },
+        {"id": "no-hot-water", "ringa": "[Vata heisu] su nyuesuta.", "english": "There is no [hot water]."},
+        {"id": "room-is-noisy", "ringa": "Raumu su sere [rauto].", "english": "The room is very [noisy]."},
+        {
+          "id": "we-stay-until",
+          "ringa": "Bisu imogen, jumi su buribe.",
+          "english": "We're staying until tomorrow."
+        },
+        {"id": "room-is-lovely", "ringa": "Raumu su subera!", "english": "The room is wonderful!"}
+      ],
+      "swap": [
+        {
+          "for": "no-hot-water",
+          "words": [
+            {"word": "rumo", "english": "light"},
+            "seife",
+            {"word": "deke", "english": "blanket"},
+            "wifi"
+          ]
+        },
+        {
+          "for": "room-is-noisy",
+          "words": ["korudo", "donka", "sumutsu", "piti"]
+        }
+      ],
+      "tip": "A number before a noun counts it: *fia raumu* four rooms. After the noun it is a label: *raumu fia* room 4."
+    },
+    {
+      "id": "help",
+      "title": "Help and health",
+      "ringa": "Herupu!",
+      "phrases": [
+        {"id": "help", "ringa": "Herupu po!", "english": "Help, please!"},
+        {"id": "i-need-a-doctor", "ringa": "[Dokuta] obu mi su nodi.", "english": "I need [a doctor]."},
+        {"id": "i-am-sick", "ringa": "Mi su siku.", "english": "I'm sick."},
+        {"id": "my-head-hurts", "ringa": "[Kapo] de mi su siku.", "english": "My [head] hurts."},
+        {"id": "i-cant-eat-nuts", "ringa": "[Nusu] obu mi su nyukan eda.", "english": "I can't eat [nuts]."},
+        {
+          "id": "where-is-the-hospital",
+          "ringa": "Hosupi su wara esuta kue?",
+          "english": "Where is the hospital?"
+        },
+        {
+          "id": "i-lost-my-passport",
+          "ringa": "[Pasupo] obu mi su zoferiru.",
+          "english": "I lost my [passport]."
+        },
+        {"id": "fire", "ringa": "Fuya!", "english": "Fire!"},
+        {"id": "stop", "ringa": "Sutopu!", "english": "Stop!"}
+      ],
+      "swap": [
+        {
+          "for": "i-need-a-doctor",
+          "words": [
+            {"word": "porisu", "english": "the police"},
+            {"word": "faruma", "english": "medicine"},
+            {"word": "herupu", "english": "help"},
+            {"word": "ruhe", "english": "rest"}
+          ]
+        },
+        {
+          "for": "my-head-hurts",
+          "words": [
+            "magen",
+            "denta",
+            "kehure",
+            {"word": "rukun", "english": "back"},
+            "futo"
+          ]
+        },
+        {
+          "for": "i-cant-eat-nuts",
+          "words": [
+            {"word": "egu", "english": "eggs"},
+            "vaitse",
+            "kese"
+          ]
+        },
+        {
+          "for": "i-lost-my-passport",
+          "words": [
+            {"word": "mobiru", "english": "phone"},
+            "kave",
+            "tasha",
+            "birete",
+            "mone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "friends",
+      "title": "Making plans",
+      "ringa": "Jumi su va!",
+      "phrases": [
+        {"id": "lets-go", "ringa": "Jumi su [va]!", "english": "Let's [go]!"},
+        {
+          "id": "can-you-come",
+          "ringa": "[Imogen], tu su kan komen kue?",
+          "english": "Can you come [tomorrow]?"
+        },
+        {"id": "when-do-we-meet", "ringa": "Jumi su wen mota kue?", "english": "When do we meet?"},
+        {"id": "at-eight", "ringa": "In-ora [oto].", "english": "At [eight] o'clock."},
+        {
+          "id": "phone-number",
+          "ringa": "Numeru de terefon de tu su wato kue?",
+          "english": "What's your phone number?"
+        },
+        {"id": "shall-we-dance", "ringa": "Jumi su dansa kue?", "english": "Shall we dance?"},
+        {"id": "great-fun", "ringa": "Dito su sere amusa!", "english": "This is great fun!"},
+        {"id": "i-like-you", "ringa": "Tu obu mi su mage.", "english": "I like you."},
+        {"id": "i-love-you", "ringa": "Tu obu mi su ribu.", "english": "I love you."},
+        {"id": "good-luck", "ringa": "Guruku gudo!", "english": "Good luck!"}
+      ],
+      "swap": [
+        {
+          "for": "lets-go",
+          "words": [
+            {"word": "eda", "english": "eat"},
+            {"word": "singa", "english": "sing"},
+            {"word": "supiru", "english": "play"},
+            {"word": "baden", "english": "go for a swim"}
+          ]
+        },
+        {
+          "for": "can-you-come",
+          "words": [
+            "hoite",
+            {"word": "hoite aben", "english": "this evening"},
+            {"word": "posu un wiku", "english": "next week"}
+          ]
+        }
+      ],
+      "tip": "Friends often drop *su* and *obu*. Then the order must be object, subject, verb: *Kafe mi vori.*"
+    },
+    {
+      "id": "weather",
+      "title": "Weather and small talk",
+      "ringa": "Veteru",
+      "phrases": [
+        {
+          "id": "nice-weather",
+          "ringa": "Hoite, veteru su [gudo].",
+          "english": "Today the weather is [good]."
+        },
+        {"id": "it-is-raining", "ringa": "[Regen] su fare.", "english": "It's [raining]."},
+        {"id": "will-it-rain", "ringa": "Regen su zifare kue?", "english": "Will it rain?"},
+        {"id": "the-sun-shines", "ringa": "Soru su radia.", "english": "The sun is shining."},
+        {"id": "i-am-cold", "ringa": "Mi su korudo.", "english": "I'm cold."},
+        {"id": "what-time-is-it", "ringa": "Tenpo su wato kue?", "english": "What time is it?"},
+        {"id": "three-oclock", "ringa": "Ora [tiri].", "english": "[Three] o'clock."},
+        {"id": "half-past-three", "ringa": "Ora tiri e harufu.", "english": "Half past three."},
+        {"id": "photo", "ringa": "Foto obu mi su kan maka kue?", "english": "May I take a photo?"}
+      ],
+      "swap": [
+        {
+          "for": "nice-weather",
+          "words": [
+            "maru",
+            "varumu",
+            "korudo",
+            {"word": "heisu", "english": "hot"}
+          ]
+        },
+        {
+          "for": "it-is-raining",
+          "words": [
+            {"word": "sunegu", "english": "snowing"},
+            {"word": "hagere", "english": "hailing"}
+          ]
+        }
+      ],
+      "tip": "On a hot day say *veteru su heisu*, the weather is hot. *Mi su heisu* sounds like flirting."
+    }
+  ]
+}

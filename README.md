@@ -9,6 +9,7 @@ Everything about the language is **data first**. The JSON files in [`data/`](dat
 |---|---|---|
 | [`data/lexicon/`](data/lexicon/) | The dictionary: one JSON file per section, one entry per line (word, part of speech, meaning, etymology, gender) | yes |
 | [`data/languages.json`](data/languages.json) | Language codes used in etymologies (`es`, `no`, `sla` ...) | yes |
+| [`data/phrasebook.json`](data/phrasebook.json) | Everyday sentences by situation, for the printed phrasebook, the Anki deck and `/api/v1/phrases.json` | yes |
 | [`data/phonology.json`](data/phonology.json) | Vowels, consonants and the syllable grid (also drives the Shibo code chart) | yes |
 | [`data/gender.json`](data/gender.json) | The gender policy: which word sets may be gendered (see [`ringa/07-gender.md`](ringa/07-gender.md)) | yes |
 | [`data/schema/`](data/schema/) | JSON Schemas for every data file (editors such as VS Code use them for autocomplete) | yes |
@@ -27,7 +28,7 @@ Everything about the language is **data first**. The JSON files in [`data/`](dat
 ### After editing
 
 ```sh
-pip install jsonschema markdown        # once
+pip install jsonschema markdown genanki reportlab fonttools   # once
 python3 tools/format_data.py           # tidy the JSON layout
 python3 tools/build_all.py             # validate, check the language, build everything, run the translator test
 cd site && npm run preview             # preview the site (npm run dev while editing pages), reference under /ringa/
@@ -41,4 +42,12 @@ The Ringa website lives in [`site/`](site/): a [SvelteKit](https://svelte.dev/do
 
 Word suggestions from the website's **Suggest a word** page arrive as GitHub issues. A second workflow ([`.github/workflows/word-suggestion.yml`](.github/workflows/word-suggestion.yml), no AI) adds the issue's dictionary line to the section picked under **Category** with [`tools/add_suggestion.py`](tools/add_suggestion.py), runs the checks, and opens a pull request credited to the suggester that closes the issue; if something is wrong it comments on the issue instead. It needs **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**.
 
-Commit only sources (`data/`, `ringa/`, `tools/`, `site/` without its generated folders): the site rebuilds on deploy. To work on the site: `pip install jsonschema markdown`, `python3 tools/build_all.py` once (it also runs `npm ci` and the build), then `cd site && npm run dev`.
+### Downloads and the dictionary address
+
+The **Downloads** page offers a printable phrasebook, an Anki deck, the Shibo fonts and the dictionary as data. `npm run build` makes all of them first ([`tools/build_downloads.py`](tools/build_downloads.py), [`tools/build_phrasebook.py`](tools/build_phrasebook.py)) and checks them ([`tools/test_downloads.py`](tools/test_downloads.py)), so they are always as new as the site. Other programs can read the dictionary at
+
+    https://pastelrbx.github.io/tester/api/v1/dictionary.json
+
+Its fields are described in [`data/schema/api-dictionary.schema.json`](data/schema/api-dictionary.schema.json). Under `v1` fields may be added but never renamed or removed. An `id` in `data/phrasebook.json`, once published, stays: learners' Anki progress hangs on it.
+
+Commit only sources (`data/`, `ringa/`, `tools/`, `site/` without its generated folders): the site rebuilds on deploy. To work on the site: `pip install jsonschema markdown genanki reportlab fonttools`, `python3 tools/build_all.py` once (it also runs `npm ci` and the build), then `cd site && npm run dev`.

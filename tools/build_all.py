@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the data and build every generated file, in the same order as CI.
 
-Usage: python3 tools/build_all.py        (pip install jsonschema markdown)
+Usage: python3 tools/build_all.py        (pip install jsonschema markdown genanki reportlab fonttools)
 
   1. tools/format_data.py --check   data/ is in house JSON style
   2. tools/validate_data.py         every data file matches its JSON Schema

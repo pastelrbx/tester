@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
+    "prebuild": "python3 ../tools/build_downloads.py && python3 ../tools/test_downloads.py",
     "build": "vite build",
     "preview": "vite preview"
   },

@@ -72,6 +72,9 @@ jobs:
       - name: Check the reading texts and build the Texts pages
         run: python3 tools/build_texts.py
 
+      - name: Check the example sentences of the word pages
+        run: python3 tools/check_examples.py
+
       - name: Test the translator
         run: node tools/test_translator.js
 

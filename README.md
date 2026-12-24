@@ -13,6 +13,7 @@ Everything about the language is **data first**. The JSON files in [`data/`](dat
 | [`data/phrasebook.json`](data/phrasebook.json) | Everyday sentences by situation, for the printed phrasebook, the Anki deck and `/api/v1/phrases.json` | yes |
 | [`data/phonology.json`](data/phonology.json) | Vowels, consonants and the syllable grid (also drives the Shibo code chart) | yes |
 | [`data/gender.json`](data/gender.json) | The gender policy: which word sets may be gendered (see [`ringa/07-gender.md`](ringa/07-gender.md)) | yes |
+| [`data/examples.json`](data/examples.json) | An everyday sentence, with English, for each word that the texts, lessons and phrasebook leave out; shown on the word pages. `tools/check_examples.py` checks every word and the grammar; with `--missing` it lists the words that still have no sentence | yes |
 | [`data/texts/`](data/texts/) | The reading texts for the Texts page: one JSON file per text, line by line with English. `tools/build_texts.py` checks every word against the dictionary and writes the glosses | yes |
 | [`data/schema/`](data/schema/) | JSON Schemas for every data file (editors such as VS Code use them for autocomplete) | yes |
 | [`ringa/`](ringa/) | The hand-written docs (grammar, lessons, script ...). `{{table:...}}` and `{{words}}` placeholders are filled from `data/` | yes |

@@ -14,6 +14,7 @@ listed at pages() below.
 
 Example sentences are never made up here. They are collected from
   data/texts/, data/course/ and data/phrasebook.json, when the repository has them,
+  data/examples.json, sentences written for the words that the others leave out,
   the lines of the Texts page and ringa/04-lessons.md, when it does not, and
   the example sentences in ringa/*.md and in the dictionary itself.
 A sentence counts for a word when the word is in it, with or without prefixes and suffixes.
@@ -193,6 +194,12 @@ def phrase_sentences():
                 yield re.sub(r'[\[\]]', '', ri), re.sub(r'[\[\]]', '', en), f'Phrasebook: {theme["title"]}', '/downloads'
 
 
+def own_sentences():
+    """The sentences written for one word each. tools/check_examples.py checks them."""
+    for ex in rd.load('examples.json')['examples']:
+        yield ex['ri'], ex['en'], 'Everyday sentence', None
+
+
 def entry_sentences(lex):
     for e in lex.entries:
         if e.get('example') and '...' not in e['example']['ringa']:
@@ -202,7 +209,7 @@ def entry_sentences(lex):
 def sentences(lex, words):
     """All different sentences, best sources first: dicts r, e (English), src, href, parts ([token, split]), rank."""
     out, seen = [], set()
-    sources = (text_sentences(), lesson_sentences(words), phrase_sentences(), doc_sentences(words), entry_sentences(lex))
+    sources = (text_sentences(), lesson_sentences(words), phrase_sentences(), own_sentences(), doc_sentences(words), entry_sentences(lex))
     for rank, source in enumerate(sources):
         for ri, en, src, href in source:
             ri, en = ri.strip(), clean_md(en)

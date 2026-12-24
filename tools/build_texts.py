@@ -119,7 +119,8 @@ def check_clause(toks):
         if prev is not None and not a['name'] and not a['loc'] and 'n' in ps and not a['pre'] \
                 and 'adj' in pos(prev) and prev['root'] != 'hunga':
             yield f'adjective {prev["root"]!r} before the noun {w!r} in "{words}"'
-        if i + 1 < len(toks) and ps & {'num', 'det'} and not a['suf'] and toks[i + 1][1]['root'] in {'obu', 'tema'}:
+        if i + 1 < len(toks) and ps & {'num', 'det'} and not a['suf'] and toks[i + 1][1]['root'] in {'obu', 'tema'} \
+                and r != 'dato' and not (r == 'anda' and prev and prev['root'] == 'un'):   # "that ...", "each other"
             yield f'{w!r} has no noun after it in "{words}"'
     core = list(toks)
     while core and core[-1][1]['root'] in TAIL:

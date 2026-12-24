@@ -11,25 +11,26 @@ Usage: python3 tools/build_all.py        (pip install jsonschema markdown genank
   6.  tools/build_translator.py       site/src/lib/generated/translator.js and translator-lexicon.json
   7.  tools/build_course.py           checks data/course/, site/src/lib/generated/course.json
   8.  tools/build_texts.py            checks the reading texts, site/src/lib/generated/texts.json
-  9.  node tools/test_suggest.js      the Suggest page's checks agree with check_ringa.py
-  10. node tools/test_translator.js   translator regression test
-  11. node tools/test_counts.js       every page shows the same number of words
-  12. node tools/test_course.js       the Learn page accepts right answers and explains wrong ones
-  13. node tools/test_games.js        the rules of the games page: marking, daily word, streaks, typing
-  14. node tools/test_origins.js      the Origins page: languages on the map, counts, letter tiles
-  15. node tools/test_handwriting.js  the Write page reads simulated handwriting
-  16. node tools/test_speech.js       every word and sound sequence can be spoken (the sound itself: with ffmpeg)
-  17. node tools/test_names.js        names from other languages become legal Ringa
-  18. npm run build (in site/)        the downloads, the website and the word pages' pictures, into site/build/ (npm ci first if needed)
-  19. node tools/test_search.js       quick search on the built site: results, typos and links
-Steps 9-19 are skipped without node. Stops at the first failure.
+  9.  tools/check_examples.py         checks the example sentences of the word pages, data/examples.json
+  10. node tools/test_suggest.js      the Suggest page's checks agree with check_ringa.py
+  11. node tools/test_translator.js   translator regression test
+  12. node tools/test_counts.js       every page shows the same number of words
+  13. node tools/test_course.js       the Learn page accepts right answers and explains wrong ones
+  14. node tools/test_games.js        the rules of the games page: marking, daily word, streaks, typing
+  15. node tools/test_origins.js      the Origins page: languages on the map, counts, letter tiles
+  16. node tools/test_handwriting.js  the Write page reads simulated handwriting
+  17. node tools/test_speech.js       every word and sound sequence can be spoken (the sound itself: with ffmpeg)
+  18. node tools/test_names.js        names from other languages become legal Ringa
+  19. npm run build (in site/)        the downloads, the website and the word pages' pictures, into site/build/ (npm ci first if needed)
+  20. node tools/test_search.js       quick search on the built site: results, typos and links
+Steps 10-20 are skipped without node. Stops at the first failure.
 Then preview with: cd site && npm run preview   (or npm run dev while editing the pages)
 """
 import os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEPS = [['format_data.py', '--check'], ['validate_data.py'], ['check_ringa.py'], ['build_docs.py'],
-         ['build_site.py'], ['build_translator.py'], ['build_course.py'], ['build_texts.py']]
+         ['build_site.py'], ['build_translator.py'], ['build_course.py'], ['build_texts.py'], ['check_examples.py']]
 
 
 def main():

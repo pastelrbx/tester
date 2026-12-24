@@ -36,7 +36,7 @@
     {
       "id": "polite",
       "title": "Being polite",
-      "ringa": "Miri",
+      "ringa": "Hoferi",
       "phrases": [
         {"id": "yes-no", "ringa": "Ya. Nei.", "english": "Yes. No."},
         {"id": "okay", "ringa": "Oke.", "english": "Okay, all right."},

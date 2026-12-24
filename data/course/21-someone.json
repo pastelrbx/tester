@@ -61,7 +61,7 @@
     },
     {"do": "build", "en": "We help each other.", "ri": "Un anda obu jumi su herupu."},
     {"do": "type", "en": "I see something.", "ri": "Etova obu mi su veda."},
-    {"do": "build", "en": "The child sees itself.", "ri": "Sebi obu kindu su veda."},
+    {"do": "build", "en": "The child sees themself.", "ri": "Sebi obu kindu su veda."},
     {
       "do": "build",
       "en": "The cat is sleeping there.",

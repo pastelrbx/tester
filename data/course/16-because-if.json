@@ -20,7 +20,7 @@
     {"ri": "Mi su fati kauza, mi su doma.", "en": "Because I am tired, I am sleeping."},
     {"ri": "Regen su fare aga, jumi su nyuzikomen.", "en": "If it rains, we will not come."},
     {
-      "p": "**wen** when does the same. At the start of a question it asks *when?*, and at the end of a clause it means *at the time that*."
+      "p": "**wen** when does the same. In a question that ends in **kue** it asks *when?*, and at the end of a clause it means *at the time that*."
     },
     {"ri": "Mi su doma wen, kato su eda.", "en": "When I sleep, the cat eats."},
     {
@@ -36,10 +36,10 @@
     {"do": "build", "en": "Because I am tired, I am sleeping.", "ri": "Mi su fati kauza, mi su doma."},
     {
       "do": "pick",
-      "q": "**Kindu su siku kauza, mama su nyuzoroba.** Who was sick?",
+      "q": "**Kindu su zosiku kauza, mama su nyuzoroba.** Who was sick?",
       "options": ["the child", "the mother"],
       "answer": 0,
-      "why": "The part that ends in **kauza** is the reason: the child is sick."
+      "why": "The part that ends in **kauza** is the reason: the child was sick."
     },
     {
       "do": "build",
@@ -52,8 +52,7 @@
     {
       "do": "build",
       "en": "The cat is crying because it is hungry.",
-      "ri": "Kato su hunga kauza, kato su pura.",
-      "alt": ["Kato su hunga kauza, pura."]
+      "ri": "Kato su hunga kauza, kato su pura."
     },
     {"do": "type", "en": "because I am sick", "ri": "mi su siku kauza"}
   ]

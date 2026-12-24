@@ -26,7 +26,7 @@
     {"ri": "Kafe obu mi su ime dirinka.", "en": "I always drink coffee."},
     {"ri": "Ona su shon zokomen.", "en": "She has already come."},
     {
-      "p": "Nouns for a time of day or a stretch of time set the scene with **tema**, or take a word such as **bifo** or **posu**."
+      "p": "Nouns for a time of day or a stretch of time set the scene with **tema**, or take a word such as **in-**, **bifo** or **posu**."
     },
     {"ri": "Aben tema, buku obu mi su rese.", "en": "In the evening I read a book."},
     {"ri": "Posu tiri dagu, furen de mi su zikomen.", "en": "My friend will come in three days."},
@@ -61,9 +61,9 @@
     {"do": "build", "en": "This year I will work.", "ri": "Dito anyo tema, mi su ziroba."},
     {
       "do": "build",
-      "en": "My friend will come after two weeks.",
+      "en": "My friend will come in two weeks.",
       "ri": "Posu du wiku, furen de mi su zikomen."
     },
-    {"do": "type", "en": "after five days", "ri": "posu fifu dagu"}
+    {"do": "type", "en": "in five days (from now)", "ri": "posu fifu dagu"}
   ]
 }

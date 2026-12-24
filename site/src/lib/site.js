@@ -8,6 +8,7 @@ export const PAGES = [
   ['/script', 'Shibo script'],
   ['/texts', 'Texts'],
   ['/translator', 'Translator'],
+  ['/downloads', 'Downloads'],
   ['/suggest', 'Suggest'],
   ['/ringa/', 'Reference'],
 ];

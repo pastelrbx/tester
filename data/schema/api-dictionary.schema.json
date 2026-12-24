@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pastelrbx/tester/data/schema/api-dictionary.schema.json",
+  "title": "Ringa dictionary, version 1",
+  "description": "The published dictionary file, /api/v1/dictionary.json. Everything listed here stays as it is for as long as the address says v1. New fields may be added, so ignore fields you do not know.",
+  "type": "object",
+  "required": ["name", "version", "revision", "site", "source", "counts", "posNames", "languages", "topics", "entries"],
+  "properties": {
+    "name": {"const": "Ringa dictionary"},
+    "version": {"const": 1},
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12}$",
+      "description": "Changes when, and only when, the contents of the file change."
+    },
+    "site": {"type": "string"},
+    "source": {"type": "string"},
+    "counts": {
+      "type": "object",
+      "required": ["words", "affixes", "entries"],
+      "properties": {
+        "words": {"type": "integer", "description": "Distinct words, homonyms once, without prefixes and suffixes."},
+        "affixes": {"type": "integer"},
+        "entries": {"type": "integer"}
+      }
+    },
+    "posNames": {
+      "type": "object",
+      "additionalProperties": {"type": "string"},
+      "description": "Part-of-speech code to English name."
+    },
+    "languages": {
+      "type": "object",
+      "additionalProperties": {"type": "string"},
+      "description": "Language code used in etymologies to English name."
+    },
+    "topics": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "The topics in dictionary order."
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/entry"}
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["id", "word", "shibo", "pos", "meaning", "etymology", "topic"],
+      "properties": {"id": {"type": "string", "description": "Unique. The word itself, with -2, -3 ... for its later homonyms (baru, baru-2)."}, "word": {"type": "string", "description": "In Latin letters. A prefix ends in a hyphen (zo-), a suffix starts with one (-ji)."}, "shibo": {"type": "string", "description": "In Shibo, as Private Use Area characters U+EE00-U+EEBF. Needs a Shibo font."}, "pos": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Part-of-speech codes, see posNames."}, "meaning": {"type": "string", "description": "In English, plain text."}, "gloss": {"type": "string", "description": "Grammar words only: a short label such as SUBJ or PAST."}, "etymology": {"type": "object", "required": ["text", "sources"], "properties": {"text": {"type": "string", "description": "The whole etymology as one line."}, "sources": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Language code to source word."}, "comment": {"type": "string"}}}, "topic": {"type": "string"}, "alsoIn": {"type": "array", "items": {"type": "string"}, "description": "Other topics that list the word."}, "gender": {"enum": ["m", "f", "n"], "description": "Only on words about people: male, female, or neutral on purpose."}, "related": {"type": "array", "items": {"type": "string"}, "description": "The other words of its gender set (parent: mama, papa, paren)."}, "example": {"type": "object", "required": ["ringa", "english"], "properties": {"ringa": {"type": "string"}, "english": {"type": "string"}}}}
+    }
+  }
+}

@@ -36,12 +36,6 @@ cd site && npm run preview             # preview the site (npm run dev while edi
 
 `python3 tools/check_ringa.py --candidate WORD ...` checks new word ideas against the phonology and the dictionary.
 
-## Website
-
-The Ringa website lives in [`site/`](site/): a [SvelteKit](https://svelte.dev/docs/kit) app (Svelte 5) that is exported as plain static files, so GitHub Pages can host it (home, dictionary, lessons, Shibo script, texts, translator, Suggest a word, and the reference docs). Old addresses such as `dictionary.html#kato` and `ringa/02-grammar.html` keep working. It is published by GitHub Actions ([`.github/workflows/site.yml`](.github/workflows/site.yml)): every push to `main` checks the data against its schemas, checks the language, builds all generated files, tests the Shibo fonts, the Suggest checks and the translator, builds the site and deploys `site/build/` to GitHub Pages. Pull requests run the same checks without deploying. GitHub Pages must be set to **Settings → Pages → Source: GitHub Actions**.
-
-Word suggestions from the website's **Suggest a word** page arrive as GitHub issues. A second workflow ([`.github/workflows/word-suggestion.yml`](.github/workflows/word-suggestion.yml), no AI) adds the issue's dictionary line to the section picked under **Category** with [`tools/add_suggestion.py`](tools/add_suggestion.py), runs the checks, and opens a pull request credited to the suggester that closes the issue; if something is wrong it comments on the issue instead. It needs **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**.
-
 ### Downloads and the dictionary address
 
 The **Downloads** page offers a printable phrasebook, an Anki deck, the Shibo fonts and the dictionary as data. `npm run build` makes all of them first ([`tools/build_downloads.py`](tools/build_downloads.py), [`tools/build_phrasebook.py`](tools/build_phrasebook.py)) and checks them ([`tools/test_downloads.py`](tools/test_downloads.py)), so they are always as new as the site. Other programs can read the dictionary at
@@ -49,5 +43,11 @@ The **Downloads** page offers a printable phrasebook, an Anki deck, the Shibo fo
     https://pastelrbx.github.io/tester/api/v1/dictionary.json
 
 Its fields are described in [`data/schema/api-dictionary.schema.json`](data/schema/api-dictionary.schema.json). Under `v1` fields may be added but never renamed or removed. An `id` in `data/phrasebook.json`, once published, stays: learners' Anki progress hangs on it.
+
+## Website
+
+The Ringa website lives in [`site/`](site/): a [SvelteKit](https://svelte.dev/docs/kit) app (Svelte 5) that is exported as plain static files, so GitHub Pages can host it (home, dictionary, lessons, Shibo script, texts, translator, Suggest a word, and the reference docs). Old addresses such as `dictionary.html#kato` and `ringa/02-grammar.html` keep working. It is published by GitHub Actions ([`.github/workflows/site.yml`](.github/workflows/site.yml)): every push to `main` checks the data against its schemas, checks the language, builds all generated files, tests the Shibo fonts, the Suggest checks and the translator, builds the site and deploys `site/build/` to GitHub Pages. Pull requests run the same checks without deploying. GitHub Pages must be set to **Settings → Pages → Source: GitHub Actions**.
+
+Word suggestions from the website's **Suggest a word** page arrive as GitHub issues. A second workflow ([`.github/workflows/word-suggestion.yml`](.github/workflows/word-suggestion.yml), no AI) adds the issue's dictionary line to the section picked under **Category** with [`tools/add_suggestion.py`](tools/add_suggestion.py), runs the checks, and opens a pull request credited to the suggester that closes the issue; if something is wrong it comments on the issue instead. It needs **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**.
 
 Commit only sources (`data/`, `ringa/`, `tools/`, `site/` without its generated folders): the site rebuilds on deploy. To work on the site: `pip install jsonschema markdown genanki reportlab fonttools`, `python3 tools/build_all.py` once (it also runs `npm ci` and the build), then `cd site && npm run dev`.

@@ -11,6 +11,8 @@ export default defineConfig({
     sveltekit({
       adapter: adapter({ pages: 'build', assets: 'build', strict: true }),
       paths: { base, relative: true },
+      // an open page asks for a newer deploy this often, and when its tab gets focus (see Notices.svelte)
+      version: { pollInterval: 5 * 60 * 1000 },
       prerender: {
         // the Markdown files and chart images under /ringa/ are static files, not pages
         handleHttpError: ({ path, message }) => {

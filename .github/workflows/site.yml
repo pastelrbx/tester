@@ -88,6 +88,9 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: npm run build
 
+      - name: Test the quick search and its links
+        run: node tools/test_search.js
+
       - name: Upload the site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

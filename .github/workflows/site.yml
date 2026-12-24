@@ -81,11 +81,15 @@ jobs:
         working-directory: site
         run: npm ci
 
+      - name: Install the tools for the word pages' preview pictures
+        run: pip install pillow brotli
+
       - name: Build the site (site/build/)
         working-directory: site
         env:
           # e.g. /tester on https://<user>.github.io/tester/; empty on pull requests
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: npm run build
 
       - name: Upload the site

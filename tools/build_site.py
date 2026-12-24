@@ -11,6 +11,7 @@ Reads the dictionary from data/lexicon/ (via tools/ringa_data.py) and writes:
                                         its category list)
 and copies the Shibo fonts into site/src/lib/generated/fonts/. None of it is kept in git.
 Run it after any edit in data/ (after tools/check_ringa.py passes).
+At the end it runs tools/build_words.py, which makes the data of the word pages.
 
 Each entry: word, pos, posName, meaning and etym (HTML, <i> for italics),
 etymology (the source object from data/, language code -> word), section,
@@ -91,6 +92,8 @@ def main():
     for font in ('Shibo-Regular.woff2', 'Shibo-Sans.woff2', 'ShiboLatin-Regular.woff2', 'ShiboLatin-Sans.woff2'):
         shutil.copy(os.path.join(FONTS, font), os.path.join(FONT_OUT, font))
     print(f'{len(data)} dictionary entries, {rules["words"]} words -> site/src/lib/generated/')
+    import build_words                        # here, because it uses html() from this file
+    build_words.main()
 
 
 if __name__ == '__main__':

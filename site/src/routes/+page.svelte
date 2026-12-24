@@ -3,6 +3,7 @@
   import { convert } from '#lib/shibo.js';
   import Sh from '#lib/components/Sh.svelte';
   import SentenceMachine from '#lib/components/SentenceMachine.svelte';
+  import WordOfDay from '#lib/components/WordOfDay.svelte';
 
   let { data } = $props();
 
@@ -38,6 +39,8 @@
     <SentenceMachine />
   </div>
 </section>
+
+<WordOfDay />
 
 <section class="band">
   <div class="wrap">

@@ -10,7 +10,7 @@
   import { calm, link } from '#lib/site.js';
   import { adapt, readings, shorten, parts, MAX_LETTERS } from '#lib/names/adapt.js';
   import { READINGS } from '#lib/names/rules.js';
-  import { FORMATS, DESIGNS, INKS, fonts, plates, press, png } from '#lib/names/picture.js';
+  import { FORMATS, DESIGNS, INKS, fonts, plates, press, discard, png } from '#lib/names/picture.js';
 
   let { data } = $props();
 
@@ -73,11 +73,12 @@
     caption: caption === 'none' ? '' : caption === 'hello' ? `Hayo! Mi su ${good}.` : good,
   });
 
-  let frame = 0;
+  let frame = 0, last;
   function print(spec) {
     cancelAnimationFrame(frame);
     const width = Math.min(FORMATS[spec.format].w, Math.round(stage.clientWidth * Math.min(2, devicePixelRatio || 1)) || 600);
-    const printed = plates(spec, spec.format === 'phone' ? Math.min(width, 700) : width);
+    if (last) discard(last);
+    const printed = last = plates(spec, spec.format === 'phone' ? Math.min(width, 700) : width);
     if (calm()) return press(canvas, printed);
     const t0 = performance.now();
     const step = (now) => {
@@ -96,7 +97,7 @@
   });
 
   /* ---- saving and sharing ---- */
-  let status = $state(''), linkText = $state(''), canShare = $state(false), busy = $state(false);
+  let status = $state(''), linkText = $state(''), canShare = $state(false), phone = $state(false), busy = $state(false);
   const fileName = $derived(`${good.toLowerCase().replace(/[^a-z]+/g, '-')}-shibo-${FORMATS[format].file}.png`);
 
   async function save() {
@@ -106,16 +107,24 @@
       const a = document.createElement('a');
       a.href = url; a.download = fileName; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
-      status = `Saved as ${fileName}`;
+      status = `Saved as ${fileName}.${phone && canShare ? ' To put it in your photos, press Share picture and choose Save Image.' : ''}`;
     } catch { status = 'The picture could not be made here. Try another browser.'; }
     busy = false;
   }
+  /* the share sheet has to open soon after the press, and a slow phone can take longer than that
+     to make the picture: it is kept, so that the second press opens the sheet at once */
+  let made = null;                   // { key, file }
   async function sharePicture() {
     busy = true; status = '';
+    const key = JSON.stringify([spec, fileName]);
+    const kept = made?.key === key;
     try {
-      const file = new File([await png({ ...spec })], fileName, { type: 'image/png' });
-      await navigator.share({ files: [file] });
-    } catch (e) { if (e.name !== 'AbortError') status = 'Sharing did not work here. Save the picture instead.'; }
+      if (!kept) made = { key, file: new File([await png({ ...spec })], fileName, { type: 'image/png' }) };
+      await navigator.share({ files: [made.file] });
+    } catch (e) {
+      if (e.name === 'NotAllowedError' && !kept) status = 'The picture is ready. Press Share picture once more.';
+      else if (e.name !== 'AbortError') status = 'Sharing did not work here. Save the picture instead.';
+    }
     busy = false;
   }
 
@@ -146,6 +155,7 @@
   onMount(() => {
     if (document.documentElement.dataset.shiboFont === 'sans') style = 'sans';
     open();
+    phone = /iPhone|iPad|iPod/.test(navigator.userAgent);
     try { canShare = !!navigator.canShare?.({ files: [new File([''], 'a.png', { type: 'image/png' })] }); } catch {}
     Promise.all([fonts('regular'), fonts('sans')]).then(() => (ready = true));
     addEventListener('hashchange', open);
@@ -240,7 +250,8 @@
   <h2>Print it</h2>
   <div class="press">
     <div class="stage {format}" bind:this={stage}>
-      <canvas bind:this={canvas} width="600" height="600" aria-label="{good} in Shibo, {DESIGNS[design]} design on {INKS[ink].name.toLowerCase()}"></canvas>
+      <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
+      <canvas bind:this={canvas} width="600" height="600" role="img" aria-label="{good} in Shibo, {DESIGNS[design]} design on {INKS[ink].name.toLowerCase()}"></canvas>
     </div>
     <div class="panel">
       <fieldset><legend>Size</legend>{#each Object.entries(FORMATS) as [k, f]}<button class="chip" aria-pressed={format === k} onclick={() => (format = k)}>{f.name}</button>{/each}</fieldset>

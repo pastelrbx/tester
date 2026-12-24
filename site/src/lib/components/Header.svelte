@@ -128,7 +128,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6" /><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
         <span class="fl">Search</span>
       </button>
-      <button class="menu" bind:this={menuBtn} aria-expanded={open} aria-controls="nav" onclick={() => (open = !open)}>
+      <button class="menu" bind:this={menuBtn} aria-label="Menu" aria-expanded={open} aria-controls="nav" onclick={() => (open = !open)}>
         <span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span>
       </button>
       <button class="tool font" aria-pressed={sans} onclick={toggleFont} title="Shibo script style" aria-label="Shibo style: {sans ? 'Sans' : 'Regular'}. Switch">
@@ -224,7 +224,7 @@
   }
   @keyframes menu-in { from { opacity: 0; transform: translateX(-18px); } }
 
-  @media (max-width: 420px) {
+  @media (max-width: 500px) {
     .compact .menu-label { display: none; }
     .compact .menu { padding: 0 12px; }
     .compact .tl { display: none; }

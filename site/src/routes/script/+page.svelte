@@ -120,17 +120,22 @@
       <div><p class="step">Step 1 · the head</p><h2>Where the sound is made</h2></div>
       <p class="muted">The head's shape is a picture of the place in the mouth. One regular change shows how the air comes out. All signs below are shown with the vowel <i>a</i>.</p>
     </div>
-    <div class="matrix-wrap">
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex (so that the arrow keys can scroll it in Safari) -->
+    <div class="matrix-wrap" tabindex="0" role="region" aria-label="Heads by place and manner, scrolls sideways">
       <div class="matrix" role="table" aria-label="Consonant heads by place and manner">
-        <span role="columnheader"></span>
+        <div class="line" role="row">
+        <span role="cell"></span>
         {#each places as [p, s], c}<span class="h" role="columnheader" class:hot={hoverCol === c}>{p}<small>{s}</small></span>{/each}
+        </div>
         {#each rows as [m, d, cs], r}
+          <div class="line" role="row">
           <span class="m" role="rowheader" class:hot={hoverRow === r}><b>{m}</b><small>{d}</small></span>
           {#each cs as c, k}
             {#if c}
               <span class="s" role="cell" onpointerenter={() => { hoverRow = r; hoverCol = k; }} onpointerleave={() => { hoverRow = -1; hoverCol = -1; }}><span class="sh">{ch(cp(c, 'a'))}</span><small>{c}a</small></span>
             {:else}<span class="s none" role="cell"></span>{/if}
           {/each}
+          </div>
         {/each}
       </div>
     </div>
@@ -262,6 +267,7 @@
 
   .matrix-wrap { overflow-x: auto; }
   .matrix { display: grid; grid-template-columns: minmax(130px, 1.2fr) repeat(4, minmax(78px, 1fr)); gap: 6px; min-width: 520px; }
+  .matrix .line { display: contents; }
   .matrix .h, .matrix .m { font-size: 14px; font-weight: 700; padding: 6px; border-radius: 8px; transition: background-color .2s; }
   .matrix .h { text-align: center; }
   .matrix small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
@@ -313,9 +319,9 @@
   .fonts-note { margin: 24px 0 0; font-size: 15px; }
 
   .ink { margin-top: clamp(40px, 6vw, 76px); padding-bottom: clamp(40px, 6vw, 76px); background: var(--ink); color: var(--paper); }
-  .ink a { color: var(--yellow); }
+  .ink a { color: var(--yellow-on-ink); }
   .ink code { background: color-mix(in srgb, var(--paper) 14%, var(--ink)); }
-  .ink .step { color: var(--pink-ink); }
+  .ink .step { color: var(--pink-on-ink); }
   .copyrow { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
   .copied { color: var(--yellow); font-weight: 700; }
 

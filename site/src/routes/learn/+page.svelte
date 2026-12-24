@@ -125,7 +125,7 @@
   .part ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .part li { border-left: 2px dashed var(--line); }
   .part a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; height: 100%; padding: 6px 8px; color: var(--ink); text-align: center; text-decoration: none; --stamp: 92px; }
-  .no { position: absolute; top: 6px; left: 50%; display: grid; place-items: center; width: 92px; height: 92px; margin-left: -46px; font: 400 32px/1 var(--display); color: var(--line); transition: color .2s, transform .3s var(--ease-spring); }
+  .no { position: absolute; top: 6px; left: 50%; display: grid; place-items: center; width: 92px; height: 92px; margin-left: -46px; font: 400 32px/1 var(--display); color: var(--muted); transition: color .2s, transform .3s var(--ease-spring); }
   .stamped .no { display: none; }
   .t { font-weight: 700; font-size: 15px; line-height: 1.3; text-wrap: balance; }
   .part a:hover .no { color: var(--c); transform: scale(1.2) rotate(-6deg); }

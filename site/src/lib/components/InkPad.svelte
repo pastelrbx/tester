@@ -141,7 +141,8 @@
 </script>
 
 <div class="pad">
-  <canvas bind:this={canvas} aria-label={label} onpointerdown={down} onpointermove={moved} onpointerup={up} onpointercancel={up}></canvas>
+  <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
+  <canvas bind:this={canvas} role="img" aria-label={label} onpointerdown={down} onpointermove={moved} onpointerup={up} onpointercancel={up}></canvas>
   {@render children?.()}
 </div>
 

@@ -29,6 +29,16 @@ export function load() {
   return loading;
 }
 
+/* An iPhone takes the sound away during a call, after Siri or when the screen locks, and resume()
+   may then stay unanswered. Give up after a moment, and start with a new context on the next press. */
+async function awake(context, resumed) {
+  await Promise.race([resumed.catch(() => {}), new Promise((done) => setTimeout(done, 1500))]);
+  if (context.state === 'running') return;
+  if (ctx === context) ctx = undefined;
+  context.close().catch(() => {});
+  throw new Error('the sound is not available');
+}
+
 /** Stop speaking. */
 export function hush() {
   turn++;
@@ -38,27 +48,30 @@ export function hush() {
 export async function say(text, { slow = false, onword, onbeat, onend } = {}) {
   hush();
   const mine = turn;
-  ctx ??= new AudioContext();
+  if (!ctx) {
+    const context = ctx = new AudioContext();
+    context.onstatechange = () => { if (context.state !== 'running') current?.stop(); };   // cut off: do not hang half-way
+  }
+  const context = ctx;
   if (navigator.audioSession) navigator.audioSession.type = 'playback';     // iPhone: also with the ring switch off
-  const awake = ctx.resume();                                                // inside the click, before any waiting
-  const voice = await load();
-  await awake;
+  const resumed = context.resume();                                           // inside the click, before any waiting
+  const [voice] = await Promise.all([load(), awake(context, resumed)]);
   const speech = render(text, voice, { speed: slow ? 0.6 : 1 });
   const talk = { words: speech.words, morae: speech.morae, duration: speech.samples.length / speech.rate, stop() {} };
   if (mine !== turn || !speech.words.length) { onend?.(false); return talk; }
 
-  const buffer = ctx.createBuffer(1, speech.samples.length, speech.rate);
+  const buffer = context.createBuffer(1, speech.samples.length, speech.rate);
   buffer.copyToChannel(speech.samples, 0);
-  const source = ctx.createBufferSource();
+  const source = context.createBufferSource();
   source.buffer = buffer;
-  source.connect(ctx.destination);
-  const start = ctx.currentTime + 0.02;
+  source.connect(context.destination);
+  const start = context.currentTime + 0.02;
   source.start(start);
 
   let frame, word = 0, beat = 0;
-  const lag = ctx.outputLatency || 0;                                        // Bluetooth headphones: wait for the ear
+  const lag = context.outputLatency || 0;                                        // Bluetooth headphones: wait for the ear
   const follow = () => {
-    const t = ctx.currentTime - start - lag;
+    const t = context.currentTime - start - lag;
     while (word < talk.words.length && talk.words[word].start <= t) { onword?.(word, talk.words[word]); word++; }
     while (beat < talk.morae.length && talk.morae[beat].start <= t) { onbeat?.(beat, talk.morae[beat]); beat++; }
     frame = requestAnimationFrame(follow);

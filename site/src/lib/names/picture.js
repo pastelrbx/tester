@@ -343,6 +343,7 @@ function dieCut(printed, design, rnd) {
   const edge = sheet(W, H), e = edge.getContext('2d'), r = W * .028;
   for (const k of [1, .5]) for (let i = 0; i < 48; i++) e.drawImage(flat, Math.cos(i * Math.PI / 24) * r * k, Math.sin(i * Math.PI / 24) * r * k);
   e.drawImage(flat, 0, 0);
+  flat.width = flat.height = 0;
   return { edge, cut };
 }
 
@@ -365,10 +366,20 @@ export function press(canvas, printed, slip = 0) {
   ctx.restore();
 }
 
+/** give the memory of the plates back at once: Safari on a phone allows little for canvases and frees them late */
+export function discard(printed) {
+  for (const c of [...printed.list.map((p) => p.canvas), printed.sticker?.edge]) if (c) c.width = c.height = 0;
+}
+
 /** the finished picture as a PNG, at full size */
 export async function png(spec) {
   await fonts(spec.style);
   const canvas = document.createElement('canvas');
-  press(canvas, plates(spec, FORMATS[spec.format].w));
-  return new Promise((done, fail) => canvas.toBlob((b) => (b ? done(b) : fail(new Error('no picture'))), 'image/png'));
+  const printed = plates(spec, FORMATS[spec.format].w);
+  press(canvas, printed);
+  discard(printed);
+  const blob = await new Promise((done) => canvas.toBlob(done, 'image/png'));
+  canvas.width = canvas.height = 0;
+  if (!blob) throw new Error('no picture');
+  return blob;
 }

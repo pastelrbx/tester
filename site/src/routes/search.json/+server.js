@@ -58,6 +58,7 @@ export async function GET({ fetch, url }) {
   }
   for (const p of REFERENCE) {
     if (p.slug === 'PLAN') continue;                           // the design history, not the language
+    if (p.slug === '04-lessons') continue;                     // the same lessons as the course, listed above
     const route = p.slug ? `/ringa/${p.slug}` : '/ringa/';
     const list = topics(p.html, route, p.slug ? p.label : 'Reference');
     // the dictionary as a reference page: its section titles only, the words are in the index already

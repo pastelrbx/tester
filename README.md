@@ -41,4 +41,8 @@ The Ringa website lives in [`site/`](site/): a [SvelteKit](https://svelte.dev/do
 
 Word suggestions from the website's **Suggest a word** page arrive as GitHub issues. A second workflow ([`.github/workflows/word-suggestion.yml`](.github/workflows/word-suggestion.yml), no AI) adds the issue's dictionary line to the section picked under **Category** with [`tools/add_suggestion.py`](tools/add_suggestion.py), runs the checks, and opens a pull request credited to the suggester that closes the issue; if something is wrong it comments on the issue instead. It needs **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**.
 
+### Spoken Ringa
+
+`<Say text="Apo obu mi su eda." label="Hear it" />` ([`Say.svelte`](site/src/lib/components/Say.svelte)) puts a play button anywhere; leave out `label` for the round one. It speaks any Ringa text in the browser, so new words need no work. The voice is 931 short recordings, one for every way two Ringa sounds can meet, in [`site/src/lib/voice/`](site/src/lib/voice/); [`speech.js`](site/src/lib/speech.js) joins them with one beat per mora. They were spoken by [Kokoro-82M](https://github.com/hexgrad/kokoro) (an open neural voice, Apache 2.0) from the IPA of [`ringa/01-phonology.md`](ringa/01-phonology.md). Run [`tools/build_voice.py`](tools/build_voice.py) again only if the sounds of the language change.
+
 Commit only sources (`data/`, `ringa/`, `tools/`, `site/` without its generated folders): the site rebuilds on deploy. To work on the site: `pip install jsonschema markdown`, `python3 tools/build_all.py` once (it also runs `npm ci` and the build), then `cd site && npm run dev`.

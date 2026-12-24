@@ -26,9 +26,6 @@ Geometry lives in a 100 x 100 box, y pointing down, baseline at y = 90.
 """
 import math
 
-from shapely.geometry import LineString, Point
-from shapely.ops import unary_union
-
 # ------------------------------------------------------------------ inventory
 import ringa_data
 
@@ -283,7 +280,37 @@ def sign_prims(kind, cons=None, vowel=None, name=None):
     raise KeyError((kind, cons, vowel, name))
 
 
+# How a sign is written by hand: what each stroke is for, in writing order. The order goes the way
+# the sign is read (consonant, vowel), top to bottom, with the small marks last, like kana.
+WRITING_ORDER = ['head', 'cross', 'stem', 'ring', 'breath', 'tick', 'dot', 'voice']
+
+
+def written_strokes(kind, cons=None, vowel=None, name=None):
+    """The strokes of sign_prims() as (role, prim) in writing order. Roles: head, cross (affricate
+    tick), stem, ring (no vowel), breath (fricative tick), tick (of the vowel i), voice (each of the
+    two voicing marks), dot; 'stem' is also the main stroke of the hook and the punctuation."""
+    prims, _ = sign_prims(kind, cons, vowel, name)
+    if kind == 'sign':
+        roles = ['stem'] * len(prims)
+        if name == '?':
+            roles = ['ring', 'stem']
+        elif name == '!':
+            roles = ['stem', 'dot']
+        order = ['stem', 'ring', 'dot']
+    else:
+        extra = len(HEAD[VOICED_OF.get(cons, cons)]()) - 1
+        roles = (['head'] + ['cross' if cons in ('ts', 'dz', 'ch') else 'breath'] * extra
+                 + ['voice'] * (len(head(cons)) - 1 - extra))
+        roles += ['ring'] if kind == 'bare' else ['stem'] + ['tick'] * (len(main_stroke(vowel)) - 1)
+        order = WRITING_ORDER
+    assert len(roles) == len(prims)
+    return sorted(zip(roles, prims), key=lambda rp: order.index(rp[0]))
+
+
 def _brush(points, w, entry, exit):
+    # shapely is only needed to draw outlines, so the tools that just need the strokes or the spelling run without it
+    from shapely.geometry import LineString, Point
+    from shapely.ops import unary_union
     line = LineString(points)
     L = line.length
     n = max(3, int(L / 0.9) + 1)
@@ -299,6 +326,8 @@ def _brush(points, w, entry, exit):
 
 
 def prims_to_shape(prims):
+    from shapely.geometry import Point
+    from shapely.ops import unary_union
     parts = []
     for p in prims:
         if p[0] == 'b':

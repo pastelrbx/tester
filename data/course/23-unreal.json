@@ -1,0 +1,73 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 23,
+  "part": 4,
+  "id": "unreal",
+  "title": "If I were rich",
+  "can": "imagine things that are not true",
+  "stamp": "rika",
+  "words": [
+    {"word": "rika", "en": "rich"},
+    {"word": "pobure", "en": "poor"},
+    {"word": "reize", "en": "travel"},
+    {"word": "weruto", "en": "world"},
+    {"word": "furai", "en": "fly"},
+    {"word": "fugeru", "en": "wing"},
+    {"word": "bera", "en": "beautiful"},
+    {"word": "raha", "en": "laugh"}
+  ],
+  "body": [
+    {
+      "p": "You know **aga** if. **Regen su fare aga** leaves it open: it may rain or not. To talk about something that is *not* so, step back in time with **zo-** in the *if* part, and forward with **zi-** in the result."
+    },
+    {"ri": "Mi su zorika aga, hausu obu mi su zikupa.", "en": "If I were rich, I would buy a house."},
+    {"ri": "Fugeru obu mi su zohabe aga, mi su zifurai.", "en": "If I had wings, I would fly."},
+    {"p": "English does the same trick with *were* and *had*. Nobody thinks they are about last year."},
+    {
+      "table": ["Open", "Unreal"],
+      "rows": [
+        ["**Tu su komen aga, mi su zigurado.**", "**Tu su zokomen aga, mi su zigurado.**"],
+        ["If you come, I will be happy.", "If you came, I would be happy."]
+      ]
+    },
+    {"p": "**nyu-** goes in front as always."},
+    {"ri": "Mi su nyuzosiku aga, mi su zidansa.", "en": "If I were not sick, I would dance."},
+    {
+      "tip": "How do I know it isn’t the past?",
+      "text": "The result has **zi-**. Past in one half and future in the other can only mean *imagine that*."
+    }
+  ],
+  "practice": [
+    {
+      "do": "build",
+      "en": "If I were rich, I would buy a house.",
+      "ri": "Mi su zorika aga, hausu obu mi su zikupa."
+    },
+    {
+      "do": "pick",
+      "q": "**Kato su zokapi aga, kato su ziraha.** Does the cat understand?",
+      "options": ["No, we are only imagining it", "Yes, it did"],
+      "answer": 0,
+      "why": "**zo-** with **aga**, then **zi-**: unreal. *If the cat understood, it would laugh.*"
+    },
+    {
+      "do": "build",
+      "en": "If I had wings, I would fly.",
+      "ri": "Fugeru obu mi su zohabe aga, mi su zifurai.",
+      "alt": ["Jufugeru obu mi su zohabe aga, mi su zifurai."]
+    },
+    {"do": "type", "en": "If I were rich, I would travel.", "ri": "Mi su zorika aga, mi su zireize."},
+    {
+      "do": "build",
+      "en": "If I were not sick, I would dance.",
+      "ri": "Mi su nyuzosiku aga, mi su zidansa."
+    },
+    {"do": "build", "en": "If you came, I would be happy.", "ri": "Tu su zokomen aga, mi su zigurado."},
+    {
+      "do": "build",
+      "en": "If he were not poor, he would travel.",
+      "ri": "Ono su nyuzopobure aga, ono su zireize."
+    },
+    {"do": "type", "en": "The world is beautiful.", "ri": "Weruto su bera."}
+  ]
+}

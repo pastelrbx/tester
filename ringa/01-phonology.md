@@ -13,7 +13,7 @@ Five vowels, exactly like Japanese — and unlike Japanese, **no high-vowel devo
 **Rules:**
 
 - Vowels are always short unless written doubled (see §6).
-- No diphthongs. A sequence like *ai* is two syllables: a-i (*radia* "shine" = ra-di-a, 3 moras).
+- No diphthongs. A sequence like *ai* is two syllables: *aisu* "ice" = a-i-su, *radia* "shine" = ra-di-a, 3 morae each.
 - No nasalized vowels. No reduced vowels (no schwa — every vowel is fully pronounced, unlike English).
 
 ### 1.1 The five-vowel column
@@ -30,7 +30,7 @@ Because every consonant fills every vowel slot (§3), the vowel-only syllables e
 
 **22 consonants: p b t d k g f v s z sh j h m n ny w r y ts dz ch**
 
-### 2.1 Pronunciation notes (fixed — no allophony, ever)
+### 2.1 Pronunciation notes (fixed: one sound per letter, with one exception, final *n*)
 
 | Letter | Sound | Like | Never |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Because every consonant fills every vowel slot (§3), the vowel-only syllables e
 | s, z | [s], [z] | always | never [ɕ]/[ʑ] before i — **si, zi are plain** |
 | sh, j | [ʃ], [ʒ] | English *sh*/*vision* | — |
 | h | [h] in **all** positions | English *h* | never [ç] before i or [ɸ] before u — **hi** and **hu** exist as plain [hi], [hu] |
-| m, n | as written | — | n before k/g is still [n] (see §7 for final n) |
+| m, n | as written | English *m*, *n* | *n* at the start of a syllable is always [n]; only a syllable-**final** *n* adapts to the next sound (§4) |
 | ny | [ɲ] | *ni* in *onion* | — |
 | w | [w] | English *we* | exists before **all** vowels: wa we wi wo wu |
 | y | [j] | English *yes* | exists before **all** vowels: ya ye yi yo yu |
@@ -59,7 +59,7 @@ Because every consonant fills every vowel slot (§3), the vowel-only syllables e
 | /hu/ → [ɸu] | **hu** is [hu]; **fu** is [fu]; both exist |
 | /wi/, /we/ lost | **wi**, **we** exist; **wu** exists too |
 | /h/ → [ç]/[ɸ] before i/u | never |
-| pitch accent | none — stress is fixed (§8) |
+| pitch accent | none, and no stress either: every mora has the same weight (§8) |
 | high-vowel devoicing (*desu* → [des]) | never — *desu* is [de.su], both vowels full |
 | /g/ → [ŋ] word-medially | never |
 
@@ -83,7 +83,7 @@ BARE MORA → CONSONANT          (§4a — word-final, or before the same conson
 ```
 
 - `(C)V` is the core: consonant optional, vowel mandatory. **A vowel can never be omitted from a syllable** (anti-Japanese-devoicing by design) — a consonant without a vowel is never a reduced syllable, it is a bare mora (§4a), a separate unit of its own.
-- A syllable-final **n** is the *only* consonant that attaches to a syllable as part of it: *kon*, *pan*, *miren*. It is always written **n** and pronounced [n] before vowels/pauses, [m] before labials (p, b, f, v, m), [ŋ] before k/g — automatically, never contrastively. Every other consonant that follows a vowel directly is a bare mora (§4a), allowed only word-finally or as the first half of a geminate.
+- A syllable-final **n** is the *only* consonant that attaches to a syllable as part of it: *kon*, *pan*, *miren*. It is always written **n** and pronounced [n] in general, [m] before labials (p, b, f, v, m), [ŋ] before k/g — automatically, never contrastively. This is the only allophony in Ringa, and a learner who says a plain [n] everywhere is always understood. Final *n* counts as one beat of its own (§5). Every other consonant that follows a vowel directly is a bare mora (§4a), allowed only word-finally or as the first half of a geminate.
 - **No geminates in the core lexicon.** *koko* is two identical syllables, not one long one. Geminates appear only in loans and expressive words (§4a).
 - **No consonant clusters** anywhere except the fixed digraphs sh/j/ch/ts/dz/ny (single consonants) and the geminate shape of §4a.
 
@@ -113,9 +113,9 @@ Japanese allows exactly **two** consonants to stand alone as a mora: the moraic 
 - Final bare consonant: written as the bare consonant letter(s): *tak*, *bas*, *tam*.
 - Geminate: the consonant is doubled, Hepburn-style — single letters double whole (*kk ss tt*), digraphs double their first letter (*tts, ssh, tch, nny, ddz*). Examples: *takki* [tak.ki], *bassa* [bas.sa], *kutta* [kut.ta], *issha* [is.sha].
 
-**Division of labor with -n:** final *-n* keeps its traditional hook notation (it is by far the most common coda); every other bare consonant is written plainly. Both are bare morae.
+**Division of labor with -n:** final *-n* belongs to its syllable (§4), may stand before any consonant (*ringa, konpi*), and has its own hook sign in Shibo. Every other bare consonant is a unit of its own, limited to the two slots above. Each takes one beat.
 
-**Restraint clause:** the core lexicon keeps the old discipline — words end in a vowel or *-n*. Bare consonants live in loanwords, emphasis forms, and interjections (*Bass! Tak! Vam!*), so the learner's core vocabulary is unaffected, but the language can now host any word shape the world throws at it — with nothing missing from the grid.
+**Restraint clause:** the core lexicon keeps the old discipline — words end in a vowel or *-n*. Bare consonants live in loanwords, emphasis forms, and interjections (*Bas! Tak! Vam!*), so the learner's core vocabulary is unaffected, but the language can now host any word shape the world throws at it — with nothing missing from the grid.
 
 ## 5. Mora (the Japanese heartbeat)
 
@@ -130,27 +130,29 @@ Say every mora with the same metronome beat: **ri-n-ga** (3 beats: *rin* counts 
 
 ## 6. Long vowels
 
-Long vowels exist but are **rare and always written doubled**: the core lexicon currently uses **none** (the only doubled vowel is the interjection *aa* "ah"). Doubling is reserved for future compounds where two vowels meet, and no word in the core depends on length, so a learner who ignores length will still be understood.
+Long vowels exist but are **rare and always written doubled**: the core lexicon currently uses **none** (the only doubled vowel is the interjection *aa* "ah"). Two like vowels also meet when a prefix is added: *zo-* + *open* → *zoopen* "opened", said zo-o-pen with both vowels. No word in the core depends on length, so a learner who ignores length will still be understood.
 
 ## 7. Phonotactics
 
 1. Words are 1–4 morae. Ideal: 2 (CV.CV or CVn.CV). A few words approved one by one may be longer; they are listed under `longWords` in `data/phonology.json` (*masukurin* "masculine").
-2. A word may start with any vowel or consonant.
+2. A word may start with any vowel or consonant, except that **no dictionary root starts with a syllable from the *z*, *j* or *ny* rows and none ends in *-ji***. Those are kept for the prefixes *zo- zi- ju- nyu-* and the ending *-ji*, so a prefix or ending can always be recognized (02-grammar §5, §6.2). Names and one-off loans may break this.
 3. Core words end in a vowel or **n**; loans and expressive words may additionally end in one bare consonant mora (§4a).
 4. Sequences across morpheme boundaries follow the same rules as within words (the prefixes *zo-*, *zi-*, *nyu-*, *ju-* are all CV-, so they never create clusters).
-5. Geminates exist **only** as bare-mora + same-consonant syllable (§4a) — never any other cluster. Forbidden otherwise: diphthongs, syllables not in the §3 grid, a bare consonant anywhere except word-finally or before its own consonant, hiatus avoidance — unlike Japanese, **VV sequences across a word boundary are fine**: *cha o kafe* ("tea or coffee") is [tʃa.o.ka.fe], each vowel pronounced.
-6. Sound-symbolic doubling: any CV syllable may reduplicate for distributive/emphatic meaning (*nota* "night" → *notanota* "night after night"). This is the only productive morphology that lengthens a word beyond 4 morae.
+5. Never allowed: diphthongs, syllables outside the §3 grid, consonant clusters, and a bare consonant anywhere except at the end of a word or before its own consonant (a geminate, §4a).
+6. Vowels may stand side by side, inside a word or across words, and each is pronounced in full: *cha o kafe* ("tea or coffee") is [tʃa.o.ka.fe]. Nothing is inserted, merged or dropped between them.
+7. Doubling: a whole word may be said twice for "over and over" (*nota* "night" → *notanota* "night after night"; 02-grammar §4.2).
+8. The 4-mora limit is for roots. Built words may be longer: prefixes (*nyuzodirinka*), the endings *-ji* and *-esu* (*hisutoriji*), doubling, and numbers (*du-deka-un*).
 
 ## 8. Prosody
 
-- **No phonemic tone. No pitch accent.** A mis-stressed word never becomes another word.
+- **No tone, no pitch accent, no stress.** Every mora gets the same weight. A learner's stress on the wrong syllable never turns a word into another word.
 - Default rhythm: each mora one beat.
 - Optional sentence-final rise = question if the question particle is dropped in speech.
 - The written question particle (see grammar) makes intonation redundant: Ringa can be spoken perfectly flat and still parsed.
 
 ## 9. Romanization (the official orthography)
 
-Ringa is written in ASCII latin letters — one sound, one letter, no exceptions:
+Ringa is written in ASCII Latin letters. Every sound has one spelling and every spelling has one sound; five consonants are written with two letters (*sh ch ts dz ny*):
 
 | Letter(s) | IPA | Note |
 |---|---|---|
@@ -171,9 +173,10 @@ Ringa is written in ASCII latin letters — one sound, one letter, no exceptions
 **Spelling rule for n.** Between vowels, *n* and *ny* always start the next syllable: *anyo* = a-nyo, *kena* = ke-na, *onu* = o-nu. When a syllable-final *n* is followed by a vowel or *y*, write an apostrophe: *kan'ya* = kan-ya, *pan'o* = pan-o. No core word needs the apostrophe yet.
 
 - Capitalize only proper nouns and sentence starts (like English), or nowhere (like Japanese) — both accepted.
-- Punctuation: `.` `?` `!` as in English; the particle system means word-internal punctuation is never needed.
+- Punctuation: `.` `?` `!` as in English; inside a word there are only two marks: the apostrophe above, and the **hyphen**, which joins the locative *in-* to its noun (*in-hausu*) and the parts of a number (*du-deka-un*). The other prefixes and the endings are written joined with no mark (*zoeda, jukato, muzikaji*).
 
 **Reading test (*takki* is a sample loan shape, the rest are dictionary words):** *ringa* [rin.ga] · *runa* [ru.na] · *verukon* [ve.ru.kon] · *muzika* [mu.zi.ka] · *takki* [tak.ki] · *wifi* [wi.fi].
+
 ## 10. Loanword adaptation rule (how to import new words)
 
 When a new international word is needed, squeeze it through the grid:

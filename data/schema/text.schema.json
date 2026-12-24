@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pastelrbx/tester/data/schema/text.schema.json",
+  "title": "One reading text for the Texts page",
+  "type": "object",
+  "required": ["id", "title", "english", "kind", "level", "intro", "practises", "blocks"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z]+)*$",
+      "description": "The page address: /texts/<id>. Also names the cover drawing."
+    },
+    "title": {"type": "string", "minLength": 1, "description": "Title in Ringa."},
+    "english": {"type": "string", "minLength": 1, "description": "Title in English."},
+    "kind": {
+      "enum": ["story", "dialogue", "poem", "song", "recipe", "letter", "news"]
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "1 = first texts, 4 = after the course."
+    },
+    "intro": {"type": "string", "minLength": 1},
+    "practises": {"type": "string", "description": "What the text is good practice for."},
+    "names": {
+      "type": "object",
+      "description": "Names of characters (not dictionary words) and who they are. In a dialogue: speaker letter -> who.",
+      "additionalProperties": {"type": "string"}
+    },
+    "gloss": {"$ref": "#/$defs/gloss"},
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Paragraphs, verses or recipe parts.",
+      "items": {
+        "type": "object",
+        "required": ["lines"],
+        "additionalProperties": false,
+        "properties": {
+          "heading": {
+            "type": "object",
+            "required": ["ri", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "ri": {"type": "string"},
+              "en": {"type": "string"}
+            }
+          },
+          "list": {
+            "enum": ["items", "steps"],
+            "description": "Recipe parts: ingredients or numbered steps."
+          },
+          "refrain": {"type": "boolean", "description": "A verse that comes back (songs)."},
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["ri", "en"],
+              "additionalProperties": false,
+              "properties": {
+                "who": {"type": "string", "pattern": "^[A-Z]$", "description": "Speaker, in a dialogue."},
+                "ri": {"type": "string", "minLength": 1},
+                "en": {"type": "string", "minLength": 1},
+                "gloss": {"$ref": "#/$defs/gloss"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "gloss": {
+      "type": "object",
+      "description": "Word -> gloss, where the first meaning in the dictionary is not the one meant here.",
+      "additionalProperties": {"type": "string"}
+    }
+  }
+}

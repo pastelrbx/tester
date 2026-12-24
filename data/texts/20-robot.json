@@ -1,0 +1,105 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "robot",
+  "title": "Robote e doromu",
+  "english": "The robot and the dream",
+  "kind": "story",
+  "level": 4,
+  "intro": "Tiko repairs clocks day and night. Then a child explains what sleep is for.",
+  "practises": "Clauses with dato",
+  "names": {"Tiko": "a robot", "Mira": "a child"},
+  "gloss": {"human": "human"},
+  "blocks": [
+    {
+      "lines": [
+        {
+          "ri": "In-sutado guroto, kuro obu repara dato robote su zovone.",
+          "en": "In a big city lived a robot that repaired clocks."
+        },
+        {"ri": "Noma de robote su Tiko.", "en": "The robot's name was Tiko."},
+        {"ri": "Tiko su zomera kuroku dan aro human.", "en": "Tiko was smarter than all humans."},
+        {
+          "ri": "Dagu e nota, Tiko su zoroba. Tiko su nimere zodoma.",
+          "en": "Day and night, Tiko worked. Tiko never slept."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Un aben, shopu na kindu su zokomen.", "en": "One evening, a child came to the shop."},
+        {
+          "ri": "“Mi su Mira. Dito kuro su zobureku. Eto obu guranda su mi na zogibu.”",
+          "en": "“I am Mira. This clock broke. My grandmother gave it to me.”"
+        },
+        {
+          "ri": "“Kuro obu mi su zirepara,” obu Tiko su zosage. “Imogen komen po.”",
+          "en": "“I will repair the clock,” said Tiko. “Please come tomorrow.”"
+        },
+        {
+          "ri": "Mira su zogape. “Mi su fati. Doromu gudo obu mi su vori habe.”",
+          "en": "Mira yawned. “I'm tired. I want to have a good dream.”"
+        },
+        {"ri": "“Doromu su wato kue?” obu Tiko su zosage.", "en": "“What is a dream?” said Tiko."},
+        {
+          "ri": "“In-doromu, mi su kan furai,” obu Mira su zosage.",
+          "en": "“In a dream, I can fly,” said Mira."
+        },
+        {
+          "ri": "“E in-doromu, guranda de mi su vide singa.”",
+          "en": "“And in a dream, my grandmother sings again.”"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "In-nota, kuro obu Tiko su zorepara.", "en": "In the night, Tiko repaired the clock."},
+        {
+          "ri": "Dane Tiko su zodenke: “Doromu obu mi anka vori habe.”",
+          "en": "Then Tiko thought: “I want to have a dream too.”"
+        },
+        {"ri": "Motoru de sebi obu Tiko su zosutopu.", "en": "Tiko stopped their own motor."},
+        {
+          "ri": "Aro raumu su zodonka. Aro raumu su zosira.",
+          "en": "Every room was dark. Every room was quiet."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Mogen tema, Mira su vide zokomen. Tiko su nyuzobevege.",
+          "en": "In the morning, Mira came again. Tiko did not move."
+        },
+        {
+          "ri": "“Veka po!” obu Mira su zorope. Kunopu obu Mira su zopusha.",
+          "en": "“Please wake up!” shouted Mira. Mira pushed the button."
+        },
+        {"ri": "In-oko de Tiko, rumo su zoradia.", "en": "In Tiko's eyes, a light shone."},
+        {"ri": "“Doromu obu tu su zohabe kue?”", "en": "“Did you have a dream?”"},
+        {"ri": "“Mi su nyukena. Aba sangu obu mi su zohore.”", "en": "“I don't know. But I heard a song.”"},
+        {"ri": "Dane Tiko su zosinga.", "en": "Then Tiko sang."}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "“Dito su guranda su zosinga dato sangu!” obu Mira su zofurusute.",
+          "en": "“This is the song that my grandmother sang!” whispered Mira."
+        },
+        {
+          "ri": "Kuro obu Tiko su Mira na zogibu. “Dito su kuro muzikaji. In-nota, eto su singa.”",
+          "en": "Tiko gave the clock to Mira. “This is a musical clock. At night, it sings.”"
+        },
+        {
+          "ri": "Fon dato dagu, aro nota, Tiko su zodoma.",
+          "en": "From that day, every night, Tiko slept.",
+          "gloss": {"dato": "that"}
+        },
+        {
+          "ri": "Nun Tiko su kena: doromu su kuro su nyukan metere dato tenpo.",
+          "en": "Now Tiko knows: a dream is the time that a clock can't measure."
+        }
+      ]
+    }
+  ]
+}

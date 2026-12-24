@@ -9,8 +9,11 @@ Reads the dictionary from data/lexicon/ (via tools/ringa_data.py) and writes:
                                         dictionary sections ({phonology, languages, sections}),
                                         for the Suggest page (site/src/lib/ringa-check.js and
                                         its category list)
+  site/src/lib/generated/strokes.json   the pen strokes of every Shibo sign, from tools/shibo.py,
+                                        for the Write page (site/src/lib/shibo-ink.js)
 and copies the Shibo fonts into site/src/lib/generated/fonts/. None of it is kept in git.
 Run it after any edit in data/ (after tools/check_ringa.py passes).
+At the end it runs tools/build_words.py, which makes the data of the word pages.
 
 Each entry: word, pos, posName, meaning and etym (HTML, <i> for italics),
 etymology (the source object from data/, language code -> word), section,
@@ -21,6 +24,7 @@ its gender set), and gender when it has one.
 import json, os, re, shutil
 
 import ringa_data as rd
+import shibo
 
 SITE = os.path.join(rd.ROOT, 'site')
 GEN = os.path.join(SITE, 'src', 'lib', 'generated')
@@ -75,6 +79,28 @@ def entries():
     return out
 
 
+def strokes():
+    """{pool, signs}: pool holds each different stroke once ({r: role, w: brush width, e: entry, x: exit,
+    p: flat x, y list in the 100 x 100 box}); a sign is {cp, l: label, c: consonant, v: vowel, s: pool numbers
+    in writing order}."""
+    pool, index, signs = [], {}, []
+    for cp, _, label, kind, cons, vowel in shibo.all_signs():
+        nums = []
+        for role, p in shibo.written_strokes(kind, cons, vowel, label if kind == 'sign' else None):
+            if p[0] == 'd':
+                s = dict(r=role, w=round(p[3] * 2, 1), e=0, x=0, p=[round(p[1], 1), round(p[2], 1)])
+            else:
+                pts = p[1][:-1:2] + [p[1][-1]]
+                s = dict(r=role, w=round(p[2], 1), e=p[3], x=p[4], p=[round(n, 1) for xy in pts for n in xy])
+            key = json.dumps(s)
+            if key not in index:
+                index[key] = len(pool)
+                pool.append(s)
+            nums.append(index[key])
+        signs.append(dict(cp=cp, l=label, c=cons, v=vowel, s=nums))
+    return dict(pool=pool, signs=signs)
+
+
 def main():
     data = entries()
     os.makedirs(GEN, exist_ok=True)
@@ -88,9 +114,13 @@ def main():
                           for label, s in rd.categories().items()]}
     with open(os.path.join(GEN, 'rules.json'), 'w', encoding='utf-8') as fh:
         fh.write(json.dumps(rules, ensure_ascii=False) + '\n')
+    with open(os.path.join(GEN, 'strokes.json'), 'w', encoding='utf-8') as fh:
+        fh.write(json.dumps(strokes(), ensure_ascii=False, separators=(',', ':')) + '\n')
     for font in ('Shibo-Regular.woff2', 'Shibo-Sans.woff2', 'ShiboLatin-Regular.woff2', 'ShiboLatin-Sans.woff2'):
         shutil.copy(os.path.join(FONTS, font), os.path.join(FONT_OUT, font))
     print(f'{len(data)} dictionary entries, {rules["words"]} words -> site/src/lib/generated/')
+    import build_words                        # here, because it uses html() from this file
+    build_words.main()
 
 
 if __name__ == '__main__':

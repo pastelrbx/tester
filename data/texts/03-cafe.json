@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "cafe",
+  "title": "In-kafe",
+  "english": "At the café",
+  "kind": "dialogue",
+  "level": 1,
+  "intro": "Ordering is easy when the object comes first: you name what you want, then who wants it.",
+  "practises": "Ordering, and the tags kue, ya and po",
+  "names": {"A": "the waiter", "B": "the guest"},
+  "gloss": {"in-kafe": "in-café"},
+  "blocks": [
+    {
+      "lines": [
+        {"who": "A", "ri": "Hayo! Kafe o cha?", "en": "Hello! Coffee or tea?"},
+        {"who": "B", "ri": "Cha obu mi su vori dirinka po.", "en": "I would like to drink tea, please."},
+        {"who": "A", "ri": "Piza anka kue?", "en": "Pizza too?"},
+        {"who": "B", "ri": "Ya! Piza su dure kue?", "en": "Yes! Is the pizza expensive?"},
+        {"who": "A", "ri": "Nei, piza su birigu.", "en": "No, the pizza is cheap."},
+        {"who": "B", "ri": "Piza su gusuta ya?", "en": "The pizza is delicious, right?"},
+        {
+          "who": "A",
+          "ri": "Ya. Mi su shefu!",
+          "en": "Yes. I'm the cook!",
+          "gloss": {"shefu": "cook"}
+        }
+      ]
+    }
+  ]
+}

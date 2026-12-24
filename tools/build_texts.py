@@ -120,7 +120,8 @@ def check_clause(toks):
                 and 'adj' in pos(prev) and prev['root'] != 'hunga':
             yield f'adjective {prev["root"]!r} before the noun {w!r} in "{words}"'
         if i + 1 < len(toks) and ps & {'num', 'det'} and not a['suf'] and toks[i + 1][1]['root'] in {'obu', 'tema'} \
-                and r != 'dato' and not (r == 'anda' and prev and prev['root'] == 'un'):   # "that ...", "each other"
+                and r != 'dato' and not (r == 'anda' and prev and prev['root'] == 'un') \
+                and not ('num' in ps and prev and 'n' in pos(prev)):   # "that ...", "each other", "page ten"
             yield f'{w!r} has no noun after it in "{words}"'
     core = list(toks)
     while core and core[-1][1]['root'] in TAIL:

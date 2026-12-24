@@ -9,7 +9,7 @@ Each sentence is written for one dictionary word ("word") and must use it. All i
 the dictionary, and each clause is held to the same grammar rules as the reading texts (see
 tools/build_texts.py). Besides that:
   * su, obu and kue are where the sentence needs them: at most one su and one obu to a verb,
-    no question word or question mark without kue, no kue without a question mark;
+    no question word or question mark without kue, no kue without a question mark or dato;
   * no sentence is there twice, and no word has the same English twice.
 """
 import collections, re, sys
@@ -68,7 +68,7 @@ def check(ex, lex, names, problem):
         words = set(re.findall(r'[a-z]+', s.lower()))
         if (words & bt.QUESTION or s.endswith('?')) and 'kue' not in words:
             problem('a question without kue')
-        if 'kue' in words and not s.endswith('?'):
+        if 'kue' in words and 'dato' not in words and not s.endswith('?'):   # "I don't know where ..." ends in dato
             problem('kue without a question mark')
     if ex['ri'].count('?') != ex['en'].count('?'):
         problem(f'only one of the two languages asks a question ("{ex["en"]}")')

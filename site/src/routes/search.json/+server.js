@@ -8,6 +8,9 @@ import { PAGES, strip } from '#lib/site.js';
    shows up in search without anything to keep in step here. */
 export const prerender = true;
 
+// the reading texts, when each has a page of its own (tools/build_texts.py)
+const TEXTS = Object.values(import.meta.glob('/src/lib/generated/texts.json', { eager: true, import: 'default' })).flat();
+
 // pages whose headings are not topics
 const NO_TOPICS = ['/', '/dictionary', '/translator', '/suggest'];
 
@@ -39,11 +42,14 @@ export async function GET({ fetch, url }) {
   const base = url.pathname.replace(/\/search\.json$/, '');     // '' or '/tester'
   const found = [];
   for (const [route, label] of PAGES) {
-    if (NO_TOPICS.includes(route) || route === '/ringa/') continue;
+    if (NO_TOPICS.includes(route) || route === '/ringa/' || (route === '/texts' && TEXTS.length)) continue;
     const res = await fetch(base + route);
     if (!res.ok) throw new Error(`search index: ${route} answered ${res.status}`);
     const main = (await res.text()).match(/<main\b[\s\S]*<\/main>/)?.[0] ?? '';
     found.push(...topics(main, route, label));
+  }
+  for (const { id, title, english, kind } of TEXTS) {
+    found.push({ t: `${title} · ${english}`, h: `/texts/${id}`, p: 'Texts', b: bodyWords(`${kind ?? ''} text`) });
   }
   for (const p of REFERENCE) {
     if (p.slug === 'PLAN') continue;                           // the design history, not the language

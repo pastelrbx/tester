@@ -9,7 +9,7 @@ No gaps. No /l/ (l→r is the loan filter). Syllable = (C)V(n); a bare consonant
 ## The template
 
 ```
-[PP] – OBJECT obu SUBJECT su VERB – (po) – (kue/ya)
+[TIME, PLACE] – OBJECT obu – SUBJECT su – [HOW] – VERB – (po) – (kue/ya)
 ```
 
 ## Particles ({{count:particles}})
@@ -33,10 +33,39 @@ Only ever added to the whole word, never changing it: *anuso* → *anusoji* (ana
 - Default: **O-S-V**. Any order is legal while particles label the nouns (*Mi su apo obu eda*, *Mi su eda apo obu*); the verb is the word with no particle
 - Casual speech may drop `su`/`obu`: then keep OSV with the verb last (*Apo mi eda*), and keep `su` in descriptions
 - Adjectives: **after** nouns (*kato suvato*); NOUN-**ji** makes an adjective from a noun (*sekusu anusoji* — anal sex)
-- Numbers/quantifiers: **before** nouns (*tiri kato suvato* — three black cats)
+- Noun phrase: **this/that – number – NOUN – adjectives – de owner** (*dito tiri kato suvato de mi* — these three black cats of mine)
+- A number **after** the noun is a label (*raumu tiri* — room 3, *ora oto* — eight o'clock)
+- How-words, plain adjectives included: **right before the verb** (*Kato su rapa ran* — the cat runs fast)
+- Prefixes go on the **helper verb** (*Mi su nyuzokan komen* — I couldn't come)
 - Prepositions: **before** nouns (*in-hausu*, *poru tu*, *supura tabu*)
 - Genitive: **head de possessor** (*noma de kato* — name of cat)
 - Relative clause: **before the noun, attached by dato** (*mi su zoveda dato kato*)
+- A whole sentence + **dato** = a noun (*Onu su zikomen dato obu mi su kena* — I know that they will come)
+- `tema` and `anka` **replace** `su`/`obu`
+
+## Patterns for everyday sentences
+
+| English | Ringa |
+|---|---|
+| I want to / can / must sleep | **Mi su vori / kan / muse doma.** |
+| I want you to come | **Tu su komen dato obu mi su vori.** |
+| They said that it's good | **Dito su gudo dato obu onu su zosage.** |
+| I don't know where it is | **Eto su wara esuta kue dato obu mi su nyukena.** |
+| If it rains, I'll stay | **Regen su fare aga, mi su ziburibe.** |
+| If I were rich, I would travel | **Mi su zorika aga, mi su zireize.** |
+| Because it's cold ... | **Veteru su korudo kauza ...** |
+| After I ate ... | **Posu mi su zoeda dato tema ...** |
+| more / less / as expensive as this | *mera / minda / samu dure dan dito* |
+| too expensive | *mera dure dan genu* |
+| Let's go! / Don't go! | **Jumi su va!** / **Nyuva!** |
+| Nobody came | **Niman su zokomen.** |
+| The window was broken (by someone) | **Fene obu eman su zobureku.** |
+| already / not yet | **Mi su shon zoeda.** / **Mi su noku nyuzoeda.** |
+| here / there | *hira* / *dara*; to: *hira na* / *dara na*; from: *fon hira* / *fon dara* |
+| three days ago / in three days | *bifo tiri dagu* / *posu tiri dagu* |
+| What time is it? Eight. On Monday. | *Ora su wato kue? Ora oto. In-daguun.* |
+| How many? How old? How much? | *Hu manige? Hu aruto? Hu dure?* |
+| each other / myself | *un anda* / *sebi* |
 
 ## The 37 power words (survival kit)
 
@@ -47,6 +76,9 @@ Only ever added to the whole word, never changing it: *anuso* → *anusoji* (ana
 | Ringa | Meaning |
 |---|---|
 | Hayo! | Hello! (Germanic *hallo*) |
+| Tu su hu kue? | How are you? |
+| Mi su gudo. | I'm good. |
+| Noma de tu su wato kue? | What's your name? |
 | Chao! | Bye! (Italian *ciao*) |
 | Mogen gudo! | Good morning! (morning-good, like *Guten Morgen*) |
 | Aben gudo! | Good evening! |

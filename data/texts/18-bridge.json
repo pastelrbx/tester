@@ -1,0 +1,100 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "bridge",
+  "title": "Burike",
+  "english": "The bridge",
+  "kind": "story",
+  "level": 4,
+  "intro": "Two villages, one river, and a ball that ends up on the wrong side.",
+  "practises": "“That” clauses and “other”",
+  "names": {"Timo": "a child", "Nora": "a child"},
+  "gloss": {"supura": "on", "dorupu": "village", "baru": "ball", "anda": "other"},
+  "blocks": [
+    {
+      "lines": [
+        {
+          "ri": "Intera du dorupu, riva guroto su zofurusu.",
+          "en": "Between two villages flowed a big river."
+        },
+        {
+          "ri": "Un dorupu su zorika. Dorupu anda su zopobure. Burike su nyuzoesuta.",
+          "en": "One village was rich. The other village was poor. There was no bridge."
+        },
+        {
+          "ri": "Rudu su ofute zosage: “In-dorupu anda, peso maru su vone.”",
+          "en": "People often said: “Bad people live in the other village.”"
+        },
+        {
+          "ri": "In-dorupu rika, Timo su zovone. In-dorupu pobure, Nora su zovone.",
+          "en": "Timo lived in the rich village. Nora lived in the poor village."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Un dagu, baru de Timo su in-riva zofare.", "en": "One day, Timo's ball fell in the river."},
+        {"ri": "Baru obu riva su Nora na zoburinge.", "en": "The river brought the ball to Nora."},
+        {
+          "ri": "Baru obu Nora su zowurufu. Aba riva su zoburaite.",
+          "en": "Nora threw the ball. But the river was wide."
+        },
+        {"ri": "“Suten obu buringe!” obu Nora su zorope.", "en": "“Bring stones!” shouted Nora."},
+        {
+          "ri": "Aro dagu, un suten obu Timo su in-riva zosetsu. Aro dagu, un suten obu Nora su in-riva zosetsu.",
+          "en": "Every day, Timo put a stone in the river. Every day, Nora put a stone in the river."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "“Wato obu tu su maka kue?” obu papa de Timo su zosage.",
+          "en": "“What are you making?” said Timo's father."
+        },
+        {
+          "ri": "“Vegu obu mi su baue,” obu Timo su zosage. “Baru de mi su feren.”",
+          "en": "“I'm building a way,” said Timo. “My ball is far away.”"
+        },
+        {
+          "ri": "Papa su zoraha. Dane suten guroto obu papa su zotorage.",
+          "en": "Father laughed. Then Father carried a big stone."
+        },
+        {
+          "ri": "In-dorupu anda, mama de Nora su shaufe bi zokomen.",
+          "en": "In the other village, Nora's mother came with a shovel."
+        },
+        {
+          "ri": "Soma su zokomen. Vinta su zokomen. Burike su zovakusu.",
+          "en": "Summer came. Winter came. The bridge grew."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Supura burike, Timo e Nora su zomota.", "en": "On the bridge, Timo and Nora met."},
+        {"ri": "“Dito su baru de tu,” obu Nora su zosage.", "en": "“This is your ball,” said Nora."},
+        {
+          "ri": "“Gurashi! Aba wara peso maru su vone kue?”",
+          "en": "“Thanks! But where do the bad people live?”"
+        },
+        {
+          "ri": "Nora su zodenke. “Mi su nyukena. In-dorupu de mi, rudu su sage: ‘Juonu su in-dorupu de Timo vone.’”",
+          "en": "Nora thought. “I don't know. In my village, people say: ‘They live in Timo's village.’”"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Hoite, manige burike su supura dato riva esuta.",
+          "en": "Today, there are many bridges over that river.",
+          "gloss": {"dato": "that", "supura": "over"}
+        },
+        {
+          "ri": "Aba kindu su zobegin dato burike su masima sutaku.",
+          "en": "But the bridge that children began is the strongest."
+        }
+      ]
+    }
+  ]
+}

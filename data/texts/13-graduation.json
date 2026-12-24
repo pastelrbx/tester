@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "graduation",
+  "title": "Gesuta e hoite",
+  "english": "Graduation text",
+  "kind": "story",
+  "level": 3,
+  "intro": "The last text of the course. It uses nearly every rule in the grammar.",
+  "practises": "The whole course",
+  "gloss": {"kafe": "café"},
+  "blocks": [
+    {
+      "lines": [
+        {
+          "ri": "Gesuta tema, in-kafe, piza obu mi su zoeda e cha obu furen su zodirinka.",
+          "en": "Yesterday at the café I ate pizza and my friend drank tea."
+        },
+        {"ri": "Gusuta po ya!", "en": "Tasty, right?"}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Hoite tema, in-hausu, jukato su esuta.", "en": "Today the cats are at home."},
+        {
+          "ri": "Gesuta fisu obu zoeda dato kato suvato su pura ya?",
+          "en": "The black cat that ate the fish yesterday is crying, right?"
+        },
+        {"ri": "Dito su buku de furen.", "en": "This is my friend's book."},
+        {"ri": "Kato suvato su subu sutoru doma.", "en": "The black cat sleeps under the chair."}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Venta! Imogen anka, kafe na mi su zikomen.",
+          "en": "Wait! Tomorrow too, I'll come to the café."
+        },
+        {"ri": "Gurashi, chao!", "en": "Thanks, bye!"}
+      ]
+    }
+  ]
+}

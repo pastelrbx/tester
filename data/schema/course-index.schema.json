@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pastelrbx/tester/data/schema/course-index.schema.json",
+  "title": "Ringa course index",
+  "description": "The parts of the course and the personal names its sentences may use.",
+  "type": "object",
+  "required": ["names", "parts"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "names": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "Personal names allowed in lesson sentences (not in the dictionary)."
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["number", "title", "about"],
+        "additionalProperties": false,
+        "properties": {
+          "number": {"type": "integer", "minimum": 1},
+          "title": {"type": "string", "minLength": 1},
+          "about": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

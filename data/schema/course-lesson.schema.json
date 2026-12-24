@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pastelrbx/tester/data/schema/course-lesson.schema.json",
+  "title": "Ringa course lesson",
+  "description": "One lesson of the Ringa course (data/course/NN-id.json). The Learn pages and ringa/04-lessons.md are generated from these files, and tools/build_course.py checks that a lesson only uses words it or an earlier lesson has taught. In text, **bold** is always Ringa and *italics* are for everything else.",
+  "type": "object",
+  "required": ["number", "part", "id", "title", "can", "stamp", "words", "body", "practice"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "number": {"type": "integer", "minimum": 1, "description": "Lesson number; must match the file name."},
+    "part": {"type": "integer", "minimum": 1, "description": "Which part of the course (see index.json)."},
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$",
+      "description": "Address of the lesson: /learn/<id>. Learners’ saved progress uses it, so do not change it."
+    },
+    "title": {"type": "string", "minLength": 1},
+    "can": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Finishes the sentence \"You will be able to ...\"."
+    },
+    "stamp": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A taught Ringa word, shown in Shibo as the lesson’s stamp."
+    },
+    "words": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["word", "en"],
+        "additionalProperties": false,
+        "properties": {"word": {"type": "string", "minLength": 1}, "en": {"type": "string", "minLength": 1, "description": "What the learner is told it means."}, "gloss": {"type": "string", "minLength": 1, "description": "Short gloss under the word in examples, if \"en\" is too long. ALL CAPS for grammar words."}}
+      }
+    },
+    "body": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["p"],
+            "additionalProperties": false,
+            "properties": {
+              "p": {"type": "string", "minLength": 1}
+            }
+          },
+          {
+            "type": "object",
+            "required": ["ri", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "ri": {"$ref": "#/$defs/text"},
+              "en": {"$ref": "#/$defs/text"},
+              "gloss": {"$ref": "#/$defs/gloss"}
+            }
+          },
+          {
+            "type": "object",
+            "required": ["tip", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "tip": {"type": "string", "minLength": 1, "description": "Heading of the note."},
+              "text": {"type": "string", "minLength": 1}
+            }
+          },
+          {
+            "type": "object",
+            "required": ["table", "rows"],
+            "additionalProperties": false,
+            "properties": {
+              "table": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["say"],
+            "additionalProperties": false,
+            "properties": {
+              "say": {
+                "type": "array",
+                "items": {"type": "string", "minLength": 1}
+              }
+            },
+            "description": "Syllables to say aloud (not checked against the dictionary)."
+          },
+          {
+            "type": "object",
+            "required": ["talk", "lines"],
+            "additionalProperties": false,
+            "properties": {
+              "talk": {"type": "string", "minLength": 1, "description": "Title of the dialogue or story."},
+              "lines": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["who", "ri", "en"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "who": {"type": "string", "description": "Speaker, or empty in a story."},
+                    "ri": {"$ref": "#/$defs/text"},
+                    "en": {"$ref": "#/$defs/text"},
+                    "gloss": {"$ref": "#/$defs/gloss"}
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "practice": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["do", "q", "options", "answer", "why"],
+            "additionalProperties": false,
+            "properties": {
+              "do": {"const": "pick"},
+              "q": {"type": "string", "minLength": 1},
+              "options": {
+                "type": "array",
+                "minItems": 2,
+                "items": {"type": "string", "minLength": 1}
+              },
+              "answer": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Index of the right option. The page shuffles them."
+              },
+              "why": {"type": "string", "minLength": 1}
+            }
+          },
+          {
+            "type": "object",
+            "required": ["do", "en", "ri"],
+            "additionalProperties": false,
+            "properties": {
+              "do": {
+                "enum": ["build", "type"],
+                "description": "build: put tiles in order. type: write the sentence."
+              },
+              "ri": {"$ref": "#/$defs/text"},
+              "en": {"$ref": "#/$defs/text"},
+              "gloss": {"$ref": "#/$defs/gloss"},
+              "alt": {
+                "type": "array",
+                "items": {"type": "string", "minLength": 1},
+                "description": "Other right answers. Other word orders of the same sentence are accepted anyway."
+              },
+              "hint": {"type": "string", "minLength": 1},
+              "casual": {"const": true, "description": "Relaxed speech without su and obu, where the word order is fixed."}
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "gloss": {
+      "type": "object",
+      "description": "Word -> gloss, for a word that means something else than usual in this sentence (kafe: café).",
+      "additionalProperties": {"type": "string"}
+    }
+  }
+}

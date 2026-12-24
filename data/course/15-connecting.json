@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 15,
+  "part": 3,
+  "id": "connecting",
+  "title": "And, or, but, too",
+  "can": "join ideas and keep a conversation going",
+  "stamp": "anka",
+  "words": [
+    {"word": "e", "en": "and"},
+    {"word": "o", "en": "or"},
+    {"word": "aba", "en": "but"},
+    {"word": "anka", "en": "also, too", "gloss": "also"},
+    {"word": "darumu", "en": "so, therefore", "gloss": "so"},
+    {"word": "samen", "en": "together"},
+    {"word": "mogu", "en": "maybe"},
+    {"word": "fati", "en": "tired"},
+    {"word": "gurado", "en": "happy"},
+    {"word": "dansa", "en": "dance"}
+  ],
+  "body": [
+    {"p": "**e** and joins two nouns, and the tag comes once, after the pair."},
+    {"ri": "Mama e papa su doma.", "en": "Mum and Dad are sleeping."},
+    {"p": "**o** means *or*. **aba** but and **darumu** so start a new sentence."},
+    {"ri": "Cha o kafe obu tu su vori kue?", "en": "Do you want tea or coffee?"},
+    {"ri": "Mi su fati. Aba mi su zidansa.", "en": "I am tired. But I will dance."},
+    {"p": "**anka** also comes after the word it adds, where a tag would be: **Mi anka!** Me too!"},
+    {
+      "p": "One word you know has a second job. **ya** at the end of a sentence means *right?* It asks for agreement."
+    },
+    {
+      "ri": "Piza su gusuta ya?",
+      "en": "The pizza is good, right?",
+      "gloss": {"ya": "RIGHT?"}
+    },
+    {
+      "tip": "One subject, two verbs",
+      "text": "Join the verbs with **e** and say the rest once: **Kafe obu mi su dirinka e va.** I drink coffee and go."
+    },
+    {
+      "talk": "Plans for tomorrow",
+      "lines": [
+        {
+          "who": "Ana",
+          "ri": "Imogen jumi su samen zidansa ya?",
+          "en": "Tomorrow we’ll dance together, right?",
+          "gloss": {"ya": "RIGHT?"}
+        },
+        {"who": "Miro", "ri": "Mogu. Mi su sere fati.", "en": "Maybe. I am very tired."},
+        {
+          "who": "Ana",
+          "ri": "Mi anka! Aba muzika su sere gudo.",
+          "en": "Me too! But the music is very good."
+        },
+        {"who": "Miro", "ri": "Ya. Darumu mi su zikomen.", "en": "Yes. So I will come."},
+        {"who": "Ana", "ri": "Mi su gurado!", "en": "I’m happy!"}
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "do": "build",
+      "en": "Mum and Dad are sleeping.",
+      "ri": "Mama e papa su doma.",
+      "alt": ["Papa e mama su doma."]
+    },
+    {"do": "type", "en": "Me too!", "ri": "Mi anka!"},
+    {
+      "do": "build",
+      "en": "Do you want tea or coffee?",
+      "ri": "Cha o kafe obu tu su vori kue?",
+      "alt": ["Kafe o cha obu tu su vori kue?"]
+    },
+    {
+      "do": "pick",
+      "q": "**Tu su komen ya?** How sure is the speaker?",
+      "options": ["Fairly sure, and wants a yes", "Not sure at all"],
+      "answer": 0,
+      "why": "**ya** checks something you already believe. An open question ends in **kue**."
+    },
+    {"do": "type", "en": "But I am tired.", "ri": "Aba mi su fati."},
+    {"do": "build", "en": "We will dance together.", "ri": "Jumi su samen zidansa."},
+    {"do": "build", "en": "I drink coffee and go.", "ri": "Kafe obu mi su dirinka e va."},
+    {"do": "type", "en": "The cat is cute, right?", "ri": "Kato su sote ya?"}
+  ]
+}

@@ -162,7 +162,7 @@
   .compact .nav {
     order: 3; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 0;
     justify-content: flex-start; max-height: 0; visibility: hidden; transition: max-height .45s var(--ease-out), visibility 0s .45s; }
-  .compact.open .nav { max-height: 640px; visibility: visible; transition: max-height .5s var(--ease-out), visibility 0s; }
+  .compact.open .nav { max-height: 900px; visibility: visible; transition: max-height .5s var(--ease-out), visibility 0s; }
   .compact .nav a { font: 400 26px/1.2 var(--display); padding: 10px 2px; border-bottom: 2px dashed var(--line); border-radius: 0; }
   .compact .nav a:first-child { margin-top: 10px; }
   .compact .nav a:hover { background: none; color: var(--blue); }

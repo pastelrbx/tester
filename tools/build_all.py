@@ -11,10 +11,9 @@ Usage: python3 tools/build_all.py        (pip install jsonschema markdown)
   6. tools/build_translator.py      site/src/lib/generated/translator.js and translator-lexicon.json
   7. node tools/test_suggest.js     the Suggest page's checks agree with check_ringa.py
   8. node tools/test_translator.js  translator regression test
-  9. node tools/test_counts.js      every page shows the same number of words
-  10. node tools/test_origins.js   the Origins page: places, counts, map and letter tiles
-  11. npm run build (in site/)      the website, into site/build/ (runs npm ci first if needed)
-Steps 7-11 are skipped without node. Stops at the first failure.
+  9. node tools/test_counts.js      every page shows the same number of words; then test_origins.js, the Origins page
+  10. npm run build (in site/)      the website, into site/build/ (runs npm ci first if needed)
+Steps 7-10 are skipped without node. Stops at the first failure.
 Then preview with: cd site && npm run preview   (or npm run dev while editing the pages)
 """
 import os, shutil, subprocess, sys

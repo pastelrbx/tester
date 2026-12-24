@@ -687,6 +687,16 @@ const R2EN = [
   ['Dito buku su dingu de mi.', 'This book is mine.'],
   ['Buku de wi kue?', 'Whose book?'],
   ['Dito su buku de wi kue?', 'Whose book is this?'],
+  ['Mi su hunga, eda mi vori.', 'I am hungry, I want to eat.'],
+  ['Eda mi vori.', 'I want to eat.'],
+  ['Kato de tu wara kue?', 'Where is your cat?'],
+  ['Hu dure dito kue?', 'How much is this?'],
+  ['Wato su supura tabu esuta kue?', 'What is on the table?'],
+  ['Wi su in-doa esuta kue?', 'Who is at the door?'],
+  ['Furen de mi su Ana, ona su mesutoro.', 'My friend is Ana, she is a teacher.'],
+  ['Papa su zokomen, mama su zova.', 'Dad came, Mom went.'],
+  ['Mera dan genu obu mi su zoeda.', 'I ate too much.'],
+  ['Mi su va na sutashon bi otobu.', 'I go to the station by bus.'],
 ];
 const hasRule = LEX.some(e => e.r === 'omu');
 for (const [en, before, after] of NESTED) EN2R.push([en, hasRule ? after : before]);

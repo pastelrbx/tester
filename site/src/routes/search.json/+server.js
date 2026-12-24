@@ -48,8 +48,8 @@ export async function GET({ fetch, url }) {
     const main = (await res.text()).match(/<main\b[\s\S]*<\/main>/)?.[0] ?? '';
     found.push(...topics(main, route, label));
   }
-  for (const { id, title, english, kind } of TEXTS) {
-    found.push({ t: `${title} · ${english}`, h: `/texts/${id}`, p: 'Texts', b: bodyWords(`${kind ?? ''} text`) });
+  for (const { id, title, english, kind, intro } of TEXTS) {
+    found.push({ t: `${title} · ${english}`, h: `/texts/${id}`, p: 'Texts', b: bodyWords(`text ${kind ?? ''} ${intro ?? ''}`) });
   }
   for (const p of REFERENCE) {
     if (p.slug === 'PLAN') continue;                           // the design history, not the language

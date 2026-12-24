@@ -12,7 +12,8 @@ Usage: python3 tools/build_all.py        (pip install jsonschema markdown)
   7. node tools/test_suggest.js     the Suggest page's checks agree with check_ringa.py
   8. node tools/test_translator.js  translator regression test
   9. node tools/test_counts.js      every page shows the same number of words
-  10. npm run build (in site/)      the website, into site/build/ (runs npm ci first if needed)
+  10. npm run build (in site/)      the website, into site/build/ (runs npm ci first if needed), then the preview
+                                    pictures of the word pages and tools/test_words.js (needs pillow, fonttools, brotli)
 Steps 7-10 are skipped without node. Stops at the first failure.
 Then preview with: cd site && npm run preview   (or npm run dev while editing the pages)
 """

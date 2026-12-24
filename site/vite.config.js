@@ -6,7 +6,11 @@ import { defineConfig } from 'vite';
 // CI passes it in BASE_PATH (from actions/configure-pages); locally it is served at the root.
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
 
+// The public address, for links that have to be absolute (the preview pictures of the word pages).
+const site = (process.env.SITE_URL || 'https://pastelrbx.github.io/tester').replace(/\/$/, '');
+
 export default defineConfig({
+  define: { __SITE_URL__: JSON.stringify(site) },
   plugins: [
     sveltekit({
       adapter: adapter({ pages: 'build', assets: 'build', strict: true }),
@@ -15,6 +19,11 @@ export default defineConfig({
         // the Markdown files and chart images under /ringa/ are static files, not pages
         handleHttpError: ({ path, message }) => {
           if (/\.(md|png|svg)$/.test(path)) return;
+          throw new Error(message);
+        },
+        // #ri=kato is a query for the translator, not a place on its page
+        handleMissingId: ({ id, message }) => {
+          if (id.includes('=')) return;
           throw new Error(message);
         },
       },

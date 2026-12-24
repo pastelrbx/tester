@@ -129,7 +129,7 @@
     <div class="entries" class:list>
       {#each rows.slice(0, shown) as e, n (gen + e.i)}
         <article class="entry" class:spot={spot === e.i} id="w-{e.i}" in:fly={enter(n)}>
-          <div class="w">{@html hl(esc(e.word), term)}<span class="pos">{e.posName}</span></div>
+          <div class="w"><a href={link('/word/' + e.word)} title="Open the page of {e.word}">{@html hl(esc(e.word), term)}</a><span class="pos">{e.posName}</span></div>
           <button class="g sh" title="Copy the Shibo spelling" aria-label="Copy the Shibo spelling of {e.word}" onclick={() => copy(e)}>
             {e.sh}
             {#if copied === e.i}<span class="copied" in:fly={{ y: 6, duration: 200 }}>copied</span>{/if}
@@ -180,6 +180,8 @@
   .entry.spot { animation: spot 1.1s var(--ease-out); background: var(--yellow-tint); }
   @keyframes spot { 0% { transform: scale(1.06) rotate(-2deg); box-shadow: 0 0 0 6px var(--yellow); } 100% { transform: none; box-shadow: 0 0 0 0 var(--yellow); } }
   .w { font: 400 25px/1.15 var(--display); overflow-wrap: anywhere; }
+  .w a { color: inherit; text-decoration-color: var(--line); }
+  .w a:hover { text-decoration-color: var(--pink-ink); }
   .pos { display: inline-block; margin-left: 10px; font: 500 12px var(--mono); color: var(--muted); vertical-align: 4px; }
   .g { position: relative; grid-row: span 2; align-self: start; padding: 0; border: 0; background: none; cursor: copy; font-size: 38px; line-height: 1.15; color: var(--blue); text-align: right; max-width: min(220px, 48vw); overflow-wrap: anywhere; transition: transform .3s var(--ease-spring); }
   .g:hover { transform: scale(1.08) rotate(-3deg); }

@@ -66,6 +66,9 @@ jobs:
       - name: Build the translator page
         run: python3 tools/build_translator.py
 
+      - name: Check the reading texts and build the Texts pages
+        run: python3 tools/build_texts.py
+
       - name: Test the translator
         run: node tools/test_translator.js
 

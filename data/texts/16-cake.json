@@ -1,0 +1,71 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "cake",
+  "title": "Kuken obu wi su zoeda kue?",
+  "english": "Who ate the cake?",
+  "kind": "story",
+  "level": 3,
+  "intro": "The cake is gone and the owl has questions. Can you solve it before the owl does?",
+  "practises": "Questions in the past",
+  "gloss": {"supura": "on"},
+  "blocks": [
+    {
+      "lines": [
+        {"ri": "Kuken guroto obu baru su zokoke.", "en": "Bear made a big cake."},
+        {"ri": "Aba posu midagu, kuken su nyuzoesuta!", "en": "But after noon, the cake was not there!"},
+        {"ri": "Supura tareri, un keresu su zoesuta.", "en": "On the plate there was one cherry."},
+        {
+          "ri": "“Kuken obu wi su zoeda kue?” obu baru su zorope.",
+          "en": "“Who ate the cake?” shouted Bear."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Uiru su zokomen. Uiru su sira zoguke.",
+          "en": "Owl came. Owl looked around quietly.",
+          "gloss": {"sira": "quiet"}
+        },
+        {"ri": "“Fokusu, wara tu su zoesuta kue?”", "en": "“Fox, where were you?”"},
+        {
+          "ri": "“In-fore, mi su zoesuta. Kuken obu mi su nyumage.”",
+          "en": "“I was in the forest. I don't like cake.”"
+        },
+        {"ri": "“Kato, wa mun de tu su vaito kue?”", "en": "“Cat, why is your mouth white?”"},
+        {"ri": "“Meruku obu mi su zodirinka kauza!”", "en": "“Because I drank milk!”"},
+        {"ri": "“Mausu, kuken obu tu su zoeda kue?”", "en": "“Mouse, did you eat the cake?”"},
+        {"ri": "“Nei! Kuken su mera guroto dan mi!”", "en": "“No! The cake is bigger than me!”"}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Uiru su zodenke. Dane baru obu uiru su zoguke.",
+          "en": "Owl thought. Then Owl looked at Bear."
+        },
+        {
+          "ri": "“Baru, posu midagu, wato obu tu su zomaka kue?”",
+          "en": "“Bear, what did you do after noon?”"
+        },
+        {"ri": "“Mi su zodoma. Doromu gudo obu mi su zohabe.”", "en": "“I slept. I had a good dream.”"},
+        {"ri": "“In-doromu, wato obu tu su zoeda kue?”", "en": "“What did you eat in the dream?”"},
+        {"ri": "Baru su roto zoverude.", "en": "Bear turned red."},
+        {"ri": "“Kuken,” obu baru su zofurusute.", "en": "“Cake,” whispered Bear."}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Aro besuta su zoraha. Baru anka zoraha.",
+          "en": "All the animals laughed. Bear laughed too."
+        },
+        {"ri": "Dane kuken nova obu juonu su samen zokoke.", "en": "Then they made a new cake together."},
+        {
+          "ri": "“Aba hoite, baru su nyukan doma!” obu mausu su zosage.",
+          "en": "“But today, Bear can't sleep!” said Mouse."
+        }
+      ]
+    }
+  ]
+}

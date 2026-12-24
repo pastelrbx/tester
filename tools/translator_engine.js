@@ -357,6 +357,7 @@ function enTokens(s) {
     s = s.replace(new RegExp('\\b(?:a )?(quarter) to ' + H + '\\b', 'gi'), (m, x, y) => ((h(y) + 10) % 12 + 1) + ':45'); }
   s = s.replace(/\b(my|your|his|her|our|their)\s+(\w+)\s+(hurts?)\b(?! (?:my|your|his|her|our|their|me|him|them|us|the|a)\b)/gi, (m, x, y, z) => `${x} ${y} ${z === 'hurts' ? 'is' : /(s|feet|teeth)$/i.test(y) ? 'are' : 'was'} sick`);
   s = s.replace(/^\s*please\s*$/i, 'ask please').replace(/\b(writ\w+|wrote) (it|this|that|them) down\b/gi, '$1 $2');
+  s = s.replace(/\bnext to\b/gi, 'near').replace(/^(.*\bthere (?:is|are|was|were)(?:n't| not)? .+) left(\s*)$/i, '$1$2').replace(/^(\s*(?:is|are|was|were)(?:n't)? there .+) left(\s*)$/i, '$1$2');
   s = s.replace(/\bhow far is it (?:from here )?to ([^?,.]+)/gi, 'how far is $1');
   s = s.replace(/\bin order to\b|\bso as to\b/gi, 'to').replace(/\bof (mine|yours|hers|ours|theirs)\b/gi, (m, x) => 'of ' + { mine: 'me', yours: 'you', hers: 'her', ours: 'us', theirs: 'them' }[x.toLowerCase()]);
   s = ' ' + s.replace(/[’‘`]/g, "'").replace(/[“”"«»()\[\]]/g, ' ').replace(/\s[–—-]+\s|—/g, ' , ') + ' ';
@@ -926,6 +927,10 @@ function mainVerb(P, c, m, st) {
     if (x && !time && !has('verurate')) { if (place) { P.i = s; const y = parseNP(P, {}); c.verbs.push('va'); c.base = 'leave'; c.pps.push({ p: 'fon', np: y }); return parseRest(P, c, 'va'); } P.unknown.add('leave'); r = '«leave»'; }
     else if (x && !time) r = 'verurate';
   }
+  if (['turn', 'switch'].includes(m.base)) {                  // turn on the light, turn the light off
+    const k = isW(P, 0, 'on', 'off') ? P.i : P.t.findIndex((x, i) => i > P.i && i < P.i + 4 && ['on', 'off'].includes(x.w) && (!P.t[i + 1] || [',', 'please', 'and', 'when', 'before'].includes(P.t[i + 1].w)));
+    if (k >= P.i && startsNP(at(P)) || k === P.i && at(P, 1)) { const w = m.base + '-' + P.t[k].w; P.t.splice(k, 1); P.unknown.add(w); r = '«' + w + '»'; }
+  }
   if (m.goal) c.toGoal = true;
   const splitR = String(r).split(' ');
   if (splitR.length > 1) { c.rawObj = splitR.slice(0, -1).join(' '); r = splitR[splitR.length - 1]; }
@@ -1287,6 +1292,7 @@ function finishClause(c) {
     else if (w.adj) { if (c.verbs.length) c.adv.push(renderAdj(w.adj)); else { c.pred = { adjs: [w.adj] }; } c.wh = null; }
     else if (w.np && !c.whSubj) {
       const inner = c.comp || (c.purpose && !c.obj ? c.purpose : null);
+      if (c.isBe && c.pred && c.pred.pp && !c.verbs.length) { c.pps.push(c.pred.pp); c.pred = null; }
       if (c.isBe && !c.pred && !c.verbs.length) c.pred = w.np;
       else if (inner && !inner.obj && !['sage', 'furaga'].includes(vb)) inner.obj = w.np;
       else if (c.toGoal && !c.goals.length) c.goals.push(w.np);
@@ -1975,6 +1981,9 @@ function assemble(U, flags, env) {
     else if (!c.obj && c.verbs.length && isTransitive(c)) c.obj = c.topic;
     else c.topicLead = c.topic;
   }
+  if (c.obj && c.adv.includes('mera') && c.obj.words.map(w => w.root).join(' ') === 'dan genu') {      // mera dan genu = too much
+    c.adv = c.adv.filter(r => r !== 'mera'); c.obj = { ...c.obj, words: [analyze('mera'), ...c.obj.words] };
+  }
   return c;
 }
 const INTRANS = new Set(['doma', 'veka', 'viva', 'mori', 'esuta', 'verude', 'va', 'komen', 'ankomu', 'ekuso', 'wanda', 'ran', 'supurin', 'furai', 'suimu', 'baden', 'sutan', 'sitsu', 'rige', 'nere', 'fare', 'sinke', 'buribe', 'reize', 'vone', 'gebore', 'raha', 'pura', 'roba', 'ruhe', 'radia', 'difera', 'niese', 'gape', 'kosute', 'husuten']);
@@ -2324,9 +2333,7 @@ function clauseE(c, o, env) {
   const subjText = subj ? subj.text : person === '2' ? 'you' : '';
   const lets = subj && subj.key === 'jumi' && c.excl && !(verbs[0] && verbs[0].root === 'vori') && verbs.length && tense === 'pres' && !q;
   const s3 = person === '3s';
-  const tooMuch = !!c.obj && c.adv.includes('mera') && c.obj.words.map(w => w.root).join(' ') === 'dan genu';
-  if (tooMuch) c = { ...c, adv: c.adv.filter(r => r !== 'mera') };
-  const obj = tooMuch ? { text: 'too much' } : c.obj ? npE(c.obj.words, 'obj', { ...env, imp, past: tense === 'past' }) : null;
+  const obj = c.obj ? npE(c.obj.words, 'obj', { ...env, imp, past: tense === 'past' }) : null;
   const subjWh = subj && /^(who|what|which|whose|how many|how much)\b/.test(subjText) && !o.embedded;
   const isWhNP = ws => ws && ws.some(a => (['wato', 'wi'].includes(a.root) || a.root === 'hu') && !a.clause);
   let lead = '', objText = obj ? obj.text : '';

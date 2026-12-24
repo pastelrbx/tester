@@ -12,8 +12,9 @@ Usage: python3 tools/build_all.py        (pip install jsonschema markdown)
   7. node tools/test_suggest.js     the Suggest page's checks agree with check_ringa.py
   8. node tools/test_translator.js  translator regression test
   9. node tools/test_counts.js      every page shows the same number of words
-  10. npm run build (in site/)      the website, into site/build/ (runs npm ci first if needed)
-Steps 7-10 are skipped without node. Stops at the first failure.
+  10. node tools/test_origins.js   the Origins page: places, counts, map and letter tiles
+  11. npm run build (in site/)      the website, into site/build/ (runs npm ci first if needed)
+Steps 7-11 are skipped without node. Stops at the first failure.
 Then preview with: cd site && npm run preview   (or npm run dev while editing the pages)
 """
 import os, shutil, subprocess, sys
@@ -31,7 +32,7 @@ def main():
     if not shutil.which('node'):
         print('(node not found: JavaScript tests and the website build skipped)')
         return 0
-    for test in ('test_suggest.js', 'test_translator.js', 'test_counts.js'):
+    for test in ('test_suggest.js', 'test_translator.js', 'test_counts.js', 'test_origins.js'):
         print(f'== {test}', flush=True)
         if subprocess.call(['node', os.path.join(HERE, test)]):
             return 1

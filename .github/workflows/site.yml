@@ -72,6 +72,9 @@ jobs:
       - name: Check every page shows the same word count
         run: node tools/test_counts.js
 
+      - name: Check the Origins page's map and word counts
+        run: node tools/test_origins.js
+
       - name: Find the Pages base path
         id: pages
         if: github.event_name != 'pull_request'

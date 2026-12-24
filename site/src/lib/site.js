@@ -4,6 +4,7 @@ import { resolve } from '$app/paths';
 export const PAGES = [
   ['/', 'Home'],
   ['/dictionary', 'Dictionary'],
+  ['/origins', 'Origins'],
   ['/learn', 'Learn'],
   ['/script', 'Shibo script'],
   ['/texts', 'Texts'],

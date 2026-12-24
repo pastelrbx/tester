@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 16,
+  "part": 3,
+  "id": "because-if",
+  "title": "Because, if, when",
+  "can": "give reasons and set conditions",
+  "stamp": "kauza",
+  "words": [
+    {"word": "kauza", "en": "because"},
+    {"word": "aga", "en": "if"},
+    {"word": "siku", "en": "sick"},
+    {"word": "soru", "en": "sun"},
+    {"word": "radia", "en": "shine"}
+  ],
+  "body": [
+    {
+      "p": "**kauza** because and **aga** if come at the *end* of their part of the sentence, like a tag on the whole idea. The part they close goes first, and the result follows."
+    },
+    {"ri": "Mi su fati kauza, mi su doma.", "en": "Because I am tired, I am sleeping."},
+    {"ri": "Regen su fare aga, jumi su nyuzikomen.", "en": "If it rains, we will not come."},
+    {
+      "p": "**wen** when does the same. At the start of a question it asks *when?*, and at the end of a clause it means *at the time that*."
+    },
+    {"ri": "Mi su doma wen, kato su eda.", "en": "When I sleep, the cat eats."},
+    {
+      "tip": "Say it like this",
+      "text": "Think of *I am tired, that’s why* or *it rains, in that case*. Ringa names the reason first and then tells you it was a reason."
+    },
+    {
+      "ri": "Soru su radia kauza, jukindu su gurado.",
+      "en": "The children are happy because the sun is shining."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "Because I am tired, I am sleeping.", "ri": "Mi su fati kauza, mi su doma."},
+    {
+      "do": "pick",
+      "q": "**Kindu su siku kauza, mama su nyuzoroba.** Who was sick?",
+      "options": ["the child", "the mother"],
+      "answer": 0,
+      "why": "The part that ends in **kauza** is the reason: the child is sick."
+    },
+    {
+      "do": "build",
+      "en": "If you come, I will be happy.",
+      "ri": "Tu su komen aga, mi su zigurado.",
+      "alt": ["Tu su zikomen aga, mi su zigurado."]
+    },
+    {"do": "build", "en": "When the baby sleeps, I work.", "ri": "Bebe su doma wen, mi su roba."},
+    {"do": "type", "en": "If it rains, I will not come.", "ri": "Regen su fare aga, mi su nyuzikomen."},
+    {
+      "do": "build",
+      "en": "The cat is crying because it is hungry.",
+      "ri": "Kato su hunga kauza, kato su pura.",
+      "alt": ["Kato su hunga kauza, pura."]
+    },
+    {"do": "type", "en": "because I am sick", "ri": "mi su siku kauza"}
+  ]
+}

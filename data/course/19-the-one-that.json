@@ -1,0 +1,69 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 19,
+  "part": 4,
+  "id": "the-one-that",
+  "title": "The cat that ate the fish",
+  "can": "describe a thing with a whole sentence",
+  "stamp": "dato",
+  "words": [
+    {"word": "sangu", "en": "song"},
+    {"word": "singa", "en": "sing"},
+    {"word": "hore", "en": "hear, listen", "gloss": "hear"},
+    {"word": "sutori", "en": "story"},
+    {"word": "rongo", "en": "long"}
+  ],
+  "body": [
+    {
+      "p": "You can describe a noun with a whole clause. Put the clause *before* the noun and join the two with **dato**. It is the same word as *that*, just as in English."
+    },
+    {
+      "p": "Build it in three steps. Start with a sentence: **Fisu obu kato su zoeda.** Take out the noun you want to describe, with its tag: **fisu obu zoeda**. Then add **dato** and the noun: **fisu obu zoeda dato kato**, the cat that ate the fish."
+    },
+    {
+      "ri": "Fisu obu zoeda dato kato su pura.",
+      "en": "The cat that ate the fish is crying.",
+      "gloss": {"dato": "THAT"}
+    },
+    {"p": "It works for objects too. Here the missing piece is the thing that was seen."},
+    {
+      "ri": "Dito su mi su zoveda dato kato.",
+      "en": "This is the cat that I saw.",
+      "gloss": {"dato": "THAT"}
+    },
+    {"p": "After that, the whole package is one noun. It takes a tag like any other."},
+    {
+      "ri": "Ona su zoshibo dato sutori obu mi su rese.",
+      "en": "I am reading the story that she wrote.",
+      "gloss": {"dato": "THAT"}
+    },
+    {
+      "tip": "How to read a long one",
+      "text": "Look for **dato**. Everything before it describes the word after it. Find that word’s tag, and you know what the whole thing is doing."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "the cat that ate the fish", "ri": "fisu obu zoeda dato kato"},
+    {
+      "do": "build",
+      "en": "The cat that ate the fish is crying.",
+      "ri": "Fisu obu zoeda dato kato su pura."
+    },
+    {
+      "do": "pick",
+      "q": "**Mi su ribu dato peso su Ana.** What does it say?",
+      "options": ["The person I love is Ana.", "Ana loves me.", "I love a person that Ana knows."],
+      "answer": 0,
+      "why": "**mi su ribu** describes **peso**: the person that I love."
+    },
+    {"do": "build", "en": "This is the cat that I saw.", "ri": "Dito su mi su zoveda dato kato."},
+    {"do": "type", "en": "the book that I read (past)", "ri": "mi su zorese dato buku"},
+    {"do": "build", "en": "I hear a child who is singing.", "ri": "Singa dato kindu obu mi su hore."},
+    {"do": "build", "en": "The song that she sings is long.", "ri": "Ona su singa dato sangu su rongo."},
+    {
+      "do": "build",
+      "en": "I am reading the story that she wrote.",
+      "ri": "Ona su zoshibo dato sutori obu mi su rese."
+    }
+  ]
+}

@@ -20,7 +20,7 @@ These files are **templates**: the prose is written by hand, and the `{{table:..
 | [01-phonology.md](01-phonology.md) | Vowels, consonants, the complete 115-syllable grid, phonotactics, the l→r loan lens, orthography |
 | [02-grammar.md](02-grammar.md) | OSV order, 10 coined particles, tense/negation/plural prefixes, adjectives, prepositions, time and place, questions, comparison, commands, clauses |
 | [03-lexicon.md](03-lexicon.md) | {{words}}-word dictionary with etymologies, by semantic field (357-word core + the 2026-12 expansion). Generated from [`data/lexicon/`](../data/lexicon/) by `tools/build_docs.py`; read it on the website or build it locally |
-| [04-lessons.md](04-lessons.md) | 10-lesson course with exercises + answer key + graduation text |
+| [04-lessons.md](04-lessons.md) | 24-lesson course with exercises and answer key, generated from `data/course/` |
 | [05-reference.md](05-reference.md) | One-page cheat sheet: grid, particles, prefixes, everyday sentence patterns, power words, courtesy phrases |
 | [06-script.md](06-script.md) | Shibo: the native featural syllabary in brush strokes — 4 heads, 4 changes, voicing marks, 5 stem endings; its Unicode block U+EE00–U+EEFF |
 | [07-gender.md](07-gender.md) | What is gendered and what is not: the policy, every gender set, and how the checker enforces it |

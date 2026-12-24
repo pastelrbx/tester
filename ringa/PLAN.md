@@ -63,7 +63,7 @@ Japanese. It just isn't.
 2. **01-phonology.md** — full consonant/vowel inventory, the complete no-gaps syllabary (the "filled grid"), allophony, prosody, romanization rules, forbidden sequences, phonotactics.
 3. **02-grammar.md** — word order, particles (full table), tense prefixes, plural prefix, noun phrases, adjective system, pronouns, questions, negation, numbers, comparison, clause combining.
 4. **03-lexicon.md** — ~350+ entry core dictionary, organized by semantic domain, each entry with pronunciation, part of speech, and etymology (which international word it descends from).
-5. **04-lessons.md** — a 10-lesson graded course with exercises (and answer key), so "stupidly simple to learn" is demonstrably true.
+5. **04-lessons.md** — a graded course (24 lessons, from `data/course/`) with exercises (and answer key), so "stupidly simple to learn" is demonstrably true.
 6. **05-reference.md** — quick-reference cheat sheet: one-page grammar card, the full syllable grid, the 40 "power words" that cover most conversation.
 7. **06-script.md** — Shibo, the native featural syllabary (v2, cursive brush strokes): 4 heads × 4 manner changes + voicing marks, 5 stem endings, coda hook, bare-consonant forms; encoded at U+EE00–U+EEFF with a font in font/.
 8. **tools/shibo.py**, **tools/build_shibo_font.py**, **tools/generate_shibo.py** and **tools/render_shibo_text.py** — the sign geometry and code points, the font build, the code chart, and the romanization ↔ Shibo converter.

@@ -5,7 +5,7 @@
   const parts = $derived(g.split('|').map((pair) => {
     const k = pair.indexOf(':');
     const w = pair.slice(0, k), gl = pair.slice(k + 1);
-    return { w, gl, kind: /^[A-Z?.]+$/.test(gl) ? 'p' : /^[A-Z]+-/.test(gl) ? 'x' : '' };
+    return { w, gl, kind: gl !== 'I' && /^[A-Z?.]+$/.test(gl) ? 'p' : /^[A-Z]+-/.test(gl) ? 'x' : '' };
   }));
 </script>
 

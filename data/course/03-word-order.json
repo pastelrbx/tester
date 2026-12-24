@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 3,
+  "part": 1,
+  "id": "word-order",
+  "title": "Object, subject, verb",
+  "can": "say who does what to whom",
+  "stamp": "eda",
+  "words": [
+    {"word": "eda", "en": "eat"},
+    {"word": "dirinka", "en": "drink"},
+    {"word": "veda", "en": "see"},
+    {"word": "doma", "en": "sleep"},
+    {"word": "apo", "en": "apple"},
+    {"word": "pan", "en": "bread"},
+    {"word": "cha", "en": "tea"},
+    {"word": "hundo", "en": "dog"},
+    {"word": "kindu", "en": "child"},
+    {"word": "obu", "en": "marks what the action is done to", "gloss": "OBJ"}
+  ],
+  "body": [
+    {
+      "p": "A Ringa sentence starts with the thing the action is done to, then says who does it, and ends with the verb. Each noun is followed by its tag: **obu** for the object, **su** for the subject."
+    },
+    {"ri": "Apo obu mi su eda.", "en": "I eat an apple."},
+    {"ri": "Vata obu kato su dirinka.", "en": "The cat drinks water."},
+    {"p": "With no object there is just the subject and the verb."},
+    {"ri": "Kato su doma.", "en": "The cat sleeps."},
+    {"p": "The verb stays the same whoever does it: **mi su eda** I eat, **kato su eda** the cat eats."},
+    {
+      "tip": "Can I move the words?",
+      "text": "Yes. The tags carry the meaning, so **Mi su apo obu eda** also means *I eat an apple*. What you may not do is separate a noun from its tag. Object, subject, verb is the normal order, and it is never wrong, so practise that one first. The exercises accept the others too."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "I eat an apple.", "ri": "Apo obu mi su eda."},
+    {"do": "build", "en": "The cat drinks water.", "ri": "Vata obu kato su dirinka."},
+    {
+      "do": "pick",
+      "q": "**Kato obu hundo su veda.** Who sees whom?",
+      "options": ["The dog sees the cat.", "The cat sees the dog."],
+      "answer": 0,
+      "why": "The one tagged **su** does the seeing. **hundo su**, so it is the dog."
+    },
+    {"do": "type", "en": "The dog sleeps.", "ri": "Hundo su doma."},
+    {"do": "build", "en": "The child eats bread.", "ri": "Pan obu kindu su eda."},
+    {"do": "type", "en": "I drink tea.", "ri": "Cha obu mi su dirinka."},
+    {
+      "do": "pick",
+      "q": "Pizza is what you eat. Which tag does it need in *You eat pizza*?",
+      "options": ["**obu**", "**su**"],
+      "answer": 0,
+      "why": "**Piza obu tu su eda.** The eaten thing gets **obu**."
+    },
+    {"do": "type", "en": "You see the cat.", "ri": "Kato obu tu su veda."}
+  ]
+}

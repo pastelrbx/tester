@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 6,
+  "part": 1,
+  "id": "tense",
+  "title": "Past and future",
+  "can": "talk about yesterday and tomorrow",
+  "stamp": "zoeda",
+  "words": [
+    {"word": "zo-", "en": "past: did, was", "gloss": "PAST"},
+    {"word": "zi-", "en": "future: will", "gloss": "FUT"},
+    {"word": "hoite", "en": "today"},
+    {"word": "gesuta", "en": "yesterday"},
+    {"word": "imogen", "en": "tomorrow"},
+    {"word": "fisu", "en": "fish"},
+    {"word": "regen", "en": "rain"},
+    {"word": "fare", "en": "fall"}
+  ],
+  "body": [
+    {
+      "p": "Verbs never change their ending. To move an action in time you put a prefix on the front: **zo-** for the past, **zi-** for the future, nothing for now."
+    },
+    {
+      "table": ["Past", "Now", "Future"],
+      "rows": [
+        ["**zoeda** ate", "**eda** eat", "**zieda** will eat"],
+        ["**zoveda** saw", "**veda** see", "**ziveda** will see"],
+        ["**zokomen** came", "**komen** come", "**zikomen** will come"]
+      ]
+    },
+    {"ri": "Kafe obu mi su zodirinka.", "en": "I drank coffee."},
+    {"ri": "Regen su zifare.", "en": "It will rain. (Rain will fall.)"},
+    {
+      "tip": "Which is which?",
+      "text": "Say the two vowels. *o* is made at the back of the mouth, so **zo-** points behind you. *i* is made at the front, so **zi-** points ahead."
+    },
+    {
+      "p": "The words **gesuta** yesterday, **hoite** today and **imogen** tomorrow go at the start of the sentence, or right before the verb. They need no tag."
+    },
+    {"ri": "Gesuta fisu obu kato su zoeda.", "en": "Yesterday the cat ate the fish."},
+    {"ri": "Mi su imogen zikomen.", "en": "I will come tomorrow."}
+  ],
+  "practice": [
+    {"do": "build", "en": "I ate an apple.", "ri": "Apo obu mi su zoeda."},
+    {
+      "do": "pick",
+      "q": "What does **zikomen** mean?",
+      "options": ["will come", "came", "is coming now"],
+      "answer": 0,
+      "why": "**zi-** points ahead."
+    },
+    {"do": "type", "en": "I saw the dog.", "ri": "Hundo obu mi su zoveda."},
+    {"do": "build", "en": "The cat will sleep.", "ri": "Kato su zidoma."},
+    {"do": "type", "en": "You ate the pizza.", "ri": "Piza obu tu su zoeda."},
+    {"do": "build", "en": "Tomorrow it will rain.", "ri": "Imogen regen su zifare."},
+    {"do": "build", "en": "Yesterday the child drank tea.", "ri": "Gesuta cha obu kindu su zodirinka."},
+    {"do": "type", "en": "Will you come tomorrow?", "ri": "Tu su imogen zikomen kue?"}
+  ]
+}

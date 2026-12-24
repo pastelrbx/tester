@@ -36,7 +36,7 @@
     const { words, topics, pages, total, ringa } = found;
     const top = (l) => l[0]?.score ?? 0;
     const out = [
-      { name: 'Words', score: top(words), rows: words.map((w) => ({ kind: 'word', ...w, h: '/dictionary#' + encodeURIComponent(w.word) })) },
+      { name: 'Words', score: top(words), rows: words.map((w) => ({ kind: 'word', ...w, h: '/word/' + w.word })) },
       { name: 'Topics', score: top(topics), rows: topics.map((t) => ({ kind: 'topic', ...t })) },
       { name: 'Pages', score: top(pages), rows: pages.map((p) => ({ kind: 'page', ...p })) },
     ].filter((g) => g.rows.length).sort((a, b) => b.score - a.score);

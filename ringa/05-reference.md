@@ -61,8 +61,9 @@ Only ever added to the whole word, never changing it: *anuso* → *anusoji* (ana
 | Nobody came | **Niman su zokomen.** |
 | The window was broken (by someone) | **Fene obu eman su zobureku.** |
 | already / not yet | **Mi su shon zoeda.** / **Mi su noku nyuzoeda.** |
-| here / there | *in-dito* / *in-dato*; to: *dito na* / *dato na* |
+| here / there | *hira* / *dara*; to: *hira na* / *dara na*; from: *fon hira* / *fon dara* |
 | three days ago / in three days | *bifo tiri dagu* / *posu tiri dagu* |
+| What time is it? Eight. On Monday. | *Ora su wato kue? Ora oto. In-daguun.* |
 | How many? How old? How much? | *Hu manige? Hu aruto? Hu dure?* |
 | each other / myself | *un anda* / *sebi* |
 

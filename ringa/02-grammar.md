@@ -415,17 +415,19 @@ The place adverbs *hinta* behind, *forune* in front, *nahe* near and *ausu* outs
 
 ### 7.2 Here and there
 
-"Here" is *in this*, "there" is *in that*. For movement, use `na` and *fon*:
+**hira** "here" and **dara** "there" rhyme with **wara** "where" and stand where it stands, so the answer fits the question. For movement, use `na` and *fon*:
 
-| | here | there |
-|---|---|---|
-| at | **in-dito** | **in-dato** |
-| to | **dito na** | **dato na** |
-| from | **fon dito** | **fon dato** |
+| | where | here | there |
+|---|---|---|---|
+| at | **wara** | **hira** | **dara** |
+| to | **wara na** | **hira na** | **dara na** |
+| from | **fon wara** | **fon hira** | **fon dara** |
 
-- **Kato su in-dito esuta.** — The cat is here.
-- **Dito na komen!** — Come here!
-- **Mi su dato na nyukan va.** — I can't go there.
+- **Kato su hira esuta.** — The cat is here.
+- **Hira na komen!** — Come here!
+- **Mi su dara na nyukan va.** — I can't go there.
+
+You can also point at the place itself, with "this" and "that": *in-dito* "in this", *in-dato* "in that". **Ringa obu peso su in-dito tara.** — Ringa is spoken here.
 
 ## 8. Pronouns
 
@@ -524,6 +526,8 @@ From the numerals that Germanic, Romance and Slavic share (*two/duo/dva, three/t
 ### 11.1 Clock, calendar and age
 
 - **The hour is a label:** *ora tiri* — three o'clock (*tiri ora* is three hours). **In-ora oto, mi su zikomen.** — I'll come at eight. Minutes follow with `e`: *ora oto e du-deka minuta* — 8:20; the half with *harufu*: *ora oto e harufu* — 8:30.
+- **What time is it?** asks for the label: **Ora su wato kue?** — **Ora oto.**
+- **Days and months** are ordinary nouns, so "on" and "in" are `in-`: *in-daguun* — on Monday, *in-yanuari* — in January. Days are numbered from Monday (*dagu* + *un, du, tiri...*). That is one word: *dagudu* is Tuesday, *du dagu* is two days and *dagu duesu* is the second day.
 - **How long:** the bare amount before the verb: **Mi su oto ora zodoma.** — I slept for eight hours.
 - **Ago and in:** *bifo* and *posu* with an amount of time count from now, as in German *vor drei Tagen*: *bifo tiri dagu* — three days ago, *posu tiri dagu* — in three days. So *bifo un wiku* is last week and *posu un wiku* next week. *Gesuta nota* is last night, *hoite aben* this evening, *dito wiku* this week.
 - **Since and until:** *fon* and *bisu*: *fon gesuta* — since yesterday, *bisu imogen* — until tomorrow, *fon mogen bisu aben* — from morning to evening.

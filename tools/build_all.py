@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Check the data and build every generated file, in the same order as CI.
 
-Usage: python3 tools/build_all.py        (pip install jsonschema markdown genanki reportlab fonttools)
+Usage: python3 tools/build_all.py        (pip install jsonschema markdown genanki reportlab fonttools pillow brotli)
 
   1.  tools/format_data.py --check    data/ is in house JSON style
   2.  tools/validate_data.py          every data file matches its JSON Schema
   3.  tools/check_ringa.py            phonology, etymology, gender and example checks
   4.  tools/build_docs.py             the reference (site/static/ringa/*.md, site/src/lib/generated/reference.json)
-  5.  tools/build_site.py             site/src/lib/generated/lexicon.json, rules.json and the fonts
+  5.  tools/build_site.py             site/src/lib/generated/lexicon.json, rules.json, words/ and the fonts
   6.  tools/build_translator.py       site/src/lib/generated/translator.js and translator-lexicon.json
   7.  tools/build_course.py           checks data/course/, site/src/lib/generated/course.json
   8.  tools/build_texts.py            checks the reading texts, site/src/lib/generated/texts.json
@@ -19,7 +19,7 @@ Usage: python3 tools/build_all.py        (pip install jsonschema markdown genank
   14. node tools/test_origins.js      the Origins page: languages on the map, counts, letter tiles
   15. node tools/test_handwriting.js  the Write page reads simulated handwriting
   16. node tools/test_speech.js       every word and sound sequence can be spoken (the sound itself: with ffmpeg)
-  17. npm run build (in site/)        the downloads and the website, into site/build/ (runs npm ci first if needed)
+  17. npm run build (in site/)        the downloads, the website and the word pages' pictures, into site/build/ (npm ci first if needed)
   18. node tools/test_search.js       quick search on the built site: results, typos and links
 Steps 9-18 are skipped without node. Stops at the first failure.
 Then preview with: cd site && npm run preview   (or npm run dev while editing the pages)

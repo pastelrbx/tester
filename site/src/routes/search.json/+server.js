@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 import LEX from '#lib/generated/lexicon.json';
 import REFERENCE from '#lib/generated/reference.json';
+import COURSE from '#lib/generated/course.json';
 import { PAGES, strip } from '#lib/site.js';
 
 /* The quick search index, made once at build time. The topics are read from the finished
@@ -12,7 +13,7 @@ export const prerender = true;
 const TEXTS = Object.values(import.meta.glob('/src/lib/generated/texts.json', { eager: true, import: 'default' })).flat();
 
 // pages whose headings are not topics
-const NO_TOPICS = ['/', '/dictionary', '/translator', '/suggest'];
+const NO_TOPICS = ['/', '/dictionary', '/translator', '/suggest', '/write', '/learn'];
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', '#39': "'" };
 const text = (html) => strip(html).replace(/&(\w+|#39);/g, (m, n) => ENTITIES[n] ?? m).replace(/\s+/g, ' ').trim();
@@ -48,6 +49,10 @@ export async function GET({ fetch, url }) {
     const main = (await res.text()).match(/<main\b[\s\S]*<\/main>/)?.[0] ?? '';
     found.push(...topics(main, route, label));
   }
+  // a lesson is found by its title, by what it teaches and by its new words
+  for (const { id, number, title, can, words } of COURSE.lessons) {
+    found.push({ t: title, h: `/learn/${id}`, p: `Lesson ${number}`, b: bodyWords(`lesson ${can} ${words.map((w) => w.word + ' ' + w.en).join(' ')}`) });
+  }
   for (const { id, title, english, kind, intro } of TEXTS) {
     found.push({ t: `${title} · ${english}`, h: `/texts/${id}`, p: 'Texts', b: bodyWords(`text ${kind ?? ''} ${intro ?? ''}`) });
   }
@@ -62,6 +67,7 @@ export async function GET({ fetch, url }) {
     words: LEX.map((e) => [e.word, text(e.meaning), e.posName]),
     pages: [
       ...PAGES.map(([h, t]) => ({ t, h })),
+      { t: 'Review pile', h: '/learn/practice', p: 'Learn' },
       ...REFERENCE.filter((p) => p.slug).map((p) => ({ t: p.label, h: `/ringa/${p.slug}`, p: 'Reference' })),
     ],
     topics: found,

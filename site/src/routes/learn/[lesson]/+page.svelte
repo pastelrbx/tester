@@ -4,6 +4,8 @@
   import Sh from '#lib/components/Sh.svelte';
   import Gloss from '#lib/components/Gloss.svelte';
   import Practice from '#lib/components/learn/Practice.svelte';
+  import Say from '#lib/components/Say.svelte';
+  import { LEVELS } from '#lib/texts.js';
   import Stamp from '#lib/components/learn/Stamp.svelte';
   import { convert } from '#lib/shibo.js';
   import { link } from '#lib/site.js';
@@ -52,11 +54,11 @@
       {#each L.words as w}
         <li><details>
           <summary><b lang="art">{w.word}</b><Sh text={w.word} /><span class="en">{@html w.en}</span></summary>
-          {#if w.from}<p class="from">{@html w.from}</p>{/if}
+          <div class="from"><Say text={w.word} class="hear" /><span>{@html w.from || ''}</span></div>
         </details></li>
       {/each}
     </ul>
-    <p class="muted tapnote">Tap a word to see where it comes from.</p>
+    <p class="muted tapnote">Tap a word to hear it and see where it comes from.</p>
   </aside>
 
   <div class="body">
@@ -65,6 +67,7 @@
         <p class="text">{@html b.p}</p>
       {:else if b.ri}
         <figure class="ex">
+          <Say text={b.ri} class="hear" />
           <p class="sh" aria-hidden="true">{convert(b.ri)}</p>
           <Gloss g={b.g} />
           <figcaption>{b.en}</figcaption>
@@ -87,6 +90,7 @@
             <div class="turn" class:story={!l.who}>
               {#if l.who}<span class="who">{l.who}</span>{/if}
               <div><p class="ri" lang="art">{l.ri}</p><p class="tr"><span>{l.en}</span></p></div>
+              <Say text={l.ri} class="hear" />
             </div>
           {/each}
         </section>
@@ -108,6 +112,7 @@
           {#if data.next}<a class="btn" href={link('/learn/' + data.next.id)}>Lesson {data.next.number}: {data.next.title}</a>
           {:else}<a class="btn" href={link('/texts')}>Read the texts</a>{/if}
           <button class="chip" onclick={() => { score = null; run++; }}>Practise again</button>
+          {#if data.next}<a href="{link('/texts')}#level-{L.part}">Read: {LEVELS[L.part - 1][1]}</a>{/if}
         </div>
       </div>
     </div>
@@ -136,7 +141,7 @@
   .words summary:hover b { text-decoration: underline; text-decoration-color: var(--pink-ink); text-decoration-thickness: 3px; text-underline-offset: 3px; }
   .words summary :global(.sh) { font-size: 24px; line-height: 1.2; color: var(--blue); }
   .words .en { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
-  .from { margin: 0 0 10px; padding: 6px 10px; border-radius: 4px 10px 4px 10px; background: var(--blue-tint); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+  .from { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 6px 10px; border-radius: 4px 10px 4px 10px; background: var(--blue-tint); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
   .tapnote { margin: 10px 0 0; font-size: 14px; }
 
   .body { grid-column: 1; grid-row: 1; }
@@ -144,6 +149,7 @@
   .ex { margin: 22px 0 26px; padding: 16px clamp(16px, 2.4vw, 24px) 14px; background: var(--sheet); border-radius: 16px 5px 16px 5px; }
   .ex:nth-of-type(even) { border-radius: 5px 16px 5px 16px; }
   .ex .sh { margin: 0 0 6px; font-size: clamp(28px, 3.2vw, 36px); line-height: 1.35; color: var(--blue); overflow-wrap: anywhere; }
+  .ex :global(.hear) { float: right; margin: 2px 0 6px 12px; }
   .ex :global(.ilg b) { font-size: 20px; }
   .ex figcaption { margin-top: 10px; padding-top: 8px; border-top: 2px dashed var(--line); color: var(--muted); }
   .body .tip { margin: 26px 0; font-size: 17px; }
@@ -156,8 +162,8 @@
   .talk { margin: 34px 0 10px; }
   .talk header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); }
   .talk h2 { margin: 0; }
-  .turn { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 2px dashed var(--line); }
-  .turn.story { grid-template-columns: minmax(0, 1fr); }
+  .turn { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 2px dashed var(--line); }
+  .turn.story { grid-template-columns: minmax(0, 1fr) auto; }
   .who { font: 500 14px/1.9 var(--mono); color: var(--pink); }
   .turn p { margin: 0; }
   .ri { font-size: 19px; font-weight: 700; line-height: 1.4; }

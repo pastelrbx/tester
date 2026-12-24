@@ -172,7 +172,7 @@
             {#if homonyms.length}
               <p class="also">Also spelled <i>{entry.word}</i>: {#each homonyms as h, k}{k ? '; ' : ''}<button class="lk" onclick={() => openWord(h.i)}>{strip(h.meaning)}</button>{/each}</p>
             {/if}
-            <p class="also"><a href={link('/dictionary') + '#' + encodeURIComponent(entry.word)}>Open {entry.word} in the dictionary</a></p>
+            <p class="also"><a href={link('/word/' + entry.word)}>See {entry.word} in sentences</a></p>
 
           {:else if lang}
             {@const l = O.langs.find((x) => x.code === lang)}

@@ -125,7 +125,7 @@
         </button>
       {/each}
     </div>
-    <p class="muted new">New to Shibo? The <a href={link('/script')}>script page</a> explains every shape.</p>
+    <p class="muted new">New to Shibo? The <a href={link('/script')}>script page</a> explains every shape, and you can <a href={link('/write')}>write them by hand</a>.</p>
   </div>
 
   <div class="stage" bind:this={stageEl} class:idle={phase === 'idle'} class:off={phase === 'idle' || phase === 'over'}>

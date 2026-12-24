@@ -69,7 +69,7 @@
         {"id": "my-name-is", "ringa": "Noma de mi su [Ana].", "english": "My name is [Ana]."},
         {"id": "this-is-my-friend", "ringa": "Dito su [furen] de mi.", "english": "This is my [friend]."},
         {"id": "where-do-you-live", "ringa": "Tu su wara vone kue?", "english": "Where do you live?"},
-        {"id": "i-live-here", "ringa": "Mi su in-dito vone.", "english": "I live here."},
+        {"id": "i-live-here", "ringa": "Mi su hira vone.", "english": "I live here."},
         {"id": "whats-your-job", "ringa": "Aruba de tu su wato kue?", "english": "What's your job?"},
         {"id": "i-am-a-teacher", "ringa": "Mi su [mesutoro].", "english": "I'm a [teacher]."},
         {"id": "how-old-are-you", "ringa": "Tu su hu aruto kue?", "english": "How old are you?"},
@@ -150,7 +150,7 @@
           "ringa": "[Kafe] obu mi su vori po.",
           "english": "I'd like [coffee], please."
         },
-        {"id": "whats-good-here", "ringa": "In-dito, wato su gudo kue?", "english": "What's good here?"},
+        {"id": "whats-good-here", "ringa": "Hira, wato su gudo kue?", "english": "What's good here?"},
         {"id": "without-sugar", "ringa": "Minu [suka] po.", "english": "Without [sugar], please."},
         {"id": "i-dont-eat-meat", "ringa": "[Meso] obu mi su nyueda.", "english": "I don't eat [meat]."},
         {"id": "i-am-hungry", "ringa": "Mi su [hunga].", "english": "I'm [hungry]."},
@@ -258,6 +258,11 @@
           "ringa": "[Sutashon] su wara esuta kue?",
           "english": "Where is [the station]?"
         },
+        {
+          "id": "where-is-the-toilet",
+          "ringa": "Toarete su wara esuta kue?",
+          "english": "Where is the toilet?"
+        },
         {"id": "is-it-far", "ringa": "Eto su feren kue?", "english": "Is it far?"},
         {"id": "it-is-near", "ringa": "Eto su nahe.", "english": "It's near."},
         {"id": "turn-left", "ringa": "[Rinku] vende.", "english": "Turn [left]."},
@@ -309,7 +314,7 @@
         {"id": "i-am-going-to", "ringa": "Mi su [hotere] na va.", "english": "I'm going to [the hotel]."},
         {
           "id": "when-does-it-leave",
-          "ringa": "[Vagon] su wen va kue?",
+          "ringa": "[Vagon] su wen verurate kue?",
           "english": "When does [the train] leave?"
         },
         {
@@ -324,7 +329,7 @@
         },
         {"id": "two-tickets", "ringa": "[Du] birete po.", "english": "[Two] tickets, please."},
         {"id": "i-need-a-taxi", "ringa": "Takusi obu mi su nodi.", "english": "I need a taxi."},
-        {"id": "stop-here", "ringa": "In-dito sutopu po.", "english": "Please stop here."},
+        {"id": "stop-here", "ringa": "Hira sutopu po.", "english": "Please stop here."},
         {
           "id": "train-is-late",
           "ringa": "Vagon su supeto ankomu.",
@@ -374,7 +379,7 @@
       "phrases": [
         {
           "id": "room-free",
-          "ringa": "Raumu vaki obu tu su habe kue?",
+          "ringa": "Raumu vurai obu tu su habe kue?",
           "english": "Do you have a free room?"
         },
         {"id": "for-two-nights", "ringa": "Poru [du] nota po.", "english": "For [two] nights, please."},
@@ -536,7 +541,7 @@
         {"id": "will-it-rain", "ringa": "Regen su zifare kue?", "english": "Will it rain?"},
         {"id": "the-sun-shines", "ringa": "Soru su radia.", "english": "The sun is shining."},
         {"id": "i-am-cold", "ringa": "Mi su korudo.", "english": "I'm cold."},
-        {"id": "what-time-is-it", "ringa": "Tenpo su wato kue?", "english": "What time is it?"},
+        {"id": "what-time-is-it", "ringa": "Ora su wato kue?", "english": "What time is it?"},
         {"id": "three-oclock", "ringa": "Ora [tiri].", "english": "[Three] o'clock."},
         {"id": "half-past-three", "ringa": "Ora tiri e harufu.", "english": "Half past three."},
         {"id": "photo", "ringa": "Foto obu mi su kan maka kue?", "english": "May I take a photo?"}

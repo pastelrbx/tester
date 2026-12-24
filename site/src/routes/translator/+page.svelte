@@ -8,6 +8,7 @@
   import makeRinga from '#lib/generated/translator.js';
   import LEX from '#lib/generated/translator-lexicon.json';
   import S from '#lib/shibo.js';
+  import Say from '#lib/components/Say.svelte';
   import PageHead from '#lib/components/PageHead.svelte';
   import { calm, link } from '#lib/site.js';
   import { countWords } from '#lib/count.js';
@@ -175,6 +176,7 @@
             <p class="shibo" class:brush={!calm()}>{#each shParts as p}{#if p.plain}<span class="plain">{p.t}</span>{:else}{p.t}{/if}{/each}</p>
           {/if}
           <div class="actions">
+            <Say text={dir === 'en' ? result.out : text} label={dir === 'en' ? 'Hear it' : 'Hear the Ringa'} />
             <button class="btn small" onclick={() => copy(result.out, 'Copied')}>Copy</button>
             {#if showSh}<button class="btn ghost small" onclick={() => copy(shText, 'Copied Shibo text (needs the Shibo font to display)')}>Copy Shibo text</button>{/if}
             <button class="btn ghost small" onclick={() => copy(location.href, 'Link copied')}>Copy link</button>

@@ -13,6 +13,10 @@
     ['/translator', 'Translator', 'tara', 'English in, Ringa out, and back again, with a word-by-word breakdown.'],
     ['/script', 'Shibo script', 'shibo', 'The shape is the sound: 4 heads, 4 changes and 5 endings spell all 137 signs.'],
     ['/texts', 'Texts', 'rese', 'Stories, dialogues, poems, a lullaby and a recipe, from easy to hard.'],
+    ['/games', 'Games', 'supiru', 'A new word to guess every day, and a one-minute race through the script.'],
+    ['/write', 'Write by hand', 'shibo', 'Draw Shibo with a finger or a mouse. The page reads it and shows you the strokes.'],
+    ['/origins', 'Word origins', 'voruto', 'A map of the languages behind the words, and how many of them you already know.'],
+    ['/downloads', 'Downloads', 'taku', 'A phrasebook to print, flashcards, the Shibo fonts and the whole dictionary as data.'],
     ['/suggest', 'Suggest a word', 'nova', 'Missing a word? The page checks your idea and files it for review.'],
   ];
 
@@ -22,7 +26,7 @@
 
 <svelte:head>
   <title>Ringa · a small language that sounds like Japanese and belongs to everyone</title>
-  <meta name="description" content="Ringa is a constructed language: Japanese-style sounds, international words, about 30 grammar rules, and its own brush script, Shibo." />
+  <meta name="description" content="Ringa is a constructed language: Japanese-style sounds, international words, about 45 small grammar rules, and its own brush script, Shibo." />
 </svelte:head>
 
 <section class="hero">
@@ -34,7 +38,7 @@
         <a class="btn" href={link('/learn/sounds')}>Start lesson 1</a>
         <a class="more" href={link('/dictionary')}>or browse the dictionary →</a>
       </div>
-      <p class="facts"><b>{data.words}</b> words, 115 syllables, about 30 grammar rules, nothing that conjugates, and not a single word borrowed from Japanese. Written in its own brush script, Shibo.</p>
+      <p class="facts"><b>{data.words}</b> words, 115 syllables, about 45 small grammar rules, nothing that conjugates, and not a single word borrowed from Japanese. Written in its own brush script, Shibo.</p>
     </div>
     <SentenceMachine />
   </div>

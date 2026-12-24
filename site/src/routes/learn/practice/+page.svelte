@@ -83,7 +83,7 @@
 
 <div class="wrap crumb"><a href={link('/learn')}>← All lessons</a></div>
 <PageHead title="Practise" shibo="purobe">
-  Words come back just before you would forget them. Get one right and it stays away longer each time.
+  Words come back just before you would forget them. Get one right and it stays away longer each time. For the whole dictionary there is an <a href="{link('/downloads')}#flashcards">Anki deck</a>.
 </PageHead>
 
 <div class="wrap">

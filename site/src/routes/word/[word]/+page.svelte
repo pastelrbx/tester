@@ -4,6 +4,7 @@
   import { convert, units } from '#lib/shibo.js';
   import { link, strip, SITE_URL } from '#lib/site.js';
   import { wordRoute } from '#lib/words.js';
+  import Say from '#lib/components/Say.svelte';
 
   let { data } = $props();
   const p = $derived(data.word);
@@ -72,6 +73,7 @@
   <ul class="ex">
     {#each list as ex}
       <li>
+        <Say text={ex.r} class="hear" />
         <p class="ri" lang="x-ringa">{#each pieces(ex) as t}{#if t.me}<mark>{t.t}</mark>{:else if t.to}<a href={link(wordRoute(t.to))}>{t.t}</a>{:else}{t.t}{/if}{/each}</p>
         <p class="sh" aria-hidden="true">{shiboOf(ex.r)}</p>
         <p class="en">{ex.e}</p>
@@ -119,6 +121,7 @@
           {#if p.s[0].n}<p class="usage">{@html p.s[0].n}</p>{/if}
         {/if}
         <div class="acts">
+          <Say text={bare} label="Hear it" />
           <button class="btn small" onclick={share}>Share this word</button>
           <button class="btn ghost small" onclick={() => copy(convert(bare), 'shibo')}>Copy the Shibo</button>
           <span class="said" aria-live="polite">{#if said}<span in:fly={{ y: 6, duration: 200 }}>{said === 'link' ? 'Link copied' : 'Shibo copied'}</span>{/if}</span>
@@ -156,6 +159,7 @@
         <div>
           <h2>Where it comes from</h2>
           {@render origin(p.s[0])}
+          {#if p.s[0].ety.length}<p class="trail"><a href="{link('/origins')}#word={encodeURIComponent(p.w)}">Follow {p.w} on the map of languages</a></p>{/if}
         </div>
       </section>
     {/if}
@@ -220,6 +224,8 @@
   .none { color: var(--muted); }
 
   .ex { list-style: none; margin: 0; padding: 0; }
+  .trail { margin: 16px 0 0; }
+  .ex :global(.hear) { float: right; margin: 0 0 6px 12px; }
   .ex li { padding: 16px 0; border-bottom: 2px dashed var(--line); }
   .ex li:first-child { padding-top: 0; }
   .ex li:last-child { border: 0; }

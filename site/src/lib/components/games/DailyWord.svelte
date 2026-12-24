@@ -203,7 +203,7 @@
           {#if practice}<button class="btn ghost" onclick={begin}>Back to the daily word</button>{/if}
         </div>
         {#if text}<textarea class="copyme" readonly rows={guesses.length + 2} aria-label="Your result, ready to copy" onfocus={(e) => e.currentTarget.select()}>{text}</textarea>{/if}
-        <p class="more"><a href="{link('/dictionary')}#{entry.word}">Look up {entry.word} in the dictionary</a></p>
+        <p class="more"><a href={link('/word/' + entry.word)}>See {entry.word} in sentences</a></p>
       </div>
     {:else}
       <Pad onkey={(k) => edit(press(typing, k))} onback={() => edit(erase(typing))} pend={typing.pend} marks={keys}>

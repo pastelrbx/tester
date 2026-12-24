@@ -217,7 +217,7 @@
         <button class="chip" onclick={() => (playing ? pause() : play())}>{playing ? 'Pause' : at < 0 ? 'Again' : 'Go on'}</button>
         <button class="chip" aria-pressed={slow} onclick={() => again(() => (slow = !slow))}>Slow</button>
         <button class="chip" aria-pressed={aloud && !broken} title={broken ? 'The voice did not load. Press to try again' : 'Read aloud'} onclick={() => again(() => { aloud = broken || !aloud; broken = false; remember(); })}>Sound</button>
-      {:else if w && !w.n}<a class="chip" href="{link('/dictionary')}#{encodeURIComponent(w.r)}">Dictionary</a>{/if}
+      {:else if w && !w.n}<a class="chip" href={link('/word/' + w.r)}>Its page</a>{/if}
       <button class="chip x" aria-label="Close" onclick={close}>×</button>
     </div>
   </div>

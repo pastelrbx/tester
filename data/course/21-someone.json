@@ -15,7 +15,9 @@
     {"word": "anda", "en": "other, another", "gloss": "other"},
     {"word": "taku", "en": "take"},
     {"word": "vone", "en": "live (somewhere)", "gloss": "live"},
-    {"word": "soka", "en": "search, look for", "gloss": "search"}
+    {"word": "soka", "en": "search, look for", "gloss": "search"},
+    {"word": "hira", "en": "here"},
+    {"word": "dara", "en": "there"}
   ],
   "body": [
     {
@@ -38,7 +40,7 @@
     {"ri": "Un anda obu jumi su herupu.", "en": "We help each other."},
     {
       "tip": "Here and there",
-      "text": "Join **in-** to *this* and *that*: **in-dito** here, **in-dato** there. **Mi su in-dito vone.** I live here."
+      "text": "**hira** is *here* and **dara** is *there*. They rhyme with **wara** where, and stand in the same place: **Mi su hira vone.** I live here. For movement add **na**: **Hira na komen!** Come here! You may also hear **in-dito** and **in-dato**, *in this* and *in that*."
     }
   ],
   "practice": [
@@ -51,10 +53,20 @@
       "why": "With **nyu-** as well, it would say that nobody does *not* know."
     },
     {"do": "build", "en": "The fish was eaten.", "ri": "Fisu obu eman su zoeda."},
-    {"do": "type", "en": "I live here.", "ri": "Mi su in-dito vone."},
+    {
+      "do": "type",
+      "en": "I live here.",
+      "ri": "Mi su hira vone.",
+      "alt": ["Mi su in-dito vone."]
+    },
     {"do": "build", "en": "We help each other.", "ri": "Un anda obu jumi su herupu."},
     {"do": "type", "en": "I see something.", "ri": "Etova obu mi su veda."},
     {"do": "build", "en": "The child sees itself.", "ri": "Sebi obu kindu su veda."},
-    {"do": "build", "en": "The cat is sleeping there.", "ri": "Kato su in-dato doma."}
+    {
+      "do": "build",
+      "en": "The cat is sleeping there.",
+      "ri": "Kato su dara doma.",
+      "alt": ["Kato su in-dato doma."]
+    }
   ]
 }

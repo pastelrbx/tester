@@ -35,8 +35,12 @@ const index = JSON.parse(fs.readFileSync(path.join(BUILD, 'search.json'), 'utf8'
 
   const topic = (q, re) => { if (!search(q).topics.some((t) => re.test(t.t))) fail(`“${q}”: no topic like ${re}, got ${search(q).topics.map((t) => t.t).join(' | ')}`); };
   topic('negation', /negat/i); topic('plurel', /plural/i); topic('questions', /question/i); topic('word order', /order/i); topic('pronuns', /pronoun/i);
+  for (const id of fs.readdirSync(path.join(BUILD, 'learn')).filter((f) => f.endsWith('.html') && f !== 'practice.html').map((f) => f.slice(0, -5)))
+    if (!index.topics.some((t) => t.h === '/learn/' + id)) fail(`lesson ${id} is not in the search`);
+  for (const [w] of index.words) if (!fs.existsSync(path.join(BUILD, 'word', w + '.html'))) fail(`“${w}” has no page`);
   const page = (q, h) => { if (search(q).pages[0]?.h !== h) fail(`“${q}”: first page is ${search(q).pages[0]?.h}, wanted ${h}`); };
   page('translater', '/translator'); page('dictionary', '/dictionary'); page('shibo script', '/script');
+  page('write', '/write'); page('origins', '/origins'); page('games', '/games'); page('downloads', '/downloads'); page('review', '/learn/practice');
   if (search('xqzvwk').total || search('').total) fail('nonsense or nothing should find nothing');
   if (distance('freind', 'friend') !== 1) fail('swapped letters should be one typo');
 

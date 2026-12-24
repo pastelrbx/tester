@@ -1,18 +1,20 @@
 import { resolve } from '$app/paths';
 
-/* The pages, in menu order. href is the route; the file on disk is <route>.html. */
+/* The pages, in menu order. href is the route; the file on disk is <route>.html.
+   'more' puts a page under More in the header, so that the menu stays on one row. */
 export const PAGES = [
   ['/', 'Home'],
   ['/dictionary', 'Dictionary'],
-  ['/origins', 'Origins'],
   ['/learn', 'Learn'],
   ['/script', 'Shibo script'],
   ['/texts', 'Texts'],
   ['/games', 'Games'],
   ['/translator', 'Translator'],
-  ['/downloads', 'Downloads'],
-  ['/suggest', 'Suggest'],
   ['/ringa/', 'Reference'],
+  ['/write', 'Write by hand', 'more'],
+  ['/origins', 'Word origins', 'more'],
+  ['/downloads', 'Downloads', 'more'],
+  ['/suggest', 'Suggest a word', 'more'],
 ];
 
 export const REPO = 'https://github.com/pastelrbx/tester';

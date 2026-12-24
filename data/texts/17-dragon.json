@@ -29,7 +29,7 @@
         },
         {
           "who": "B",
-          "ri": "Nei. Supura gorudo, niman su kan gudo doma.",
+          "ri": "Nei. Supura gorudo, niman su gudo kan doma.",
           "en": "No. Nobody can sleep well on gold."
         },
         {
@@ -73,7 +73,7 @@
         },
         {
           "who": "B",
-          "ri": "Ya. Mi obu peso su veda wen, onu su ran.",
+          "ri": "Ya. Mi obu peso su veda wen, juonu su ran.",
           "en": "Yes. When people see me, they run."
         },
         {"who": "A", "ri": "Mi su nyuran.", "en": "I'm not running."},

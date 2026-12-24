@@ -18,8 +18,8 @@ const CACHE = PREFIX + version;
 const SLOW = 4000;                                           // ms to wait for the network when there is a saved copy
 
 const clean = (list) => list.map(({ path }) => path.replace(/^\//, ''));
-const BUILT = clean(immutable).filter((p) => !p.endsWith('.woff'));                 // every browser with service workers reads .woff2
-const PAGES = clean(prerendered);
+const BUILT = clean(immutable).filter((p) => !/\.(woff|mp3)$/.test(p));               // every browser with service workers reads .woff2; the voice is saved when first used
+const PAGES = clean(prerendered).filter((p) => !p.startsWith('word/'));             // over a thousand pages: their data is in BUILT, see networkFirst
 const STATIC = clean(assets).filter((p) => /\.(png|ico|webmanifest)$|^[^/]+\.svg$/.test(p));   // other files are saved when first used
 const SAVED = new Set([...BUILT, ...PAGES, ...STATIC]);
 const ENTRY = BUILT.filter((p) => /\/entry\/start\./.test(p));
@@ -106,6 +106,8 @@ async function networkFirst(event, path) {
   } catch (e) {
     const hit = await copy;
     if (hit) return hit;
+    // a word's page opened directly: the dictionary has the word too
+    if (event.request.mode === 'navigate' && path.startsWith('word/')) return Response.redirect(`${SCOPE}dictionary#${path.slice(5).replace(/\.html$/, '')}`);
     if (event.request.mode === 'navigate') return offlinePage();
     throw e;
   } finally {

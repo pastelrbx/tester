@@ -5,7 +5,7 @@
   import Sh from '#lib/components/Sh.svelte';
   import Say from '#lib/components/Say.svelte';
   import S from '#lib/shibo.js';
-  import { calm } from '#lib/site.js';
+  import { calm, link } from '#lib/site.js';
   import { say } from '#lib/voice.js';
 
   const { V, C, cp, ch, SIGN } = S;
@@ -111,6 +111,7 @@
       </div>
     </div>
   </div>
+  <p class="byhand"><a class="btn" href={link('/write')}>Write Shibo by hand</a> <span class="muted">Draw a sign and have it read, or practise the strokes.</span></p>
 </section>
 
 <section class="band">
@@ -250,6 +251,7 @@
   .controls input:focus { outline: none; box-shadow: inset 0 0 0 3px var(--blue), 5px 5px 0 var(--pink-ink); }
   .presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .presets .chip { background: var(--paper); }
+  .byhand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 24px 0 0; }
   :global(.flyer) { position: fixed; z-index: 90; line-height: 1.15; color: var(--pink); pointer-events: none; }
 
   .band { padding: clamp(40px, 6vw, 76px) 0 0; }

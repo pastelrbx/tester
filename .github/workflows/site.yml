@@ -84,6 +84,9 @@ jobs:
       - name: Check every word and sound sequence can be spoken
         run: node tools/test_speech.js
 
+      - name: Test the Shibo handwriting reader on simulated drawings
+        run: node tools/test_handwriting.js
+
       - name: Find the Pages base path
         id: pages
         if: github.event_name != 'pull_request'

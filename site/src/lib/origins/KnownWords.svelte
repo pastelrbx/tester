@@ -27,7 +27,7 @@
   const wide = $derived(chosen.map((c) => [c, new Set([c, ...groupsOf(c)])]));
   const inks = $derived(dots.map((d) => { const hit = wide.find(([, set]) => d.codes.some((c) => set.has(c))); return hit ? family(hit[0]).ink : d.world ? 'world' : ''; }));
   const known = $derived(inks.filter((k) => k && k !== 'world').length);
-  const world = $derived(dots.filter((d) => d.world).length);
+  const world = $derived(dots.filter((d) => d.world));
 
   const step = $derived(width < 520 ? 13 : 18);
   const cols = $derived(Math.max(10, Math.floor(width / step)));
@@ -59,7 +59,7 @@
   {:else}
     Pick a language you know.
   {/if}
-  Another {world} are international words such as <i>piza</i> and <i>foto</i>.
+  {#if world.length > 1}Another {world.length} are international words, such as <i>{world[0].word}</i> and <i>{world.at(-1).word}</i>.{/if}
 </p>
 
 <div class="field" bind:clientWidth={width}>

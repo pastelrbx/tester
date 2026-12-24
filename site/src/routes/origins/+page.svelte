@@ -23,6 +23,7 @@
   const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
   const tally = (list) => { const c = countWords(list); return [c.words || !c.affixes ? plural(c.words, 'word', 'words') : '', c.affixes ? plural(c.affixes, 'prefix or suffix', 'prefixes and suffixes') : ''].filter(Boolean).join(' and '); };
   const realLangs = O.langs.filter((l) => !isGroup(l.code)).length;
+  const families = ['gem', 'gmq', 'roa', 'sla'].filter((c) => O.byCode.has(c)).map((c) => names[c]);
   const top = O.langs[0].words;
 
   /* what is open: nothing (all languages), a language (maybe narrowed to words shared with another,
@@ -240,7 +241,7 @@
 
 <section class="wrap how" id="how">
   <h2>How to read this</h2>
-  <p>The languages and source words are the ones in the dictionary. A language is counted when the dictionary lists one of its words for the Ringa word, so a word with six languages counts for all six. The dictionary does not say which one came first. A few words are listed only as “Slavic” or “Scandinavian”; if you tick a language from that family above, they count too.</p>
+  <p>The languages and source words are the ones in the dictionary. A language is counted when the dictionary lists one of its words for the Ringa word, so a word with six languages counts for all six. The dictionary does not say which one came first.{#if families.length} Some words are listed under a whole family ({families.join(', ')}); if you tick a language from that family above, they count too.{/if}</p>
   <p>The letter tiles are worked out on this page by comparing spellings. They show how far a source is from the Ringa word, not how the word was made. Circles start at each language's home and move apart until they fit, so read the map as a rough guide to geography.</p>
 </section>
 

@@ -111,7 +111,7 @@
       </div>
     </div>
   </div>
-  <p class="byhand"><a class="btn" href={link('/write')}>Write Shibo by hand</a> <span class="muted">Draw a sign and have it read, or practise the strokes. To read faster, play <a href="{link('/games')}#sprint">Shibo sprint</a>.</span></p>
+  <p class="byhand"><a class="btn" href={link('/write')}>Write Shibo by hand</a> <span class="muted">Draw a sign and have it read, or practise the strokes. To read faster, play <a href="{link('/games')}#sprint">Shibo sprint</a>. Or see <a href={link('/name')}>your own name in Shibo</a>.</span></p>
 </section>
 
 <section class="band">

@@ -13,7 +13,7 @@ export const prerender = true;
 const TEXTS = Object.values(import.meta.glob('/src/lib/generated/texts.json', { eager: true, import: 'default' })).flat();
 
 // pages whose headings are not topics
-const NO_TOPICS = ['/', '/dictionary', '/translator', '/suggest', '/write', '/learn'];
+const NO_TOPICS = ['/', '/dictionary', '/translator', '/suggest', '/write', '/name', '/learn'];
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', '#39': "'" };
 const text = (html) => strip(html).replace(/&(\w+|#39);/g, (m, n) => ENTITIES[n] ?? m).replace(/\s+/g, ' ').trim();

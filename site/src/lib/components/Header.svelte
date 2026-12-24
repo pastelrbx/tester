@@ -213,7 +213,7 @@
   .compact.open .pages { margin-top: 0; }
   .compact .nav { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px;
     max-height: 0; visibility: hidden; transition: max-height .45s var(--ease-out), visibility 0s .45s; }
-  .compact.open .nav { max-height: 760px; visibility: visible; transition: max-height .5s var(--ease-out), visibility 0s; }
+  .compact.open .nav { max-height: 900px; visibility: visible; transition: max-height .5s var(--ease-out), visibility 0s; }
   .compact .nav a { grid-column: 1 / -1; font: 400 26px/1.2 var(--display); padding: 10px 2px; border-bottom: 2px dashed var(--line); border-radius: 0; }
   .compact .nav a:first-child { margin-top: 10px; }
   .compact .nav a.extra { grid-column: auto; font: 700 17px/1.3 var(--text); padding: 13px 2px; }

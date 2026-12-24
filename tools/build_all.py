@@ -19,9 +19,10 @@ Usage: python3 tools/build_all.py        (pip install jsonschema markdown genank
   14. node tools/test_origins.js      the Origins page: languages on the map, counts, letter tiles
   15. node tools/test_handwriting.js  the Write page reads simulated handwriting
   16. node tools/test_speech.js       every word and sound sequence can be spoken (the sound itself: with ffmpeg)
-  17. npm run build (in site/)        the downloads, the website and the word pages' pictures, into site/build/ (npm ci first if needed)
-  18. node tools/test_search.js       quick search on the built site: results, typos and links
-Steps 9-18 are skipped without node. Stops at the first failure.
+  17. node tools/test_names.js        names from other languages become legal Ringa
+  18. npm run build (in site/)        the downloads, the website and the word pages' pictures, into site/build/ (npm ci first if needed)
+  19. node tools/test_search.js       quick search on the built site: results, typos and links
+Steps 9-19 are skipped without node. Stops at the first failure.
 Then preview with: cd site && npm run preview   (or npm run dev while editing the pages)
 """
 import os, shutil, subprocess, sys
@@ -40,7 +41,7 @@ def main():
         print('(node not found: JavaScript tests and the website build skipped)')
         return 0
     for test in ('test_suggest.js', 'test_translator.js', 'test_counts.js', 'test_course.js', 'test_games.js',
-                 'test_origins.js', 'test_handwriting.js', 'test_speech.js'):
+                 'test_origins.js', 'test_handwriting.js', 'test_speech.js', 'test_names.js'):
         print(f'== {test}', flush=True)
         if subprocess.call(['node', os.path.join(HERE, test)]):
             return 1

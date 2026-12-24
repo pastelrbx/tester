@@ -14,6 +14,7 @@
     ['/script', 'Shibo script', 'shibo', 'The shape is the sound: 4 heads, 4 changes and 5 endings spell all 137 signs.'],
     ['/texts', 'Texts', 'rese', 'Stories, dialogues, poems, a lullaby and a recipe, from easy to hard.'],
     ['/games', 'Games', 'supiru', 'A new word to guess every day, and a one-minute race through the script.'],
+    ['/name', 'Your name in Shibo', 'noma', 'Type your name, hear how Ringa says it, and keep it as a picture.'],
     ['/write', 'Write by hand', 'shibo', 'Draw Shibo with a finger or a mouse. The page reads it and shows you the strokes.'],
     ['/origins', 'Word origins', 'voruto', 'A map of the languages behind the words, and how many of them you already know.'],
     ['/downloads', 'Downloads', 'taku', 'A phrasebook to print, flashcards, the Shibo fonts and the whole dictionary as data.'],

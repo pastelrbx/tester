@@ -156,6 +156,7 @@
   /* it may shrink, so that an overflow is measurable (scrollWidth) */
   .nav { display: flex; align-items: center; gap: 2px; flex: 0 1 auto; overflow: hidden; }
   .row .nav { margin-left: auto; }
+  .row .nav a, .row .more button { padding-inline: 8px; }
   /* the name in the corner is the way home, and More has the rest */
   .row .home, .stack .home, .row .extra, .stack .extra { display: none; }
   .nav a, .more button { position: relative; flex: none; padding: 8px 10px 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15.5px; white-space: nowrap; border-radius: 8px; transition: background-color .15s; }

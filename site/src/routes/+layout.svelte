@@ -8,6 +8,9 @@
   import '#lib/styles/global.css';
   import Header from '#lib/components/Header.svelte';
   import Footer from '#lib/components/Footer.svelte';
+  import SearchPalette from '#lib/components/SearchPalette.svelte';
+  import Notices from '#lib/components/Notices.svelte';
+  import { palette } from '#lib/app-state.svelte.js';
   import { onNavigate } from '$app/navigation';
   import { calm } from '#lib/site.js';
 
@@ -30,9 +33,11 @@
 <a class="skip" href="#main">Skip to the content</a>
 <Header />
 <main id="main" tabindex="-1">
-  {@render children()}
+  {#key palette.turn}{@render children()}{/key}
 </main>
 <Footer />
+<SearchPalette />
+<Notices />
 
 <style>
   .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--yellow); color: var(--on-yellow); padding: 8px 14px; border-radius: 8px; font-weight: 700; }

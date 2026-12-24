@@ -1,16 +1,18 @@
 <script>
-  /* Site header: brand, the page menu, the Shibo style switch and the theme switch.
+  /* Site header: brand, the page menu, the quick search button, the Shibo style switch and the theme switch.
      The layout is measured, not guessed from breakpoints: the menu sits on one row with
      the brand if it fits, else on a row of its own, else behind a Menu button. That holds
      at any zoom, font or window size, and when pages are added. */
   import { page } from '$app/state';
   import { PAGES, link, calm } from '#lib/site.js';
   import { convert } from '#lib/shibo.js';
+  import { palette, paintBar } from '#lib/app-state.svelte.js';
   import { onMount, tick } from 'svelte';
 
   let mode = $state('row');          // 'row' | 'stack' | 'compact'
   let open = $state(false);
   let sans = $state(false);
+  let mac = $state(false);
   let navEl, menuBtn;
 
   const current = $derived.by(() => {
@@ -31,12 +33,13 @@
 
   onMount(() => {
     sans = document.documentElement.dataset.shiboFont === 'sans';
+    mac = /Mac|iPhone|iPad/.test(navigator.platform);
     fit();
     let q = 0;
     const onResize = () => { cancelAnimationFrame(q); q = requestAnimationFrame(fit); };
     addEventListener('resize', onResize);
     document.fonts?.ready.then(fit);
-    const onKey = (e) => { if (e.key === 'Escape' && open) { open = false; menuBtn?.focus(); } };
+    const onKey = (e) => { if (e.key === 'Escape' && open && !palette.open) { open = false; menuBtn?.focus(); } };
     document.addEventListener('keydown', onKey);
     return () => { removeEventListener('resize', onResize); document.removeEventListener('keydown', onKey); };
   });
@@ -66,6 +69,7 @@
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     flip(() => {
       root.dataset.theme = dark ? 'light' : 'dark';
+      paintBar(root.dataset.theme);
       try { localStorage.setItem('ringa-theme', root.dataset.theme); } catch {}
     }, e.currentTarget);
   }
@@ -98,6 +102,10 @@
       {/each}
     </nav>
     <div class="tools">
+      <button class="tool find" onclick={() => { open = false; palette.open = true; }} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /" aria-label="Search" title="Search ({mac ? '⌘' : 'Ctrl '}K or /)">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6" /><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+        <span class="fl">Search</span>
+      </button>
       <button class="menu" bind:this={menuBtn} aria-expanded={open} aria-controls="nav" onclick={() => (open = !open)}>
         <span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span>
       </button>
@@ -140,6 +148,9 @@
   .tool:hover { border-color: var(--ink); }
   .tool:active { transform: scale(.94); }
   .tool .sh { font-size: 22px; line-height: 1; color: var(--blue); }
+  .find { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .find svg { transition: transform .4s var(--ease-spring); }
+  .find:hover svg { transform: rotate(-14deg) scale(1.12); }
   .theme { width: 40px; padding: 0; justify-content: center; }
   .theme svg { transition: transform .6s var(--ease-spring); }
   .theme:hover svg { transform: rotate(180deg); }
@@ -151,6 +162,10 @@
   .open .bars { background: transparent; }
   .open .bars::before { transform: rotate(45deg); }
   .open .bars::after { transform: rotate(-45deg); }
+
+  /* one row: the menu needs the room, so Search is its icon only */
+  .row .fl, .compact .fl { display: none; }
+  .row .find, .compact .find { width: 40px; padding: 0; justify-content: center; }
 
   /* nav on its own row */
   .stack .bar { flex-wrap: wrap; }
@@ -183,6 +198,11 @@
     .compact .menu-label { display: none; }
     .compact .menu { padding: 0 12px; }
     .compact .tl { display: none; }
+    .tools { gap: 6px; }
+    .tool { padding: 0 9px; }
+    .theme { padding: 0; }
     .brand .name { font-size: 25px; }
   }
+  /* the smallest phones: the stamp alone is the way home */
+  @media (max-width: 350px) { .brand .name { display: none; } }
 </style>

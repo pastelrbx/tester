@@ -72,6 +72,12 @@ jobs:
       - name: Check every page shows the same word count
         run: node tools/test_counts.js
 
+      - name: Check and build the course
+        run: python3 tools/build_course.py
+
+      - name: Test the course exercises
+        run: node tools/test_course.js
+
       - name: Find the Pages base path
         id: pages
         if: github.event_name != 'pull_request'

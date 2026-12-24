@@ -7,7 +7,7 @@
   let { data } = $props();
 
   const INDEX = [
-    ['/learn', 'Learn', 'apuna', 'Ten short lessons, from the sound grid to relative clauses. About ten minutes each, with a self-check at the end.'],
+    ['/learn', 'Learn', 'apuna', 'Short lessons from your first hello to whole stories, with sentences to build and words to review.'],
     ['/dictionary', 'Dictionary', 'buku', 'Every word, where it comes from, and how it looks in Shibo. Search in English, Ringa or Shibo.'],
     ['/translator', 'Translator', 'tara', 'English in, Ringa out, and back again, with a word-by-word breakdown.'],
     ['/script', 'Shibo script', 'shibo', 'The shape is the sound: 4 heads, 4 changes and 5 endings spell all 137 signs.'],
@@ -15,7 +15,7 @@
     ['/suggest', 'Suggest a word', 'nova', 'Missing a word? The page checks your idea and files it for review.'],
   ];
 
-  const HELLO = [['Hayo!', 'hello'], ['Mogen gudo!', 'good morning'], ['Gurashi!', 'thanks'], ['Sori!', 'sorry, excuse me'], ['Ya', 'yes'], ['Chao!', 'bye']];
+  const HELLO = [['Hayo!', 'hello'], ['Mogen gudo!', 'good morning'], ['Gurashi!', 'thanks'], ['Padon!', 'sorry, excuse me'], ['Ya', 'yes'], ['Chao!', 'bye']];
   let flipped = $state(HELLO.map(() => false));
 </script>
 
@@ -30,7 +30,7 @@
       <h1 class="title"><span class="print">Ringa</span><span class="ghost sh brush" aria-hidden="true" data-deco>{convert('ringa')}</span></h1>
       <p class="lede">A small made-up language. It sounds like Japanese, but its words come from all over the world, so you already half-know them: <span class="hl">vata</span> is water, <span class="hl">buku</span> is book, <span class="hl">muzika</span> is music.</p>
       <div class="cta">
-        <a class="btn" href={link('/learn')}>Start lesson 1</a>
+        <a class="btn" href={link('/learn/sounds')}>Start lesson 1</a>
         <a class="more" href={link('/dictionary')}>or browse the dictionary →</a>
       </div>
       <p class="facts"><b>{data.words}</b> words, 115 syllables, about 30 grammar rules, nothing that conjugates, and not a single word borrowed from Japanese. Written in its own brush script, Shibo.</p>
@@ -104,7 +104,7 @@
         </button>
       {/each}
     </div>
-    <p class="after"><a class="btn pink" href={link('/learn')}>Take the ten lessons</a></p>
+    <p class="after"><a class="btn pink" href={link('/learn')}>Take the course</a></p>
   </div>
 </section>
 

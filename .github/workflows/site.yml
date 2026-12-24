@@ -72,6 +72,9 @@ jobs:
       - name: Check every page shows the same word count
         run: node tools/test_counts.js
 
+      - name: Test the Shibo handwriting reader on simulated drawings
+        run: node tools/test_handwriting.js
+
       - name: Find the Pages base path
         id: pages
         if: github.event_name != 'pull_request'

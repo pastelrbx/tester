@@ -11,6 +11,7 @@ export const PAGES = [
   ['/games', 'Games'],
   ['/translator', 'Translator'],
   ['/ringa/', 'Reference'],
+  ['/playground', 'Sentence playground', 'more'],
   ['/name', 'Your name in Shibo', 'more'],
   ['/write', 'Write by hand', 'more'],
   ['/origins', 'Word origins', 'more'],

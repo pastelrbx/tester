@@ -78,6 +78,9 @@ jobs:
       - name: Test the translator
         run: node tools/test_translator.js
 
+      - name: Test the rules of the sentence playground
+        run: node tools/test_playground.js
+
       - name: Test how names are adapted (Your name page)
         run: node tools/test_names.js
 

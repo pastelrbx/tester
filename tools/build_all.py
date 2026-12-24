@@ -3,27 +3,32 @@
 
 Usage: python3 tools/build_all.py        (pip install jsonschema markdown genanki reportlab fonttools)
 
-  1. tools/format_data.py --check   data/ is in house JSON style
-  2. tools/validate_data.py         every data file matches its JSON Schema
-  3. tools/check_ringa.py           phonology, etymology, gender and example checks
-  4. tools/build_docs.py            the reference (site/static/ringa/*.md, site/src/lib/generated/reference.json)
-  5. tools/build_site.py            site/src/lib/generated/lexicon.json, rules.json and the fonts
-  6. tools/build_translator.py      site/src/lib/generated/translator.js and translator-lexicon.json
-  6b. tools/build_course.py         checks data/course/ and writes site/src/lib/generated/course.json
-  7. node tools/test_suggest.js     the Suggest page's checks agree with check_ringa.py
-  8. node tools/test_translator.js  translator regression test
-  9. node tools/test_counts.js      every page shows the same number of words
-  9b. node tools/test_course.js     the Learn page accepts right answers and explains wrong ones
-  10. npm run build (in site/)      the website, into site/build/ (runs npm ci first if needed)
-  11. node tools/test_search.js     quick search on the built site: results, typos and links
-Steps 7-11 are skipped without node. Stops at the first failure.
+  1.  tools/format_data.py --check    data/ is in house JSON style
+  2.  tools/validate_data.py          every data file matches its JSON Schema
+  3.  tools/check_ringa.py            phonology, etymology, gender and example checks
+  4.  tools/build_docs.py             the reference (site/static/ringa/*.md, site/src/lib/generated/reference.json)
+  5.  tools/build_site.py             site/src/lib/generated/lexicon.json, rules.json and the fonts
+  6.  tools/build_translator.py       site/src/lib/generated/translator.js and translator-lexicon.json
+  7.  tools/build_course.py           checks data/course/, site/src/lib/generated/course.json
+  8.  tools/build_texts.py            checks the reading texts, site/src/lib/generated/texts.json
+  9.  node tools/test_suggest.js      the Suggest page's checks agree with check_ringa.py
+  10. node tools/test_translator.js   translator regression test
+  11. node tools/test_counts.js       every page shows the same number of words
+  12. node tools/test_course.js       the Learn page accepts right answers and explains wrong ones
+  13. node tools/test_games.js        the rules of the games page: marking, daily word, streaks, typing
+  14. node tools/test_origins.js      the Origins page: languages on the map, counts, letter tiles
+  15. node tools/test_handwriting.js  the Write page reads simulated handwriting
+  16. node tools/test_speech.js       every word and sound sequence can be spoken (the sound itself: with ffmpeg)
+  17. npm run build (in site/)        the downloads and the website, into site/build/ (runs npm ci first if needed)
+  18. node tools/test_search.js       quick search on the built site: results, typos and links
+Steps 9-18 are skipped without node. Stops at the first failure.
 Then preview with: cd site && npm run preview   (or npm run dev while editing the pages)
 """
 import os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEPS = [['format_data.py', '--check'], ['validate_data.py'], ['check_ringa.py'], ['build_docs.py'],
-         ['build_site.py'], ['build_translator.py'], ['build_course.py']]
+         ['build_site.py'], ['build_translator.py'], ['build_course.py'], ['build_texts.py']]
 
 
 def main():
@@ -34,7 +39,8 @@ def main():
     if not shutil.which('node'):
         print('(node not found: JavaScript tests and the website build skipped)')
         return 0
-    for test in ('test_suggest.js', 'test_translator.js', 'test_counts.js', 'test_course.js'):
+    for test in ('test_suggest.js', 'test_translator.js', 'test_counts.js', 'test_course.js', 'test_games.js',
+                 'test_origins.js', 'test_handwriting.js', 'test_speech.js'):
         print(f'== {test}', flush=True)
         if subprocess.call(['node', os.path.join(HERE, test)]):
             return 1

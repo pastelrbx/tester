@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "moon",
+  "title": "Runa e eima",
+  "english": "The moon and the bucket",
+  "kind": "story",
+  "level": 2,
+  "intro": "Nora can’t sleep, and finds something round and bright in the yard.",
+  "practises": "The past with zo-",
+  "names": {"Nora": "a child"},
+  "blocks": [
+    {
+      "lines": [
+        {"ri": "In-hausu piti, Nora e opa su zovone.", "en": "In a small house lived Nora and Grandpa."},
+        {"ri": "Un nota, Nora su nyuzokan doma.", "en": "One night, Nora could not sleep."},
+        {"ri": "In-hofu, eima su zoesuta.", "en": "In the yard there was a bucket."},
+        {"ri": "In-eima, vata su zoesuta.", "en": "In the bucket there was water."},
+        {"ri": "E in-vata, runa su zoesuta!", "en": "And in the water there was the moon!"}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "“Vau!” obu Nora su zosage. “Nun runa obu mi su habe!”",
+          "en": "“Wow!” said Nora. “Now I have the moon!”"
+        },
+        {
+          "ri": "Eima obu Nora su zotaku. Eima su zopeza.",
+          "en": "Nora took the bucket. The bucket was heavy."
+        },
+        {
+          "ri": "Nora su zowanda. In-vata, runa su zodansa.",
+          "en": "Nora walked. In the water, the moon danced."
+        },
+        {"ri": "“Opa! Veka! Runa obu mi su habe!”", "en": "“Grandpa! Wake up! I have the moon!”"}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Opa su zoveka. Eima obu juonu su zoguke.",
+          "en": "Grandpa woke up. They looked at the bucket."
+        },
+        {
+          "ri": "In-eima, vata su zoesuta. Aba runa su nyuzoesuta.",
+          "en": "There was water in the bucket. But there was no moon."
+        },
+        {"ri": "“Runa obu mi su zoferiru!” obu Nora su zosage.", "en": "“I lost the moon!” said Nora."},
+        {"ri": "Nora su zopura.", "en": "Nora cried."}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "“Nei,” obu opa su zosage. “In-eima, runa su nyukan vone.”",
+          "en": "“No,” said Grandpa. “The moon can't live in a bucket.”"
+        },
+        {"ri": "Doa obu opa su zoopen.", "en": "Grandpa opened the door."},
+        {"ri": "“Guke! In-himeru, runa su esuta.", "en": "“Look! The moon is in the sky."},
+        {
+          "ri": "Tu obu runa su foruge. Tu su va wen, runa anka va.”",
+          "en": "The moon follows you. When you go, the moon goes too.”"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "In-hofu, Nora e opa su zositsu.", "en": "Nora and Grandpa sat in the yard."},
+        {"ri": "“Nota gudo, runa,” obu Nora su zofurusute.", "en": "“Good night, moon,” whispered Nora."},
+        {"ri": "Dane Nora su zodoma.", "en": "Then Nora slept."},
+        {"ri": "E in-eima, runa su vide zoesuta.", "en": "And in the bucket, the moon was there again."}
+      ]
+    }
+  ]
+}

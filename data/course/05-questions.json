@@ -1,0 +1,67 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 5,
+  "part": 1,
+  "id": "questions",
+  "title": "Asking questions",
+  "can": "ask yes or no questions, and ask who, what, when and why",
+  "stamp": "wato",
+  "words": [
+    {"word": "kue", "en": "turns the sentence into a question", "gloss": "Q"},
+    {"word": "wi", "en": "who"},
+    {"word": "wato", "en": "what, which", "gloss": "what"},
+    {"word": "wara", "en": "where"},
+    {"word": "wen", "en": "when"},
+    {"word": "wa", "en": "why"},
+    {"word": "hu", "en": "how"},
+    {"word": "komen", "en": "come"},
+    {"word": "kapi", "en": "understand"},
+    {"word": "tara", "en": "speak"}
+  ],
+  "body": [
+    {"p": "Put **kue** at the end of any sentence and it becomes a question. Nothing else moves."},
+    {"ri": "Tu su komen kue?", "en": "Are you coming?"},
+    {"ri": "Ringa obu tu su tara kue?", "en": "Do you speak Ringa?"},
+    {"p": "Answer with **Ya** or **Nei**: **Ya, mi su komen.** Yes, I am coming."},
+    {
+      "p": "Question words stand where the answer would stand, with the same tag the answer would have. *Who* does the drinking, so **wi** takes **su**. *What* gets eaten, so **wato** takes **obu**."
+    },
+    {"ri": "Cha obu wi su dirinka kue?", "en": "Who drinks tea?"},
+    {"ri": "Wato obu tu su eda kue?", "en": "What are you eating?"},
+    {"p": "**wen** when and **wa** why have no tag and go first."},
+    {"ri": "Wa bebe su doma kue?", "en": "Why is the baby sleeping?"},
+    {
+      "table": ["Ringa", "Meaning", "Ringa", "Meaning"],
+      "rows": [
+        ["**wi**", "who", "**wen**", "when"],
+        ["**wato**", "what, which", "**wa**", "why"],
+        ["**wara**", "where", "**hu**", "how"]
+      ]
+    },
+    {
+      "talk": "At the café",
+      "lines": [
+        {"who": "Miro", "ri": "Hayo! Wato obu tu su dirinka kue?", "en": "Hello! What are you drinking?"},
+        {"who": "Ana", "ri": "Kafe obu mi su dirinka.", "en": "I am drinking coffee."},
+        {"who": "Miro", "ri": "Kafe su gusuta kue?", "en": "Is the coffee good?"},
+        {"who": "Ana", "ri": "Ya, sere gusuta!", "en": "Yes, very good!"}
+      ]
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "Are you coming?", "ri": "Tu su komen kue?"},
+    {"do": "build", "en": "Who drinks tea?", "ri": "Cha obu wi su dirinka kue?"},
+    {
+      "do": "pick",
+      "q": "**Wato obu kato su eda kue?** What is being asked?",
+      "options": ["What is the cat eating?", "Who is eating the cat?", "Why is the cat eating?"],
+      "answer": 0,
+      "why": "**wato** has **obu**, so it asks about the thing that gets eaten."
+    },
+    {"do": "type", "en": "What is this?", "ri": "Dito su wato kue?"},
+    {"do": "type", "en": "Do you understand?", "ri": "Tu su kapi kue?"},
+    {"do": "build", "en": "Why is the child sleeping?", "ri": "Wa kindu su doma kue?"},
+    {"do": "type", "en": "Who are you?", "ri": "Tu su wi kue?"},
+    {"do": "build", "en": "Do you speak Ringa?", "ri": "Ringa obu tu su tara kue?"}
+  ]
+}

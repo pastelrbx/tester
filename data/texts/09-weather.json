@@ -1,0 +1,48 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "weather",
+  "title": "Veteru de imogen",
+  "english": "Tomorrow’s weather",
+  "kind": "news",
+  "level": 2,
+  "intro": "The evening forecast, almost all of it in the future, with one apology about the past.",
+  "practises": "The future with zi-",
+  "gloss": {"zihogu": "FUT-high"},
+  "blocks": [
+    {
+      "lines": [
+        {"ri": "Aben gudo! Dito su veteru de imogen.", "en": "Good evening! This is tomorrow's weather."},
+        {
+          "ri": "Mogen tema, in-kusuto, nebe su ziesuta.",
+          "en": "In the morning, there will be fog on the coast."
+        },
+        {
+          "ri": "In-norudu, sunegu su zifare. Juruta su zinate.",
+          "en": "In the north, snow will fall. The roads will be wet."
+        },
+        {"ri": "Midagu tema, soru su ziradia.", "en": "At noon, the sun will shine."},
+        {"ri": "In-sudo, dagu su zivarumu.", "en": "In the south, the day will be warm."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Aben tema, sutorumu guroto su zikomen.", "en": "In the evening, a big storm will come."},
+        {
+          "ri": "Voge su zihogu. Jumatorose, in-hafen buribe po!",
+          "en": "The waves will be high. Sailors, please stay in the harbour!"
+        },
+        {"ri": "Shirumu obu nyufageta!", "en": "Don't forget your umbrella!"}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Gesuta jumi su zosage: “Regen su nyuzifare.”",
+          "en": "Yesterday we said: “It will not rain.”"
+        },
+        {"ri": "Regen su zofare. Padon!", "en": "It rained. Sorry!"},
+        {"ri": "Nota gudo!", "en": "Good night!"}
+      ]
+    }
+  ]
+}

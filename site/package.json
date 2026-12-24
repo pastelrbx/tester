@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
+    "prebuild": "python3 ../tools/build_downloads.py && python3 ../tools/test_downloads.py",
     "build": "vite build",
+    "postbuild": "python3 ../tools/build_word_cards.py && node ../tools/test_words.js",
     "preview": "vite preview"
   },
   "devDependencies": {

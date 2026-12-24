@@ -372,7 +372,7 @@
       </div>
       <div class="stamp-s" id="stamp" hidden></div>
     </div>
-    <div class="morae" id="morae" aria-label="Morae"></div>
+    <div class="morae" id="morae" role="group" aria-label="Morae"></div>
     <ul class="checks" id="checks"></ul>
     <div class="send">
       <label class="ack" id="ackWrap" hidden><input type="checkbox" id="ack" /> I mean it as a second meaning of that word (a homonym or an extra sense).</label>

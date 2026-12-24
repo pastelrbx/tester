@@ -1,6 +1,16 @@
 <script>
   import { PAGES, link, REPO } from '#lib/site.js';
   import { convert } from '#lib/shibo.js';
+  import { install, watchInstall, askInstall } from '#lib/app-state.svelte.js';
+  import { onMount } from 'svelte';
+
+  let ios = $state(false);
+  let saved = $state(false);          // the offline copy is on this device
+  onMount(() => {
+    ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    navigator.serviceWorker?.ready.then(() => (saved = true));
+    return watchInstall();
+  });
 </script>
 
 <footer class="foot">
@@ -13,6 +23,16 @@
         <a href="{REPO}/tree/main/data">Source on GitHub</a>
       </nav>
     </div>
+    {#if saved}
+      <p class="app">
+        <span>This site is saved on your device and works offline.</span>
+        {#if install.prompt}
+          <button class="btn small" onclick={askInstall}>Install as an app</button>
+        {:else if ios && !install.installed}
+          <span>To install it, open the Share menu and choose Add to Home Screen.</span>
+        {/if}
+      </p>
+    {/if}
   </div>
 </footer>
 
@@ -26,5 +46,6 @@
   nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-content: flex-start; }
   nav a { color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; }
   nav a:hover { color: var(--blue); text-decoration: underline; }
+  .app { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 24px 0 0; color: var(--muted); font-size: 15px; }
   @media (max-width: 720px) { .cols { grid-template-columns: minmax(0, 1fr); } }
 </style>

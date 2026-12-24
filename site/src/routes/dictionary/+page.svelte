@@ -3,6 +3,7 @@
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import PageHead from '#lib/components/PageHead.svelte';
+  import Say from '#lib/components/Say.svelte';
   import { convert, convert as sh, hasShibo, toLatin } from '#lib/shibo.js';
   import { link, esc, calm } from '#lib/site.js';
   import { countWords } from '#lib/count.js';
@@ -93,7 +94,7 @@
 </svelte:head>
 
 <PageHead title="Every Ringa word" shibo="buku">
-  Search in English or in Ringa, in letters or in Shibo. Each word shows where it comes from and how to write it in Shibo. Click a Shibo spelling to copy it.
+  Search in English or in Ringa, in letters or in Shibo. Click a word for its own page, with example sentences. Press the speaker to hear it, and again to hear it slowly. Click a Shibo spelling to copy it.
 </PageHead>
 
 <div class="tools-row">
@@ -129,7 +130,7 @@
     <div class="entries" class:list>
       {#each rows.slice(0, shown) as e, n (gen + e.i)}
         <article class="entry" class:spot={spot === e.i} id="w-{e.i}" in:fly={enter(n)}>
-          <div class="w">{@html hl(esc(e.word), term)}<span class="pos">{e.posName}</span></div>
+          <div class="w"><a href={link('/word/' + e.word)} title="Open the page of {e.word}">{@html hl(esc(e.word), term)}</a><Say text={e.word} class="hear" /><span class="pos">{e.posName}</span></div>
           <button class="g sh" title="Copy the Shibo spelling" aria-label="Copy the Shibo spelling of {e.word}" onclick={() => copy(e)}>
             {e.sh}
             {#if copied === e.i}<span class="copied" in:fly={{ y: 6, duration: 200 }}>copied</span>{/if}
@@ -147,7 +148,7 @@
   {:else}
     <div class="empty" in:fly={{ y: 10, duration: 300 }}>
       <span class="sh" aria-hidden="true">{sh('nyu')}</span>
-      <p>No word for that yet. Ringa coins new words by running an international root through the sound filter: see <a href={link('/learn') + '#l1'}>lesson 1</a>.</p>
+      <p>No word for that yet. Ringa coins new words by running an international root through the sound filter: see <a href={link('/learn/sounds')}>lesson 1</a>.</p>
       <a class="btn pink" href={link('/suggest') + (term ? '#meaning=' + encodeURIComponent(term) : '')}>Suggest a word{term ? ` for “${term}”` : ''}</a>
     </div>
   {/if}
@@ -174,13 +175,16 @@
   .count { color: var(--muted); margin: 18px 0 16px; }
   .count b { color: var(--ink); }
   .entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
-  .entry { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 16px 18px; background: var(--sheet); border-radius: 4px 14px 4px 14px; transition: transform .3s var(--ease-spring), background-color .2s; }
+  .entry { position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; gap: 2px 14px; padding: 16px 18px; background: var(--sheet); border-radius: 4px 14px 4px 14px; transition: transform .3s var(--ease-spring), background-color .2s; }
   .entry:nth-child(3n+2) { border-radius: 14px 4px 14px 4px; }
   .entry:hover { transform: translateY(-3px) rotate(-.4deg); }
   .entry.spot { animation: spot 1.1s var(--ease-out); background: var(--yellow-tint); }
   @keyframes spot { 0% { transform: scale(1.06) rotate(-2deg); box-shadow: 0 0 0 6px var(--yellow); } 100% { transform: none; box-shadow: 0 0 0 0 var(--yellow); } }
-  .w { font: 400 25px/1.15 var(--display); overflow-wrap: anywhere; }
-  .pos { display: inline-block; margin-left: 10px; font: 500 12px var(--mono); color: var(--muted); vertical-align: 4px; }
+  .w { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font: 400 25px/1.15 var(--display); overflow-wrap: anywhere; }
+  .w a { color: inherit; text-decoration-color: var(--line); }
+  .w a:hover { text-decoration-color: var(--pink-ink); }
+  .w :global(.hear) { width: 32px; height: 32px; }
+  .pos { font: 500 12px var(--mono); color: var(--muted); }
   .g { position: relative; grid-row: span 2; align-self: start; padding: 0; border: 0; background: none; cursor: copy; font-size: 38px; line-height: 1.15; color: var(--blue); text-align: right; max-width: min(220px, 48vw); overflow-wrap: anywhere; transition: transform .3s var(--ease-spring); }
   .g:hover { transform: scale(1.08) rotate(-3deg); }
   .g:active { transform: scale(.94); }
@@ -193,10 +197,10 @@
   .entry :global(mark) { background: var(--yellow); color: var(--on-yellow); border-radius: 3px; padding: 0 1px; }
 
   .entries.list { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .list .entry { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto; align-items: baseline; border-radius: 0; background: none; border-bottom: 2px dashed var(--line); padding: 12px 4px; }
+  .list .entry { grid-template: auto / minmax(0, 12rem) minmax(0, 1fr) auto; align-items: baseline; border-radius: 0; background: none; border-bottom: 2px dashed var(--line); padding: 12px 4px; }
   .list .entry:hover { transform: none; background: var(--sheet); }
   .list .w { font-size: 21px; }
-  .list .pos { display: block; margin: 0; vertical-align: 0; }
+  .list .pos { flex-basis: 100%; }
   .list .g { grid-row: auto; grid-column: 3; font-size: 30px; }
   .list .body { grid-column: 2; grid-row: 1; }
 
@@ -206,7 +210,7 @@
   .sentinel { height: 1px; }
   .more { text-align: center; margin: 26px 0 0; }
   @media (max-width: 640px) {
-    .list .entry { grid-template-columns: minmax(0, 1fr) auto; }
+    .list .entry { grid-template: auto auto / minmax(0, 1fr) auto; }
     .list .body { grid-column: 1 / -1; grid-row: auto; }
     .list .g { grid-column: 2; grid-row: 1; }
   }

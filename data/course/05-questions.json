@@ -28,7 +28,7 @@
     },
     {"ri": "Cha obu wi su dirinka kue?", "en": "Who drinks tea?"},
     {"ri": "Wato obu tu su eda kue?", "en": "What are you eating?"},
-    {"p": "**wen** when and **wa** why have no tag and go first."},
+    {"p": "**wen** when and **wa** why have no tag. They go first, or right before the verb."},
     {"ri": "Wa bebe su doma kue?", "en": "Why is the baby sleeping?"},
     {
       "table": ["Ringa", "Meaning", "Ringa", "Meaning"],
@@ -43,8 +43,8 @@
       "lines": [
         {"who": "Miro", "ri": "Hayo! Wato obu tu su dirinka kue?", "en": "Hello! What are you drinking?"},
         {"who": "Ana", "ri": "Kafe obu mi su dirinka.", "en": "I am drinking coffee."},
-        {"who": "Miro", "ri": "Kafe su gusuta kue?", "en": "Is the coffee good?"},
-        {"who": "Ana", "ri": "Ya, sere gusuta!", "en": "Yes, very good!"}
+        {"who": "Miro", "ri": "Kafe su gusuta kue?", "en": "Is the coffee tasty?"},
+        {"who": "Ana", "ri": "Ya, sere gusuta!", "en": "Yes, very tasty!"}
       ]
     }
   ],

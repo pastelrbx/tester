@@ -20,7 +20,7 @@
     {"word": "tu", "en": "you"},
     {"word": "dito", "en": "this"},
     {"word": "furen", "en": "friend"},
-    {"word": "su", "en": "marks who or what the sentence is about", "gloss": "SUBJ"},
+    {"word": "su", "en": "marks the one who does or is something", "gloss": "SUBJ"},
     {"word": "po", "en": "makes it polite, like *please*", "gloss": "POLITE"}
   ],
   "body": [

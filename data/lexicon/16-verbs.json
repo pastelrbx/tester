@@ -19,17 +19,20 @@
         {"word": "kan", "pos": "v", "meaning": "can, be able", "etymology": {"en": "can", "de": "kann", "nl": "kan, kunnen", "sv": "kan", "da": "kan", "no": "kan"}},
         {"word": "muse", "pos": "v", "meaning": "must", "etymology": {"en": "must", "de": "müssen", "nl": "moeten", "sv": "måste"}},
         {"word": "vori", "pos": "v", "meaning": "want", "etymology": {"de": "wollen", "nl": "willen", "sv": "vilja", "la": "volo"}},
-        {"word": "nodi", "pos": "v", "meaning": "need", "etymology": {"nl": "nodig", "de": "nötig \"needed\", Not \"need\"", "sv": "nöd", "comment": "En *need* shares the root"}}
+        {"word": "nodi", "pos": "v", "meaning": "need", "etymology": {"nl": "nodig", "de": "nötig \"needed\", Not \"need\"", "sv": "nöd", "comment": "En *need* shares the root"}},
+        {"word": "beharute", "pos": "v", "meaning": "keep", "etymology": {"de": "behalten", "nl": "behouden", "sv": "behålla", "da": "beholde", "en": "behold", "comment": "same root as *horude* \"hold\"; l→r"}},
+        {"word": "gehore", "pos": "v", "meaning": "belong (to)", "etymology": {"de": "gehören", "nl": "behoren", "da": "høre til", "sv": "höra till", "comment": "same root as *hore* \"hear\""}},
+        {"word": "shaine", "pos": "v", "meaning": "seem, appear", "etymology": {"de": "scheinen", "nl": "schijnen", "en": "shine", "sv": "skina \"shine\""}}
       ]
     },
     {"heading": "Moving"},
     {
       "entries": [
-        {"word": "va", "pos": "v", "meaning": "go", "etymology": {"es": "va / vas"}},
+        {"word": "va", "pos": "v", "meaning": "go", "etymology": {"es": "va / vas", "it": "va", "fr": "va", "la": "vadere"}},
         {"word": "komen", "pos": "v", "meaning": "come; come (have an orgasm; casual)", "etymology": {"de": "kommen", "nl": "komen", "no": "komme", "da": "komme", "en": "come", "comment": "casual sense \"orgasm\" as in En *come*, De *kommen*, Sv *komma*, No *komme*, Es *venirse*, It *venire*"}},
         {"word": "ankomu", "pos": "v", "meaning": "arrive", "etymology": {"de": "ankommen", "nl": "aankomen", "sv": "ankomma"}},
         {"word": "intora", "pos": "v", "meaning": "enter", "etymology": {"la": "intrare", "it": "entrare", "es": "entrar", "pt": "entrar", "fr": "entrer", "ro": "intra", "en": "enter", "comment": "cluster *ntr* busted with o"}},
-        {"word": "ekuso", "pos": "v", "meaning": "exit", "etymology": {"la": "exire", "en": "exodus"}},
+        {"word": "ekuso", "pos": "v", "meaning": "exit", "etymology": {"la": "exire", "en": "exit, exodus"}},
         {"word": "wanda", "pos": "v", "meaning": "walk", "etymology": {"en": "wander", "de": "wandern", "nl": "wandelen", "no": "vandre", "da": "vandre"}},
         {"word": "ran", "pos": "v", "meaning": "run", "etymology": {"en": "run", "de": "rennen", "no": "renne"}},
         {"word": "supurin", "pos": "v", "meaning": "jump", "etymology": {"de": "springen", "nl": "springen", "sv": "springa", "en": "spring"}},
@@ -37,22 +40,30 @@
         {"word": "suimu", "pos": "v", "meaning": "swim", "etymology": {"en": "swim", "de": "schwimmen", "nl": "zwemmen", "no": "svømme", "da": "svømme"}},
         {"word": "baden", "pos": "v", "meaning": "bathe, swim (for fun)", "etymology": {"de": "baden", "nl": "baden", "sv": "bada", "en": "bathe"}},
         {"word": "kurimu", "pos": "v", "meaning": "climb", "etymology": {"nl": "klimmen", "de": "klimmen (*erklimmen*)", "en": "climb"}},
-        {"word": "rija", "pos": "v", "meaning": "ride (a vehicle, a horse)", "etymology": {"en": "ride", "de": "reiten"}},
+        {"word": "rija", "pos": "v", "meaning": "ride, drive (a vehicle, a horse)", "etymology": {"en": "ride", "de": "reiten"}},
         {"word": "sutan", "pos": "v", "meaning": "stand, rise", "etymology": {"en": "stand", "de": "stehen", "nl": "staan", "sv": "stå", "da": "stå", "no": "stå", "ru": "stoyat'", "la": "stare"}},
         {"word": "sitsu", "pos": "v", "meaning": "sit", "etymology": {"de": "sitzen", "en": "sit", "nl": "zitten", "no": "sitte", "da": "sitte", "sla": "sidet'"}},
         {"word": "rige", "pos": "v", "meaning": "lie (down), be lying", "etymology": {"de": "liegen", "nl": "liggen", "sv": "ligga", "en": "lie"}},
-        {"word": "nere", "pos": "v", "meaning": "descend, go down", "etymology": {"nl": "neer", "sv": "ner/ned", "da": "ned", "no": "ned", "de": "nieder", "en": "nether"}},
+        {"word": "nere", "pos": ["v", "adv"], "meaning": "descend, go down; down, downward", "etymology": {"nl": "neer", "sv": "ner/ned", "da": "ned", "no": "ned", "de": "nieder", "en": "nether"}},
         {"word": "fare", "pos": "v", "meaning": "fall (rain etc.)", "etymology": {"en": "fall", "de": "fallen", "nl": "vallen", "no": "falle", "da": "falle"}},
         {"word": "sinke", "pos": "v", "meaning": "sink", "etymology": {"en": "sink", "de": "sinken", "nl": "zinken", "sv": "sjunka"}},
         {"word": "buribe", "pos": "v", "meaning": "stay, remain", "etymology": {"de": "bleiben", "nl": "blijven", "sv": "bli"}},
         {"word": "reize", "pos": "v", "meaning": "travel; a journey", "etymology": {"de": "reisen/Reise", "nl": "reizen", "sv": "resa"}},
         {"word": "foruge", "pos": "v", "meaning": "follow", "etymology": {"de": "folgen", "nl": "volgen", "sv": "följa", "en": "follow"}},
         {"word": "raite", "pos": "v", "meaning": "lead, guide", "etymology": {"de": "leiten", "nl": "leiden", "sv": "leda", "en": "lead"}},
-        {"word": "bevege", "pos": "v", "meaning": "move", "etymology": {"de": "bewegen", "nl": "bewegen", "sv": "bevega (old)", "no": "bevege"}},
+        {"word": "bevege", "pos": "v", "meaning": "move", "etymology": {"de": "bewegen", "nl": "bewegen", "no": "bevege", "da": "bevæge"}},
         {"word": "vende", "pos": "v", "meaning": "turn", "etymology": {"de": "wenden", "nl": "wenden", "sv": "vända", "en": "wend"}},
         {"word": "rotare", "pos": "v", "meaning": "spin, rotate", "etymology": {"la": "rotare \"to turn (a wheel)\"", "en": "rotate", "de": "rotieren", "nl": "roteren", "sv": "rotera", "es": "rotar", "it": "ruotare", "fr": "rotation", "ru": "rotatsiya (ротация)", "comment": "the root of *rotate* / *rotation*"}},
         {"word": "roren", "pos": "v", "meaning": "roll", "etymology": {"en": "roll", "de": "rollen", "nl": "rollen", "sv": "rulla"}},
-        {"word": "kipe", "pos": "v", "meaning": "tip over, tilt", "etymology": {"de": "kippen", "nl": "kippen", "sv": "kippa", "en": "tip"}}
+        {"word": "kipe", "pos": "v", "meaning": "tip over, tilt", "etymology": {"de": "kippen", "nl": "kippen", "sv": "kippa"}},
+        {"word": "verurate", "pos": "v", "meaning": "leave, depart", "etymology": {"nl": "verlaten", "de": "verlassen", "no": "forlate", "da": "forlade", "comment": "l→r"}},
+        {"word": "retoruna", "pos": "v", "meaning": "return, go back", "etymology": {"es": "retornar", "it": "ritornare", "fr": "retourner", "nl": "retourneren", "en": "return"}},
+        {"word": "furuhute", "pos": "v", "meaning": "flee, escape", "etymology": {"nl": "vluchten", "de": "flüchten", "en": "flight", "sv": "flykta", "da": "flygte", "comment": "l→r"}},
+        {"word": "aire", "pos": "v", "meaning": "hurry", "etymology": {"de": "eilen", "nl": "ijlen", "sv": "ila", "da": "ile", "comment": "l→r"}},
+        {"word": "kuraupe", "pos": "v", "meaning": "crawl, creep", "etymology": {"nl": "kruipen", "sv": "krypa", "da": "krybe", "no": "krype", "en": "creep"}},
+        {"word": "guride", "pos": "v", "meaning": "slip, slide, glide", "etymology": {"en": "glide", "nl": "glijden", "de": "gleiten", "sv": "glida", "da": "glide", "comment": "l→r"}},
+        {"word": "dauke", "pos": "v", "meaning": "dive", "etymology": {"nl": "duiken", "de": "tauchen", "sv": "dyka", "da": "dykke", "en": "duck"}},
+        {"word": "torete", "pos": "v", "meaning": "kick; step on", "etymology": {"de": "treten", "nl": "treden", "sv": "träda", "en": "tread"}}
       ]
     },
     {"heading": "Senses & speech"},
@@ -68,11 +79,19 @@
         {"word": "rope", "pos": "v", "meaning": "call (out), shout", "etymology": {"nl": "roepen", "sv": "ropa", "de": "rufen"}},
         {"word": "shurai", "pos": "v", "meaning": "scream, yell", "etymology": {"de": "schreien", "nl": "schreeuwen", "en": "shriek"}},
         {"word": "furusute", "pos": "v", "meaning": "whisper", "etymology": {"de": "flüstern", "nl": "fluisteren"}},
-        {"word": "furaga", "pos": "v", "meaning": "request, ask for", "etymology": {"de": "fragen", "nl": "vragen", "sv": "fråga"}},
+        {"word": "furaga", "pos": "v", "meaning": "request, ask for; ask (a question); a question, a request", "etymology": {"de": "fragen", "nl": "vragen", "sv": "fråga"}},
         {"word": "erukare", "pos": "v", "meaning": "explain", "etymology": {"de": "erklären", "nl": "verklaren", "sv": "förklara"}},
         {"word": "varune", "pos": "v", "meaning": "warn", "etymology": {"en": "warn", "de": "warnen", "sv": "varna", "nl": "waarschuwen"}},
         {"word": "sutime", "pos": "v", "meaning": "agree; vote", "etymology": {"de": "stimmen \"agree, vote\"", "nl": "stemmen", "sv": "stämma"}},
-        {"word": "vise", "pos": "v", "meaning": "show", "etymology": {"no": "vise", "da": "vise", "sv": "visa", "de": "weisen", "la": "videre/visus"}}
+        {"word": "vise", "pos": "v", "meaning": "show", "etymology": {"no": "vise", "da": "vise", "sv": "visa", "de": "weisen", "la": "videre/visus"}},
+        {"word": "rove", "pos": "v", "meaning": "promise; a promise", "etymology": {"sv": "lova", "da": "love", "no": "love", "nl": "beloven", "de": "geloben", "comment": "l→r"}},
+        {"word": "puraise", "pos": "v", "meaning": "praise; praise", "etymology": {"de": "preisen", "nl": "prijzen", "sv": "prisa", "da": "prise", "en": "praise"}},
+        {"word": "kurage", "pos": "v", "meaning": "complain; a complaint", "etymology": {"de": "klagen", "nl": "klagen", "sv": "klaga", "da": "klage", "comment": "l→r"}},
+        {"word": "sutorite", "pos": "v", "meaning": "argue, quarrel; an argument", "etymology": {"de": "streiten", "nl": "strijden", "sv": "strida", "da": "strides", "en": "strife"}},
+        {"word": "invita", "pos": "v", "meaning": "invite; an invitation", "etymology": {"la": "invitare", "it": "invitare", "es": "invitar", "fr": "inviter", "en": "invite"}},
+        {"word": "danke", "pos": "v", "meaning": "thank", "etymology": {"de": "danken", "nl": "danken", "sv": "tacka", "da": "takke", "pl": "dziękować", "uk": "dyakuvaty", "en": "thank", "comment": "Germanic, borrowed into Slavic"}},
+        {"word": "verutara", "pos": "v", "meaning": "translate", "etymology": {"nl": "vertalen", "comment": "\"turn into (another) language\": the root of *tara* \"speak\"; Dutch root, allowed"}},
+        {"word": "repete", "pos": "v", "meaning": "repeat", "etymology": {"la": "repetere", "es": "repetir", "it": "ripetere", "fr": "répéter", "de": "repetieren", "sv": "repetera", "en": "repeat"}}
       ]
     },
     {"heading": "Thinking & learning"},
@@ -80,21 +99,26 @@
       "entries": [
         {"word": "denke", "pos": "v", "meaning": "think", "etymology": {"de": "denken", "nl": "denken", "no": "tenke", "en": "think"}},
         {"word": "kena", "pos": "v", "meaning": "know", "etymology": {"de": "kennen", "nl": "kennen", "sv": "känna", "da": "kende", "no": "kjenne", "is": "kenna", "en": "ken (Scots), know", "sla": "znat'", "comment": "one Indo-European root, as in La *(co)gnoscere*"}},
-        {"word": "kapi", "pos": "v", "meaning": "understand", "etymology": {"it": "capire, capisci"}},
+        {"word": "kapi", "pos": "v", "meaning": "understand", "etymology": {"it": "capire, capisci", "la": "capere \"to grasp\"", "en": "capisce (slang)", "de": "kapieren"}},
         {"word": "mene", "pos": "v", "meaning": "mean, intend; think (have an opinion)", "etymology": {"de": "meinen", "nl": "menen", "sv": "mena", "en": "mean"}},
         {"word": "erine", "pos": "v", "meaning": "remember", "etymology": {"de": "erinnern", "nl": "herinneren"}},
         {"word": "fageta", "pos": "v", "meaning": "forget", "etymology": {"en": "forget", "de": "vergessen", "nl": "vergeten"}},
-        {"word": "kereda", "pos": "v", "meaning": "believe", "etymology": {"la": "credere", "it": "credere"}},
+        {"word": "kereda", "pos": "v", "meaning": "believe", "etymology": {"la": "credere", "it": "credere", "es": "creer", "pt": "crer", "en": "credo, credit"}},
         {"word": "kize", "pos": "v", "meaning": "choose", "etymology": {"nl": "kiezen", "en": "choose", "de": "kiesen (old)", "sv": "kora"}},
         {"word": "purobe", "pos": "v", "meaning": "try, test", "etymology": {"de": "probieren", "nl": "proberen", "sv": "prova", "ru": "probovat'", "la": "probare"}},
-        {"word": "apuna", "pos": "v", "meaning": "learn", "etymology": {"es": "aprender", "pt": "aprender"}},
+        {"word": "apuna", "pos": "v", "meaning": "learn", "etymology": {"es": "aprender", "pt": "aprender", "fr": "apprendre", "en": "apprentice", "la": "apprehendere"}},
         {"word": "dosa", "pos": "v", "meaning": "teach", "etymology": {"la": "docere", "nl": "docent (teacher)", "sv": "docent (teacher)", "de": "Dozent", "it": "docente", "es": "docente"}},
         {"word": "sutude", "pos": "v", "meaning": "study", "etymology": {"de": "studieren", "nl": "studeren", "sv": "studera", "ru": "studirovat'", "en": "study"}},
         {"word": "rese", "pos": "v", "meaning": "read", "etymology": {"de": "lesen", "nl": "lezen", "no": "lese", "da": "lese", "sv": "läsa"}},
         {"word": "shibo", "pos": "v", "meaning": "write", "etymology": {"de": "schreiben", "nl": "schrijven", "no": "skrive", "da": "skrive", "la": "scribo", "comment": "the sk→sh filter"}},
         {"word": "maren", "pos": "v", "meaning": "paint, draw", "etymology": {"de": "malen", "nl": "malen (old)", "sv": "måla"}},
         {"word": "tsere", "pos": "v", "meaning": "count", "etymology": {"de": "zählen", "nl": "tellen", "sv": "tälja", "en": "tell (as in *bank teller*)"}},
-        {"word": "metere", "pos": "v", "meaning": "measure", "etymology": {"nl": "meten", "de": "messen", "sv": "mäta", "en": "mete/metre", "el": "metron"}}
+        {"word": "metere", "pos": "v", "meaning": "measure", "etymology": {"nl": "meten", "de": "messen", "sv": "mäta", "en": "mete/metre", "el": "metron"}},
+        {"word": "gisu", "pos": "v", "meaning": "guess; a guess", "etymology": {"sv": "gissa", "nl": "gissen", "da": "gisne", "en": "guess"}},
+        {"word": "besuruta", "pos": "v", "meaning": "decide; a decision", "etymology": {"sv": "besluta", "da": "beslutte", "no": "beslutte", "nl": "besluiten", "de": "beschließen", "comment": "same root as *suruta* \"close\""}},
+        {"word": "imagina", "pos": "v", "meaning": "imagine", "etymology": {"la": "imaginari", "es": "imaginar", "pt": "imaginar", "fr": "imaginer", "en": "imagine"}},
+        {"word": "konpare", "pos": "v", "meaning": "compare", "etymology": {"la": "comparare", "it": "comparare", "es": "comparar", "fr": "comparer", "en": "compare"}},
+        {"word": "ove", "pos": "v", "meaning": "practise, train; an exercise", "etymology": {"da": "øve", "no": "øve", "sv": "öva", "nl": "oefenen", "de": "üben"}}
       ]
     },
     {"heading": "Feelings & play"},
@@ -109,8 +133,11 @@
         {"word": "kusu", "pos": "v", "meaning": "kiss", "etymology": {"en": "kiss", "de": "küssen", "nl": "kussen", "sv": "kyssa"}},
         {"word": "singa", "pos": "v", "meaning": "sing", "etymology": {"en": "sing", "de": "singen", "nl": "zingen", "no": "synge", "da": "synge"}},
         {"word": "dansa", "pos": "v", "meaning": "dance", "etymology": {"sv": "dansa", "nl": "dans", "da": "dans", "no": "dans", "de": "tanzen", "fr": "danser", "it": "danzare"}},
-        {"word": "supiru", "pos": "v", "meaning": "play", "etymology": {"de": "spielen", "nl": "spelen", "da": "spille", "no": "spille"}},
-        {"word": "furuhe", "pos": "v", "meaning": "curse, swear", "etymology": {"de": "fluchen", "nl": "vloeken"}}
+        {"word": "supiru", "pos": "v", "meaning": "play; a game", "etymology": {"de": "spielen", "nl": "spelen", "da": "spille", "no": "spille"}},
+        {"word": "furuhe", "pos": "v", "meaning": "curse, swear", "etymology": {"de": "fluchen", "nl": "vloeken"}},
+        {"word": "sumire", "pos": "v", "meaning": "smile; a smile", "etymology": {"no": "smile", "da": "smile", "sv": "smila", "en": "smile", "la": "mirari \"to wonder\"", "comment": "l→r"}},
+        {"word": "aburasa", "pos": "v", "meaning": "hug; a hug", "etymology": {"es": "abrazar", "pt": "abraçar", "it": "abbracciare", "fr": "embrasser", "en": "embrace"}},
+        {"word": "verase", "pos": "v", "meaning": "surprise; a surprise", "etymology": {"nl": "verrassen", "de": "überraschen", "sv": "överraska"}}
       ]
     },
     {"heading": "Body & life"},
@@ -127,7 +154,7 @@
         {"word": "niese", "pos": "v", "meaning": "sneeze", "etymology": {"de": "niesen", "nl": "niezen", "sv": "nysa", "en": "sneeze"}},
         {"word": "suvete", "pos": "v", "meaning": "sweat; sweat", "etymology": {"de": "schwitzen", "nl": "zweten", "sv": "svettas", "en": "sweat"}},
         {"word": "nike", "pos": "v", "meaning": "nod", "etymology": {"de": "nicken", "nl": "knikken", "sv": "nicka", "en": "nick"}},
-        {"word": "tsitere", "pos": "v", "meaning": "tremble, shiver", "etymology": {"de": "zittern", "nl": "sidderen", "sv": "darra"}},
+        {"word": "tsitere", "pos": "v", "meaning": "tremble, shiver", "etymology": {"de": "zittern", "nl": "sidderen"}},
         {"word": "rasiru", "pos": "v", "meaning": "shave", "etymology": {"de": "rasieren", "nl": "raseren (old)", "fr": "raser", "la": "radere"}},
         {"word": "vashe", "pos": "v", "meaning": "wash", "etymology": {"en": "wash", "de": "waschen", "nl": "wassen", "sv": "vaska"}},
         {"word": "vone", "pos": "v", "meaning": "live (somewhere), reside", "etymology": {"de": "wohnen", "nl": "wonen", "sv": "våning (flat)", "en": "wont"}},
@@ -135,7 +162,11 @@
         {"see": "mori"},
         {"word": "gebore", "pos": "v", "meaning": "be born", "etymology": {"de": "geboren", "nl": "geboren", "en": "born", "comment": "Sv *född* is the other branch"}},
         {"word": "vakusu", "pos": "v", "meaning": "grow", "etymology": {"de": "wachsen", "sv": "växa", "nl": "wassen (old)", "en": "wax (the moon waxes)"}},
-        {"word": "hairate", "pos": "v", "meaning": "marry", "etymology": {"de": "heiraten", "nl": "huwen", "comment": "Sv *gifta* is the other branch"}}
+        {"word": "hairate", "pos": "v", "meaning": "marry", "etymology": {"de": "heiraten", "nl": "huwen", "comment": "Sv *gifta* is the other branch"}},
+        {"word": "suge", "pos": "v", "meaning": "suck", "etymology": {"sv": "suga", "da": "suge", "de": "saugen", "nl": "zuigen", "la": "sugere", "en": "suck"}},
+        {"word": "rike", "pos": "v", "meaning": "lick", "etymology": {"nl": "likken", "da": "slikke", "de": "lecken", "ru": "lizat'", "en": "lick", "comment": "l→r"}},
+        {"word": "sunoruke", "pos": "v", "meaning": "snore", "etymology": {"no": "snorke", "da": "snorke", "nl": "snurken", "sv": "snarka", "de": "schnarchen", "en": "snore"}},
+        {"word": "shaide", "pos": "v", "meaning": "separate; divorce", "etymology": {"de": "scheiden", "nl": "scheiden", "da": "skille", "sv": "skilja", "en": "shed (old sense \"separate\")"}}
       ]
     },
     {"heading": "Hands & making"},
@@ -146,7 +177,7 @@
         {"word": "wurufu", "pos": "v", "meaning": "throw; a throw", "etymology": {"de": "werfen/Wurf", "nl": "werpen/worp", "en": "warp"}},
         {"word": "fange", "pos": "v", "meaning": "catch", "etymology": {"de": "fangen", "nl": "vangen", "sv": "fånga", "en": "fang"}},
         {"word": "surage", "pos": "v", "meaning": "hit, strike, beat", "etymology": {"de": "schlagen", "nl": "slaan", "sv": "slå", "en": "slay"}},
-        {"word": "sunite", "pos": "v", "meaning": "cut", "etymology": {"de": "schneiden", "nl": "snijden", "sv": "snida (carve)", "en": "snip"}},
+        {"word": "sunite", "pos": "v", "meaning": "cut", "etymology": {"de": "schneiden", "nl": "snijden", "sv": "snida (carve)", "en": "snithe (dialect)"}},
         {"word": "setsu", "pos": "v", "meaning": "put, place, set", "etymology": {"de": "setzen", "nl": "zetten", "sv": "sätta", "en": "set"}},
         {"word": "buringe", "pos": "v", "meaning": "bring", "etymology": {"en": "bring", "de": "bringen", "nl": "brengen", "sv": "bringa"}},
         {"word": "senda", "pos": "v", "meaning": "send", "etymology": {"en": "send", "de": "senden", "nl": "zenden", "sv": "sända"}},
@@ -158,15 +189,33 @@
         {"word": "naie", "pos": "v", "meaning": "sew", "etymology": {"nl": "naaien", "de": "nähen", "comment": "Sv *sy* is the other branch"}},
         {"word": "hebun", "pos": "v", "meaning": "lift, raise", "etymology": {"de": "heben", "nl": "heffen", "sv": "häva", "en": "heave"}},
         {"word": "henge", "pos": "v", "meaning": "hang", "etymology": {"en": "hang", "de": "hängen", "nl": "hangen", "sv": "hänga"}},
-        {"word": "shute", "pos": "v", "meaning": "shake", "etymology": {"de": "schütteln", "nl": "schudden", "en": "shudder", "sv": "skaka"}},
+        {"word": "shute", "pos": "v", "meaning": "shake", "etymology": {"de": "schütteln", "nl": "schudden", "en": "shudder"}},
         {"word": "shise", "pos": "v", "meaning": "shoot", "etymology": {"de": "schießen", "nl": "schieten", "sv": "skjuta", "en": "shoot"}},
-        {"word": "kuratse", "pos": "v", "meaning": "scratch", "etymology": {"de": "kratzen", "nl": "krabben", "sv": "kratsa", "en": "scratch"}},
+        {"word": "kuratse", "pos": "v", "meaning": "scratch", "etymology": {"de": "kratzen", "nl": "krassen", "sv": "kratsa", "en": "scratch"}},
         {"word": "mishe", "pos": "v", "meaning": "mix", "etymology": {"de": "mischen", "nl": "mixen", "sv": "mixa", "en": "mix", "la": "miscere"}},
         {"word": "baue", "pos": "v", "meaning": "build", "etymology": {"de": "bauen", "nl": "bouwen", "sv": "bygga", "en": "build"}},
-        {"word": "repara", "pos": "v", "meaning": "fix, repair", "etymology": {"es": "reparar", "pt": "reparar"}},
+        {"word": "repara", "pos": "v", "meaning": "fix, repair", "etymology": {"es": "reparar", "pt": "reparar", "fr": "réparer", "en": "repair", "de": "reparieren", "nl": "repareren", "la": "reparare"}},
         {"word": "bureku", "pos": "v", "meaning": "break", "etymology": {"en": "break", "de": "brechen", "nl": "breken", "no": "brekke"}},
         {"word": "roba", "pos": "v", "meaning": "work", "etymology": {"ru": "rabota", "pl": "robota", "cs": "robota (cf. *robot*)", "de": "Arbeit", "comment": "Nl *arbeid* share the root"}},
-        {"word": "nutse", "pos": "v", "meaning": "use", "etymology": {"de": "nutzen", "nl": "(be)nutten", "sv": "nyttja"}}
+        {"word": "nutse", "pos": "v", "meaning": "use", "etymology": {"de": "nutzen", "nl": "(be)nutten", "sv": "nyttja"}},
+        {"word": "binde", "pos": "v", "meaning": "connect, join, attach", "etymology": {"de": "binden", "nl": "binden", "da": "binde", "sv": "binda", "en": "bind"}},
+        {"word": "puresu", "pos": "v", "meaning": "press, squeeze", "etymology": {"de": "pressen", "nl": "persen", "sv": "pressa", "fr": "presser", "es": "prensa \"press\"", "en": "press"}},
+        {"word": "raibe", "pos": "v", "meaning": "rub", "etymology": {"de": "reiben", "nl": "wrijven", "sv": "riva", "da": "rive"}},
+        {"word": "mahure", "pos": "v", "meaning": "grind, crush", "etymology": {"de": "mahlen", "nl": "malen", "sv": "mala", "da": "male", "en": "meal", "la": "molere", "ru": "molot'", "comment": "same root as *mehuru* \"flour\"; l→r"}},
+        {"word": "bige", "pos": "v", "meaning": "bend", "etymology": {"nl": "buigen", "de": "biegen", "sv": "böja", "da": "bøje", "en": "bow"}},
+        {"word": "farute", "pos": "v", "meaning": "fold; a fold", "etymology": {"de": "falten/Falte", "nl": "vouwen", "en": "fold", "sv": "fåll \"hem\"", "comment": "l→r"}},
+        {"word": "raise", "pos": "v", "meaning": "tear, rip; a tear", "etymology": {"de": "reißen", "nl": "rijten", "sv": "riva", "en": "write (originally \"scratch\")"}},
+        {"word": "firu", "pos": "v", "meaning": "fill", "etymology": {"en": "fill", "sv": "fylla", "da": "fylde", "no": "fylle", "de": "füllen", "nl": "vullen", "comment": "l→r"}},
+        {"word": "gurave", "pos": "v", "meaning": "dig; a grave", "etymology": {"nl": "graven/graf", "sv": "gräva/grav", "da": "grave/grav", "de": "graben/Grab", "en": "grave", "ru": "grob \"coffin\""}},
+        {"word": "begurave", "pos": "v", "meaning": "bury; a funeral", "etymology": {"nl": "begraven", "sv": "begrava", "da": "begrave", "de": "begraben", "comment": "from *gurave* \"dig\""}},
+        {"word": "saie", "pos": "v", "meaning": "sow, plant seeds", "etymology": {"de": "säen", "nl": "zaaien", "sv": "så", "en": "sow", "ru": "seyat'"}},
+        {"word": "erunte", "pos": "v", "meaning": "harvest; a harvest", "etymology": {"de": "ernten/Ernte", "en": "earn", "comment": "same Germanic root as En *earn*"}},
+        {"word": "putse", "pos": "v", "meaning": "clean, polish", "etymology": {"de": "putzen", "nl": "poetsen", "sv": "putsa", "da": "pudse"}},
+        {"word": "fege", "pos": "v", "meaning": "sweep, wipe", "etymology": {"de": "fegen", "nl": "vegen", "da": "feje", "sv": "feja"}},
+        {"word": "foberede", "pos": "v", "meaning": "prepare", "etymology": {"sv": "förbereda", "da": "forberede", "no": "forberede", "de": "vorbereiten", "nl": "voorbereiden"}},
+        {"word": "kopia", "pos": "v", "meaning": "copy; a copy", "etymology": {"es": "copiar/copia", "it": "copiare/copia", "ru": "kopiya", "pl": "kopia", "sv": "kopia", "de": "Kopie", "en": "copy"}},
+        {"word": "duruke", "pos": "v", "meaning": "print", "etymology": {"de": "drucken", "nl": "drukken", "sv": "trycka", "da": "trykke"}},
+        {"word": "fosutore", "pos": "v", "meaning": "destroy, ruin", "etymology": {"sv": "förstöra", "de": "zerstören", "nl": "verstoren \"disturb\"", "da": "forstyrre \"disturb\"", "comment": "same root as *sutoren* \"disturb\""}}
       ]
     },
     {"heading": "Giving, buying & sharing"},
@@ -181,7 +230,14 @@
         {"word": "shenke", "pos": "v", "meaning": "give (as a gift)", "etymology": {"de": "schenken", "nl": "schenken", "sv": "skänka"}},
         {"word": "teire", "pos": "v", "meaning": "share, divide", "etymology": {"de": "teilen", "nl": "delen", "sv": "dela", "en": "deal"}},
         {"word": "vekuse", "pos": "v", "meaning": "change, exchange", "etymology": {"de": "wechseln", "nl": "wisselen", "sv": "växla"}},
-        {"word": "vete", "pos": "v", "meaning": "bet", "etymology": {"de": "wetten", "nl": "wedden", "en": "wed (pledge)"}}
+        {"word": "vete", "pos": "v", "meaning": "bet", "etymology": {"de": "wetten", "nl": "wedden", "en": "wed (pledge)"}},
+        {"word": "verudine", "pos": "v", "meaning": "earn, deserve", "etymology": {"de": "verdienen", "nl": "verdienen", "da": "fortjene", "no": "fortjene", "sv": "förtjäna"}},
+        {"word": "supende", "pos": "v", "meaning": "spend", "etymology": {"en": "spend", "it": "spendere", "sv": "spendera", "de": "spenden \"donate\"", "la": "expendere"}},
+        {"word": "mite", "pos": "v", "meaning": "rent, hire; rent", "etymology": {"de": "mieten/Miete", "comment": "German root, allowed"}},
+        {"word": "besutere", "pos": "v", "meaning": "order (food, goods); an order", "etymology": {"nl": "bestellen", "de": "bestellen", "sv": "beställa", "da": "bestille", "no": "bestille", "comment": "l→r"}},
+        {"word": "akusepu", "pos": "v", "meaning": "accept", "etymology": {"en": "accept", "fr": "accepter", "es": "aceptar", "nl": "accepteren", "de": "akzeptieren", "sv": "acceptera", "la": "acceptare"}},
+        {"word": "vaigere", "pos": "v", "meaning": "refuse", "etymology": {"de": "weigern", "nl": "weigeren", "sv": "vägra"}},
+        {"word": "samure", "pos": "v", "meaning": "collect, gather", "etymology": {"da": "samle", "no": "samle", "sv": "samla", "de": "sammeln", "nl": "verzamelen", "comment": "same root as *samen* \"together\"; l→r"}}
       ]
     },
     {"heading": "Starting & stopping"},
@@ -189,11 +245,13 @@
       "entries": [
         {"word": "begin", "pos": "v", "meaning": "begin, start", "etymology": {"en": "begin", "de": "beginnen", "nl": "beginnen", "sv": "begynna"}},
         {"word": "endo", "pos": "v", "meaning": "end, finish; an end", "etymology": {"en": "end", "de": "Ende/enden", "nl": "einde", "sv": "ände"}},
-        {"word": "ruhe", "pos": "v", "meaning": "rest, take a break; rest", "etymology": {"de": "ruhen/Ruhe", "nl": "rusten/rust", "sv": "ro", "en": "rest"}},
+        {"word": "ruhe", "pos": "v", "meaning": "rest, take a break; rest", "etymology": {"de": "ruhen/Ruhe", "nl": "roe (old)", "sv": "ro", "da": "ro", "no": "ro"}},
         {"word": "sutopu", "pos": "v", "meaning": "stop", "etymology": {"de": "stoppen", "nl": "stoppen", "ru": "stop", "comment": "international *stop*"}},
         {"word": "open", "pos": "v", "meaning": "open", "etymology": {"en": "open", "nl": "open", "de": "öffnen", "no": "åpne"}},
         {"word": "suruta", "pos": "v", "meaning": "close, shut", "etymology": {"nl": "sluiten", "de": "schließen", "sv": "sluta", "da": "slutte", "no": "slutte"}},
-        {"word": "venta", "pos": "v", "meaning": "wait", "etymology": {"sv": "vänta", "da": "vente", "no": "vente", "en": "wait", "de": "warten"}}
+        {"word": "venta", "pos": "v", "meaning": "wait", "etymology": {"sv": "vänta", "da": "vente", "no": "vente", "comment": "Scandinavian root; De *warten*, En *wait* are look-alikes from other roots"}},
+        {"word": "kontinu", "pos": "v", "meaning": "continue, go on", "etymology": {"la": "continuare", "es": "continuar", "it": "continuare", "fr": "continuer", "nl": "continueren", "en": "continue"}},
+        {"word": "roshe", "pos": "v", "meaning": "delete, erase; put out (a fire)", "etymology": {"de": "löschen", "nl": "lessen \"quench\"", "comment": "German root, allowed; l→r"}}
       ]
     },
     {"heading": "People & events"},
@@ -217,7 +275,10 @@
         {"word": "shirume", "pos": "v", "meaning": "protect, shield", "etymology": {"de": "(be)schirmen", "nl": "beschermen", "sv": "skärma", "en": "screen", "comment": "same root as *shirumu* umbrella"}},
         {"word": "retun", "pos": "v", "meaning": "save, rescue", "etymology": {"de": "retten/Rettung", "nl": "redden", "sv": "rädda", "en": "rid"}},
         {"word": "bede", "pos": "v", "meaning": "pray", "etymology": {"nl": "bidden", "sv": "be", "de": "beten", "en": "bid"}},
-        {"word": "sutoren", "pos": "v", "meaning": "disturb, bother", "etymology": {"de": "stören", "nl": "storen", "sv": "störa", "en": "stir"}}
+        {"word": "sutoren", "pos": "v", "meaning": "disturb, bother", "etymology": {"de": "stören", "nl": "storen", "sv": "störa", "en": "stir"}},
+        {"word": "verugibu", "pos": "v", "meaning": "forgive", "etymology": {"en": "forgive", "nl": "vergeven", "de": "vergeben", "comment": "\"give away\": built on *gibu* \"give\""}},
+        {"word": "bedurige", "pos": "v", "meaning": "cheat, deceive", "etymology": {"nl": "bedriegen", "de": "betrügen", "da": "bedrage", "sv": "bedra"}},
+        {"word": "ataka", "pos": "v", "meaning": "attack; an attack", "etymology": {"ru": "ataka", "it": "attaccare", "es": "atacar", "fr": "attaquer", "sv": "attackera", "de": "Attacke", "tr": "atak", "en": "attack"}}
       ]
     },
     {"heading": "Nature & things happening"},
@@ -227,10 +288,11 @@
         {"word": "burene", "pos": "v", "meaning": "burn", "etymology": {"de": "brennen", "nl": "branden", "sv": "brinna", "en": "burn"}},
         {"word": "furize", "pos": "v", "meaning": "freeze", "etymology": {"en": "freeze", "de": "frieren", "nl": "vriezen", "sv": "frysa"}},
         {"word": "sumerute", "pos": "v", "meaning": "melt", "etymology": {"de": "schmelzen", "nl": "smelten", "sv": "smälta", "en": "smelt/melt"}},
-        {"word": "furusu", "pos": "v", "meaning": "flow", "etymology": {"de": "fließen/Fluss", "nl": "vloeien", "sv": "flyta", "en": "flow"}},
+        {"word": "furusu", "pos": "v", "meaning": "flow", "etymology": {"de": "fließen/Fluss", "nl": "vlieten", "sv": "flyta", "en": "fleet"}},
         {"word": "burase", "pos": "v", "meaning": "blow", "etymology": {"de": "blasen", "nl": "blazen", "sv": "blåsa", "en": "blow/blast"}},
         {"word": "eruputo", "pos": "v", "meaning": "erupt; eruption", "etymology": {"la": "erumpere \"break out\", past participle eruptus", "en": "eruption", "de": "Eruption", "nl": "eruptie", "sv": "eruption", "ru": "eruptsiya (эрупция)", "pl": "erupcja", "es": "erupción", "it": "eruzione", "fr": "éruption", "comment": "from *erupt* / La *eruptus*; the verb also stands as the noun *eruption*"}},
-        {"word": "difera", "pos": "v", "meaning": "differ, be wrong", "etymology": {"es": "diferir", "pt": "diferir", "en": "differ"}}
+        {"word": "difera", "pos": "v", "meaning": "differ, be wrong", "etymology": {"es": "diferir", "pt": "diferir", "en": "differ", "la": "differre", "de": "differieren", "fr": "différer"}},
+        {"word": "pasire", "pos": "v", "meaning": "happen", "etymology": {"de": "passieren", "da": "passere", "sv": "passera \"pass\"", "fr": "se passer", "es": "pasar", "en": "pass"}}
       ]
     }
   ]

@@ -35,7 +35,39 @@
         {"word": "mogen", "pos": "n", "meaning": "morning", "etymology": {"en": "morning", "de": "Morgen", "nl": "morgen"}},
         {"word": "midagu", "pos": "n", "meaning": "noon, midday", "etymology": {"de": "Mittag", "nl": "middag", "sv": "middag", "en": "mid-day"}},
         {"word": "aben", "pos": "n", "meaning": "evening", "etymology": {"de": "Abend", "nl": "avond", "da": "aften", "no": "aften"}},
-        {"word": "nota", "pos": "n", "meaning": "night", "etymology": {"en": "night", "de": "Nacht", "sv": "natt", "sla": "noch'", "es": "noche"}}
+        {"word": "nota", "pos": "n", "meaning": "night", "etymology": {"en": "night", "de": "Nacht", "sv": "natt", "sla": "noch'", "es": "noche", "la": "nox", "it": "notte", "pt": "noite"}}
+      ]
+    },
+    {"heading": "Days of the week"},
+    {
+      "text": "The week starts on Monday and the days are counted, as in Lithuanian and Chinese, and mostly in Russian and Polish: *dagu* \"day\" + its number."
+    },
+    {
+      "entries": [
+        {"word": "daguun", "pos": "n", "meaning": "Monday", "etymology": {"zh": "xīngqīyī \"week-one\"", "comment": "*dagu* \"day\" + *un* \"one\"; numbered from Monday as in Chinese and the ISO 8601 calendar"}},
+        {"word": "dagudu", "pos": "n", "meaning": "Tuesday", "etymology": {"ru": "vtornik \"second\"", "pl": "wtorek \"second\"", "comment": "*dagu* \"day\" + *du* \"two\""}},
+        {"word": "dagutiri", "pos": "n", "meaning": "Wednesday", "etymology": {"lt": "trečiadienis \"third day\"", "zh": "xīngqīsān \"week-three\"", "comment": "*dagu* \"day\" + *tiri* \"three\""}},
+        {"word": "dagufia", "pos": "n", "meaning": "Thursday", "etymology": {"ru": "chetverg \"fourth\"", "pl": "czwartek \"fourth\"", "comment": "*dagu* \"day\" + *fia* \"four\""}},
+        {"word": "dagufifu", "pos": "n", "meaning": "Friday", "etymology": {"ru": "pyatnitsa \"fifth\"", "pl": "piątek \"fifth\"", "comment": "*dagu* \"day\" + *fifu* \"five\""}},
+        {"word": "daguse", "pos": "n", "meaning": "Saturday", "etymology": {"lt": "šeštadienis \"sixth day\"", "zh": "xīngqīliù \"week-six\"", "comment": "*dagu* \"day\" + *se* \"six\""}},
+        {"word": "dagusete", "pos": "n", "meaning": "Sunday", "etymology": {"lt": "sekmadienis \"seventh day\"", "comment": "*dagu* \"day\" + *sete* \"seven\""}}
+      ]
+    },
+    {"heading": "Months"},
+    {
+      "entries": [
+        {"word": "yanuari", "pos": "n", "meaning": "January", "etymology": {"sv": "januari", "nl": "januari", "de": "Januar", "ru": "yanvar'", "la": "Ianuarius", "en": "January"}},
+        {"word": "feburari", "pos": "n", "meaning": "February", "etymology": {"sv": "februari", "nl": "februari", "de": "Februar", "ru": "fevral'", "la": "Februarius", "en": "February"}},
+        {"word": "marusu", "pos": "n", "meaning": "March", "etymology": {"sv": "mars", "da": "marts", "fr": "mars", "de": "März", "ru": "mart", "la": "Martius", "en": "March"}},
+        {"word": "apuriri", "pos": "n", "meaning": "April", "etymology": {"de": "April", "nl": "april", "sv": "april", "ru": "aprel'", "it": "aprile", "la": "Aprilis", "en": "April"}},
+        {"word": "mai", "pos": "n", "meaning": "May", "etymology": {"de": "Mai", "no": "mai", "fr": "mai", "ru": "may", "ro": "mai", "la": "Maius", "en": "May"}},
+        {"word": "yuni", "pos": "n", "meaning": "June", "etymology": {"de": "Juni", "nl": "juni", "sv": "juni", "ru": "iyun'", "la": "Iunius", "en": "June"}},
+        {"word": "yuri", "pos": "n", "meaning": "July", "etymology": {"de": "Juli", "nl": "juli", "sv": "juli", "ru": "iyul'", "la": "Iulius", "en": "July", "comment": "l→r"}},
+        {"word": "agusuto", "pos": "n", "meaning": "August", "etymology": {"es": "agosto", "pt": "agosto", "de": "August", "nl": "augustus", "ru": "avgust", "tr": "ağustos", "la": "Augustus", "en": "August"}},
+        {"word": "setenba", "pos": "n", "meaning": "September", "etymology": {"pt": "setembro", "it": "settembre", "de": "September", "nl": "september", "sv": "september", "ru": "sentyabr'", "en": "September"}},
+        {"word": "okutoba", "pos": "n", "meaning": "October", "etymology": {"de": "Oktober", "nl": "oktober", "sv": "oktober", "ru": "oktyabr'", "es": "octubre", "en": "October"}},
+        {"word": "novenba", "pos": "n", "meaning": "November", "etymology": {"de": "November", "nl": "november", "sv": "november", "ru": "noyabr'", "es": "noviembre", "en": "November"}},
+        {"word": "desenba", "pos": "n", "meaning": "December", "etymology": {"de": "Dezember", "nl": "december", "sv": "december", "ru": "dekabr'", "it": "dicembre", "en": "December"}}
       ]
     },
     {"heading": "Weeks, months & seasons"},
@@ -43,22 +75,26 @@
       "entries": [
         {"word": "wiku", "pos": "n", "meaning": "week", "etymology": {"en": "week", "nl": "week", "de": "Woche", "sv": "vecka"}},
         {"see": "runa"},
-        {"word": "anyo", "pos": "n", "meaning": "year", "etymology": {"es": "año", "it": "anno"}},
+        {"word": "anyo", "pos": "n", "meaning": "year", "etymology": {"es": "año", "it": "anno", "la": "annus", "pt": "ano", "en": "annual"}},
         {"word": "vesuna", "pos": "n", "meaning": "spring (season)", "etymology": {"sla": "vesna", "comment": "same root as Latin *ver*"}},
         {"word": "soma", "pos": "n", "meaning": "summer", "etymology": {"en": "summer", "de": "Sommer", "nl": "zomer", "sv": "sommar"}},
-        {"word": "oton", "pos": "n", "meaning": "autumn", "etymology": {"es": "otoño"}},
+        {"word": "oton", "pos": "n", "meaning": "autumn", "etymology": {"es": "otoño", "la": "autumnus", "fr": "automne", "it": "autunno", "en": "autumn"}},
         {"word": "vinta", "pos": "n", "meaning": "winter", "etymology": {"en": "winter", "de": "Winter", "sv": "vinter", "da": "vinter", "no": "vinter"}},
-        {"word": "ferie", "pos": "n", "meaning": "holiday, vacation", "etymology": {"de": "Ferien", "sv": "ferie/ferier", "no": "ferie/ferier", "da": "ferie/ferier", "es": "feria", "la": "feriae"}}
+        {"word": "ferie", "pos": "n", "meaning": "holiday, vacation", "etymology": {"de": "Ferien", "sv": "ferie/ferier", "no": "ferie/ferier", "da": "ferie/ferier", "es": "feria", "la": "feriae"}},
+        {"word": "sezon", "pos": "n", "meaning": "season", "etymology": {"ru": "sezon", "pl": "sezon", "tr": "sezon", "fr": "saison", "de": "Saison", "nl": "seizoen", "sv": "säsong", "en": "season"}},
+        {"word": "datumu", "pos": "n", "meaning": "date (on the calendar)", "etymology": {"de": "Datum", "nl": "datum", "sv": "datum", "pl": "data", "ru": "data", "la": "datum"}},
+        {"word": "gebodagu", "pos": "n", "meaning": "birthday", "etymology": {"de": "Geburtstag", "nl": "geboortedag", "da": "fødselsdag", "en": "birthday", "comment": "*gebore* \"be born\" + *dagu* \"day\", clipped"}}
       ]
     },
     {"heading": "Measuring time"},
     {
       "entries": [
-        {"word": "tenpo", "pos": "n", "meaning": "time", "etymology": {"it": "tempo", "comment": "cluster busted"}},
-        {"word": "ora", "pos": "n", "meaning": "hour", "etymology": {"en": "hour", "de": "Uhr", "nl": "uur", "la": "hora", "es": "hora"}},
+        {"word": "tenpo", "pos": "n", "meaning": "time", "etymology": {"it": "tempo", "la": "tempus", "pt": "tempo", "es": "tiempo", "en": "tempo", "comment": "cluster busted"}},
+        {"word": "ora", "pos": "n", "meaning": "hour", "etymology": {"en": "hour", "de": "Uhr", "nl": "uur", "la": "hora", "es": "hora", "it": "ora"}},
         {"word": "minuta", "pos": "n", "meaning": "minute", "etymology": {"ru": "minuta", "de": "Minute", "pl": "minuta", "comment": "international *minute*"}},
         {"word": "sekun", "pos": "n", "meaning": "second (of time)", "etymology": {"de": "Sekunde", "ru": "sekunda", "nl": "seconde", "comment": "international *second*"}},
-        {"word": "momen", "pos": "n", "meaning": "moment", "etymology": {"de": "Moment", "ru": "moment", "comment": "international *moment*"}}
+        {"word": "momen", "pos": "n", "meaning": "moment", "etymology": {"de": "Moment", "ru": "moment", "comment": "international *moment*"}},
+        {"word": "arudere", "pos": "n", "meaning": "age (how old)", "etymology": {"de": "Alter", "sv": "ålder", "da": "alder", "no": "alder", "en": "elder", "comment": "same root as *aruto* \"old\"; l→r"}}
       ]
     },
     {"heading": "When"},
@@ -68,19 +104,23 @@
         {"word": "hoite", "pos": "adv", "meaning": "today", "etymology": {"de": "heute", "nl": "heden", "en": "today"}},
         {"word": "gesuta", "pos": "adv", "meaning": "yesterday", "etymology": {"de": "gestern", "nl": "gisteren", "en": "yester-"}},
         {"word": "imogen", "pos": "adv", "meaning": "tomorrow", "etymology": {"sv": "i morgon", "da": "i morgen", "no": "i morgen", "is": "á morgun", "de": "morgen", "nl": "morgen", "comment": "\"in the morning\" → \"tomorrow\". One word, so it never clashes with *in-mogen* \"in the morning\""}},
-        {"word": "ime", "pos": "adv", "meaning": "always", "etymology": {"de": "immer", "nl": "immer (old)", "sv": "immer (old)", "da": "immer"}},
-        {"word": "nimere", "pos": "adv", "meaning": "never", "etymology": {"de": "nimmer", "nl": "nimmer", "en": "never", "ru": "nikogda"}},
+        {"word": "ime", "pos": "adv", "meaning": "always", "etymology": {"de": "immer", "nl": "immer (old)", "da": "immer"}},
+        {"word": "nimere", "pos": "adv", "meaning": "never", "etymology": {"de": "nimmer", "nl": "nimmer", "en": "never"}},
         {"word": "ofute", "pos": "adv", "meaning": "often", "etymology": {"de": "oft", "sv": "ofta", "en": "often"}},
         {"word": "seruten", "pos": "adv", "meaning": "rarely, seldom", "etymology": {"de": "selten", "nl": "zelden", "sv": "sällan", "en": "seldom"}},
-        {"word": "vide", "pos": "adv", "meaning": "again", "etymology": {"de": "wieder", "nl": "weder (old), weer", "sv": "åter", "en": "with- (as in *withstand*)"}},
-        {"word": "shon", "pos": "adv", "meaning": "already", "etymology": {"de": "schon", "nl": "al", "gsw": "scho"}},
-        {"word": "noku", "pos": "adv", "meaning": "still, yet", "etymology": {"de": "noch", "nl": "nog", "sv": "ännu"}},
+        {"word": "vide", "pos": "adv", "meaning": "again", "etymology": {"de": "wieder", "nl": "weder (old), weer", "en": "with- (as in *withstand*)"}},
+        {"word": "shon", "pos": "adv", "meaning": "already", "etymology": {"de": "schon", "gsw": "scho", "yi": "shoyn"}},
+        {"word": "noku", "pos": "adv", "meaning": "still, yet", "etymology": {"de": "noch", "nl": "nog", "yi": "nokh"}},
         {"word": "barudu", "pos": "adv", "meaning": "soon", "etymology": {"de": "bald", "nl": "boud (old)", "en": "bold (old sense \"quickly\")"}},
         {"word": "supeto", "pos": "adv", "meaning": "late", "etymology": {"de": "spät", "nl": "spade (old)", "comment": "Sv *sent* is the other branch"}},
-        {"word": "furoge", "pos": "adv", "meaning": "early", "etymology": {"nl": "vroeg", "de": "früh", "da": "fro (old)"}},
+        {"word": "furoge", "pos": "adv", "meaning": "early", "etymology": {"nl": "vroeg", "de": "früh", "el": "proí \"morning\""}},
         {"word": "dane", "pos": "adv", "meaning": "then, after that", "etymology": {"de": "dann", "nl": "dan", "sv": "då", "en": "then"}},
         {"word": "gerade", "pos": "adv", "meaning": "just (now); straight", "etymology": {"de": "gerade", "comment": "German root, allowed"}},
-        {"word": "bisu", "pos": "prep", "meaning": "until, up to", "etymology": {"de": "bis", "comment": "Nl *tot* is the other branch (German root, allowed)"}}
+        {"word": "bisu", "pos": "prep", "meaning": "until, up to", "etymology": {"de": "bis", "comment": "Nl *tot* is the other branch (German root, allowed)"}},
+        {"word": "somusu", "pos": "adv", "meaning": "sometimes", "etymology": {"nl": "soms", "en": "sometimes", "da": "somme tider"}},
+        {"word": "purotsu", "pos": "adv", "meaning": "suddenly", "etymology": {"de": "plötzlich", "nl": "plotseling", "sv": "plötsligt", "da": "pludselig", "no": "plutselig", "comment": "l→r"}},
+        {"word": "retsuto", "pos": "adj", "meaning": "last, final", "etymology": {"de": "letzt", "nl": "laatst", "en": "last", "comment": "l→r"}},
+        {"word": "nesuto", "pos": "adj", "meaning": "next", "etymology": {"sv": "nästa", "da": "næste", "no": "neste", "de": "nächst", "nl": "naast \"beside\"", "en": "next"}}
       ]
     }
   ]

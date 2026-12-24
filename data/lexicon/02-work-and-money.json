@@ -21,11 +21,18 @@
         {"word": "kopuman", "pos": "n", "meaning": "merchant, trader", "etymology": {"de": "Kaufmann", "nl": "koopman", "sv": "köpman", "orv": "kupets", "comment": "same root as *kupa* \"buy\""}},
         {"word": "arutisu", "pos": "n", "meaning": "artist, performer", "etymology": {"en": "artist", "de": "Artist", "nl": "artiest", "sv": "artist", "ru": "artist"}},
         {"word": "muzikan", "pos": "n", "meaning": "musician", "etymology": {"de": "Musikant", "nl": "muzikant", "pl": "muzyk", "ru": "muzykant", "comment": "from *muzika*"}},
-        {"word": "mareru", "pos": "n", "meaning": "painter", "etymology": {"de": "Maler", "sv": "målare", "nl": "maler (old)", "comment": "from *maren* \"paint\""}},
+        {"word": "mareru", "pos": "n", "meaning": "painter", "etymology": {"de": "Maler", "sv": "målare", "da": "maler", "comment": "from *maren* \"paint\""}},
         {"word": "autoru", "pos": "n", "meaning": "author, writer", "etymology": {"en": "author", "de": "Autor", "nl": "auteur", "ru": "avtor", "la": "auctor"}},
         {"word": "furisoru", "pos": "n", "meaning": "hairdresser", "etymology": {"de": "Friseur", "no": "frisør", "da": "frisør", "sv": "frisör", "fr": "friseur"}},
         {"word": "kuraun", "pos": "n", "meaning": "clown", "etymology": {"de": "Clown", "nl": "clown", "sv": "clown", "ru": "kloun", "comment": "international *clown*"}},
-        {"word": "sorudatu", "pos": "n", "meaning": "soldier", "etymology": {"de": "Soldat", "nl": "soldaat", "sv": "soldat", "ru": "soldat", "fr": "soldat", "en": "soldier"}}
+        {"word": "sorudatu", "pos": "n", "meaning": "soldier", "etymology": {"de": "Soldat", "nl": "soldaat", "sv": "soldat", "ru": "soldat", "fr": "soldat", "en": "soldier"}},
+        {"word": "kerune", "pos": "n", "meaning": "waiter, server (any gender)", "etymology": {"de": "Kellner", "nl": "kelner", "da": "kelner", "no": "kelner", "pl": "kelner"}, "gender": "n"},
+        {"word": "bakeru", "pos": "n", "meaning": "baker", "etymology": {"de": "Bäcker", "nl": "bakker", "sv": "bagare", "en": "baker", "comment": "from *bake* \"bake\""}},
+        {"word": "purege", "pos": "n", "meaning": "nurse, carer", "etymology": {"de": "Pfleger/pflegen", "nl": "verpleger", "da": "pleje \"to nurse\"", "no": "pleie \"to nurse\""}},
+        {"word": "yurisu", "pos": "n", "meaning": "lawyer", "etymology": {"de": "Jurist", "nl": "jurist", "sv": "jurist", "ru": "yurist", "pl": "jurysta"}},
+        {"word": "rehutere", "pos": "n", "meaning": "judge", "etymology": {"de": "Richter", "nl": "rechter", "comment": "from *rehuto* \"a right; justice\""}},
+        {"word": "reporute", "pos": "n", "meaning": "journalist, reporter", "etymology": {"de": "Reporter", "nl": "reporter", "sv": "reporter", "ru": "reportyor", "fr": "reporter", "en": "reporter", "comment": "international *reporter*"}},
+        {"word": "injene", "pos": "n", "meaning": "engineer", "etymology": {"de": "Ingenieur", "nl": "ingenieur", "sv": "ingenjör", "ru": "inzhener", "pl": "inżynier", "fr": "ingénieur"}}
       ]
     },
     {"heading": "Work & business"},
@@ -33,27 +40,28 @@
       "entries": [
         {"word": "aruba", "pos": "n", "meaning": "job, task, labour", "etymology": {"de": "Arbeit", "nl": "arbeid", "sv": "arbete", "ru": "rabota", "comment": "same root as *roba*"}},
         {"word": "kariera", "pos": "n", "meaning": "career", "etymology": {"de": "Karriere", "ru": "kar'yera", "pl": "kariera", "comment": "international *career*"}},
-        {"word": "ofisu", "pos": "n", "meaning": "office", "etymology": {"en": "office", "ru": "ofis", "de": "Office", "fr": "office"}},
+        {"word": "ofisu", "pos": "n", "meaning": "office", "etymology": {"en": "office", "ru": "ofis", "fr": "office", "it": "ufficio", "es": "oficina", "la": "officium \"duty\""}},
         {"word": "firuma", "pos": "n", "meaning": "company, firm, business", "etymology": {"de": "Firma", "nl": "firma", "sv": "firma", "ru": "firma", "en": "firm"}},
         {"word": "geshefu", "pos": "n", "meaning": "business, deal, trade", "etymology": {"de": "Geschäft", "yi": "gesheft", "pl": "geszeft"}},
         {"word": "kamerado", "pos": "n", "meaning": "colleague, comrade (one neutral word; the -o is not gendered)", "etymology": {"de": "Kamerad", "nl": "kameraad", "sv": "kamrat", "ru": "kamrad"}},
-        {"word": "kunde", "pos": "n", "meaning": "customer, client", "etymology": {"de": "Kunde", "nl": "klant", "sv": "kund", "no": "kunde"}}
+        {"word": "kunde", "pos": "n", "meaning": "customer, client", "etymology": {"de": "Kunde", "sv": "kund", "no": "kunde", "da": "kunde"}}
       ]
     },
     {"heading": "Money & shopping"},
     {
       "entries": [
-        {"word": "mone", "pos": "n", "meaning": "money", "etymology": {"la": "moneta", "it": "moneta"}},
+        {"word": "mone", "pos": "n", "meaning": "money", "etymology": {"la": "moneta", "it": "moneta", "en": "money", "fr": "monnaie", "es": "moneda"}},
         {"word": "munte", "pos": "n", "meaning": "coin", "etymology": {"de": "Münze", "nl": "munt", "sv": "mynt", "en": "mint", "la": "moneta"}},
-        {"word": "banka", "pos": "n", "meaning": "bank", "etymology": {"it": "banca"}},
+        {"word": "banka", "pos": "n", "meaning": "bank", "etymology": {"it": "banca", "de": "Bank", "nl": "bank", "en": "bank", "ru": "bank", "es": "banco"}},
         {"word": "pureisu", "pos": "n", "meaning": "price", "etymology": {"de": "Preis", "nl": "prijs", "sv": "pris", "en": "price", "fr": "prix"}},
-        {"word": "rohun", "pos": "n", "meaning": "wage, pay", "etymology": {"de": "Lohn", "nl": "loon", "sv": "lön", "en": "loan (old sense \"reward\")"}},
+        {"word": "rohun", "pos": "n", "meaning": "wage, pay", "etymology": {"de": "Lohn", "nl": "loon", "sv": "lön", "da": "løn", "no": "lønn"}},
         {"word": "reken", "pos": "v", "meaning": "calculate, reckon; a bill, an invoice", "etymology": {"de": "rechnen/Rechnung", "nl": "rekenen/rekening", "sv": "räkna", "en": "reckon"}},
         {"word": "eruben", "pos": "n", "meaning": "inheritance", "etymology": {"de": "Erbe", "nl": "erfenis", "sv": "arv", "en": "orphan (same root)"}},
         {"word": "shopu", "pos": "n", "meaning": "shop, store", "etymology": {"en": "shop", "de": "Shop", "nl": "shop", "sv": "shop"}},
         {"word": "marukuto", "pos": "n", "meaning": "market", "etymology": {"en": "market", "de": "Markt", "nl": "markt", "sv": "marknad", "la": "mercatus"}},
         {"word": "bazaru", "pos": "n", "meaning": "bazaar, street market", "etymology": {"ru": "bazar", "de": "Basar", "comment": "international *bazaar* (Fa *bāzār*)"}},
-        {"word": "kiosuku", "pos": "n", "meaning": "kiosk", "etymology": {"de": "Kiosk", "ru": "kiosk", "tr": "köşk", "comment": "international *kiosk*"}}
+        {"word": "kiosuku", "pos": "n", "meaning": "kiosk", "etymology": {"de": "Kiosk", "ru": "kiosk", "tr": "köşk", "comment": "international *kiosk*"}},
+        {"word": "porumone", "pos": "n", "meaning": "wallet, purse", "etymology": {"fr": "porte-monnaie", "de": "Portemonnaie", "nl": "portemonnee", "sv": "portmonnä", "comment": "contains *mone* \"money\""}}
       ]
     }
   ]

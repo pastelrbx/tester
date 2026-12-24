@@ -37,7 +37,12 @@
         {"word": "kurutura", "pos": "n", "meaning": "culture", "etymology": {"de": "Kultur", "ru": "kul'tura", "comment": "international *culture*"}},
         {"word": "geheimu", "pos": "n", "meaning": "secret", "etymology": {"de": "Geheimnis/geheim", "nl": "geheim"}},
         {"word": "rugen", "pos": "v", "meaning": "lie, tell a lie; a lie", "etymology": {"de": "lügen/Lüge", "nl": "liegen/leugen", "sv": "ljuga/lögn", "en": "lie"}},
-        {"see": "herupu", "meaning": "help, aid (the verb *herupu* used as a noun)", "pos": "n"}
+        {"see": "herupu", "meaning": "help, aid (the verb *herupu* used as a noun)", "pos": "n"},
+        {"word": "purobema", "pos": "n", "meaning": "problem", "etymology": {"es": "problema", "it": "problema", "ru": "problema", "de": "Problem", "nl": "probleem", "sv": "problem", "en": "problem", "grc": "problema", "comment": "clipped: *puroburema* would be 5 morae"}},
+        {"word": "esenpo", "pos": "n", "meaning": "example", "etymology": {"it": "esempio", "la": "exemplum", "fr": "exemple", "es": "ejemplo", "sv": "exempel", "en": "example"}},
+        {"word": "gevone", "pos": "n", "meaning": "habit, custom", "etymology": {"nl": "gewoonte", "de": "Gewohnheit", "comment": "same root as *vone* \"live, reside\""}},
+        {"see": "viva", "pos": "n", "meaning": "life"},
+        {"see": "mori", "pos": "n", "meaning": "death"}
       ]
     }
   ]

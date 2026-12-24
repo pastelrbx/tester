@@ -8,7 +8,7 @@
     {
       "entries": [
         {"word": "koropu", "pos": "n", "meaning": "body", "etymology": {"de": "Körper", "sv": "kropp", "la": "corpus"}},
-        {"word": "kapo", "pos": "n", "meaning": "head", "etymology": {"de": "Kopf", "nl": "kop", "la": "caput"}},
+        {"word": "kapo", "pos": "n", "meaning": "head", "etymology": {"de": "Haupt", "nl": "hoofd", "la": "caput", "it": "capo", "es": "cabeza", "en": "head, cap(tain)", "comment": "one Indo-European root; De *Kopf*, Nl *kop* sound alike but first meant \"cup\""}},
         {"word": "gezi", "pos": "n", "meaning": "face", "etymology": {"de": "Gesicht", "nl": "gezicht (from *sehen/zien* \"see\")"}},
         {"word": "hara", "pos": "n", "meaning": "hair", "etymology": {"de": "Haar", "nl": "haar", "sv": "hår", "da": "hår", "no": "hår", "is": "hár", "en": "hair"}},
         {"word": "oko", "pos": "n", "meaning": "eye", "etymology": {"sla": "oko", "de": "Auge", "nl": "oog", "no": "øye"}},
@@ -17,16 +17,16 @@
         {"word": "mun", "pos": "n", "meaning": "mouth", "etymology": {"de": "Mund", "nl": "mond", "no": "munn", "en": "mouth"}},
         {"word": "ripe", "pos": "n", "meaning": "lip", "etymology": {"de": "Lippe", "nl": "lip", "sv": "läpp", "en": "lip", "la": "labium"}},
         {"word": "tungu", "pos": "n", "meaning": "tongue", "etymology": {"en": "tongue", "de": "Zunge", "nl": "tong", "sv": "tunga"}},
-        {"word": "denta", "pos": "n", "meaning": "tooth", "etymology": {"it": "dente"}},
+        {"word": "denta", "pos": "n", "meaning": "tooth", "etymology": {"it": "dente", "la": "dens", "es": "diente", "de": "Zahn", "nl": "tand", "en": "dental", "comment": "one Indo-European root"}},
         {"word": "barute", "pos": "n", "meaning": "beard", "etymology": {"de": "Bart", "nl": "baard", "ru": "boroda", "la": "barba", "en": "beard"}},
         {"word": "neke", "pos": "n", "meaning": "neck", "etymology": {"en": "neck", "nl": "nek", "sv": "nacke", "de": "Nacken"}},
         {"word": "kehure", "pos": "n", "meaning": "throat", "etymology": {"de": "Kehle", "nl": "keel"}},
         {"word": "shurute", "pos": "n", "meaning": "shoulder", "etymology": {"de": "Schulter", "nl": "schouder", "sv": "skuldra", "en": "shoulder"}},
         {"word": "arumu", "pos": "n", "meaning": "arm", "etymology": {"en": "arm", "de": "Arm", "nl": "arm", "sv": "arm", "la": "armus (shoulder)"}},
-        {"word": "erubo", "pos": "n", "meaning": "elbow", "etymology": {"de": "Ellbogen", "nl": "elleboog", "sv": "armbåge", "en": "elbow"}},
+        {"word": "erubo", "pos": "n", "meaning": "elbow", "etymology": {"de": "Ellbogen", "nl": "elleboog", "en": "elbow", "da": "albue", "no": "albue"}},
         {"word": "hando", "pos": "n", "meaning": "hand", "etymology": {"en": "hand", "de": "Hand", "nl": "hand", "da": "hånd", "no": "hånd"}},
         {"word": "fingu", "pos": "n", "meaning": "finger", "etymology": {"en": "finger", "de": "Finger", "nl": "finger", "sv": "finger"}},
-        {"word": "nagu", "pos": "n", "meaning": "nail (finger, toe)", "etymology": {"de": "Nagel", "nl": "nagel", "sv": "nagel", "ru": "nogot'", "en": "nail"}},
+        {"word": "nagu", "pos": "n", "meaning": "nail (finger, toe; also the metal kind)", "etymology": {"de": "Nagel", "nl": "nagel", "sv": "nagel", "ru": "nogot'", "en": "nail"}},
         {"word": "burusuto", "pos": "n", "meaning": "chest, breast", "etymology": {"de": "Brust", "nl": "borst", "sv": "bröst", "en": "breast"}},
         {"word": "bauku", "pos": "n", "meaning": "belly", "etymology": {"de": "Bauch", "nl": "buik", "sv": "buk"}},
         {"word": "rukun", "pos": "n", "meaning": "back (of the body)", "etymology": {"de": "Rücken", "nl": "rug", "sv": "rygg", "en": "ridge"}},
@@ -34,7 +34,23 @@
         {"word": "kunie", "pos": "n", "meaning": "knee", "etymology": {"en": "knee", "de": "Knie", "nl": "knie", "sv": "knä"}},
         {"word": "futo", "pos": "n", "meaning": "foot", "etymology": {"en": "foot", "de": "Fuß", "nl": "voet", "sv": "fot", "no": "fot"}},
         {"word": "tsehe", "pos": "n", "meaning": "toe", "etymology": {"de": "Zeh(e)", "nl": "teen", "sv": "tå", "en": "toe"}},
-        {"word": "hudu", "pos": "n", "meaning": "skin", "etymology": {"sv": "hud", "no": "hud", "da": "hud", "de": "Haut", "nl": "huid", "en": "hide"}}
+        {"word": "hudu", "pos": "n", "meaning": "skin", "etymology": {"sv": "hud", "no": "hud", "da": "hud", "de": "Haut", "nl": "huid", "en": "hide"}},
+        {"word": "wange", "pos": "n", "meaning": "cheek", "etymology": {"de": "Wange", "nl": "wang", "is": "vangi"}},
+        {"word": "kine", "pos": "n", "meaning": "chin", "etymology": {"de": "Kinn", "nl": "kin", "en": "chin", "sv": "kind \"cheek\"", "da": "kind \"cheek\""}},
+        {"word": "furonte", "pos": "n", "meaning": "forehead", "etymology": {"la": "frons", "it": "fronte", "es": "frente", "fr": "front \"forehead\"", "pt": "fronte", "en": "front"}},
+        {"word": "burove", "pos": "n", "meaning": "eyebrow", "etymology": {"ru": "brov'", "pl": "brew", "de": "Braue", "nl": "wenkbrauw", "en": "brow"}},
+        {"word": "vinpe", "pos": "n", "meaning": "eyelash", "etymology": {"de": "Wimper", "nl": "wimper"}},
+        {"word": "taria", "pos": "n", "meaning": "waist", "etymology": {"de": "Taille", "nl": "taille", "da": "talje", "ru": "taliya", "pl": "talia", "fr": "taille", "comment": "l→r"}},
+        {"word": "hofute", "pos": "n", "meaning": "hip", "etymology": {"de": "Hüfte", "da": "hofte", "no": "hofte", "sv": "höft", "nl": "heup", "en": "hip"}},
+        {"word": "dai", "pos": "n", "meaning": "thigh", "etymology": {"nl": "dij", "en": "thigh", "is": "þjó \"rump\""}},
+        {"word": "popo", "pos": "n", "meaning": "bottom, buttocks", "etymology": {"de": "Popo", "tr": "popo", "es": "popa \"stern\"", "en": "poop (deck)", "comment": "nursery word, from La *podex*"}},
+        {"word": "purusu", "pos": "n", "meaning": "wrist; pulse", "etymology": {"nl": "pols (both senses)", "de": "Puls", "sv": "puls", "ru": "pul's", "la": "pulsus", "en": "pulse"}},
+        {"word": "fausu", "pos": "n", "meaning": "fist", "etymology": {"de": "Faust", "nl": "vuist", "en": "fist"}},
+        {"word": "daume", "pos": "n", "meaning": "thumb", "etymology": {"de": "Daumen", "nl": "duim", "sv": "tumme", "en": "thumb"}},
+        {"word": "nabere", "pos": "n", "meaning": "navel, belly button", "etymology": {"de": "Nabel", "nl": "navel", "sv": "navel", "da": "navle", "en": "navel", "comment": "l→r"}},
+        {"word": "ankure", "pos": "n", "meaning": "ankle", "etymology": {"en": "ankle", "sv": "ankel", "da": "ankel", "no": "ankel", "nl": "enkel", "de": "Enkel", "comment": "l→r"}},
+        {"word": "hieru", "pos": "n", "meaning": "heel", "etymology": {"nl": "hiel", "sv": "häl", "da": "hæl", "no": "hæl", "en": "heel", "comment": "l→r"}},
+        {"word": "musutashe", "pos": "n", "meaning": "moustache", "etymology": {"fr": "moustache", "en": "moustache", "it": "mustacchi", "es": "mostacho", "ro": "mustață", "bg": "mustatsi"}}
       ]
     },
     {"heading": "Inside the body"},
@@ -48,7 +64,10 @@
         {"word": "niere", "pos": "n", "meaning": "kidney", "etymology": {"de": "Niere", "nl": "nier", "sv": "njure"}},
         {"word": "kurevu", "pos": "n", "meaning": "blood", "etymology": {"ru": "krov'", "pl": "krew", "cs": "krev", "sr": "krv", "la": "cruor"}},
         {"word": "kosuti", "pos": "n", "meaning": "bone", "etymology": {"ru": "kost'", "pl": "kość", "cs": "kost", "la": "costa (rib)"}},
-        {"word": "musukeru", "pos": "n", "meaning": "muscle", "etymology": {"de": "Muskel", "sv": "muskel", "ru": "muskul", "comment": "international *muscle*"}}
+        {"word": "musukeru", "pos": "n", "meaning": "muscle", "etymology": {"de": "Muskel", "sv": "muskel", "ru": "muskul", "comment": "international *muscle*"}},
+        {"word": "reburo", "pos": "n", "meaning": "rib", "etymology": {"ru": "rebro", "cs": "žebro", "de": "Rippe", "nl": "rib", "da": "ribben", "en": "rib"}},
+        {"word": "neruvu", "pos": "n", "meaning": "nerve", "etymology": {"de": "Nerv", "sv": "nerv", "ru": "nerv", "pl": "nerw", "la": "nervus", "fr": "nerf", "en": "nerve"}},
+        {"word": "vena", "pos": "n", "meaning": "vein", "etymology": {"la": "vena", "es": "vena", "it": "vena", "ru": "vena", "de": "Vene", "sv": "ven", "en": "vein"}}
       ]
     },
     {"heading": "Health"},
@@ -62,14 +81,30 @@
         {"word": "virusu", "pos": "n", "meaning": "virus", "etymology": {"comment": "international *virus*"}},
         {"word": "husuten", "pos": "v", "meaning": "cough; a cough", "etymology": {"de": "husten/Husten", "nl": "hoesten", "sv": "hosta"}},
         {"word": "taren", "pos": "n", "meaning": "tear (from the eye)", "etymology": {"de": "Träne", "nl": "traan", "sv": "tår", "en": "tear"}},
-        {"word": "atemu", "pos": "v", "meaning": "breathe; breath", "etymology": {"de": "Atem/atmen", "nl": "adem", "sv": "anda", "el": "atmos"}},
+        {"word": "atemu", "pos": "v", "meaning": "breathe; breath", "etymology": {"de": "Atem/atmen", "nl": "adem", "el": "atmos", "sa": "ātman \"breath, soul\""}},
         {"word": "sutemu", "pos": "n", "meaning": "voice", "etymology": {"de": "Stimme", "nl": "stem", "sv": "stämma"}},
-        {"word": "faruma", "pos": "n", "meaning": "medicine", "etymology": {"en": "pharma", "fr": "pharmacie"}},
+        {"word": "faruma", "pos": "n", "meaning": "medicine", "etymology": {"en": "pharma", "fr": "pharmacie", "grc": "pharmakon", "de": "Pharma-", "ru": "farmatsiya"}},
         {"word": "taburete", "pos": "n", "meaning": "pill, tablet", "etymology": {"de": "Tablette", "nl": "tablet", "sv": "tablett", "ru": "tabletka"}},
         {"word": "vitamin", "pos": "n", "meaning": "vitamin", "etymology": {"comment": "international *vitamin*"}},
         {"word": "kurire", "pos": "v", "meaning": "heal, cure", "etymology": {"de": "kurieren", "nl": "kureren", "sv": "kurera", "en": "cure", "la": "curare"}},
         {"word": "hosupi", "pos": "n", "meaning": "hospital", "etymology": {"en": "hospital", "de": "Hospital/Spital", "ru": "gospital'"}},
-        {"word": "apoteke", "pos": "n", "meaning": "pharmacy", "etymology": {"de": "Apotheke", "nl": "apotheek", "sv": "apotek", "ru": "apteka"}}
+        {"word": "apoteke", "pos": "n", "meaning": "pharmacy", "etymology": {"de": "Apotheke", "nl": "apotheek", "sv": "apotek", "ru": "apteka"}},
+        {"word": "kuranke", "pos": "n", "meaning": "illness, disease", "etymology": {"de": "Krankheit/krank", "nl": "krank \"sick, weak\"", "sv": "krank \"poorly\"", "en": "crank (from the same root \"bent\")"}},
+        {"word": "guripu", "pos": "n", "meaning": "flu, influenza", "etymology": {"de": "Grippe", "nl": "griep", "ru": "gripp", "fr": "grippe", "es": "gripe", "tr": "grip", "pl": "grypa"}},
+        {"word": "kanseru", "pos": "n", "meaning": "cancer", "etymology": {"en": "cancer", "fr": "cancer", "es": "cáncer", "nl": "kanker", "sv": "cancer", "la": "cancer"}},
+        {"word": "gifuto", "pos": "n", "meaning": "poison", "etymology": {"de": "Gift", "sv": "gift", "da": "gift", "no": "gift", "nl": "gif", "comment": "originally \"a dose, something given\": same root as *gibu* \"give\" and En *gift*"}},
+        {"word": "bandaje", "pos": "n", "meaning": "bandage", "etymology": {"fr": "bandage", "en": "bandage", "de": "Bandage", "nl": "bandage", "sv": "bandage", "ru": "bandazh", "es": "vendaje"}},
+        {"word": "avaria", "pos": "n", "meaning": "accident, crash; breakdown", "etymology": {"ru": "avariya", "it": "avaria", "pl": "awaria", "de": "Havarie", "sv": "haveri", "es": "avería", "ar": "ʿawār \"damage\""}},
+        {"word": "doroge", "pos": "n", "meaning": "drug", "etymology": {"de": "Droge", "nl": "drug", "fr": "drogue", "es": "droga", "en": "drug"}},
+        {"word": "sigareta", "pos": "n", "meaning": "cigarette", "etymology": {"ru": "sigareta", "it": "sigaretta", "de": "Zigarette", "nl": "sigaret", "fr": "cigarette", "tr": "sigara"}},
+        {"word": "tabaku", "pos": "n", "meaning": "tobacco", "etymology": {"de": "Tabak", "nl": "tabak", "sv": "tobak", "ru": "tabak", "fr": "tabac", "es": "tabaco"}},
+        {"word": "suvanga", "pos": "adj", "meaning": "pregnant", "etymology": {"de": "schwanger", "nl": "zwanger", "da": "svanger"}},
+        {"word": "dofu", "pos": "adj", "meaning": "deaf", "etymology": {"nl": "doof", "sv": "döv", "da": "døv", "de": "taub", "en": "deaf"}},
+        {"word": "burindo", "pos": "adj", "meaning": "blind", "etymology": {"en": "blind", "de": "blind", "nl": "blind", "sv": "blind", "da": "blind", "comment": "l→r"}},
+        {"word": "pipi", "pos": "v", "meaning": "pee; pee", "etymology": {"fr": "pipi", "de": "Pipi", "it": "pipì", "es": "pipí", "comment": "nursery word, neutral in tone"}},
+        {"word": "kaka", "pos": "v", "meaning": "poop; poop", "etymology": {"de": "Kacke", "nl": "kak", "fr": "caca", "es": "caca", "ru": "kaka", "el": "kaka", "la": "cacare", "comment": "nursery word across Europe"}},
+        {"word": "vomita", "pos": "v", "meaning": "vomit, throw up", "etymology": {"la": "vomitare", "it": "vomitare", "es": "vomitar", "fr": "vomir", "en": "vomit"}},
+        {"word": "supuke", "pos": "v", "meaning": "spit", "etymology": {"de": "spucken/Spucke", "nl": "spugen", "en": "spit"}}
       ]
     },
     {"heading": "Sleep, life & death"},
@@ -79,8 +114,8 @@
         {"word": "veka", "pos": "v", "meaning": "wake up, wake", "etymology": {"en": "wake", "de": "wecken", "nl": "wekken", "no": "vekke"}},
         {"word": "doromu", "pos": "n", "meaning": "dream", "etymology": {"en": "dream", "de": "Traum", "nl": "droom", "da": "drøm", "no": "drøm"}},
         {"word": "fati", "pos": "adj", "meaning": "tired", "etymology": {"fr": "fatigué", "es": "fatigado", "it": "affaticato", "en": "fatigue"}},
-        {"word": "viva", "pos": "v", "meaning": "live", "etymology": {"la": "vivere", "it": "vivere"}},
-        {"word": "mori", "pos": "v", "meaning": "die", "etymology": {"la": "mori", "fr": "mourir"}}
+        {"word": "viva", "pos": "v", "meaning": "live, be alive; life", "etymology": {"la": "vivere", "it": "vivere", "es": "vivir", "fr": "vivre", "en": "vivid, revive"}},
+        {"word": "mori", "pos": "v", "meaning": "die; death", "etymology": {"la": "mori", "fr": "mourir", "it": "morire", "es": "morir", "ru": "umirat'", "en": "mortal"}}
       ]
     }
   ]

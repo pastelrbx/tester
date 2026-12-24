@@ -12,7 +12,11 @@
         {"word": "gorufu", "pos": "n", "meaning": "golf", "etymology": {"comment": "international *golf*"}},
         {"word": "shahu", "pos": "n", "meaning": "chess", "etymology": {"de": "Schach", "nl": "schaak", "sv": "schack", "ru": "shakhmaty", "fa": "shāh"}},
         {"word": "arena", "pos": "n", "meaning": "arena, stadium", "etymology": {"comment": "international *arena*"}},
-        {"word": "pokaru", "pos": "n", "meaning": "trophy, goblet", "etymology": {"de": "Pokal", "sv": "pokal", "ru": "bokal"}}
+        {"word": "pokaru", "pos": "n", "meaning": "trophy, goblet", "etymology": {"de": "Pokal", "sv": "pokal", "ru": "bokal"}},
+        {"word": "futobaru", "pos": "n", "meaning": "football, soccer", "etymology": {"en": "football", "nl": "voetbal", "sv": "fotboll", "de": "Fußball", "ru": "futbol", "es": "fútbol", "tr": "futbol", "comment": "*futo* \"foot\" + *baru* \"ball\""}},
+        {"word": "supitsoi", "pos": "n", "meaning": "toy", "etymology": {"de": "Spielzeug", "nl": "speeltuig", "da": "legetøj", "comment": "\"play gear\", built like *verutsoi* \"tool\""}},
+        {"word": "pupe", "pos": "n", "meaning": "doll, puppet", "etymology": {"de": "Puppe", "nl": "pop", "fr": "poupée", "la": "pupa", "en": "puppet"}},
+        {"see": "supiru", "pos": "n", "meaning": "game"}
       ]
     }
   ]

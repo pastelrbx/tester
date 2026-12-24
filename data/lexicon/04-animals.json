@@ -14,8 +14,8 @@
       "entries": [
         {"word": "kato", "pos": "n", "meaning": "cat; pussy (vulva; casual, vulgar)", "etymology": {"es": "gato", "pt": "gato", "it": "gatto", "de": "Katze", "nl": "kat", "sv": "katt", "ru": "kot", "pl": "kot", "la": "cattus", "comment": "casual sense \"vulva\" as in En *pussy*, De *Muschi*, Nl *poes*, Fr *chatte*, all cat words"}},
         {"word": "hundo", "pos": "n", "meaning": "dog", "etymology": {"de": "Hund", "nl": "hond", "sv": "hund", "da": "hund", "no": "hund", "en": "hound"}},
-        {"word": "kava", "pos": "n", "meaning": "horse", "etymology": {"es": "caballo", "it": "cavallo"}},
-        {"word": "vaka", "pos": "n", "meaning": "cow, cattle (any sex: the everyday word for the animal)", "etymology": {"es": "vaca"}},
+        {"word": "kava", "pos": "n", "meaning": "horse", "etymology": {"es": "caballo", "it": "cavallo", "pt": "cavalo", "fr": "cheval", "la": "caballus", "en": "cavalry"}},
+        {"word": "vaka", "pos": "n", "meaning": "cow, cattle (any sex: the everyday word for the animal)", "etymology": {"es": "vaca", "la": "vacca", "pt": "vaca", "it": "vacca", "fr": "vache"}},
         {"word": "toro", "pos": "n", "meaning": "bull (a farming and breeding term, for when the sex of cattle matters)", "etymology": {"la": "taurus", "es": "toro", "it": "toro", "pt": "touro", "el": "tavros", "de": "Stier", "nl": "stier", "sv": "tjur", "da": "tyr", "ru": "tur (aurochs)", "lt": "tauras", "comment": "one Indo-European root"}},
         {"word": "okusu", "pos": "n", "meaning": "ox (a castrated draft bull: a farming term)", "etymology": {"en": "ox", "de": "Ochse", "nl": "os", "sv": "oxe", "no": "oxe"}},
         {"word": "poka", "pos": "n", "meaning": "pig", "etymology": {"fr": "porc", "it": "porco", "pt": "porco", "la": "porcus", "en": "pork", "comment": "Nl *varken* and Ru *porosyonok* \"piglet\" share the root"}},
@@ -24,17 +24,21 @@
         {"word": "eseru", "pos": "n", "meaning": "donkey", "etymology": {"de": "Esel", "nl": "ezel", "ru": "osel", "pl": "osioł", "la": "asinus"}},
         {"word": "henu", "pos": "n", "meaning": "chicken (any sex: the everyday word), hen", "etymology": {"en": "hen", "de": "Henne/Huhn", "nl": "hen/hoen", "sv": "höna"}},
         {"word": "ente", "pos": "n", "meaning": "duck", "etymology": {"de": "Ente", "nl": "eend", "sv": "and", "no": "and", "la": "anas"}},
-        {"word": "gansu", "pos": "n", "meaning": "goose", "etymology": {"de": "Gans", "nl": "gans", "sv": "gås", "ru": "gus'", "en": "gander"}},
+        {"word": "gansu", "pos": "n", "meaning": "goose", "etymology": {"de": "Gans", "nl": "gans", "sv": "gås", "ru": "gus'", "en": "goose, gander"}},
         {"word": "kanin", "pos": "n", "meaning": "rabbit", "etymology": {"sv": "kanin", "no": "kanin", "da": "kanin", "nl": "konijn", "de": "Kaninchen", "en": "cony (old)", "la": "cuniculus"}},
         {"word": "hamusuta", "pos": "n", "meaning": "hamster", "etymology": {"de": "Hamster", "nl": "hamster", "sv": "hamster", "en": "hamster", "ru": "khomyak"}},
-        {"word": "rama", "pos": "n", "meaning": "llama", "etymology": {"qu": "llama", "comment": "through international *llama*; ll→r"}}
+        {"word": "rama", "pos": "n", "meaning": "llama", "etymology": {"qu": "llama", "comment": "through international *llama*; ll→r"}},
+        {"word": "rata", "pos": "n", "meaning": "rat", "etymology": {"de": "Ratte", "nl": "rat", "sv": "råtta", "fr": "rat", "es": "rata", "en": "rat"}},
+        {"word": "ramu", "pos": "n", "meaning": "lamb", "etymology": {"de": "Lamm", "nl": "lam", "sv": "lamm", "da": "lam", "en": "lamb", "comment": "l→r"}},
+        {"word": "karufu", "pos": "n", "meaning": "calf (young cow)", "etymology": {"de": "Kalb", "nl": "kalf", "sv": "kalv", "da": "kalv", "en": "calf"}},
+        {"word": "karukun", "pos": "n", "meaning": "turkey (bird)", "etymology": {"da": "kalkun", "no": "kalkun", "sv": "kalkon", "nl": "kalkoen", "fi": "kalkkuna"}}
       ]
     },
     {"heading": "Wild animals"},
     {
       "entries": [
         {"word": "baru", "homonym": 1, "pos": "n", "meaning": "bear", "etymology": {"en": "bear", "de": "Bär", "nl": "beer", "sv": "björn"}},
-        {"word": "woru", "pos": "n", "meaning": "wolf", "etymology": {"en": "wolf", "de": "wolf", "nl": "wolf", "da": "ulv", "no": "ulv", "sla": "volk"}},
+        {"word": "woru", "pos": "n", "meaning": "wolf", "etymology": {"en": "wolf", "de": "Wolf", "nl": "wolf", "da": "ulv", "no": "ulv", "sla": "volk"}},
         {"word": "fokusu", "pos": "n", "meaning": "fox", "etymology": {"en": "fox", "de": "Fuchs", "nl": "vos", "ru": "fuks (slang)"}},
         {"word": "heruto", "pos": "n", "meaning": "deer", "etymology": {"nl": "hert", "de": "Hirsch", "sv": "hjort", "en": "hart"}},
         {"word": "eruku", "pos": "n", "meaning": "elk, moose", "etymology": {"de": "Elch", "sv": "älg", "en": "elk", "la": "alces"}},
@@ -43,10 +47,10 @@
         {"word": "otere", "pos": "n", "meaning": "otter", "etymology": {"de": "Otter", "nl": "otter", "sv": "utter", "en": "otter", "ru": "vydra (same root)"}},
         {"word": "mausu", "pos": "n", "meaning": "mouse", "etymology": {"de": "Maus", "nl": "muis", "sv": "mus", "da": "mus", "no": "mus", "en": "mouse", "la": "mus", "ru": "mysh'"}},
         {"word": "rion", "pos": "n", "meaning": "lion", "etymology": {"fr": "lion", "en": "lion", "it": "leone", "comment": "l→r"}},
-        {"word": "tiga", "pos": "n", "meaning": "tiger", "etymology": {"es": "tigre", "fr": "tigre"}},
+        {"word": "tiga", "pos": "n", "meaning": "tiger", "etymology": {"es": "tigre", "fr": "tigre", "de": "Tiger", "nl": "tijger", "en": "tiger", "ru": "tigr"}},
         {"word": "pantera", "pos": "n", "meaning": "panther, leopard", "etymology": {"de": "Panther", "ru": "pantera", "pl": "pantera", "comment": "international *panther*"}},
         {"word": "hiena", "pos": "n", "meaning": "hyena", "etymology": {"de": "Hyäne", "ru": "giena", "pl": "hiena", "comment": "international *hyena*"}},
-        {"word": "erefa", "pos": "n", "meaning": "elephant", "etymology": {"es": "elefante", "it": "elefante", "pt": "elefante"}},
+        {"word": "erefa", "pos": "n", "meaning": "elephant", "etymology": {"es": "elefante", "it": "elefante", "pt": "elefante", "de": "Elefant", "en": "elephant", "sv": "elefant", "la": "elephantus"}},
         {"word": "hipo", "pos": "n", "meaning": "hippopotamus", "etymology": {"grc": "hippopotamos \"river horse\"", "la": "hippopotamus", "en": "hippopotamus, hippo", "fr": "hippopotame", "es": "hipopótamo", "it": "ippopotamo", "ru": "gippopotam", "pl": "hipopotam", "comment": "truncated to its first two syllables, like En *hippo*"}},
         {"word": "zebura", "pos": "n", "meaning": "zebra", "etymology": {"comment": "international *zebra*"}},
         {"word": "girafu", "pos": "n", "meaning": "giraffe", "etymology": {"de": "Giraffe", "nl": "giraf", "ru": "zhiraf", "ar": "zarāfa", "comment": "international *giraffe*"}},
@@ -55,9 +59,13 @@
         {"word": "panda", "pos": "n", "meaning": "panda", "etymology": {"comment": "international *panda*"}},
         {"word": "apa", "pos": "n", "meaning": "monkey, ape", "etymology": {"sv": "apa", "no": "ape", "da": "abe", "nl": "aap", "de": "Affe", "en": "ape"}},
         {"word": "gorira", "pos": "n", "meaning": "gorilla", "etymology": {"comment": "international *gorilla*"}},
-        {"word": "kodi", "pos": "n", "meaning": "crocodile", "etymology": {"eo": "krokodilo", "comment": "truncated"}},
-        {"word": "sepe", "pos": "n", "meaning": "snake", "etymology": {"la": "serpens"}},
-        {"word": "totu", "pos": "n", "meaning": "turtle", "etymology": {"es": "tortuga"}}
+        {"word": "kodi", "pos": "n", "meaning": "crocodile", "etymology": {"de": "Krokodil", "ru": "krokodil", "en": "crocodile", "es": "cocodrilo", "la": "crocodilus", "comment": "truncated"}},
+        {"word": "sepe", "pos": "n", "meaning": "snake", "etymology": {"la": "serpens", "es": "serpiente", "fr": "serpent", "en": "serpent"}},
+        {"word": "totu", "pos": "n", "meaning": "turtle", "etymology": {"es": "tortuga", "fr": "tortue", "it": "tartaruga", "en": "tortoise", "la": "tortuca (late)"}},
+        {"word": "ekorun", "pos": "n", "meaning": "squirrel", "etymology": {"no": "ekorn", "sv": "ekorre", "da": "egern", "nl": "eekhoorn", "de": "Eichhorn"}},
+        {"word": "furemau", "pos": "n", "meaning": "bat (animal)", "etymology": {"de": "Fledermaus", "nl": "vleermuis", "sv": "fladdermus", "da": "flagermus", "comment": "\"flutter mouse\"; clipped"}},
+        {"word": "kameru", "pos": "n", "meaning": "camel", "etymology": {"de": "Kamel", "nl": "kameel", "sv": "kamel", "la": "camelus", "es": "camello", "en": "camel", "ar": "jamal", "comment": "l→r"}},
+        {"word": "rezaru", "pos": "n", "meaning": "lizard", "etymology": {"fr": "lézard", "en": "lizard", "es": "lagarto", "la": "lacerta", "comment": "l→r"}}
       ]
     },
     {"heading": "Birds"},
@@ -71,7 +79,7 @@
         {"word": "uiru", "pos": "n", "meaning": "owl", "etymology": {"nl": "uil", "de": "Eule", "sv": "uggla", "en": "owl"}},
         {"word": "suwan", "pos": "n", "meaning": "swan", "etymology": {"en": "swan", "de": "Schwan", "nl": "zwaan", "sv": "svan"}},
         {"word": "faruke", "pos": "n", "meaning": "falcon", "etymology": {"de": "Falke", "nl": "valk", "sv": "falk", "en": "falcon"}},
-        {"word": "hauku", "pos": "n", "meaning": "hawk", "etymology": {"en": "hawk", "is": "haukur", "sv": "hök", "da": "høg", "no": "høg", "nl": "havik", "de": "Habicht", "comment": "(all from Proto-Germanic *\\*habukaz*); Fi *haukka* is a loan from the same word"}},
+        {"word": "hauku", "pos": "n", "meaning": "hawk", "etymology": {"en": "hawk", "is": "haukur", "sv": "hök", "da": "høg", "no": "hauk", "nl": "havik", "de": "Habicht", "comment": "(all from Proto-Germanic *\\*habukaz*); Fi *haukka* is a loan from the same word"}},
         {"word": "adere", "pos": "n", "meaning": "eagle", "etymology": {"de": "Adler", "nl": "adelaar", "comment": "Old En *earn*"}},
         {"word": "papage", "pos": "n", "meaning": "parrot", "etymology": {"de": "Papagei", "nl": "papegaai", "sv": "papegoja", "ru": "popugay", "fr": "papegai (old)"}},
         {"word": "pingin", "pos": "n", "meaning": "penguin", "etymology": {"de": "Pinguin", "nl": "pinguïn", "ru": "pingvin", "comment": "international *penguin*"}}
@@ -81,10 +89,14 @@
     {
       "entries": [
         {"word": "fisu", "pos": "n", "meaning": "fish", "etymology": {"en": "fish", "de": "Fisch", "nl": "vis", "sv": "fisk", "da": "fisk", "no": "fisk"}},
-        {"word": "rakusu", "pos": "n", "meaning": "salmon", "etymology": {"de": "Lachs", "sv": "lax", "nl": "zalm", "ru": "losos'", "en": "lox"}},
+        {"word": "rakusu", "pos": "n", "meaning": "salmon", "etymology": {"de": "Lachs", "sv": "lax", "ru": "losos'", "en": "lox", "da": "laks", "no": "laks"}},
         {"word": "varufi", "pos": "n", "meaning": "whale", "etymology": {"de": "Walfisch", "nl": "walvis", "sv": "valfisk", "en": "whale"}},
         {"word": "derufin", "pos": "n", "meaning": "dolphin", "etymology": {"de": "Delfin", "sv": "delfin", "ru": "del'fin", "nl": "dolfijn", "en": "dolphin"}},
-        {"word": "furosu", "pos": "n", "meaning": "frog", "etymology": {"de": "Frosch", "nl": "vors", "no": "frosk", "en": "frog"}}
+        {"word": "furosu", "pos": "n", "meaning": "frog", "etymology": {"de": "Frosch", "nl": "vors", "no": "frosk", "en": "frog"}},
+        {"word": "robe", "pos": "n", "meaning": "seal (animal)", "etymology": {"de": "Robbe", "nl": "rob"}},
+        {"word": "hai", "pos": "n", "meaning": "shark", "etymology": {"de": "Hai", "nl": "haai", "sv": "haj", "da": "haj", "no": "hai", "fi": "hai"}},
+        {"word": "okutopu", "pos": "n", "meaning": "octopus", "etymology": {"de": "Oktopus", "nl": "octopus", "en": "octopus", "grc": "oktopous \"eight-foot\""}},
+        {"word": "kuraba", "pos": "n", "meaning": "crab", "etymology": {"sv": "krabba", "de": "Krabbe", "nl": "krab", "da": "krabbe", "fr": "crabe", "ru": "krab", "en": "crab"}}
       ]
     },
     {"heading": "Insects & small creatures"},
@@ -92,14 +104,18 @@
       "entries": [
         {"word": "bine", "pos": "n", "meaning": "bee", "etymology": {"de": "Biene", "nl": "bij", "en": "bee", "da": "bi"}},
         {"word": "humeru", "pos": "n", "meaning": "bumblebee", "etymology": {"de": "Hummel", "nl": "hommel", "sv": "humla", "en": "humble-bee"}},
-        {"word": "fara", "pos": "n", "meaning": "butterfly", "etymology": {"it": "farfalla"}},
-        {"word": "ameize", "pos": "n", "meaning": "ant", "etymology": {"de": "Ameise", "en": "emmet (old)", "comment": "Nl *mier* and Sv *myra* are the other branch"}},
+        {"word": "fara", "pos": "n", "meaning": "butterfly", "etymology": {"it": "farfalla", "comment": "Italian root, kept because the word is well known; a different word in every European language"}},
+        {"word": "ameize", "pos": "n", "meaning": "ant", "etymology": {"de": "Ameise", "en": "ant, emmet (old)", "comment": "Nl *mier* and Sv *myra* are the other branch"}},
         {"word": "kefere", "pos": "n", "meaning": "beetle", "etymology": {"de": "Käfer", "nl": "kever", "en": "chafer"}},
         {"word": "supin", "pos": "n", "meaning": "spider", "etymology": {"de": "Spinne", "nl": "spin", "sv": "spindel", "en": "spin (ner)"}},
         {"word": "furigu", "pos": "n", "meaning": "fly (insect)", "etymology": {"de": "Fliege", "nl": "vlieg", "sv": "fluga", "en": "fly"}},
         {"word": "mugu", "pos": "n", "meaning": "mosquito, gnat", "etymology": {"de": "Mücke", "nl": "mug", "sv": "mygga", "en": "midge", "ru": "moshka"}},
         {"word": "wurumu", "pos": "n", "meaning": "worm", "etymology": {"en": "worm", "de": "Wurm", "nl": "worm", "sv": "orm", "la": "vermis"}},
-        {"word": "shuneke", "pos": "n", "meaning": "snail", "etymology": {"de": "Schnecke", "nl": "slak", "sv": "snigel", "en": "snail"}}
+        {"word": "shuneke", "pos": "n", "meaning": "snail", "etymology": {"de": "Schnecke", "sv": "snigel", "en": "snail"}},
+        {"word": "rausu", "pos": "n", "meaning": "louse", "etymology": {"de": "Laus", "nl": "luis", "sv": "lus", "da": "lus", "no": "lus", "en": "louse", "comment": "l→r"}},
+        {"word": "furo", "pos": "n", "meaning": "flea", "etymology": {"de": "Floh", "nl": "vlo", "en": "flea", "is": "fló", "comment": "l→r"}},
+        {"word": "vesupa", "pos": "n", "meaning": "wasp", "etymology": {"la": "vespa", "it": "vespa", "de": "Wespe", "nl": "wesp", "en": "wasp", "ru": "osa"}},
+        {"word": "inseku", "pos": "n", "meaning": "insect, bug", "etymology": {"de": "Insekt", "nl": "insect", "sv": "insekt", "da": "insekt", "fr": "insecte", "es": "insecto", "la": "insectum", "en": "insect"}}
       ]
     },
     {"heading": "Animal parts & homes"},
@@ -107,8 +123,11 @@
       "entries": [
         {"word": "fugeru", "pos": "n", "meaning": "wing", "etymology": {"de": "Flügel", "nl": "vleugel", "sv": "flygel", "comment": "from *fliegen* \"fly\""}},
         {"word": "federe", "pos": "n", "meaning": "feather", "etymology": {"de": "Feder", "nl": "veer", "sv": "fjäder", "en": "feather"}},
-        {"word": "shuwantsu", "pos": "n", "meaning": "tail; dick, cock (penis; casual, vulgar)", "etymology": {"de": "Schwanz", "nl": "staart", "sv": "svans", "comment": "casual sense \"penis\" as in De *Schwanz*, Fr *queue*; La *penis* itself first meant \"tail\""}},
-        {"word": "nesu", "pos": "n", "meaning": "nest", "etymology": {"en": "nest", "de": "Nest", "nl": "nest", "sv": "näste", "ru": "gnezdo", "la": "nidus"}}
+        {"word": "shuwantsu", "pos": "n", "meaning": "tail; dick, cock (penis; casual, vulgar)", "etymology": {"de": "Schwanz", "sv": "svans", "da": "svans", "comment": "casual sense \"penis\" as in De *Schwanz*, Fr *queue*; La *penis* itself first meant \"tail\""}},
+        {"word": "nesu", "pos": "n", "meaning": "nest", "etymology": {"en": "nest", "de": "Nest", "nl": "nest", "sv": "näste", "ru": "gnezdo", "la": "nidus"}},
+        {"word": "korunu", "pos": "n", "meaning": "horn, antler", "etymology": {"la": "cornu", "it": "corno", "fr": "corne", "es": "cuerno", "de": "Horn", "nl": "hoorn", "sv": "horn", "en": "horn", "comment": "one Indo-European root"}},
+        {"word": "kurau", "pos": "n", "meaning": "claw", "etymology": {"de": "Klaue", "nl": "klauw", "sv": "klo", "da": "klo", "en": "claw", "comment": "l→r"}},
+        {"word": "perutsu", "pos": "n", "meaning": "fur, pelt", "etymology": {"de": "Pelz", "nl": "pels", "sv": "päls", "da": "pels", "en": "pelt"}}
       ]
     }
   ]

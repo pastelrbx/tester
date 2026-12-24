@@ -12,7 +12,7 @@
         {"word": "ruta", "pos": "n", "meaning": "road", "etymology": {"es": "ruta", "fr": "route"}},
         {"word": "sutorase", "pos": "n", "meaning": "street", "etymology": {"de": "Straße", "nl": "straat", "en": "street", "sv": "stråt (old)", "la": "strata"}},
         {"word": "puratsu", "pos": "n", "meaning": "place, square, spot", "etymology": {"de": "Platz", "nl": "plaats", "sv": "plats", "pl": "plac", "en": "place"}},
-        {"word": "paruku", "pos": "n", "meaning": "park", "etymology": {"en": "park"}},
+        {"word": "paruku", "pos": "n", "meaning": "park", "etymology": {"en": "park", "de": "Park", "nl": "park", "sv": "park", "fr": "parc", "es": "parque", "ru": "park"}},
         {"word": "burike", "pos": "n", "meaning": "bridge", "etymology": {"de": "Brücke", "nl": "brug", "sv": "brygga", "en": "bridge"}},
         {"word": "kanaru", "pos": "n", "meaning": "canal, channel", "etymology": {"de": "Kanal", "nl": "kanaal", "ru": "kanal", "comment": "international *canal*"}},
         {"word": "tuneru", "pos": "n", "meaning": "tunnel", "etymology": {"de": "Tunnel", "ru": "tonnel'", "comment": "international *tunnel*"}},
@@ -22,23 +22,26 @@
         {"word": "muzeumu", "pos": "n", "meaning": "museum", "etymology": {"ru": "muzey", "de": "Museum", "comment": "international *museum*"}},
         {"word": "teatoro", "pos": "n", "meaning": "theatre", "etymology": {"de": "Theater", "ru": "teatr", "it": "teatro", "comment": "international *theatre*"}},
         {"word": "kino", "pos": "n", "meaning": "cinema, movie theatre", "etymology": {"de": "Kino", "ru": "kino", "pl": "kino", "cs": "kino"}},
-        {"word": "hotere", "pos": "n", "meaning": "hotel", "etymology": {"en": "hotel", "comment": "l→r, final vowel added"}},
+        {"word": "hotere", "pos": "n", "meaning": "hotel", "etymology": {"en": "hotel", "fr": "hôtel", "de": "Hotel", "ru": "otel'", "es": "hotel", "tr": "otel", "comment": "l→r, final vowel added"}},
         {"word": "fabureku", "pos": "n", "meaning": "factory", "etymology": {"de": "Fabrik", "nl": "fabriek", "sv": "fabrik", "ru": "fabrika"}},
         {"word": "farumu", "pos": "n", "meaning": "farm", "etymology": {"en": "farm", "de": "Farm", "nl": "farm", "ru": "ferma"}},
-        {"word": "garaje", "pos": "n", "meaning": "garage", "etymology": {"de": "Garage", "ru": "garazh", "comment": "international *garage*"}}
+        {"word": "garaje", "pos": "n", "meaning": "garage", "etymology": {"de": "Garage", "ru": "garazh", "comment": "international *garage*"}},
+        {"word": "resutora", "pos": "n", "meaning": "restaurant", "etymology": {"fr": "restaurant", "de": "Restaurant", "nl": "restaurant", "sv": "restaurang", "ru": "restoran", "tr": "restoran", "comment": "international; clipped"}},
+        {"word": "biburio", "pos": "n", "meaning": "library", "etymology": {"de": "Bibliothek", "nl": "bibliotheek", "sv": "bibliotek", "ru": "biblioteka", "es": "biblioteca", "pl": "biblioteka", "grc": "biblion \"book\"", "comment": "clipped"}},
+        {"word": "aeropo", "pos": "n", "meaning": "airport", "etymology": {"fr": "aéroport", "it": "aeroporto", "es": "aeropuerto", "ru": "aeroport", "pt": "aeroporto", "comment": "clipped"}}
       ]
     },
     {"heading": "Vehicles & roads"},
     {
       "entries": [
-        {"word": "auto", "pos": "n", "meaning": "car", "etymology": {"de": "auto", "nl": "auto", "it": "auto", "es": "carro", "pt": "carro"}},
-        {"word": "takusi", "pos": "n", "meaning": "taxi", "etymology": {"comment": "international *taxi* (grid-adapted)"}},
+        {"word": "auto", "pos": "n", "meaning": "car", "etymology": {"de": "auto", "nl": "auto", "it": "auto", "es": "auto", "pt": "auto(móvel)", "sv": "auto(mobil)", "pl": "auto"}},
+        {"word": "takusi", "pos": "n", "meaning": "taxi", "etymology": {"de": "Taxi", "en": "taxi", "ru": "taksi", "tr": "taksi", "es": "taxi", "comment": "international *taxi* (grid-adapted)"}},
         {"word": "otobu", "pos": "n", "meaning": "bus", "etymology": {"fr": "autobus", "it": "autobus", "nl": "autobus", "pl": "autobus", "es": "autobús", "ru": "avtobus"}},
         {"word": "metoro", "pos": "n", "meaning": "subway", "etymology": {"es": "metro", "it": "metro", "ru": "metro", "comment": "cluster split with o"}},
-        {"word": "vagon", "pos": "n", "meaning": "train", "etymology": {"es": "vagón", "en": "wagon"}},
+        {"word": "vagon", "pos": "n", "meaning": "train", "etymology": {"es": "vagón", "en": "wagon", "de": "Waggon", "ru": "vagon", "pl": "wagon", "fr": "wagon", "tr": "vagon"}},
         {"word": "sutashon", "pos": "n", "meaning": "station", "etymology": {"de": "Station", "nl": "station", "ru": "stantsiya", "comment": "international *station*"}},
-        {"word": "avion", "pos": "n", "meaning": "airplane", "etymology": {"es": "avión"}},
-        {"word": "boto", "pos": "n", "meaning": "boat, ship", "etymology": {"en": "boat", "de": "Boot / boot", "nl": "Boot / boot", "sv": "båt"}},
+        {"word": "avion", "pos": "n", "meaning": "airplane", "etymology": {"es": "avión", "fr": "avion", "ro": "avion", "hr": "avion", "la": "avis \"bird\""}},
+        {"word": "boto", "pos": "n", "meaning": "boat, ship", "etymology": {"en": "boat", "de": "Boot", "nl": "boot", "sv": "båt"}},
         {"word": "hafen", "pos": "n", "meaning": "harbour, port", "etymology": {"de": "Hafen", "nl": "haven", "sv": "hamn", "en": "haven"}},
         {"word": "vero", "pos": "n", "meaning": "bicycle", "etymology": {"fr": "vélo", "ru": "velosiped", "gsw": "Velo", "comment": "Flemish *velo*"}},
         {"word": "torakuta", "pos": "n", "meaning": "tractor", "etymology": {"de": "Traktor", "ru": "traktor", "comment": "international *tractor*"}},
@@ -47,21 +50,28 @@
         {"word": "viru", "pos": "n", "meaning": "wheel", "etymology": {"en": "wheel", "nl": "wiel", "sv": "hjul", "is": "hjól"}},
         {"word": "anpere", "pos": "n", "meaning": "traffic light", "etymology": {"de": "Ampel", "comment": "German root, allowed; l→r"}},
         {"word": "benzin", "pos": "n", "meaning": "petrol, gasoline", "etymology": {"de": "Benzin", "nl": "benzine", "sv": "bensin", "ru": "benzin", "pl": "benzyna"}},
-        {"word": "punpu", "pos": "n", "meaning": "pump", "etymology": {"en": "pump", "de": "Pumpe", "nl": "pomp", "sv": "pump", "ru": "pompa"}}
+        {"word": "punpu", "pos": "n", "meaning": "pump", "etymology": {"en": "pump", "de": "Pumpe", "nl": "pomp", "sv": "pump", "ru": "pompa"}},
+        {"word": "toramu", "pos": "n", "meaning": "tram", "etymology": {"en": "tram", "de": "Tram", "nl": "tram", "fr": "tram", "ru": "tramvay", "pl": "tramwaj"}},
+        {"word": "moto", "pos": "n", "meaning": "motorcycle", "etymology": {"fr": "moto", "es": "moto", "it": "moto", "ru": "mototsikl", "de": "Motorrad"}},
+        {"word": "rasuta", "pos": "n", "meaning": "truck, lorry", "etymology": {"de": "Laster/Lastwagen", "sv": "lastbil", "da": "lastbil", "no": "lastebil", "nl": "last \"load\"", "comment": "l→r"}},
+        {"word": "anbura", "pos": "n", "meaning": "ambulance", "etymology": {"en": "ambulance", "fr": "ambulance", "de": "Ambulanz", "nl": "ambulance", "sv": "ambulans", "es": "ambulancia", "comment": "clipped; l→r"}},
+        {"word": "herikopu", "pos": "n", "meaning": "helicopter", "etymology": {"de": "Helikopter", "nl": "helikopter", "sv": "helikopter", "fr": "hélicoptère", "es": "helicóptero", "tr": "helikopter", "comment": "clipped; l→r"}}
       ]
     },
     {"heading": "Travel & post"},
     {
       "entries": [
         {"word": "turisu", "pos": "n", "meaning": "tourist", "etymology": {"de": "Tourist", "nl": "toerist", "sv": "turist", "ru": "turist", "comment": "international *tourist*"}},
-        {"word": "pasupo", "pos": "n", "meaning": "passport", "etymology": {"en": "passport", "comment": "truncated"}},
+        {"word": "pasupo", "pos": "n", "meaning": "passport", "etymology": {"en": "passport", "fr": "passeport", "it": "passaporto", "de": "Pass", "ru": "pasport", "comment": "truncated"}},
         {"word": "birete", "pos": "n", "meaning": "ticket", "etymology": {"ru": "bilet", "pl": "bilet", "fr": "billet", "nl": "biljet", "sv": "biljett", "de": "Billett"}},
         {"word": "karuta", "pos": "n", "meaning": "map; card", "etymology": {"ru": "karta", "pl": "karta", "sv": "karta", "de": "Karte", "nl": "kaart", "la": "charta"}},
         {"word": "kofa", "pos": "n", "meaning": "suitcase", "etymology": {"de": "Koffer", "nl": "koffer", "sv": "koffert", "ru": "kofr"}},
-        {"word": "posuto", "pos": "n", "meaning": "post office, mail", "etymology": {"en": "post"}},
+        {"word": "posuto", "pos": "n", "meaning": "post office, mail", "etymology": {"en": "post", "de": "Post", "nl": "post", "fr": "poste", "es": "postal", "ru": "pochta"}},
         {"word": "burefu", "pos": "n", "meaning": "letter (mail)", "etymology": {"de": "Brief", "nl": "brief", "sv": "brev", "no": "brev", "da": "brev", "comment": "from La *breve*"}},
         {"word": "pakete", "pos": "n", "meaning": "parcel, package", "etymology": {"de": "Paket", "nl": "pakket", "sv": "paket", "ru": "paket", "en": "packet"}},
-        {"word": "maruke", "pos": "n", "meaning": "stamp; brand", "etymology": {"de": "Marke", "nl": "merk", "sv": "märke", "en": "mark"}}
+        {"word": "maruke", "pos": "n", "meaning": "stamp; brand", "etymology": {"de": "Marke", "nl": "merk", "sv": "märke", "en": "mark"}},
+        {"word": "bagaje", "pos": "n", "meaning": "luggage, baggage", "etymology": {"fr": "bagage", "nl": "bagage", "sv": "bagage", "ru": "bagazh", "pl": "bagaż", "tr": "bagaj", "en": "baggage"}},
+        {"word": "aduresu", "pos": "n", "meaning": "address", "etymology": {"de": "Adresse", "nl": "adres", "sv": "adress", "da": "adresse", "ru": "adres", "tr": "adres", "fr": "adresse", "en": "address"}}
       ]
     }
   ]

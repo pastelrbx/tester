@@ -8,7 +8,7 @@
       "entries": [
         {"word": "puranta", "pos": "n", "meaning": "plant", "etymology": {"en": "plant", "nl": "plant", "de": "Pflanze", "sv": "planta", "ru": "plantatsiya \"plantation\"", "la": "planta"}},
         {"word": "tere", "pos": "n", "meaning": "tree", "etymology": {"en": "tree", "no": "tre", "da": "tre", "sv": "trä", "sla": "derevo"}},
-        {"word": "furi", "pos": "n", "meaning": "flower", "etymology": {"es": "flor", "it": "fiore"}},
+        {"word": "furi", "pos": "n", "meaning": "flower", "etymology": {"es": "flor", "it": "fiore", "fr": "fleur", "en": "flower", "la": "flos", "pt": "flor"}},
         {"word": "gurasu", "pos": "n", "meaning": "grass", "etymology": {"en": "grass", "de": "Gras", "nl": "gras", "sv": "gräs"}},
         {"word": "bushu", "pos": "n", "meaning": "bush, shrub", "etymology": {"de": "Busch", "nl": "bos (wood)", "sv": "buske", "en": "bush"}},
         {"word": "mosa", "pos": "n", "meaning": "moss", "etymology": {"de": "Moos", "nl": "mos", "sv": "mossa", "ru": "mokh", "en": "moss"}},
@@ -16,7 +16,9 @@
         {"word": "worute", "pos": "n", "meaning": "root", "etymology": {"nl": "wortel", "de": "Wurzel", "en": "wort", "sv": "rot"}},
         {"word": "keren", "pos": "n", "meaning": "seed, kernel, core", "etymology": {"de": "Kern", "nl": "kern", "sv": "kärna", "en": "kernel"}},
         {"word": "kuraute", "pos": "n", "meaning": "herb", "etymology": {"de": "Kraut", "nl": "kruid", "sv": "krydda (spice)"}},
-        {"word": "vaitse", "pos": "n", "meaning": "wheat", "etymology": {"de": "Weizen", "nl": "weit", "sv": "vete", "en": "wheat"}}
+        {"word": "vaitse", "pos": "n", "meaning": "wheat", "etymology": {"de": "Weizen", "nl": "weit", "sv": "vete", "en": "wheat"}},
+        {"word": "tsuvaige", "pos": "n", "meaning": "twig, branch", "etymology": {"de": "Zweig", "nl": "twijg", "en": "twig"}},
+        {"word": "shanpin", "pos": "n", "meaning": "mushroom", "etymology": {"fr": "champignon", "de": "Champignon", "nl": "champignon", "sv": "champinjon", "ru": "shampin'on", "pl": "szampinion", "es": "champiñón"}}
       ]
     },
     {"heading": "Trees"},
@@ -24,13 +26,14 @@
       "entries": [
         {"word": "bereza", "pos": "n", "meaning": "birch", "etymology": {"de": "Birke", "nl": "berk", "sv": "björk", "ru": "beryoza", "en": "birch"}},
         {"word": "eike", "pos": "n", "meaning": "oak", "etymology": {"de": "Eiche", "nl": "eik", "sv": "ek", "en": "oak"}},
-        {"word": "parume", "pos": "n", "meaning": "palm tree", "etymology": {"de": "Palme", "nl": "palm", "sv": "palm", "ru": "pal'ma"}}
+        {"word": "parume", "pos": "n", "meaning": "palm tree", "etymology": {"de": "Palme", "nl": "palm", "sv": "palm", "ru": "pal'ma"}},
+        {"word": "pinu", "pos": "n", "meaning": "pine, conifer", "etymology": {"la": "pinus", "it": "pino", "es": "pino", "fr": "pin", "en": "pine", "nl": "pijnboom", "de": "Pinie"}}
       ]
     },
     {"heading": "Flowers"},
     {
       "entries": [
-        {"word": "roza", "pos": "n", "meaning": "rose", "etymology": {"de": "Rose", "nl": "roos", "sv": "ros", "ru": "roza", "la": "rosa", "comment": "international *rose*"}},
+        {"word": "roza", "pos": ["n", "adj"], "meaning": "rose; pink", "etymology": {"de": "Rose", "nl": "roos", "sv": "ros", "ru": "roza", "la": "rosa", "comment": "international *rose*"}},
         {"word": "turupe", "pos": "n", "meaning": "tulip", "etymology": {"de": "Tulpe", "nl": "tulp", "sv": "tulpan", "ru": "tyul'pan", "tr": "tülbent"}}
       ]
     }

@@ -9,22 +9,25 @@
       "entries": [
         {"word": "terefon", "pos": "n", "meaning": "telephone", "etymology": {"de": "Telefon", "sv": "telefon", "da": "telefon", "no": "telefon", "pl": "telefon", "comment": "l→r"}},
         {"word": "mobiru", "pos": "n", "meaning": "mobile phone", "etymology": {"de": "Mobil(telefon)", "nl": "mobiel", "ru": "mobil'nik", "en": "mobile"}},
-        {"word": "konpi", "pos": "n", "meaning": "computer", "etymology": {"en": "computer", "comment": "truncated"}},
-        {"word": "tasutatu", "pos": "n", "meaning": "keyboard", "etymology": {"de": "Tastatur", "nl": "toetsenbord", "comment": "from *tasute* \"touch\""}},
-        {"word": "intane", "pos": "n", "meaning": "internet", "etymology": {"en": "internet", "comment": "final t dropped"}},
+        {"word": "konpi", "pos": "n", "meaning": "computer", "etymology": {"en": "computer", "de": "Computer", "nl": "computer", "ru": "komp'yuter", "pl": "komputer", "comment": "truncated"}},
+        {"word": "tasutatu", "pos": "n", "meaning": "keyboard", "etymology": {"de": "Tastatur", "it": "tastiera", "da": "tastatur", "no": "tastatur", "comment": "from *tasute* \"touch\""}},
+        {"word": "intane", "pos": "n", "meaning": "internet", "etymology": {"en": "internet", "de": "Internet", "nl": "internet", "ru": "internet", "es": "internet", "comment": "final t dropped"}},
         {"word": "wifi", "pos": "n", "meaning": "wifi", "etymology": {"comment": "international *wifi*"}},
-        {"word": "netse", "pos": "n", "meaning": "network, net; the web", "etymology": {"de": "Netz", "nl": "net", "sv": "nät", "en": "net", "ru": "set'"}},
-        {"word": "kode", "pos": "n", "meaning": "code, password", "etymology": {"de": "Code", "nl": "code", "sv": "kod", "ru": "kod", "comment": "international *code*"}}
+        {"word": "netse", "pos": "n", "meaning": "network, net; the web", "etymology": {"de": "Netz", "nl": "net", "sv": "nät", "en": "net", "da": "net", "no": "nett"}},
+        {"word": "kode", "pos": "n", "meaning": "code, password", "etymology": {"de": "Code", "nl": "code", "sv": "kod", "ru": "kod", "comment": "international *code*"}},
+        {"word": "meiru", "pos": "n", "meaning": "email", "etymology": {"en": "mail", "de": "Mail", "nl": "mail", "sv": "mejl", "no": "mail", "tr": "mail", "comment": "international *e-mail*"}},
+        {"word": "mesaje", "pos": "n", "meaning": "message, text message", "etymology": {"fr": "message", "es": "mensaje", "it": "messaggio", "pt": "mensagem", "ro": "mesaj", "tr": "mesaj", "en": "message"}},
+        {"word": "apu", "pos": "n", "meaning": "app, application", "etymology": {"en": "app", "de": "App", "nl": "app", "sv": "app", "comment": "international *app*"}}
       ]
     },
     {"heading": "Media"},
     {
       "entries": [
         {"word": "tivi", "pos": "n", "meaning": "television", "etymology": {"it": "tivù", "comment": "the letters T-V read aloud"}},
-        {"word": "radio", "pos": "n", "meaning": "radio", "etymology": {"en": "radio"}},
+        {"word": "radio", "pos": "n", "meaning": "radio", "etymology": {"en": "radio", "de": "Radio", "ru": "radio", "es": "radio", "la": "radius \"ray\""}},
         {"word": "gazeta", "pos": "n", "meaning": "newspaper", "etymology": {"ru": "gazeta", "pl": "gazeta", "pt": "gazeta", "it": "gazzetta"}},
         {"word": "neusu", "pos": "n", "meaning": "news", "etymology": {"nl": "nieuws", "en": "news", "de": "Neues", "ru": "novosti"}},
-        {"word": "kamera", "pos": "n", "meaning": "camera", "etymology": {"en": "camera"}},
+        {"word": "kamera", "pos": "n", "meaning": "camera", "etymology": {"en": "camera", "de": "Kamera", "nl": "camera", "ru": "kamera", "sv": "kamera", "la": "camera \"room\""}},
         {"word": "foto", "pos": "n", "meaning": "photo", "etymology": {"comment": "international *photo*"}},
         {"word": "video", "pos": "n", "meaning": "video", "etymology": {"comment": "international *video*"}},
         {"word": "firumu", "pos": "n", "meaning": "film, movie", "etymology": {"comment": "international *film*"}}
@@ -36,7 +39,7 @@
         {"word": "mashin", "pos": "n", "meaning": "machine", "etymology": {"de": "Maschine", "ru": "mashina", "comment": "international *machine*"}},
         {"word": "robote", "pos": "n", "meaning": "robot", "etymology": {"cs": "robot (from *robota* \"work\", like *roba*)", "de": "Roboter", "comment": "international"}},
         {"word": "kuran", "pos": "n", "meaning": "crane (machine)", "etymology": {"de": "Kran", "nl": "kraan", "sv": "kran", "ru": "kran", "en": "crane"}},
-        {"word": "eretiri", "pos": "n", "meaning": "electricity", "etymology": {"en": "electric", "comment": "l→r, clusters split with i"}},
+        {"word": "eretiri", "pos": "n", "meaning": "electricity", "etymology": {"en": "electric", "de": "Elektrizität", "ru": "elektrichestvo", "es": "electricidad", "grc": "ēlektron \"amber\"", "comment": "l→r, clusters split with i"}},
         {"word": "batari", "pos": "n", "meaning": "battery", "etymology": {"de": "Batterie", "ru": "batareya", "comment": "international *battery*"}},
         {"word": "kaberu", "pos": "n", "meaning": "cable, wire", "etymology": {"de": "Kabel", "nl": "kabel", "ru": "kabel'", "comment": "international *cable*"}}
       ]

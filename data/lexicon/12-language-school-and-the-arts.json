@@ -14,14 +14,17 @@
         {"word": "tekun", "pos": "n", "meaning": "sign, symbol, token", "etymology": {"nl": "teken", "sv": "tecken", "de": "Zeichen", "en": "token"}},
         {"word": "anto", "pos": "v", "meaning": "answer; an answer", "etymology": {"de": "Antwort", "nl": "antwoord", "en": "answer (all \"against-word\")"}},
         {"word": "buku", "pos": "n", "meaning": "book", "etymology": {"en": "book", "de": "Buch", "nl": "boek", "sv": "bok", "da": "bok", "no": "bok", "ms": "buku", "id": "buku"}},
-        {"word": "pape", "pos": "n", "meaning": "paper", "etymology": {"es": "papel", "pt": "papel", "fr": "papier", "nl": "papier"}},
-        {"word": "pen", "pos": "n", "meaning": "pen", "etymology": {"en": "pen", "it": "penna"}},
+        {"word": "pape", "pos": "n", "meaning": "paper", "etymology": {"es": "papel", "pt": "papel", "fr": "papier", "nl": "papier", "de": "Papier", "en": "paper", "sv": "papper", "grc": "papyros"}},
+        {"word": "pen", "pos": "n", "meaning": "pen", "etymology": {"en": "pen", "it": "penna", "nl": "pen", "sv": "penna", "la": "penna \"feather\""}},
         {"word": "hefuto", "pos": "n", "meaning": "notebook, exercise book", "etymology": {"de": "Heft", "comment": "Nl *schrift* is the other branch"}},
         {"word": "risute", "pos": "n", "meaning": "list", "etymology": {"de": "Liste", "nl": "lijst", "sv": "lista", "ru": "list \"sheet\"", "en": "list"}},
         {"word": "sida", "pos": "n", "meaning": "page; side", "etymology": {"sv": "sida", "no": "side", "da": "side", "de": "Seite", "nl": "zijde", "en": "side"}},
         {"word": "rinie", "pos": "n", "meaning": "line", "etymology": {"de": "Linie", "nl": "lijn", "sv": "linje", "ru": "liniya", "en": "line"}},
         {"word": "punkuto", "pos": "n", "meaning": "point, dot, full stop", "etymology": {"de": "Punkt", "nl": "punt", "sv": "punkt", "ru": "punkt", "en": "point"}},
-        {"word": "kuraisu", "pos": "n", "meaning": "circle", "etymology": {"de": "Kreis", "nl": "kring", "sv": "krets", "ru": "krug"}}
+        {"word": "kuraisu", "pos": "n", "meaning": "circle", "etymology": {"de": "Kreis", "nl": "krijt \"tournament ring\"", "sv": "krets"}},
+        {"word": "vorubuku", "pos": "n", "meaning": "dictionary", "etymology": {"de": "Wörterbuch", "nl": "woordenboek", "sv": "ordbok", "da": "ordbog", "no": "ordbok", "comment": "\"word book\": *voru(to)* + *buku*"}},
+        {"word": "kurayon", "pos": "n", "meaning": "pencil, crayon", "etymology": {"fr": "crayon", "en": "crayon", "nl": "krijt \"chalk\"", "la": "creta \"chalk\""}},
+        {"see": "furaga", "pos": "n", "meaning": "question"}
       ]
     },
     {"heading": "School"},
@@ -31,7 +34,10 @@
         {"word": "kurase", "pos": "n", "meaning": "class (at school), grade", "etymology": {"de": "Klasse", "nl": "klas", "sv": "klass", "ru": "klass", "en": "class"}},
         {"word": "sutuden", "pos": "n", "meaning": "student", "etymology": {"en": "student", "de": "Student", "nl": "student", "comment": "identical in English, German, Dutch, Scandinavian, Russian"}},
         {"word": "tafe", "pos": "n", "meaning": "board, blackboard", "etymology": {"de": "Tafel", "nl": "tafel", "sv": "tavla", "la": "tabula"}},
-        {"word": "tesuto", "pos": "n", "meaning": "test, exam", "etymology": {"comment": "international *test*"}}
+        {"word": "tesuto", "pos": "n", "meaning": "test, exam", "etymology": {"comment": "international *test*"}},
+        {"word": "univeru", "pos": "n", "meaning": "university", "etymology": {"de": "Universität", "nl": "universiteit", "sv": "universitet", "ru": "universitet", "es": "universidad", "en": "university", "comment": "clipped"}},
+        {"word": "matema", "pos": "n", "meaning": "mathematics", "etymology": {"de": "Mathematik", "nl": "mathematiek", "sv": "matematik", "ru": "matematika", "es": "matemáticas", "grc": "mathema \"learning\"", "comment": "clipped"}},
+        {"word": "visen", "pos": "n", "meaning": "science, knowledge", "etymology": {"de": "Wissenschaft/Wissen", "nl": "wetenschap", "sv": "vetenskap", "da": "videnskab", "no": "vitenskap", "comment": "\"what is known\""}}
       ]
     },
     {"heading": "Stories & art"},
@@ -49,7 +55,7 @@
     {"heading": "Music"},
     {
       "entries": [
-        {"word": "muzika", "pos": "n", "meaning": "music", "etymology": {"es": "música", "pt": "música", "comment": "the sc→sh filter!"}},
+        {"word": "muzika", "pos": "n", "meaning": "music", "etymology": {"es": "música", "pt": "música", "de": "Musik", "ru": "muzyka", "en": "music", "grc": "mousikē", "comment": "international *music*"}},
         {"word": "sangu", "pos": "n", "meaning": "song", "etymology": {"en": "song", "de": "Gesang", "nl": "zang", "sv": "sång"}},
         {"word": "konseru", "pos": "n", "meaning": "concert", "etymology": {"de": "Konzert", "nl": "concert", "sv": "konsert", "ru": "kontsert"}},
         {"word": "opera", "pos": "n", "meaning": "opera", "etymology": {"comment": "international *opera*"}},

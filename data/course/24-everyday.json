@@ -1,0 +1,128 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 24,
+  "part": 4,
+  "id": "everyday",
+  "title": "Talking like friends",
+  "can": "follow relaxed speech, and read a whole story",
+  "stamp": "chao",
+  "words": [
+    {"word": "munte", "en": "coin"},
+    {"word": "finde", "en": "find"},
+    {"word": "feriru", "en": "lose"},
+    {"word": "kuroku", "en": "clever"}
+  ],
+  "body": [
+    {
+      "p": "You know the grammar now. The last step is hearing how loosely people use it. Among friends, **su** and **obu** are often dropped, much as English drops words in *Want coffee?*"
+    },
+    {
+      "table": ["Careful", "Relaxed"],
+      "rows": [
+        ["**Apo obu mi su eda.**", "**Apo mi eda.**"],
+        ["**Kato su doma.**", "**Kato doma.**"],
+        ["**Kafe obu tu su dirinka kue?**", "**Kafe tu dirinka kue?**"]
+      ]
+    },
+    {
+      "p": "Without the tags, order does all the work. So relaxed speech always goes object, subject, verb, with the verb last: **Fisu kato zoeda** can only mean that the cat ate the fish."
+    },
+    {
+      "p": "Only **su** and **obu** may go. The other particles say something order cannot, so they stay. Descriptions keep **su** too, because **kato guroto** already means *a big cat*. And an object with no subject beside it keeps **obu**."
+    },
+    {
+      "tip": "When you are not sure",
+      "text": "Keep the tags. They are always right, and in writing they are expected."
+    },
+    {
+      "p": "With the tags in place you are free to move things for effect. The first spot gets a little extra weight."
+    },
+    {"ri": "Mi su apo obu eda.", "en": "Me, I eat an apple."},
+    {"ri": "Mi su eda apo obu.", "en": "I eat… an apple."},
+    {
+      "talk": "The last text: the coin",
+      "lines": [
+        {
+          "who": "",
+          "ri": "Aben tema, Ana su toran sutado zowanda.",
+          "en": "In the evening, Ana walked through the city."
+        },
+        {
+          "who": "",
+          "ri": "Subu sutoru, munte obu ona su zofinde.",
+          "en": "Under a chair, she found a coin."
+        },
+        {
+          "who": "",
+          "ri": "“Munte obu wi su zoferiru kue?” obu ona su zosage.",
+          "en": "“Who lost a coin?” she said."
+        },
+        {
+          "who": "",
+          "ri": "Un kindu su zopura kauza, munte obu Ana su kindu na zogibu.",
+          "en": "Because one child was crying, Ana gave the child the coin."
+        },
+        {
+          "who": "",
+          "ri": "“Gurashi! Aba dito su nyumunte de mi,” obu kindu su zosage.",
+          "en": "“Thanks! But this is not my coin,” said the child."
+        },
+        {
+          "who": "",
+          "ri": "“Munte de mi su mera guroto dan dito.”",
+          "en": "“My coin is bigger than this one.”"
+        },
+        {"who": "", "ri": "Ana su zoraha. “Tu su kuroku!”", "en": "Ana laughed. “You are clever!”"},
+        {"who": "", "ri": "“Pan obu jumi su samen kupa!”", "en": "“Let’s buy bread together!”"},
+        {
+          "who": "",
+          "ri": "Ana su zofinde dato munte bi, du pan obu juonu su zokupa.",
+          "en": "With the coin that Ana found, they bought two loaves.",
+          "gloss": {"dato": "THAT"}
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "do": "pick",
+      "q": "**Fisu kato zoeda.** Who ate whom?",
+      "options": ["The cat ate the fish.", "The fish ate the cat."],
+      "answer": 0,
+      "why": "No tags, so the order decides: object, subject, verb."
+    },
+    {
+      "do": "pick",
+      "q": "Which one can *not* lose its **su**?",
+      "options": ["**Kato su guroto.**", "**Kato su doma.**", "**Apo obu mi su eda.**"],
+      "answer": 0,
+      "why": "**Kato guroto** is only *a big cat*. The other two still end in a verb."
+    },
+    {
+      "do": "build",
+      "en": "Do you drink coffee? (relaxed)",
+      "ri": "Kafe tu dirinka kue?",
+      "casual": true
+    },
+    {"do": "build", "en": "I eat an apple. (relaxed)", "ri": "Apo mi eda.", "casual": true},
+    {
+      "do": "pick",
+      "q": "Your friend says **Mi tema, kafe dirinka.** What do they mean?",
+      "options": ["Me, I drink coffee.", "The coffee drinks me."],
+      "answer": 0,
+      "why": "**tema** already marks **mi**, so the bare noun is the object."
+    },
+    {
+      "do": "build",
+      "en": "She found a coin under the table.",
+      "ri": "Subu tabu, munte obu ona su zofinde."
+    },
+    {"do": "type", "en": "Who lost a coin?", "ri": "Munte obu wi su zoferiru kue?"},
+    {
+      "do": "build",
+      "en": "Because the child was hungry, Ana bought bread.",
+      "ri": "Kindu su zohunga kauza, pan obu Ana su zokupa.",
+      "alt": ["Kindu su hunga kauza, pan obu Ana su zokupa."]
+    }
+  ]
+}

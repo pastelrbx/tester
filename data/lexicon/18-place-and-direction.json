@@ -13,14 +13,17 @@
         {"word": "rinku", "pos": "adv", "meaning": "left (side)", "etymology": {"de": "links", "nl": "links", "comment": "German/Dutch root, allowed"}},
         {"word": "rehitsu", "pos": "adv", "meaning": "right (side)", "etymology": {"de": "rechts", "nl": "rechts", "en": "right", "sv": "rätt"}},
         {"word": "forune", "pos": "adv", "meaning": "in front, ahead", "etymology": {"de": "vorne", "nl": "voren", "no": "foran", "da": "foran", "en": "fore"}},
-        {"word": "hinta", "pos": "adv", "meaning": "behind, at the back", "etymology": {"de": "hinter", "nl": "achter", "en": "behind/hind"}},
+        {"word": "hinta", "pos": "adv", "meaning": "behind, at the back", "etymology": {"de": "hinter", "en": "behind/hind"}},
         {"word": "upu", "pos": "adv", "meaning": "up, upward", "etymology": {"en": "up", "nl": "op", "sv": "upp", "de": "auf"}},
         {"word": "ausu", "pos": "adv", "meaning": "out, outside", "etymology": {"de": "aus", "nl": "uit", "sv": "ut", "en": "out"}},
         {"word": "miden", "pos": "n", "meaning": "middle, centre", "etymology": {"nl": "midden", "de": "Mitte", "sv": "mitt", "en": "middle", "ru": "mezhdu \"between\""}},
         {"word": "kante", "pos": "n", "meaning": "edge, side, border of a thing", "etymology": {"de": "Kante", "nl": "kant", "sv": "kant", "ru": "kant"}},
-        {"word": "anguru", "pos": "n", "meaning": "corner, angle", "etymology": {"en": "angle", "de": "Winkel/Angel", "ru": "ugol", "pl": "węgieł", "la": "angulus"}},
+        {"word": "anguru", "pos": "n", "meaning": "corner, angle", "etymology": {"en": "angle", "de": "Angel \"fishhook\"", "ru": "ugol", "pl": "węgieł", "la": "angulus"}},
         {"word": "nahe", "pos": "adv", "meaning": "near, close by", "etymology": {"de": "nah(e)", "nl": "na", "sv": "nära", "en": "near/nigh"}},
-        {"word": "feren", "pos": "adv", "meaning": "far, far away", "etymology": {"de": "fern", "nl": "ver", "sv": "fjärran", "en": "far"}}
+        {"word": "feren", "pos": "adv", "meaning": "far, far away", "etymology": {"de": "fern", "nl": "ver", "sv": "fjärran", "en": "far"}},
+        {"word": "hira", "pos": "adv", "meaning": "here", "etymology": {"sv": "här", "da": "her", "no": "her", "de": "hier", "nl": "hier", "en": "here", "comment": "rhymes with *wara* \"where\""}},
+        {"word": "dara", "pos": "adv", "meaning": "there", "etymology": {"nl": "daar", "da": "der", "no": "der", "sv": "där", "de": "da", "en": "there", "comment": "rhymes with *wara* \"where\""}},
+        {"word": "binen", "pos": "adv", "meaning": "inside, indoors", "etymology": {"nl": "binnen", "de": "binnen", "comment": "De *binnen* now means \"within (a time)\""}}
       ]
     }
   ]

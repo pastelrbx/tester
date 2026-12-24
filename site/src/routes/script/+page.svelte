@@ -3,13 +3,16 @@
   import { backOut } from 'svelte/easing';
   import PageHead from '#lib/components/PageHead.svelte';
   import Sh from '#lib/components/Sh.svelte';
+  import Say from '#lib/components/Say.svelte';
   import S from '#lib/shibo.js';
-  import { calm } from '#lib/site.js';
+  import { calm, link } from '#lib/site.js';
+  import { say } from '#lib/voice.js';
 
   const { V, C, cp, ch, SIGN } = S;
   const COLOR = { none: 'var(--muted)', lips: 'var(--pink)', tip: 'var(--green)', palate: 'var(--blue)', back: 'var(--yellow-ink)' };
 
   /* ---- live converter ---- */
+  const SIGN_MARKS = ['.', ',', '?', '!'];
   const PRESETS = ['Hayo! Ringa shibo.', 'Pan obu kindu su eda!', 'Apo obu mi su eda.', 'Kafe o cha?', 'Gurashi, chao!'];
   let src = $state('Hayo! Ringa shibo.');
   let outEl, srcEl;
@@ -19,6 +22,10 @@
   let lastGood = $state([]);
   $effect(() => { if (conv.u) lastGood = conv.u; });
   const shiboText = $derived(lastGood.map((x) => x.s).join(''));
+
+  // the sign being spoken: beats are counted over everything except spaces and punctuation
+  let beat = $state(-1);
+  const spoken = $derived(lastGood.flatMap((x, i) => (x.l && !SIGN_MARKS.includes(x.l) ? [i] : [])));
 
   // a sign appears with a little ink-drop bounce
   function drop(node) {
@@ -38,6 +45,7 @@
 
   /* a sign clicked in the chart flies up into the converter */
   async function addSign(e, r, glyph) {
+    say(r).catch(() => {});               // heard as it flies; no sound is no reason to stop the sign
     const from = e.currentTarget.querySelector('.g').getBoundingClientRect();
     src += r;
     await tick();
@@ -90,18 +98,20 @@
   <div class="converter">
     <div class="sheet">
       <p class="out" bind:this={outEl} aria-live="polite">
-        {#each lastGood as u, i (i)}{#if u.l == null}{' '}{:else}<span class="mora" title="{u.l} · U+{hex(u.s.codePointAt(0))}" in:drop>{u.s}</span>{/if}{/each}
+        {#each lastGood as u, i (i)}{#if u.l == null}{' '}{:else}<span class="mora" class:on={spoken[beat] === i} title="{u.l} · U+{hex(u.s.codePointAt(0))}" in:drop>{u.s}</span>{/if}{/each}
       </p>
       <p class="gl">{#each lastGood.filter((x) => x.l) as u}<span>{u.l}</span>{/each}</p>
       {#if conv.err}<p class="err" role="alert">{conv.err}</p>{/if}
     </div>
     <div class="controls">
       <input bind:this={srcEl} bind:value={src} aria-label="Type romanized Ringa" autocomplete="off" spellcheck="false" />
+      <div><Say text={src} label="Hear it" onbeat={(i) => (beat = i)} onend={() => (beat = -1)} /></div>
       <div class="presets"><span class="muted">Try:</span>
         {#each PRESETS as p}<button class="chip" onclick={() => (src = p)}>{p}</button>{/each}
       </div>
     </div>
   </div>
+  <p class="byhand"><a class="btn" href={link('/write')}>Write Shibo by hand</a> <span class="muted">Draw a sign and have it read, or practise the strokes. To read faster, play <a href="{link('/games')}#sprint">Shibo sprint</a>. Or see <a href={link('/name')}>your own name in Shibo</a>.</span></p>
 </section>
 
 <section class="band">
@@ -148,7 +158,7 @@
   <div class="wrap">
     <div class="head2">
       <div><p class="step">The full chart</p><h2>All 137 syllable signs</h2></div>
-      <p class="muted">Rows are consonants, columns are vowels. The last column is the bare consonant, written small on the line, like the small Japanese っ. Click any sign to send it up to the converter.</p>
+      <p class="muted">Rows are consonants, columns are vowels. The last column is the bare consonant, written small on the line, like the small Japanese っ. Click any sign to hear it and send it up to the converter.</p>
     </div>
     <div class="chart-wrap">
       <table class="chart">
@@ -232,7 +242,7 @@
   .sheet { padding: clamp(18px, 3vw, 34px); }
   .out { margin: 0; font-family: var(--shibo); font-size: clamp(46px, 8vw, 86px); line-height: 1.45; color: var(--blue); overflow-wrap: anywhere; word-break: break-all; min-height: 1.45em; background-image: linear-gradient(transparent calc(100% - 2px), var(--faint) 0); background-size: 100% 1.45em; }
   .mora { display: inline-block; transition: color .2s; }
-  .mora:hover { color: var(--pink); }
+  .mora:hover, .mora.on { color: var(--pink); }
   .gl { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 0; }
   .gl span { font: 500 12px var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--faint); color: var(--muted); }
   .err { color: var(--pink); font-weight: 700; margin: 10px 0 0; }
@@ -241,6 +251,7 @@
   .controls input:focus { outline: none; box-shadow: inset 0 0 0 3px var(--blue), 5px 5px 0 var(--pink-ink); }
   .presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .presets .chip { background: var(--paper); }
+  .byhand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 24px 0 0; }
   :global(.flyer) { position: fixed; z-index: 90; line-height: 1.15; color: var(--pink); pointer-events: none; }
 
   .band { padding: clamp(40px, 6vw, 76px) 0 0; }

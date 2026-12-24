@@ -4,7 +4,7 @@
 
 - **The machine is Japanese:** mora timing, a complete filled kana-style syllable grid, CV word shapes ending in vowels or -n, no /l/, clusters shattered with vowel inserts, 1–4 mora words. It *sounds* like Japanese.
 - **The fuel is not:** the grammar words are coined from international material (*su* subject, *obu* object), the four prefixes (*zo-* past, *zi-* future, *nyu-* not, *ju-* plural) are invented so they lean on no language, and the vocabulary is international roots pushed through the Japanese-style filter, balanced across families — *water/Wasser → vata*, *luna → runa*, *book/Buch → buku*, *música → muzika*, *gracias → gurashi*, *Haus → hausu*, Slavic *oko → oko*. No word is taken from Japanese. A few international words also exist in Japanese because Japanese borrowed them too (*pan* "bread", *takusi* "taxi", *kamera* "camera"), and some words sound like an unrelated Japanese word by chance (*man* "man", *hara* "hair").
-- **Far simpler than Japanese:** no conjugation, no politeness registers, no pitch accent, no keigo — about 30 grammar items total.
+- **Far simpler than Japanese:** no conjugation, no politeness registers, no pitch accent, no keigo — about 45 small grammar items total.
 - **Borrows from the world:** nursery universals (*mama, papa, opa, oma*), travel words (*takusi, kafe, choko, piza, banana, wifi*), shared Indo-European numerals (*un du tiri fia fifu se sete oto nove deka*).
 - **Gender-neutral by default:** one word for partner, neutral job titles, and a neutral form for every gendered family word and pronoun (*onu* they, *paren* parent, *burudu* sibling).
 - **The world's rarest word order** — **O-S-V** — made robust by the particle system.
@@ -18,10 +18,10 @@ These files are **templates**: the prose is written by hand, and the `{{table:..
 |---|---|
 | [PLAN.md](PLAN.md) | Design brief, the v2 rework rationale, research log, decisions, milestones |
 | [01-phonology.md](01-phonology.md) | Vowels, consonants, the complete 115-syllable grid, phonotactics, the l→r loan lens, orthography |
-| [02-grammar.md](02-grammar.md) | OSV order, 10 coined particles, tense/negation/plural prefixes, adjectives, prepositions, clauses |
+| [02-grammar.md](02-grammar.md) | OSV order, 10 coined particles, tense/negation/plural prefixes, adjectives, prepositions, time and place, questions, comparison, commands, clauses |
 | [03-lexicon.md](03-lexicon.md) | {{words}}-word dictionary with etymologies, by semantic field (357-word core + the 2026-12 expansion). Generated from [`data/lexicon/`](../data/lexicon/) by `tools/build_docs.py`; read it on the website or build it locally |
-| [04-lessons.md](04-lessons.md) | 10-lesson course with exercises + answer key + graduation text |
-| [05-reference.md](05-reference.md) | One-page cheat sheet: grid, particles, prefixes, 40 power words, courtesy phrases |
+| [04-lessons.md](04-lessons.md) | 24-lesson course with exercises and answer key, generated from `data/course/` |
+| [05-reference.md](05-reference.md) | One-page cheat sheet: grid, particles, prefixes, everyday sentence patterns, power words, courtesy phrases |
 | [06-script.md](06-script.md) | Shibo: the native featural syllabary in brush strokes — 4 heads, 4 changes, voicing marks, 5 stem endings; its Unicode block U+EE00–U+EEFF |
 | [07-gender.md](07-gender.md) | What is gendered and what is not: the policy, every gender set, and how the checker enforces it |
 | [font/](font/) | The Shibo font (`Shibo-Regular.ttf`, `.woff2`) and `specimen.html`, a live romanization → Shibo converter |
@@ -51,7 +51,7 @@ Ringa is written in **Shibo** — a flowing, brush-written featural syllabary wi
 
 ## What it takes to learn it
 
-- Grammar: ~30 items (see 02-grammar.md §15).
+- Grammar: ~45 small items (see 02-grammar.md §15).
 - Sounds: 22 consonants + 5 vowels, one reading rule each, plus the loan filter (l→r).
 - Core conversation: the top ~120 words.
 - A motivated learner can hold simple conversations after a weekend; the 357-word core is a week of casual study (the full dictionary now has {{words}} words).

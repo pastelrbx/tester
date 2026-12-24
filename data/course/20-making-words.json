@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 20,
+  "part": 4,
+  "id": "making-words",
+  "title": "Making new words",
+  "can": "turn nouns into adjectives and verbs into nouns",
+  "stamp": "natura",
+  "words": [
+    {"word": "-ji", "en": "to do with (makes an adjective)", "gloss": "ADJ"},
+    {"word": "natura", "en": "nature"},
+    {"word": "houto", "en": "wood"},
+    {"word": "famiya", "en": "family"},
+    {"word": "fesuta", "en": "party"},
+    {"word": "ruhe", "en": "rest"},
+    {"word": "anto", "en": "answer"},
+    {"word": "baue", "en": "build"},
+    {"word": "nova", "en": "new"},
+    {"word": "voruto", "en": "word"}
+  ],
+  "body": [
+    {
+      "p": "Add **-ji** to a whole noun and it becomes an adjective, *to do with that noun*: **houto** wood, **houtoji** wooden. Nothing in the noun ever changes."
+    },
+    {"ri": "Fesuta famiyaji su gurado.", "en": "The family party is happy."},
+    {"ri": "Mi su tabu houtoji obu zobaue.", "en": "I built a wooden table."},
+    {
+      "p": "A **-ji** word is an ordinary adjective, so it can also describe on its own and take prefixes: **Dito su naturaji.** This is natural. **Dito su nyunaturaji.** This is not natural."
+    },
+    {
+      "p": "Going the other way is even simpler. Any verb can be used as a noun, with no change. Just give it a tag."
+    },
+    {"ri": "Herupu obu mi su nodi.", "en": "I need help."},
+    {"ri": "Ruhe obu jutu su nodi.", "en": "You all need a rest."},
+    {"ri": "Anto obu onu su zogibu.", "en": "They (one person) gave an answer."},
+    {
+      "tip": "-ji or de?",
+      "text": "**de** points at one owner: **noma de kato** is this cat’s name. **-ji** names a kind: **noma katoji** is a cat name, the sort of name cats get."
+    }
+  ],
+  "practice": [
+    {
+      "do": "pick",
+      "q": "**sangu** is a song. What is **sangu kinduji**?",
+      "options": ["a children’s song", "a song about singing", "the child’s singing"],
+      "answer": 0,
+      "why": "**kindu** child and **-ji**: a song of the kind that has to do with children."
+    },
+    {"do": "build", "en": "a wooden house", "ri": "hausu houtoji"},
+    {"do": "type", "en": "musical", "ri": "muzikaji", "hint": "music = muzika"},
+    {"do": "build", "en": "I need help.", "ri": "Herupu obu mi su nodi."},
+    {"do": "type", "en": "This is natural.", "ri": "Dito su naturaji."},
+    {"do": "type", "en": "This is a new word.", "ri": "Dito su voruto nova."},
+    {"do": "build", "en": "We will have a family party.", "ri": "Fesuta famiyaji obu jumi su zihabe."},
+    {"do": "build", "en": "The teacher gave a new answer.", "ri": "Anto nova obu mesutoro su zogibu."},
+    {"do": "type", "en": "I need a rest.", "ri": "Ruhe obu mi su nodi."}
+  ]
+}

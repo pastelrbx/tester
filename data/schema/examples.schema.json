@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pastelrbx/tester/data/schema/examples.schema.json",
+  "title": "Example sentences for the word pages",
+  "type": "object",
+  "required": ["title", "names", "examples"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "title": {"type": "string", "minLength": 1},
+    "names": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[A-Z][a-z]+$"},
+      "description": "Names of people in the sentences (not dictionary words)."
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["word", "ri", "en"],
+        "additionalProperties": false,
+        "properties": {"word": {"type": "string", "pattern": "^[a-z]+$", "description": "The dictionary word the sentence is written for. It must be in the sentence."}, "ri": {"type": "string", "pattern": "[.!?]”?$", "description": "The sentence in Ringa."}, "en": {"type": "string", "pattern": "[.!?]”?$", "description": "The sentence in English."}}
+      }
+    }
+  }
+}

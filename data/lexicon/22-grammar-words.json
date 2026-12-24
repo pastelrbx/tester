@@ -62,6 +62,7 @@
         {"word": "toran", "pos": "prep", "meaning": "through", "gloss": "through", "etymology": {"la": "trans"}, "example": {"ringa": "toran sutado", "english": "through the city"}},
         {"word": "intera", "pos": "prep", "meaning": "between", "gloss": "between", "etymology": {"la": "inter"}, "example": {"ringa": "intera jumonta", "english": "between the mountains"}},
         {"word": "fon", "pos": "prep", "meaning": "from (place, time, source)", "etymology": {"de": "von", "nl": "van", "sv": "från", "en": "from"}, "example": {"ringa": "fon sutado", "english": "from the city"}, "gloss": "from"},
+        {"word": "omu", "pos": "prep", "meaning": "about, concerning", "gloss": "about", "etymology": {"da": "om", "no": "om", "sv": "om", "ru": "o/ob", "pl": "o", "cs": "o", "comment": "Scandinavian *om* and Slavic *o* both mean \"about\"; they are not related"}, "example": {"ringa": "omu kato", "english": "about cats"}},
         {"see": "bisu"}
       ]
     },
@@ -98,7 +99,7 @@
         {"word": "aba", "pos": "conj", "meaning": "but", "gloss": "but", "etymology": {"de": "aber"}},
         {"word": "kauza", "pos": "conj", "meaning": "because (ends its clause)", "gloss": "because", "etymology": {"la": "causa", "it": "causa", "en": "because"}},
         {"word": "aga", "pos": "conj", "meaning": "if (ends its clause)", "etymology": {"hi": "agar", "ur": "agar", "fa": "agar", "tr": "eğer", "kk": "eger"}},
-        {"word": "dato", "homonym": 2, "pos": "conj", "meaning": "that (relative: *[clause] dato NOUN*)", "gloss": "that", "etymology": {"nl": "dat", "de": "das", "en": "that"}},
+        {"word": "dato", "homonym": 2, "pos": "conj", "meaning": "that (relative: *[clause] dato NOUN*; also makes a noun of a whole sentence: *[sentence] dato obu ... kena* know that ...)", "gloss": "that", "etymology": {"nl": "dat", "de": "das", "en": "that"}},
         {"see": "samu"},
         {"see": "difera"}
       ]
@@ -108,7 +109,14 @@
       "entries": [
         {"word": "mera", "pos": "adv", "meaning": "more", "etymology": {"sv": "mer/mera", "da": "mere", "no": "mere", "nl": "meer", "de": "mehr", "en": "more"}},
         {"word": "dan", "pos": "conj", "meaning": "than (*mera ... dan* more ... than)", "gloss": "than", "etymology": {"nl": "dan"}},
+        {"word": "minda", "pos": "adv", "meaning": "less (*minda ... dan* less ... than)", "etymology": {"sv": "mindre", "no": "mindre", "da": "mindre", "de": "minder", "nl": "minder"}},
         {"word": "masima", "pos": "adv", "meaning": "most", "etymology": {"es": "máximo"}}
+      ]
+    },
+    {"heading": "Counting occasions"},
+    {
+      "entries": [
+        {"word": "kere", "pos": "n", "meaning": "occasion, time (*un kere* once, *du kere* twice)", "etymology": {"nl": "keer", "tr": "kere", "ar": "karra", "comment": "Dutch and Arabic/Turkish words that match by chance"}}
       ]
     },
     {"heading": "Interjections"},

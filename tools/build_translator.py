@@ -39,7 +39,7 @@ def lexicon():
         if '-' in e['word']:
             continue
         pos = rd.pos_list(e['pos'])[0]
-        if e['section'] == gram:
+        if e['section'] == gram and pos != 'n':      # kere (an occasion) is an ordinary noun
             pos = 'gram'
         out.append({'r': e['word'], 'p': pos, 'm': plain(e['meaning']), 'e': rd.etym_text(e['etymology']),
                     's': e['sectionTitle']})

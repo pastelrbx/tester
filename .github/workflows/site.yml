@@ -40,7 +40,7 @@ jobs:
           cache-dependency-path: site/package-lock.json
 
       - name: Install Python tools
-        run: pip install jsonschema markdown fonttools uharfbuzz shapely
+        run: pip install jsonschema markdown fonttools uharfbuzz shapely genanki reportlab
 
       - name: Check data formatting
         run: python3 tools/format_data.py --check
@@ -60,17 +60,44 @@ jobs:
       - name: Build dictionary data and fonts
         run: python3 tools/build_site.py
 
+      - name: Check the Origins page's map and word counts
+        run: node tools/test_origins.js
+
       - name: Test the Suggest a word checks against check_ringa.py
         run: node tools/test_suggest.js
 
       - name: Build the translator page
         run: python3 tools/build_translator.py
 
+      - name: Check the reading texts and build the Texts pages
+        run: python3 tools/build_texts.py
+
+      - name: Check the example sentences of the word pages
+        run: python3 tools/check_examples.py
+
       - name: Test the translator
         run: node tools/test_translator.js
 
+      - name: Test how names are adapted (Your name page)
+        run: node tools/test_names.js
+
       - name: Check every page shows the same word count
         run: node tools/test_counts.js
+
+      - name: Check and build the course
+        run: python3 tools/build_course.py
+
+      - name: Test the course exercises
+        run: node tools/test_course.js
+
+      - name: Check every word and sound sequence can be spoken
+        run: node tools/test_speech.js
+
+      - name: Test the Shibo handwriting reader on simulated drawings
+        run: node tools/test_handwriting.js
+
+      - name: Test the rules of the games
+        run: node tools/test_games.js
 
       - name: Find the Pages base path
         id: pages
@@ -81,12 +108,19 @@ jobs:
         working-directory: site
         run: npm ci
 
+      - name: Install the tools for the word pages' preview pictures
+        run: pip install pillow brotli
+
       - name: Build the site (site/build/)
         working-directory: site
         env:
           # e.g. /tester on https://<user>.github.io/tester/; empty on pull requests
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: npm run build
+
+      - name: Test the quick search and its links
+        run: node tools/test_search.js
 
       - name: Upload the site
         if: github.event_name != 'pull_request'

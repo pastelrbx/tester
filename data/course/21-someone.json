@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 21,
+  "part": 4,
+  "id": "someone",
+  "title": "Someone, no one, each other",
+  "can": "talk about people and things without naming them",
+  "stamp": "eman",
+  "words": [
+    {"word": "eman", "en": "someone"},
+    {"word": "niman", "en": "nobody"},
+    {"word": "etova", "en": "something"},
+    {"word": "nihitsu", "en": "nothing"},
+    {"word": "sebi", "en": "self, oneself", "gloss": "self"},
+    {"word": "anda", "en": "other, another", "gloss": "other"},
+    {"word": "taku", "en": "take"},
+    {"word": "vone", "en": "live (somewhere)", "gloss": "live"},
+    {"word": "soka", "en": "search, look for", "gloss": "search"},
+    {"word": "hira", "en": "here"},
+    {"word": "dara", "en": "there"}
+  ],
+  "body": [
+    {
+      "p": "These words are nouns, so they take tags like any other: **eman** someone, **niman** nobody, **etova** something, **nihitsu** nothing."
+    },
+    {"ri": "Buku de mi obu eman su zotaku.", "en": "Someone took my book."},
+    {"ri": "Etova obu mi su soka.", "en": "I am looking for something."},
+    {
+      "p": "One negative is enough. **niman** and **nihitsu** already say *no*, so the verb stays plain."
+    },
+    {"ri": "Niman su zokomen.", "en": "Nobody came."},
+    {
+      "p": "English often says *was eaten* when it is not important who did it. Ringa simply says that someone did."
+    },
+    {"ri": "Fisu obu eman su zoeda.", "en": "The fish was eaten. (Someone ate the fish.)"},
+    {
+      "p": "**sebi** is the same person as the subject: *myself, yourself, herself*. **un anda** means *each other*."
+    },
+    {"ri": "Sebi obu kato su veda.", "en": "The cat sees itself."},
+    {"ri": "Un anda obu jumi su herupu.", "en": "We help each other."},
+    {
+      "tip": "Here and there",
+      "text": "**hira** is *here* and **dara** is *there*. They rhyme with **wara** where, and stand in the same place: **Mi su hira vone.** I live here. For movement add **na**: **Hira na komen!** Come here! You may also hear **in-dito** and **in-dato**, *in this* and *in that*."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "Nobody came.", "ri": "Niman su zokomen."},
+    {
+      "do": "pick",
+      "q": "How do you say *Nobody knows*?",
+      "options": ["**Niman su kena.**", "**Niman su nyukena.**"],
+      "answer": 0,
+      "why": "With **nyu-** as well, it would say that nobody does *not* know."
+    },
+    {"do": "build", "en": "The fish was eaten.", "ri": "Fisu obu eman su zoeda."},
+    {
+      "do": "type",
+      "en": "I live here.",
+      "ri": "Mi su hira vone.",
+      "alt": ["Mi su in-dito vone."]
+    },
+    {"do": "build", "en": "We help each other.", "ri": "Un anda obu jumi su herupu."},
+    {"do": "type", "en": "I see something.", "ri": "Etova obu mi su veda."},
+    {"do": "build", "en": "The child sees itself.", "ri": "Sebi obu kindu su veda."},
+    {
+      "do": "build",
+      "en": "The cat is sleeping there.",
+      "ri": "Kato su dara doma.",
+      "alt": ["Kato su in-dato doma."]
+    }
+  ]
+}

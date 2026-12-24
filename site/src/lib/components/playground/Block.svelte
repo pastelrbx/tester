@@ -35,7 +35,7 @@
 {#if tag !== undefined}<span class="tag" aria-hidden="true">{tag}{#if how}<i>{how}</i>{/if}</span>{/if}
 
 <style>
-  .parts { position: relative; display: flex; width: fit-content; align-items: stretch; border-radius: 12px; transition: transform .25s var(--ease-spring); }
+  .parts { position: relative; display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; align-items: stretch; border-radius: 12px; transition: transform .25s var(--ease-spring); }
   .part { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 46px; margin: 0; padding: 8px 11px 7px; border: 0; background: var(--c, var(--faint)); color: var(--on, var(--ink)); cursor: inherit; line-height: 1.2; white-space: nowrap; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; touch-action: none; }
   .part:nth-child(1 of .part) { border-radius: 12px 0 0 12px; }
   .part:nth-last-child(1 of .part) { border-radius: 0 12px 12px 0; }

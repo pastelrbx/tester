@@ -922,6 +922,7 @@ function parsePredicate(P, c) {
     if (t.w === 'like' ? false : takePP(P, x, { pred: true })) {
       const q = x.pps[0] || (x.times[0] && { p: 'time', np: x.times[0] });
       if (q && q.p === 'fon' && !(q.np && TIME_N.has(q.np.noun))) { c.verbs.push('komen'); c.pps.push(q); }
+      else if (q && q.p === 'omu' && !has('omu')) { c.verbs.push('esuta'); c.pps.push(q); }
       else if (q && ['poru', 'omu', 'kontora', 'minu', 'bi', 'time'].includes(q.p) && !(q.p === 'bi')) c.pred = { pp: q };
       else { c.verbs.push('esuta'); if (q) c.pps.push(q); }
       return parseRest(P, c, 'esuta');

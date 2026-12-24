@@ -178,6 +178,7 @@
     .compact.open .nav a:nth-child(6) { animation-delay: .15s; }
     .compact.open .nav a:nth-child(7) { animation-delay: .18s; }
     .compact.open .nav a:nth-child(8) { animation-delay: .21s; }
+    .compact.open .nav a:nth-child(9) { animation-delay: .24s; }
   }
   @keyframes menu-in { from { opacity: 0; transform: translateX(-18px); } }
 

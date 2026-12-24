@@ -7,6 +7,7 @@ export const PAGES = [
   ['/learn', 'Learn'],
   ['/script', 'Shibo script'],
   ['/texts', 'Texts'],
+  ['/games', 'Games'],
   ['/translator', 'Translator'],
   ['/suggest', 'Suggest'],
   ['/ringa/', 'Reference'],

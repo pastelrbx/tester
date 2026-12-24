@@ -87,6 +87,9 @@ jobs:
       - name: Test the Shibo handwriting reader on simulated drawings
         run: node tools/test_handwriting.js
 
+      - name: Test the rules of the games
+        run: node tools/test_games.js
+
       - name: Find the Pages base path
         id: pages
         if: github.event_name != 'pull_request'

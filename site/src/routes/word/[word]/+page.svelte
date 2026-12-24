@@ -274,5 +274,6 @@
   }
   @media (max-width: 480px) {
     .group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; }
+    .group .m { grid-column: 1 / -1; overflow-wrap: anywhere; }
   }
 </style>

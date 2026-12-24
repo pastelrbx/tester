@@ -1,6 +1,15 @@
 <script>
   import { link } from '#lib/site.js';
+  import { say } from '#lib/voice.js';
   let { data } = $props();
+  /* Syllables and example words on the Sounds page are buttons (tools/build_docs.py makes them) */
+  function hear(e) {
+    const b = e.target.closest('button[data-say]');
+    if (!b) return;
+    b.dataset.on = '';
+    const done = () => delete b.dataset.on;
+    say(b.dataset.say, { onend: done }).catch(done);
+  }
   const href = (slug) => link(slug ? `/ringa/${slug}` : '/ringa/');
 </script>
 
@@ -16,7 +25,8 @@
     {/each}
     <a class="md" href={link('/ringa/' + data.page.source)}>Markdown source ↗</a>
   </nav>
-  <article class="prose">
+  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (the buttons inside take the keys) -->
+  <article class="prose" onclick={hear}>
     {@html data.page.html}
   </article>
 </div>
@@ -46,6 +56,9 @@
   .prose :global(table) { font-size: 15px; }
   .prose :global(td) { overflow-wrap: normal; }
   .prose :global(.table-wrap) { margin: 1em 0 1.4em; }
+  .prose :global([data-say]) { padding: 3px 10px; border: 0; border-radius: 999px; background: var(--faint); color: var(--ink); font: inherit; font-weight: 700; line-height: 1.4; cursor: pointer; transition: background-color .2s, transform .25s var(--ease-spring); }
+  .prose :global([data-say]:hover) { background: var(--yellow); color: var(--on-yellow); transform: translateY(-1px); }
+  .prose :global([data-say][data-on]) { background: var(--pink-ink); color: #1d1a3a; }
   @media (max-width: 860px) {
     .doc { grid-template-columns: minmax(0, 1fr); }
     .docnav { position: static; flex-direction: row; flex-wrap: wrap; }

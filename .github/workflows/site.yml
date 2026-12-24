@@ -81,6 +81,9 @@ jobs:
       - name: Test the course exercises
         run: node tools/test_course.js
 
+      - name: Check every word and sound sequence can be spoken
+        run: node tools/test_speech.js
+
       - name: Find the Pages base path
         id: pages
         if: github.event_name != 'pull_request'

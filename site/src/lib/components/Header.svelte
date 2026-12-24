@@ -17,6 +17,7 @@
     const here = page.route.id || '/';
     if (here.startsWith('/ringa')) return '/ringa/';
     if (here.startsWith('/learn')) return '/learn';
+    if (here.startsWith('/texts')) return '/texts';
     return here;
   });
 

@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "pancakes",
+  "title": "Burin de oma",
+  "english": "Grandma’s pancakes",
+  "kind": "recipe",
+  "level": 2,
+  "intro": "A real recipe for four people. Every step is a bare verb, which is how Ringa gives instructions.",
+  "practises": "Instructions, “when” and “if”",
+  "gloss": {"mishe": "mix"},
+  "blocks": [
+    {
+      "heading": {"ri": "Poru fia peso", "en": "For four people"},
+      "list": "items",
+      "lines": [
+        {"ri": "du egu", "en": "two eggs"},
+        {"ri": "un tase de mehuru", "en": "one cup of flour"},
+        {"ri": "du tase de meruku", "en": "two cups of milk"},
+        {"ri": "un repe de suka", "en": "one spoon of sugar"},
+        {"ri": "venigu sara", "en": "a little salt"},
+        {"ri": "botere", "en": "butter"},
+        {"ri": "honi o eruberi", "en": "honey or strawberries"}
+      ]
+    },
+    {
+      "heading": {"ri": "Hu maka kue?", "en": "How is it made?"},
+      "list": "steps",
+      "lines": [
+        {
+          "ri": "In-sukeru, mehuru e suka e sara obu mishe.",
+          "en": "Mix the flour, sugar and salt in a bowl."
+        },
+        {"ri": "Dane in-sukeru, egu e meruku obu setsu.", "en": "Then put the eggs and milk in the bowl."},
+        {"ri": "Vide mishe. Dane deka minuta venta.", "en": "Mix again. Then wait ten minutes."},
+        {"ri": "In-fane, botere obu sumerute.", "en": "Melt butter in the frying pan."},
+        {
+          "ri": "Botere su heisu wen, in-fane, un tase piti de mishe obu setsu.",
+          "en": "When the butter is hot, put a small cup of the mix in the pan."
+        },
+        {
+          "ri": "Du minuta koke. Dane burin obu vende.",
+          "en": "Cook for two minutes. Then turn the pancake."
+        },
+        {"ri": "Burin su buran aga, eto su gudo.", "en": "If the pancake is brown, it is good."},
+        {"ri": "Honi o eruberi bi eda!", "en": "Eat it with honey or strawberries!"}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Oma su ime sage: “Burin purima su ime gurimu!”",
+          "en": "Grandma always says: “The first pancake is always ugly!”"
+        }
+      ]
+    }
+  ]
+}

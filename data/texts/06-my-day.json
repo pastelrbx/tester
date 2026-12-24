@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "my-day",
+  "title": "Dagu de mi",
+  "english": "My day",
+  "kind": "story",
+  "level": 1,
+  "intro": "An ordinary day, from the first coffee to the cat who ends it.",
+  "practises": "Times of day and going places",
+  "gloss": {"supura": "on"},
+  "blocks": [
+    {
+      "lines": [
+        {"ri": "Mogen tema, mi su veka.", "en": "In the morning, I wake up."},
+        {"ri": "Kafe obu mi su dirinka. Kafe su heisu.", "en": "I drink coffee. The coffee is hot."},
+        {"ri": "Posu kafe, ofisu na mi su va.", "en": "After coffee, I go to the office."},
+        {"ri": "Otobu su foru. Mi su sutan.", "en": "The bus is full. I stand."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "In-ofisu, manige burefu obu mi su shibo.", "en": "At the office, I write many letters."},
+        {"ri": "Midagu tema, sopa obu mi su eda.", "en": "At noon, I eat soup."},
+        {"ri": "Kamerado de mi su miri.", "en": "My colleague is nice."},
+        {"ri": "Jumi su tara e raha.", "en": "We talk and laugh."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Aben tema, hausu na mi su komen.", "en": "In the evening, I come home."},
+        {"ri": "Buku obu mi su vori rese.", "en": "I want to read a book."},
+        {"ri": "Aba supura buku, kato su sitsu.", "en": "But the cat is sitting on the book."},
+        {"ri": "Kato su nyubevege.", "en": "The cat does not move."},
+        {"ri": "Oke, kato. Nota gudo.", "en": "All right, cat. Good night."}
+      ]
+    }
+  ]
+}

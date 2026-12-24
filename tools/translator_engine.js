@@ -314,7 +314,7 @@ const SAYING = new Set(['denke', 'kena', 'sage', 'kereda', 'hopu', 'veda', 'hore
 const GIVING = new Set(['gibu', 'dosa', 'seru', 'sage', 'shenke', 'vise', 'senda', 'buringe', 'rano', 'shibo', 'rese', 'betara', 'erukare', 'supiru', 'singa']);
 const MAKING = new Set(['kupa', 'koke', 'maka', 'finde', 'kurige', 'baue', 'kize']);   // buy me a book = for me
 const STATEV = new Set(['kena', 'vori', 'nodi', 'mage', 'ribu', 'hasa', 'habe', 'kapi', 'kereda', 'esuta', 'mene', 'kosute', 'muse', 'kan', 'erine', 'fageta', 'difera', 'hore', 'veda']);
-const TIME_N = new Set(['dagu', 'mogen', 'midagu', 'aben', 'nota', 'wiku', 'anyo', 'vesuna', 'soma', 'oton', 'vinta', 'tenpo', 'ora', 'minuta', 'sekun', 'momen', 'runa', 'ferie', 'kere']);
+const TIME_N = new Set(['dagu', 'mogen', 'midagu', 'aben', 'nota', 'wiku', 'anyo', 'vesuna', 'soma', 'oton', 'vinta', 'tenpo', 'ora', 'minuta', 'sekun', 'momen', 'runa', 'ferie', 'kere', '«weekend»']);
 for (const r of [...DAYS, ...MONTHS]) TIME_N.add(r);
 const TIME_ADV = new Set(['nun', 'hoite', 'gesuta', 'imogen']);
 const DEGREE = new Set(['sere', 'genu', 'fasuto', 'gantsu', 'virukin']);
@@ -349,6 +349,15 @@ function enTokens(s) {
   s = s.replace(/\b(am|is|are|was|were|'m|'s|'re) in love with\b/gi, (m, x) => ({ am: ' love', are: ' love', is: ' loves', was: ' loved', were: ' loved', "'m": ' love', "'s": ' loves', "'re": ' love' })[x.toLowerCase()]);
   s = s.replace(/\byou (all|guys)(?= (?!of)\w)/gi, "y'all").replace(/\b(hurry|calm|cheer) (up|down)\b/gi, (m, x) => /hurry/i.test(x) ? x : m).replace(/\bnot only (.+?),? but (also )?/gi, '$1 and ').replace(/^(\s*)either (?=.+ or )/i, '$1').replace(/\bneither of\b/gi, 'none of').replace(/\bfeel(s|ing)? like (\w+)ing\b/gi, (m, x, y) => 'want' + (x || '') + ' to ' + (/([^aeiou])\1$/.test(y) && !/(ll|ss)$/.test(y) ? y.slice(0, -1) : /[^aeiou][aeiou]?[vcz]$|nc$/.test(y) ? y + 'e' : y));
   s = s.replace(/\b(ten|eleven|twelve|one|two|three|four|five|six|seven|eight|nine)[ -](thirty|fifteen|twenty|forty|fifty|ten|five|forty-five)\b(?! (?:years|people|\w+s\b))/gi, (m, x, y) => /^(ten|five)$/i.test(y) && !/^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/i.test(x) ? m : CLOCK_W[x.toLowerCase()] + ':' + CLOCK_W[y.toLowerCase()]);
+  s = s.replace(/\bthe one(s?) (?=who\b)/gi, (m, x) => x ? 'the people ' : 'the person ').replace(/\bso (\w+) that (?=(?:the|it|he|she|they|we|I|you|my|his|her|our|their|nobody)\b)/gi, (m, x) => /^(much|many|say|think|know|i|you|he|she|we|they)$/i.test(x) ? m : 'very ' + x + ', so ');
+  // tea in the morning and coffee in the afternoon: say the verb again
+  s = s.replace(/^(\s*(?:I|you|he|she|we|they) (?:(?:always|usually|often|never) )?\w+) (.+? (?:in the (?:morning|afternoon|evening)|at night|yesterday|today)),? and (\w+ (?:in the (?:morning|afternoon|evening)|at night|yesterday|today|tomorrow))(?=\s*$)/i, (m, x, y, z) => cand({ w: z.split(' ')[0].toLowerCase(), o: z.split(' ')[0], ...classify({ w: z.split(' ')[0].toLowerCase(), o: z.split(' ')[0] }) }, 'n') ? `${x} ${y} and ${x.trim()} ${z}` : m);
+  { const N = 'one two three four five six seven eight nine ten eleven twelve'.split(' '), h = x => /^\d+$/.test(x) ? +x : N.indexOf(x.toLowerCase()) + 1, H = '(' + N.join('|') + '|1[0-2]|[1-9])', M = { quarter: 15, half: 30, five: 5, ten: 10, twenty: 20, 'twenty-five': 25 };
+    s = s.replace(new RegExp('\\b(?:a )?(half|quarter|twenty-five|five|ten|twenty)(?: minutes)? past ' + H + '\\b', 'gi'), (m, x, y) => h(y) + ':' + String(M[x.toLowerCase()]).padStart(2, '0'));
+    s = s.replace(new RegExp('\\b(?:a )?(quarter) to ' + H + '\\b', 'gi'), (m, x, y) => ((h(y) + 10) % 12 + 1) + ':45'); }
+  s = s.replace(/\b(my|your|his|her|our|their)\s+(\w+)\s+(hurts?)\b(?! (?:my|your|his|her|our|their|me|him|them|us|the|a)\b)/gi, (m, x, y, z) => `${x} ${y} ${z === 'hurts' ? 'is' : /(s|feet|teeth)$/i.test(y) ? 'are' : 'was'} sick`);
+  s = s.replace(/^\s*please\s*$/i, 'ask please').replace(/\b(writ\w+|wrote) (it|this|that|them) down\b/gi, '$1 $2');
+  s = s.replace(/\bhow far is it (?:from here )?to ([^?,.]+)/gi, 'how far is $1');
   s = s.replace(/\bin order to\b|\bso as to\b/gi, 'to').replace(/\bof (mine|yours|hers|ours|theirs)\b/gi, (m, x) => 'of ' + { mine: 'me', yours: 'you', hers: 'her', ours: 'us', theirs: 'them' }[x.toLowerCase()]);
   s = ' ' + s.replace(/[’‘`]/g, "'").replace(/[“”"«»()\[\]]/g, ' ').replace(/\s[–—-]+\s|—/g, ' , ') + ' ';
   const sub = (re, to) => { s = s.replace(re, to); };
@@ -499,6 +508,8 @@ function parseAdj(P) {
       if (isW(P, 0, 'enough')) { a.deg.push('genu'); P.i++; }
       return a;
     }
+    if (a.too && ['late', 'early', 'far'].includes(t.w) && cand(t, 'adv')) { a.r = cand(t, 'adv').r; P.i++; return a; }
+    if ((a.deg.length || a.too) && isUnknown(t) && !t.cap && (!at(P, 1) || [',', 'and', 'but', 'to', 'for', 'in', 'today'].includes(at(P, 1).w))) { P.unknown.add(t.w); a.r = '«' + t.w + '»'; P.i++; return a; }
     if (ORD_EN[t.w] && !t.merged) { a.r = NUM_R[ORD_EN[t.w]] + 'esu'; P.i++; return a; }
     break;
   }
@@ -560,8 +571,9 @@ function parseNP(P, o = {}) {
     if (det && (nounish(P, nx) || isW(P, 1, 'of') || t.merged || det.infl === 'pl')) { n.det = det.r; P.i++; if (isW(P, 0, 'of')) P.i++; if (det.infl === 'pl' && !nounish(P, at(P))) { n.noun = 'peso'; n.pl = true; return done(); } continue; }
     if (det && w === 'another') { n.det = det.r; P.i++; if (isW(P, 0, 'one')) P.i++; if (!nounish(P, at(P))) { n.raw = det.r; return done(); } continue; }
     if ((w === 'more' || w === 'less') && nounish(P, nx) && !cand(nx, 'adj')) { n.det = w === 'more' ? 'mera' : has('minda') ? 'minda' : 'mera venigu'; n.cmp = true; P.i++; continue; }
+    if (w === 'enough' && !n.det && !n.num && nounish(P, nx)) { n.det = 'genu'; P.i++; continue; }
     if (w === 'half' && has('harufu')) { n.num = 'harufu'; P.i++; if (isW(P, 0, 'of')) P.i++; continue; }
-    if (/^\d+:\d\d$/.test(w)) { const [h, m] = w.split(':').map(Number); P.i++; if (isW(P, 0, 'oclock', 'am', 'pm')) P.i++; n.noun = 'ora'; n.after = ringaNumber(h) + (m ? ' e ' + ringaNumber(m) + ' minuta' : ''); n.clock = true; return n; }
+    if (/^\d+:\d\d$/.test(w)) { const [h, m] = w.split(':').map(Number); P.i++; if (isW(P, 0, 'oclock', 'am', 'pm')) P.i++; n.noun = 'ora'; n.after = ringaNumber(h) + (m ? ' e ' + (m === 30 && has('harufu') ? 'harufu' : ringaNumber(m) + ' minuta') : ''); n.clock = true; return n; }
     const num = t.merged ? null : numberOf(t);
     if (num !== null && !(w === 'one' && (n.adjs.length || n.det || n.dem))) {
       let v0 = num; P.i++;
@@ -645,15 +657,23 @@ function finishNP(P, n, o) {
     const s = P.i; P.i++; const r = parseNP(P, { ...o, noConj: true });
     if (r) { if (r.pron && r.pron.length && n.raw) n.of = r; else n.poss = r; } else P.i = s;
   }
+  if (isW(P, 0, 'to') && ['kave', 'anto', 'doa', 'birete'].includes(n.noun) && !n.poss && !verbForm(at(P, 1), '') && !o.noPossOf) {
+    const s = P.i; P.i++; const r = parseNP(P, { ...o, noConj: true }); if (r) n.poss = r; else P.i = s;
+  }
   // "the cat in the garden is black": a place inside the subject is a small clause (grammar §13)
-  if (o.subj && !n.pron && !n.rel && at(P) && !at(P).merged && ['in', 'on', 'under', 'behind', 'near', 'at', 'with', 'from'].includes(at(P).w)) {
+  if ((o.subj || o.tail) && !n.pron && !n.rel && at(P) && !at(P).merged && ['in', 'on', 'under', 'behind', 'near', 'by', 'at', 'with', 'from'].includes(at(P).w)) {
     const s = P.i, p = at(P).w; P.i++;
     const r = parseNP(P, { ...o, noConj: true });
-    if (r && finite(at(P))) {
+    if (r && (finite(at(P)) || o.tail && !at(P))) {
       if (p === 'with') n.rel = { verbs: ['habe'], obj: r, tense: '', adv: [], pps: [], goals: [], times: [] };
       else if (p === 'from') n.rel = { verbs: ['komen'], pps: [{ p: 'fon', np: r }], tense: '', adv: [], goals: [], times: [] };
-      else n.rel = { verbs: ['esuta'], pps: [{ p: EN.prep[p], np: r }], tense: '', adv: [], goals: [], times: [] };
+      else n.rel = { verbs: ['esuta'], pps: [{ p: p === 'by' ? 'nahe' : EN.prep[p], np: r }], tense: '', adv: [], goals: [], times: [] };
     } else P.i = s;
+  }
+  if (o.subj && !o.noRel && !n.pron && !n.rel && n.noun && at(P) && !at(P).merged && verbForm(at(P), 'ing') && !cand(at(P), 'n')) {
+    const s = P.i, c = newClause(), m = verbForm(at(P), 'ing'); c.gap = 'subj';
+    const stop = P.t.findIndex((x, i) => i > P.i && isAux(x));
+    if (stop > 0) { const Q = { ...P, t: P.t.slice(0, stop) }; mainVerb(Q, c, m, 'prog'); if (Q.i === stop) { P.i = stop; n.rel = finishClause(c); } else P.i = s; } else P.i = s;
   }
   // relative clause: the cat that I saw, the woman who sings, the book I read
   if (!o.noRel && !n.rel && !n.isPoss) {
@@ -666,7 +686,7 @@ function finishNP(P, n, o) {
     } else if (relW || zero) {
       if (relW) P.i++;
       const c = parseClause(P, { rel: true, noComp: !!o.subj });
-      if (c && (c.verbs.length || c.pred)) n.rel = c; else P.i = s;
+      if (c && (c.verbs.length || c.pred)) { n.rel = c; n.zeroRel = !relW; } else P.i = s;
     }
   }
   if (!o.noConj) parseConj(P, n, o);
@@ -697,6 +717,7 @@ const newClause = () => ({ mood: 'stmt', subj: null, obj: null, goals: [], pps: 
 function takeAdverb(P, c) {
   const t = at(P); if (!t) return false;
   const w = t.merged ? '\0' : t.w;
+  if (w === 'enough' && nounish(P, at(P, 1))) return false;
   if (w === 'please') { c.please = true; P.i++; return true; }
   if (w === 'never') { c.adv.push('nimere'); P.i++; return true; }
   if (w === 'also' || w === 'too' && !degreeOf(P) || w === 'either') { c.also = true; P.i++; return true; }
@@ -711,9 +732,10 @@ function takeAdverb(P, c) {
   if (['once', 'twice'].includes(w) && !has('kere')) { P.unknown.add(w); c.adv.push('«' + w + '»'); P.i++; return true; }
   if (['once', 'twice'].includes(w)) { c.times.push({ raw: (w === 'once' ? 'un' : 'du') + ' kere' }); P.i++; return true; }
   if (['much', 'many', 'few', 'little', 'more', 'less'].includes((at(P, 1) || {}).w) && nounish(P, at(P, 2)) && degreeOf(P)) return false;
+  if (['more', 'less'].includes(w) && at(P, 1) && /ly$/.test(at(P, 1).w) && cand(at(P, 1), 'adv') && (w === 'more' || has('minda')) && c.verbs.length) { c.adv.push((w === 'more' ? 'mera ' : 'minda ') + cand(at(P, 1), 'adv').r); P.i += 2; return true; }
   const d = (x => x === 'TOO' ? 'sere' : x)(degreeOf(P)), k = d ? 1 : 0, a = cand(at(P, k), 'adv');
   // "home": to the house or in the house
-  if (w === 'home' && !startsNP(at(P, -1)) && !Object.hasOwn(EN.poss, (at(P, -1) || {}).w || '')) { c.home = true; P.i++; return true; }
+  if (w === 'home' && !['the', 'a', 'an', 'this', 'that', 'every', 'each'].includes((at(P, -1) || {}).w) && !Object.hasOwn(EN.poss, (at(P, -1) || {}).w || '')) { c.home = true; P.i++; return true; }
   if (a && !isWordClass(at(P, k)) && !(w === 'back' || w === 'right' && nounish(P, at(P, 1)))) {
     P.i += k + 1;
     if (a.near) nearNote(P, t.w, a.r);
@@ -753,7 +775,8 @@ function takePP(P, c, o = {}) {
   if (['in', 'for', 'at', 'on', 'with', 'about', 'to', 'from', 'by'].includes(p0) && !at(P)) { P.i = s; return false; }
   // before/after/without + verb: posu eda = after eating
   const ing = verbForm(at(P), 'ing');
-  if (ing && !cand(at(P), 'n') && !cand(at(P), 'adj')) { const g = parseGerund(P); c.pps.push({ p: p === 'bi' ? 'bi' : p, np: g }); return true; }
+  if (ing && !cand(at(P), 'n') && !cand(at(P), 'adj')) { const g = parseGerund(P); if (p === 'de') { p = 'omu'; if (!has('omu')) P.notes.add('“about” has no Ringa word yet, so the topic particle tema is used.'); } c.pps.push({ p, np: g }); return true; }
+  if (at(P) && !at(P).merged && !isW(P, 1, "'s") && ['until', 'till', 'since', 'before', 'after', 'by', 'for', 'from'].includes(p0) && TIME_ADV.has((cand(at(P), 'adv') || {}).r)) { const r = cand(at(P), 'adv').r; P.i++; pushPP(c, p, { raw: r, adjs: [] }, P); return true; }
   if (isW(P, 0, 'here', 'there')) { const r = isW(P, 0, 'here') ? 'dito' : 'dato'; P.i++; pushPP(c, p, { pron: r, adjs: [] }, P); return true; }
   const np = parseNP(P, { wh: o.wh, inSub: true, noComma: !!o.noClause });
   if (!np) { P.i = s; return false; }
@@ -762,7 +785,8 @@ function takePP(P, c, o = {}) {
   if (p0 === 'in' && np.num && TIME_N.has(np.noun)) p = 'posu';
   if (p0 === 'on' && ['sutoran', 'kusuto', 'eiran', 'sutorase', 'ruta', 'farumu', 'fuba'].includes(np.noun)) p = 'in';
   if (p0 === 'on' && np.noun && (TIME_N.has(np.noun) || np.name)) p = 'in';
-  if (p0 === 'for' && TIME_N.has(np.noun) && (np.num || np.sing) && !np.poss) { if (!np.num) np.num = 'un'; c.times.push(np); return true; }
+  if (p0 === 'for' && TIME_N.has(np.noun) && (np.num || np.sing) && !np.poss && !(!at(P) && !c.verbs.length && !c.isBe)) { if (!np.num) np.num = 'un'; c.times.push(np); return true; }
+  if (p0 === 'by' && ['fene', 'doa', 'mare', 'riva', 'rako', 'tabu', 'fuya', 'haru'].includes(np.noun) && !c.passive && !c.verbs.some(x => MOTION.has(x))) p = 'nahe';
   if (p0 === 'by' && c.passive && (np.pron || isAnimate(np.noun || '') || np.name)) { c.agent = np; return true; }
   if (p === 'omu' && !has('omu')) P.notes.add('“about” has no Ringa word yet, so the topic particle tema is used.');
   pushPP(c, p, np, P);
@@ -897,6 +921,11 @@ function mainVerb(P, c, m, st) {
     const m2 = verbForm(at(P), 'ing', ''); if (m2) { c.adv.push('noku'); return mainVerb(P, c, m2, 'modal'); }
   }
   if (m.base === 'get' && at(P) && ['home', 'to', 'here', 'there', 'back'].includes(at(P).w) && !at(P).merged) r = 'komen';
+  if (m.base === 'leave' && at(P) && !['for', 'at', 'on', 'in', 'from', 'with', 'after', 'before', 'to', 'now', 'early', 'late', 'home', ',', 'and', 'here'].includes(at(P).w)) {
+    const s = P.i, x = parseNP(P, { noRel: true, noConj: true }), place = x && (x.name || ['hausu', 'raumu', 'shure', 'sutado', 'nashon', 'aruba', 'shopu', 'dorupu', 'kafe', 'hosupi'].includes(x.noun)); const time = x && TIME_N.has(x.noun); P.i = s;
+    if (x && !time && !has('verurate')) { if (place) { P.i = s; const y = parseNP(P, {}); c.verbs.push('va'); c.base = 'leave'; c.pps.push({ p: 'fon', np: y }); return parseRest(P, c, 'va'); } P.unknown.add('leave'); r = '«leave»'; }
+    else if (x && !time) r = 'verurate';
+  }
   if (m.goal) c.toGoal = true;
   const splitR = String(r).split(' ');
   if (splitR.length > 1) { c.rawObj = splitR.slice(0, -1).join(' '); r = splitR[splitR.length - 1]; }
@@ -928,7 +957,8 @@ function parsePredicate(P, c) {
       return parseRest(P, c, 'esuta');
     }
   }
-  if (Object.hasOwn(EN.prep, t.w) && !t.merged && !at(P, 1) && !['outside', 'inside'].includes(t.w)) { c.strand = EN.prep[t.w]; c.strandW = t.w; P.i++; return true; }
+  if (Object.hasOwn(EN.prep, t.w) && !t.merged && !at(P, 1) && !['outside', 'inside', 'near'].includes(t.w)) { c.strand = EN.prep[t.w]; c.strandW = t.w; P.i++; return true; }
+  if (t.w === 'near' && !t.merged && (!at(P, 1) || at(P, 1).w === ',')) { P.i++; c.pred = { adjs: [{ r: 'nahe', deg: [] }] }; return parseRest(P, c, 'pred'); }
   if (['here', 'there', 'outside', 'home', 'away', 'inside', 'upstairs', 'nearby'].includes(t.w) || t.merged && (cand(t, 'adv') || {}).r === 'in-hausu') {
     takeAdverb(P, c); c.verbs.push('esuta'); if (c.home) { c.home = false; c.pps.push({ p: 'in', np: { noun: 'hausu', adjs: [] } }); } return parseRest(P, c, 'esuta');
   }
@@ -975,7 +1005,7 @@ function parseRest(P, c, r) {
       P.i = s;
     }
     if (EN.neg.has(w)) { if (nx && nx.w === 'to' || !pred && !nx) { c.neg = true; P.i++; continue; } break; }
-    if (Object.hasOwn(EN.sub, w) && w !== 'as' && !(w === 'when' && SAYING.has(last())) && !(w === 'if' && (SAYING.has(last()) && !c.obj || c.base === 'ask'))) break;
+    if (Object.hasOwn(EN.sub, w) && w !== 'as' && !(w === 'when' && ['kena', 'sage', 'furaga', 'fageta', 'finde', 'apuna'].includes(last()) && c.base !== 'talk' && c.tense !== 'prog') && !(w === 'if' && (SAYING.has(last()) && !c.obj || c.base === 'ask'))) break;
     if (['but', 'so', 'although', 'though'].includes(w) && !(w === 'so' && degreeOf(P)) || w === 'even' && isW(P, 1, 'if', 'though')) break;
     if (w === 'as' && c.pred && c.pred.adjs && c.pred.adjs[0] && c.pred.adjs[0].r === 'samu') { P.i++; c.samuNP = parseNP(P); continue; }
     if ((w === 'from' || w === 'than') && c.pred && c.pred.adjs && c.pred.adjs[0] && c.pred.adjs[0].r === 'varia' && c.isBe) { P.i++; c.fromNP = parseNP(P); continue; }
@@ -1098,6 +1128,10 @@ function parseInf(P) {                  // the infinitive as a thing: "to learn 
 
 // One clause. o.rel: inside "who/that ..."; o.embedded: after "think that"
 function parseClause(P, o = {}) {
+  if (isW(P, 0, 'neither') && !at(P).merged) {                // neither A nor B sings = A and B do not sing
+    const k = P.t.findIndex((x, i) => i > P.i && x.w === 'nor');
+    if (k > 0) { P.t[k] = { ...P.t[k], w: 'and', o: 'and' }; P.t.splice(P.i, 1); const m = parseClause(P, o); if (m) m.neg = true; return m; }
+  }
   const c = newClause(), start = P.i;
   if (o.inIf) c.inIf = true;
   if (o.noComp) c.noComp = true;
@@ -1123,13 +1157,14 @@ function parseClause(P, o = {}) {
     break;
   }
   const first = at(P);
-  if (!first) { if (c.times.length || c.adv.length || c.pps.length) return c; return null; }
+  if (!first) { if (c.times.length || c.adv.length || c.pps.length || c.goals.length) return c; return null; }
   // question words
   let wh = null;
   const freeWhat = first.w === 'what' && !P.q && startsClause({ ...P, i: P.i + 1 });      // what you said is true
   if (Object.hasOwn(EN.wh, first.w) && !first.merged && !o.rel && !(freeWhat && !o.embedded)) {
     const w = first.w, nx = at(P, 1);
     if ((w === 'what' || w === 'which' || w === 'whose') && nx && nounish(P, nx) && !isAux(nx) && !(w === 'what' && isUnknown(nx) && /ed$|ens$/.test(nx.w)) || w === 'how' && nx && ['many', 'much'].includes(nx.w)) wh = { np: parseNP(P, { wh: true, subj: true, noRel: true }) };
+    else if (w === 'which' && isW(P, 1, 'of') || w === 'which' && isW(P, 1, 'one') && isW(P, 2, 'of')) { P.i += isW(P, 1, 'of') ? 2 : 3; const x = parseNP(P, { noRel: true, noConj: true }); wh = { np: { noun: 'dingu', det: 'wato', wh: true, poss: x, adjs: [] } }; }
     else if (w === 'how' && nx && (cand(nx, 'adj') || cand(nx, 'adv')) && !isAux(nx)) { const a = parseAdj(P); if (a) wh = { adj: a }; else { P.i += 2; wh = { advq: 'hu ' + cand(nx, 'adv').r }; } if (w === 'how' && isW(P, 0, 'does', 'do', 'did', 'can', 'will') && wh.adj) wh = { advq: 'hu ' + wh.adj.r }; }
     else { P.i++; wh = { r: EN.wh[w] }; if (w === 'what' || w === 'who' || w === 'which' || w === 'whom') wh.np = { pron: EN.wh[w], adjs: [] }; if (w === 'what' && isW(P, 0, 'else')) { P.i++; wh.np = { raw: 'wato anda', adjs: [] }; } }
     c.mood = o.embedded ? 'stmt' : 'q'; c.wh = wh;
@@ -1153,7 +1188,8 @@ function parseClause(P, o = {}) {
     }
     // is the question word the subject? "Who sees the cat?" / "What is this?"
     let k = 1; while (at(P, k) && (EN.neg.has(at(P, k).w) || ['also', 'please'].includes(at(P, k).w))) k++;
-    const subjNext = at(P, k) && (nounish(P, at(P, k)) && !verbForm(at(P, k), 'ing') || startsNP(at(P, k)) || at(P, k).w === 'there' || Object.hasOwn(EN.poss, at(P, k).w) || isNameTok(P, at(P, k)));
+    const bareAdj = at(P, k) && cand(at(P, k), 'adj') && !cand(at(P, k), 'n') && !nounish(P, at(P, k + 1)) && aux && EN.aux[aux.w] === 'be' && wh && wh.np;
+    const subjNext = at(P, k) && !bareAdj && (nounish(P, at(P, k)) && !verbForm(at(P, k), 'ing') || startsNP(at(P, k)) || at(P, k).w === 'there' || Object.hasOwn(EN.poss, at(P, k).w) || isNameTok(P, at(P, k)));
     if (whSubj && !subjNext) { c.subj = wh.np; c.wh = null; c.whSubj = true; }
     else {
       inverted = true; if (!o.embedded) c.mood = 'q';
@@ -1162,7 +1198,7 @@ function parseClause(P, o = {}) {
       else if (a === 'do') { st = 'do'; if (aux.w === 'did') c.tense = 'zo'; }
       else if (a === 'will') { st = 'modal'; if (!(aux.w === 'shall' && nx && nx.w === 'we')) c.tense = 'zi'; }
       else if (a === 'would') { st = 'modal'; if (P.t.slice(P.i, P.i + 5).some(x => x.w === 'like')) c.wouldLike = true; else c.tense = 'zi'; }
-      else if (a === 'can') { st = 'modal'; c.verbs.push('kan'); if (aux.w === 'could' && !isW(P, 0, 'you')) c.tense = 'zo'; else if (aux.w === 'could') c.please = true; }
+      else if (a === 'can') { st = 'modal'; c.verbs.push('kan'); if (aux.w === 'could' && !isW(P, 0, 'you') && !(isW(P, 0, 'i', 'we') && !wh)) c.tense = 'zo'; else if (aux.w === 'could') c.please = true; }
       else if (a === 'may') { st = 'modal'; c.verbs.push('kan'); }
       else if (a === 'must') { st = 'modal'; c.verbs.push('muse'); }
       else if (a === 'have') { st = 'have'; c.tense = 'zo'; }
@@ -1189,7 +1225,7 @@ function parseClause(P, o = {}) {
     if (ing && !cand(at(P), 'n') && !cand(at(P), 'adj') && !wh) c.subj = parseGerund(P);
     else if (wh && wh.np && !inverted && !(o.embedded && startsClause(P))) { c.subj = wh.np; c.wh = null; c.whSubj = true; }
     else if (isW(P, 0, 'to') && verbForm(at(P, 1), '')) { P.i++; c.subj = parseInf(P); }
-    else c.subj = parseNP(P, { subj: !inverted || st !== 'be', noRel: inverted, noConj: false, inSub: o.inSub });
+    else c.subj = parseNP(P, { subj: !inverted || st !== 'be', noRel: inverted && !(wh && wh.np && st === 'be'), noConj: false, inSub: o.inSub, tail: !!(wh && wh.np && ['wi', 'wato'].includes(wh.np.pron) && st === 'be') });
     if (c.subj && c.subj.noun === 'tenpo' && c.subj.rel && isW(P, 0, ',') && !c.verbs.length) { c.times.push(c.subj); c.subj = null; P.i++; const m = parseClause(P, o); if (m) { m.times.unshift(...c.times); return m; } }
     if (c.subj && c.subj.pron === 'eto' && !c.subj.rel) c.expl = true;
   }
@@ -1198,6 +1234,9 @@ function parseClause(P, o = {}) {
   const s0 = P.i;
   { let k = 1; if (isAux(at(P))) { if (EN.neg.has((at(P, 1) || {}).w)) k = 2; if (!at(P, k) || at(P, k).w === ',') c.endAux = EN.aux[at(P).w]; if (c.endAux && ['do', 'have', 'will', 'would'].includes(c.endAux) && !inverted) { if (k === 2) c.neg = true; if (at(P).w === 'did' || at(P).w === 'had') c.tense = 'zo'; P.i += k; return finishClause(c); } } }
   const ok = parseVerbGroup(P, c, st);
+  if (!ok && P.i === s0 && !inverted && !at(P) && !o.rel && !o.embedded && c.subj && c.subj.zeroRel && !c.subj.the && !c.subj.sing && !c.subj.det) {   // Coffee I don't like = as for coffee, ...
+    const m = c.subj.rel; c.subj.rel = null; m.gap = null; m.topic = c.subj; return m;
+  }
   if (!ok && P.i === s0 && !inverted) { c.fragment = true; while (at(P) && ['too', 'also', 'please', 'again', 'tomorrow', 'today', 'now'].includes(at(P).w) && takeAdverb(P, c)); }
   if (st === 'be' && !c.verbs.length && !c.pred) c.isBe = true;
   return finishClause(c);
@@ -1223,6 +1262,7 @@ function parseThere(P, c, inv) {
 // Put question words and leftovers in the slot where they belong
 function finishClause(c) {
   if (c.base === 'tell' && c.obj && !c.goals.length && !c.passive && (c.obj.pron && c.obj.pron !== 'eto' || c.obj.name || isAnimate(c.obj.noun || ''))) { c.goals.push(c.obj); c.obj = null; }
+  if (c.gap === 'obj' && c.obj && c.obj.pron && !['eto', 'dito', 'dato'].includes(c.obj.pron) && !c.goals.length && !c.strand && GIVING.has(c.verbs[c.verbs.length - 1])) { c.goals.push(c.obj); c.obj = null; }
   if (c.wh && c.wh.np && c.wh.np.raw === 'hu manige' && c.verbs[0] === 'kosute' && c.verbs.length === 1) { c.verbs = []; c.wh = null; c.pred = { adjs: [{ r: 'dure', deg: ['hu'] }] }; }
   if (c.wh && c.wh.np && c.wh.np.raw === 'hu manige' && c.isBe && !c.verbs.length) { c.wh = null; c.pred = { adjs: [{ r: 'dure', deg: ['hu'] }] }; }
   const vb = c.verbs[c.verbs.length - 1];
@@ -1251,6 +1291,7 @@ function finishClause(c) {
       else if (inner && !inner.obj && !['sage', 'furaga'].includes(vb)) inner.obj = w.np;
       else if (c.toGoal && !c.goals.length) c.goals.push(w.np);
       else if (vb === 'esuta' && !c.subj) c.subj = w.np;
+      else if (vb === 'esuta' && c.isBe && c.verbs.length === 1) { c.verbs = []; c.pred = w.np; }
       else if (!c.obj && vb !== 'esuta') c.obj = w.np;
       else if (c.obj && !c.goals.length && GIVING.has(vb)) c.goals.push(w.np);
       else if (c.isBe) c.pred = w.np;
@@ -1555,7 +1596,7 @@ function shortReply(P) {                         // "..., not a teacher" / "but 
 // The next clause; "and bought bread" takes the subject of the clause before it
 function nextClause(P, prevSubj, afterIf) {
   const s = P.i;
-  const cmd = afterIf && verbForm(at(P), '') && !isAux(at(P)) && !startsNP(at(P)) && !cand(at(P), 'n') || afterIf && verbForm(at(P), '') && startsNP(at(P, 1));
+  const cmd = isW(P, 0, 'be') && isW(P, -1, ',') || afterIf && verbForm(at(P), '') && !isAux(at(P)) && !startsNP(at(P)) && !cand(at(P), 'n') || afterIf && verbForm(at(P), '') && startsNP(at(P, 1));
   if (prevSubj && !cmd && at(P) && (verbForm(at(P)) && !startsNP(at(P)) || isAux(at(P))) && !(cand(at(P), 'n') && finite(at(P, 1))) && !(isAux(at(P)) && at(P, 1) && Object.hasOwn(EN.pron, at(P, 1).w))) {
     const c = newClause(); c.subj = again(prevSubj);
     const inf = verbForm(at(P)); if (parseVerbGroup(P, c, null) !== false) { if (inf && inf.infl === '' && P.lastTense) c.tense = c.tense || P.lastTense; return finishClause(c); }
@@ -1995,6 +2036,7 @@ function adjE(words) {
     for (const d of deg.reverse()) if (w[d]) g = w[d] + ' ' + g;
     deg = []; out.push(g);
   }
+  if (too && deg.length === 1 && deg[0] === 'mera' && !out.length) { out.push('too much'); deg = []; }
   if (deg.length) out.push(deg.map(d => ({ mera: 'more', masima: 'most', minda: 'less', sere: 'very much', genu: 'enough', hu: 'how', samu: 'the same' })[d] || gloss1(d)).join(' '));
   let text = out.join(' ');
   if (/^as /.test(text) && than) return { text: text + ' as', than, as: true };
@@ -2009,6 +2051,7 @@ function npE(words, role, env) {
   if (ab > 0) { const x = npE(words.slice(0, ab).map(a => ({ ...a, pre: a.pre.filter(p => p !== 'nyu') })), role, env), y = npE(words.slice(ab + 1), role, env); if (x && y) return { ...y, text: `not ${x.text} but ${y.text}` }; }
   const only = words.some(a => a.only); if (only) { const r = npE(words.filter(a => !a.only), role, env); return r && { ...r, text: 'only ' + r.text }; }
   const dn = words.findIndex(a => a.func && a.root === 'dan');
+  if (dn === 1 && words.length === 3 && words[2].root === 'genu' && words[0].root === 'mera') return { ...npE([words[0]], role, env), text: 'too much' };
   if (dn > 0 && words[dn + 1] && words[dn + 1].root === 'genu' && words[0].root === 'mera' && words.slice(0, dn).some(a => ['n', '?', 'v'].includes(posOf(a)))) { const r = npE(words.slice(0, dn), role, env); return { ...r, text: r.text.replace(/^more /, r.plural ? 'too many ' : 'too much ') }; }
   if (dn > 0 && words[0].root === 'samu' && words[1] && ['manige', 'venigu'].includes(words[1].root)) { const x = npE(words.slice(1, dn), role, env), y = npE(words.slice(dn + 1), 'obj', env); if (x && y) return { ...x, text: 'as ' + x.text.replace(/^a lot of/, 'much').replace(/^a (few|little)/, '$1') + ' as ' + y.text }; }
   if (dn > 0 && !(words[dn + 1] && words[dn + 1].root === 'genu') && (words.length > dn + 2 || words.slice(dn + 1).some(a => a.func && ['de', 'e', 'o'].includes(a.root)))) { const x = npE(words.slice(0, dn), role, env), y = npE(words.slice(dn + 1), 'obj', env); if (x && y) return { ...x, text: x.text + (/^as /.test(x.text) ? ' as ' : ' than ') + y.text }; }
@@ -2275,9 +2318,11 @@ function clauseE(c, o, env) {
   if (subj && subj.clause && c.pred && !verbs.length && !q && !c.predDone) { return clauseE({ ...c, subj: null, predDone: true }, { ...o, it: true }, env) + ' ' + subj.text; }
   if (c.pred && (!subj || subj.key === 'eto' || subj.clause || ['ringa', 'dito', 'tesuto', 'gerundo'].includes(subj.root) || subj.pron && !['mi', 'tu'].includes(subj.key) || c.subj && canBeVerb(c.subj.words[0]))) c.pred.forEach(a => { if (a.root === 'reti') a.easy = true; });
   const subjText = subj ? subj.text : person === '2' ? 'you' : '';
-  const lets = subj && subj.key === 'jumi' && c.excl && verbs.length && tense === 'pres' && !q;
+  const lets = subj && subj.key === 'jumi' && c.excl && !(verbs[0] && verbs[0].root === 'vori') && verbs.length && tense === 'pres' && !q;
   const s3 = person === '3s';
-  const obj = c.obj ? npE(c.obj.words, 'obj', { ...env, imp, past: tense === 'past' }) : null;
+  const tooMuch = c.obj && c.than && c.than.length === 1 && c.than[0].root === 'genu' && c.obj.words.length === 1 && c.obj.words[0].root === 'mera';
+  if (tooMuch) c = { ...c, than: null };
+  const obj = tooMuch ? { text: 'too much' } : c.obj ? npE(c.obj.words, 'obj', { ...env, imp, past: tense === 'past' }) : null;
   const subjWh = subj && /^(who|what|which|whose|how many|how much)\b/.test(subjText) && !o.embedded;
   const isWhNP = ws => ws && ws.some(a => (['wato', 'wi'].includes(a.root) || a.root === 'hu') && !a.clause);
   let lead = '', objText = obj ? obj.text : '';

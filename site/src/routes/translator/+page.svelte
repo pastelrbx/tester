@@ -9,15 +9,24 @@
   import LEX from '#lib/generated/translator-lexicon.json';
   import S from '#lib/shibo.js';
   import PageHead from '#lib/components/PageHead.svelte';
-  import { calm } from '#lib/site.js';
+  import { calm, link } from '#lib/site.js';
   import { countWords } from '#lib/count.js';
 
   const R = makeRinga(LEX);
   const WORDS = countWords(LEX).words.toLocaleString('en');   // same count as the Dictionary page
 
+  // examples by what they show; the last tab changes with the direction
   const EX = {
-    en: ['I eat an apple.', 'The black cat ate the fish.', 'Do you drink coffee?', 'Where are you going?', 'I will not come tomorrow.', 'If you come, I will cook.', 'My friend reads three books.', 'Hello! How are you?'],
-    ri: ['Apo obu mi su eda.', 'Vata obu kato su dirinka.', 'Mi su eda apo obu.', 'Fisu kato zoeda.', 'Tu su zikomen kue?', 'In-hausu, kato su esuta.', 'Kafe obu mi su vori dirinka.', 'Dito su mera dure dan dato.', 'Mi tema, kafe obu dirinka.', 'Hayo! Tu su hu kue?'],
+    en: {
+      Everyday: ["I'm looking for my cat.", 'She works in a hospital.', 'My sister and I went to the cinema.', "It's too expensive.", 'I already ate.', 'I would like a cup of tea, please.'],
+      Questions: ['Where are you going?', 'How many cats do you have?', "Why didn't you call me?", 'Which book do you want?', 'Can you help me?', 'What time is it?'],
+      'Longer ones': ['The boy who broke the window ran away.', 'If it rains, we will stay at home.', 'I ate because I was hungry.', 'When I was a child, I lived in Norway.', 'She is taller than me.', 'The book that I bought is very good.'],
+    },
+    ri: {
+      Everyday: ['Apo obu mi su eda.', 'In-hausu, kato su esuta.', 'Mi su nyuzikomen.', 'Mi su shon zoeda.', 'Dito su mera dure dan dato.'],
+      Questions: ['Tu su hu kue?', 'Wara na va kue?', 'Wi obu tu su ribu kue?', 'Papa zikomen kue?', 'Eto su gudo ya?'],
+      'Casual and mixed order': ['Kafe mi vori.', 'Fisu kato zoeda.', 'Mi su eda apo obu.', 'Mi ribu tu.', 'Hausu na mi va.', 'Mi tema, kafe dirinka.'],
+    },
   };
 
   // a word in Shibo, or null when it can't be written in Shibo (names, unknown words)
@@ -38,16 +47,20 @@
   }
 
   let dir = $state('en');        // 'en': English -> Ringa; 'ri': Ringa -> English
-  let src = $state(EX.en[0]);
-  let text = $state(EX.en[0]);   // src, settled (typing is debounced)
+  let src = $state(EX.en.Everyday[0]);
+  let text = $state(EX.en.Everyday[0]);   // src, settled (typing is debounced)
   let showSh = $state(true), showGloss = $state(true);
   let spin = $state(0);
   let q = $state('');
+  let kind = $state(0);          // which group of examples is open
+  let picked = $state(null);     // the word chip whose dictionary entry is shown
   let toastMsg = $state('');
   let ready = $state(false);
   let timer, toastTimer;
 
   const langs = $derived(dir === 'en' ? ['English', 'Ringa'] : ['Ringa', 'English']);
+
+  const kinds = $derived(Object.keys(EX[dir]));
 
   const result = $derived.by(() => {
     if (!text.trim()) return null;
@@ -67,10 +80,11 @@
     return R.ringaGloss(result.ringa).map((x, i) => {
       if (x.br) return { br: true, k: 'br' + i };
       const entry = x.a && x.a.entries && x.a.entries[0];
-      const tip = x.name ? 'name' : x.unknown ? 'not in the dictionary' : entry ? `${entry.r} (${entry.p}): ${entry.m}${entry.e ? ' — from ' + entry.e : ''}` : x.g;
-      return { k: i + x.w, cls: [x.role || 'other', x.unknown ? 'unk' : ''].join(' '), tip, w: x.w.replace(/[«»]/g, ''), g: x.g };
+      return { k: i + x.w, i, entry, note: x.name ? 'a name, kept as it is' : x.unknown ? 'not in the dictionary' : x.g, cls: [x.role || 'other', x.unknown ? 'unk' : ''].join(' '), w: x.w.replace(/[«»]/g, ''), g: x.g };
     });
   });
+  const chosen = $derived(picked === null ? null : gloss.find((x) => x.i === picked && !x.br) || null);
+  $effect(() => { result; picked = null; });       // a new sentence closes the open word
   const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
   const outHtml = $derived(result ? (result.html ? esc(result.ringa).replace(/«([^»]*)»/g, '<span class="unk" title="not in the dictionary">$1</span>') : esc(result.out)) : '');
 
@@ -145,7 +159,10 @@
         <textarea bind:value={src} oninput={onInput} spellcheck="false" autocomplete="off" aria-label="Text to translate"
           placeholder={dir === 'en' ? 'Type an English sentence…' : 'Type or paste Ringa, in letters or in Shibo, e.g. Apo obu mi su eda.'}></textarea>
         <div class="examples">
-          {#each EX[dir] as e (e)}<button class="chip" onclick={() => example(e)}>{e}</button>{/each}
+          <div class="kinds" role="group" aria-label="Examples">
+            {#each kinds as k, i (k)}<button class="kind" aria-pressed={kind === i} onclick={() => (kind = i)}>{k}</button>{/each}
+          </div>
+          {#each EX[dir][kinds[kind]] as e (e)}<button class="chip" onclick={() => example(e)}>{e}</button>{/each}
         </div>
       </div>
       <div class="pane out-pane" aria-live="polite">
@@ -167,17 +184,24 @@
             <div class="gloss">
               {#each gloss as x, i (x.k)}
                 {#if x.br}<span class="br"></span>{:else}
-                  <span class="w {x.cls}" title={x.tip} in:fly={gIn(i)}><b>{x.w}</b><i>{x.g}</i></span>
+                  <button class="w {x.cls}" aria-expanded={picked === x.i} onclick={() => (picked = picked === x.i ? null : x.i)} in:fly={gIn(i)}><b>{x.w}</b><i>{x.g}</i></button>
                 {/if}
               {/each}
             </div>
+            {#if chosen}
+              <div class="entry" role="status">
+                {#if chosen.entry}
+                  <b>{chosen.entry.r}</b> {chosen.entry.m}{#if chosen.entry.e}<span class="from">from {chosen.entry.e}</span>{/if}
+                {:else}<b>{chosen.w}</b> {chosen.note}{/if}
+              </div>
+            {/if}
             <div class="legend">
               <span style="--c:var(--pink-ink)">object · obu</span><span style="--c:var(--blue)">subject · su</span><span style="--c:var(--green)">verb</span><span style="--c:var(--yellow)">place · topic</span>
             </div>
           {/if}
           {#if result.unknown.length || result.notes.length}
             <div class="notes">
-              {#if result.unknown.length}<div class="note warn">Not in the dictionary yet: <b>{result.unknown.join(', ')}</b>.</div>{/if}
+              {#if result.unknown.length}<div class="note warn">Not in the dictionary yet: {#each result.unknown as u, i}{i ? ', ' : ''}<b>{u}</b>{/each}. {#if dir === 'en'}You can <a href="{link('/suggest')}#meaning={encodeURIComponent(result.unknown[0])}">suggest a word for “{result.unknown[0]}”</a>.{/if}</div>{/if}
               {#each result.notes as n}<div class="note">{n}</div>{/each}
             </div>
           {/if}
@@ -222,7 +246,8 @@
     </div>
     <div class="card">
       <h3>What it can and can't do</h3>
-      <p>This is a rule-based translator built from the grammar and the dictionary in the repository, with no AI. It handles everyday sentences: statements, questions, commands, tense, negation, plurals, possession, “if”, “because” and “but”. Words that are not in the dictionary yet are marked in pink, and names are kept as they are. Ringa doesn't mark “a” vs “the”, so English output picks one.</p>
+      <p>It follows the grammar and the dictionary with fixed rules, and uses no AI. It reads everyday sentences: questions, commands, tense, “if”, “because”, “when”, comparisons, and descriptions like “the book that I bought”. Ringa can be casual (<i>Kafe mi vori</i>) or in another order, as long as <b>su</b> and <b>obu</b> are there.</p>
+      <p>Words it doesn't know are marked in pink, and names are kept. Ringa has no “a” or “the”, and one present tense, so the English picks one: “eats” can also be “is eating”.</p>
     </div>
   </aside>
 </section>
@@ -254,6 +279,10 @@
   textarea:focus { outline: none; }
   textarea::placeholder { color: var(--muted); opacity: .6; }
   .examples { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kinds { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .kind { border: 0; background: none; padding: 6px 0 4px; min-height: 36px; font: 700 14.5px var(--text); color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: border-color .2s, color .2s; }
+  .kind:hover { color: var(--ink); }
+  .kind[aria-pressed='true'] { color: var(--ink); border-bottom-color: var(--pink-ink); }
   .result { margin: 0; font: 700 clamp(24px, 2.8vw, 32px)/1.35 var(--text); overflow-wrap: anywhere; }
   .result :global(.unk) { color: var(--pink); border-bottom: 3px dotted var(--pink); }
   .result.empty { color: var(--muted); opacity: .55; }
@@ -263,7 +292,12 @@
   .back { margin: 0; font-size: 15px; color: var(--muted); }
   .back b { color: var(--ink); }
   .gloss { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
-  .w { display: flex; flex-direction: column; align-items: center; padding: 5px 10px 4px; border-radius: 9px; background: var(--paper); border-top: 4px solid var(--muted); cursor: help; }
+  .w { display: flex; flex-direction: column; align-items: center; padding: 5px 10px 4px; border-radius: 9px; background: var(--paper); border: 0; border-top: 4px solid var(--muted); color: inherit; cursor: pointer; transition: transform .2s var(--ease-spring); }
+  .w:hover { transform: translateY(-2px); }
+  .w[aria-expanded='true'] { background: var(--yellow-tint); }
+  .entry { background: var(--yellow-tint); border-radius: 4px 14px 4px 14px; padding: 10px 14px; font-size: 15px; overflow-wrap: anywhere; }
+  .entry b { font: 400 19px var(--display); margin-right: 6px; }
+  .entry .from { display: block; font-size: 13px; color: var(--muted); }
   .w b { font: 700 16px/1.2 var(--text); }
   .w i { font: 500 11.5px/1.3 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
   .w.subj { border-top-color: var(--blue); } .w.subj b { color: var(--blue); }
@@ -295,6 +329,7 @@
   .card { background: var(--sheet); border-radius: 16px 4px 16px 4px; padding: 18px 20px; }
   .card:nth-child(2) { background: var(--yellow-tint); border-radius: 4px 16px 4px 16px; }
   .card h3 { font-size: 19px; }
+  .card p + p { margin-top: 10px; }
   .card p { margin: 0; font-size: 14.5px; color: var(--muted); }
   .tpl { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; font-weight: 700; }
   .tpl span { padding: 5px 10px; border-radius: 8px; background: var(--paper); }

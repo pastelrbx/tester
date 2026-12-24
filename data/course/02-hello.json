@@ -1,0 +1,77 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 2,
+  "part": 1,
+  "id": "hello",
+  "title": "Hello!",
+  "can": "greet someone, say who you are, and say what something is",
+  "stamp": "hayo",
+  "words": [
+    {"word": "hayo", "en": "hello"},
+    {"word": "chao", "en": "bye"},
+    {"word": "gurashi", "en": "thanks"},
+    {"word": "padon", "en": "sorry, excuse me", "gloss": "sorry"},
+    {"word": "verukon", "en": "welcome"},
+    {"word": "ya", "en": "yes"},
+    {"word": "nei", "en": "no"},
+    {"word": "mogen", "en": "morning"},
+    {"word": "gudo", "en": "good"},
+    {"word": "mi", "en": "I, me", "gloss": "I"},
+    {"word": "tu", "en": "you"},
+    {"word": "dito", "en": "this"},
+    {"word": "furen", "en": "friend"},
+    {"word": "su", "en": "marks who or what the sentence is about", "gloss": "SUBJ"},
+    {"word": "po", "en": "makes it polite, like *please*", "gloss": "POLITE"}
+  ],
+  "body": [
+    {
+      "p": "Greetings are single words, so you can use them today: **Hayo!** hello, **Gurashi!** thanks, **Padon!** sorry, **Chao!** bye."
+    },
+    {"ri": "Mogen gudo!", "en": "Good morning!"},
+    {
+      "p": "To say what someone or something is, say the thing, then the small word **su**, then what it is. Ringa has no word for *is*, *am* or *are*."
+    },
+    {"ri": "Mi su Ana.", "en": "I am Ana."},
+    {"ri": "Dito su kafe.", "en": "This is coffee."},
+    {
+      "tip": "What su does",
+      "text": "**su** is a *particle*: a tag that stands right after a noun and says what job it does. It never changes. You will meet ten particles in this course, and they are most of the grammar."
+    },
+    {
+      "p": "Yes is **ya** and no is **nei**. To ask *are you…?* you will need lesson 5, but you can already say **Tu su furen!** You are a friend!"
+    },
+    {
+      "p": "Put **po** at the end to be polite. It is the only politeness Ringa has: no special verbs, no special pronouns."
+    },
+    {
+      "talk": "Two people meet",
+      "lines": [
+        {"who": "Miro", "ri": "Hayo! Verukon po!", "en": "Hello! Welcome!"},
+        {"who": "Ana", "ri": "Mogen gudo! Mi su Ana.", "en": "Good morning! I am Ana."},
+        {"who": "Miro", "ri": "Mi su Miro. Dito su kafe.", "en": "I am Miro. This is coffee."},
+        {"who": "Ana", "ri": "Gurashi!", "en": "Thanks!"}
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "do": "pick",
+      "q": "Someone hands you a coffee. What do you say?",
+      "options": ["**Gurashi!**", "**Padon!**", "**Chao!**"],
+      "answer": 0,
+      "why": "**Gurashi** comes from *gracias* and *grazie*."
+    },
+    {"do": "build", "en": "I am Ana.", "ri": "Mi su Ana."},
+    {"do": "build", "en": "This is water.", "ri": "Dito su vata."},
+    {
+      "do": "pick",
+      "q": "What does **Dito su kato.** mean?",
+      "options": ["This is a cat.", "The cat is mine.", "I am a cat."],
+      "answer": 0,
+      "why": "**dito** this, **su** its tag, **kato** cat. There is no word for *a* or *the* either."
+    },
+    {"do": "type", "en": "This is a taxi.", "ri": "Dito su takusi."},
+    {"do": "type", "en": "Good morning!", "ri": "Mogen gudo!"},
+    {"do": "build", "en": "This is a taxi. (politely)", "ri": "Dito su takusi po."}
+  ]
+}

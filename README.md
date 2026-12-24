@@ -8,6 +8,7 @@ Everything about the language is **data first**. The JSON files in [`data/`](dat
 | Folder | What it holds | Edit by hand? |
 |---|---|---|
 | [`data/lexicon/`](data/lexicon/) | The dictionary: one JSON file per section, one entry per line (word, part of speech, meaning, etymology, gender) | yes |
+| [`data/course/`](data/course/) | The course: one JSON file per lesson (new words, explanations, examples, exercises). `tools/build_course.py` checks that a lesson only uses words already taught | yes |
 | [`data/languages.json`](data/languages.json) | Language codes used in etymologies (`es`, `no`, `sla` ...) | yes |
 | [`data/phonology.json`](data/phonology.json) | Vowels, consonants and the syllable grid (also drives the Shibo code chart) | yes |
 | [`data/gender.json`](data/gender.json) | The gender policy: which word sets may be gendered (see [`ringa/07-gender.md`](ringa/07-gender.md)) | yes |

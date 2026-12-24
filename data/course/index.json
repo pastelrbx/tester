@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/course-index.schema.json",
+  "names": ["Ana", "Miro"],
+  "parts": [
+    {"number": 1, "title": "First words", "about": "Sounds, greetings, and your first whole sentences."},
+    {"number": 2, "title": "Saying more", "about": "No and not, people and places, numbers and days."},
+    {
+      "number": 3,
+      "title": "Everyday life",
+      "about": "Getting around, making plans, giving reasons and comparing."
+    },
+    {
+      "number": 4,
+      "title": "Longer thoughts",
+      "about": "Long sentences, new words, what-ifs, and how friends talk."
+    }
+  ]
+}

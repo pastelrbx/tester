@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 11,
+  "part": 2,
+  "id": "numbers",
+  "title": "Numbers and counting",
+  "can": "count, buy things and give a price",
+  "stamp": "tiri",
+  "words": [
+    {"word": "un", "en": "one"},
+    {"word": "du", "en": "two"},
+    {"word": "tiri", "en": "three"},
+    {"word": "fia", "en": "four"},
+    {"word": "fifu", "en": "five"},
+    {"word": "se", "en": "six"},
+    {"word": "sete", "en": "seven"},
+    {"word": "oto", "en": "eight"},
+    {"word": "nove", "en": "nine"},
+    {"word": "deka", "en": "ten"},
+    {"word": "sento", "en": "hundred"},
+    {"word": "manige", "en": "many, a lot of", "gloss": "many"},
+    {"word": "aro", "en": "all, every", "gloss": "all"},
+    {"word": "habe", "en": "have"},
+    {"word": "kupa", "en": "buy"},
+    {"word": "kosute", "en": "cost"}
+  ],
+  "body": [
+    {
+      "table": ["", "", "", "", ""],
+      "rows": [
+        ["**un** 1", "**du** 2", "**tiri** 3", "**fia** 4", "**fifu** 5"],
+        ["**se** 6", "**sete** 7", "**oto** 8", "**nove** 9", "**deka** 10"]
+      ]
+    },
+    {
+      "p": "Build bigger numbers from left to right. A number before **deka** multiplies it, a number after it is added: **deka-un** 11, **du-deka** 20, **du-deka-un** 21, **sento** 100."
+    },
+    {
+      "p": "A number goes before the noun. That is the opposite of adjectives, and it lets you use both at once."
+    },
+    {"ri": "Tiri kato suvato su doma.", "en": "Three black cats are sleeping."},
+    {"ri": "Du hundo obu mi su habe.", "en": "I have two dogs."},
+    {
+      "p": "**manige** many and **aro** all, every behave like numbers. With any of these in front you can drop **ju-**: the number has already said it."
+    },
+    {"ri": "Manige buku obu mesutoro su habe.", "en": "The teacher has many books."},
+    {
+      "tip": "Prices",
+      "text": "The price is the object of **kosute** cost, so it takes **obu**: **Deka obu buku su kosute.** The book costs ten."
+    }
+  ],
+  "practice": [
+    {
+      "do": "pick",
+      "q": "Which number is **du-deka-fifu**?",
+      "options": ["25", "27", "15"],
+      "answer": 0,
+      "why": "Two tens and five."
+    },
+    {"do": "build", "en": "Three cats are sleeping.", "ri": "Tiri kato su doma."},
+    {
+      "do": "type",
+      "en": "eleven",
+      "ri": "deka-un",
+      "alt": ["deka un"]
+    },
+    {"do": "build", "en": "I have two dogs.", "ri": "Du hundo obu mi su habe."},
+    {
+      "do": "pick",
+      "q": "How do you say *four red apples*?",
+      "options": ["**fia apo roto**", "**apo fia roto**", "**roto fia apo**"],
+      "answer": 0,
+      "why": "Number, noun, adjective."
+    },
+    {
+      "do": "type",
+      "en": "I bought five apples.",
+      "ri": "Fifu apo obu mi su zokupa.",
+      "alt": ["Fifu juapo obu mi su zokupa."]
+    },
+    {"do": "build", "en": "The coffee costs three.", "ri": "Tiri obu kafe su kosute."},
+    {"do": "build", "en": "All children like music.", "ri": "Muzika obu aro kindu su mage."}
+  ]
+}

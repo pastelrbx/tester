@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 8,
+  "part": 2,
+  "id": "people",
+  "title": "People, plurals and “of”",
+  "can": "talk about more than one person, and say whose something is",
+  "stamp": "jumi",
+  "words": [
+    {"word": "ju-", "en": "plural: more than one", "gloss": "PL"},
+    {"word": "de", "en": "of", "gloss": "OF"},
+    {"word": "onu", "en": "they (one person)", "gloss": "they"},
+    {"word": "ono", "en": "he"},
+    {"word": "ona", "en": "she"},
+    {"word": "eto", "en": "it"},
+    {"word": "jumi", "en": "we"},
+    {"word": "jutu", "en": "you (more than one)", "gloss": "you"},
+    {"word": "juonu", "en": "they (more than one)", "gloss": "they"},
+    {"word": "peso", "en": "person"},
+    {"word": "noma", "en": "name"},
+    {"word": "mesutoro", "en": "teacher"},
+    {"word": "mama", "en": "mum"},
+    {"word": "papa", "en": "dad"},
+    {"word": "fogu", "en": "bird"}
+  ],
+  "body": [
+    {
+      "p": "**ju-** on the front of a noun means more than one: **jukato** cats, **jupeso** people. Leave it off when the number is clear or does not matter. Pronouns work the same way: **mi** I becomes **jumi** we, and **tu** becomes **jutu**."
+    },
+    {"ri": "Apo obu jukindu su eda.", "en": "The children eat apples."},
+    {
+      "p": "**onu** is one person whose gender you don’t know or don’t need to mention. It is the normal choice. **ono** he and **ona** she are there for when it matters, and **eto** is only for things."
+    },
+    {"ri": "Mi obu onu su zoveda.", "en": "They (one person) saw me."},
+    {
+      "p": "**de** means *of*. The main noun comes first: **noma de kato** the name of the cat, **buku de mi** my book."
+    },
+    {"ri": "Dito su buku de mesutoro.", "en": "This is the teacher’s book."},
+    {"ri": "Noma de mi su Ana.", "en": "My name is Ana."},
+    {"ri": "Juonu su furen de papa.", "en": "They are Dad’s friends."},
+    {
+      "tip": "Mine, yours, ours",
+      "text": "There are no separate words for *my* or *your*. Use **de** and the pronoun: **furen de tu** your friend, **hausu de jumi** our house."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "My name is Ana.", "ri": "Noma de mi su Ana."},
+    {"do": "type", "en": "the cat’s name", "ri": "noma de kato"},
+    {
+      "do": "build",
+      "en": "The cats saw the birds.",
+      "ri": "Jufogu obu jukato su zoveda.",
+      "alt": ["Fogu obu jukato su zoveda.", "Fogu obu kato su zoveda.", "Jufogu obu kato su zoveda."]
+    },
+    {
+      "do": "pick",
+      "q": "You don’t know who called, or their gender. Which pronoun fits?",
+      "options": ["**onu**", "**ono**", "**eto**"],
+      "answer": 0,
+      "why": "**onu** is the neutral one, and **eto** is never used for a person."
+    },
+    {"do": "type", "en": "This is my friend.", "ri": "Dito su furen de mi."},
+    {"do": "build", "en": "Our house is small.", "ri": "Hausu de jumi su piti."},
+    {"do": "type", "en": "What is your name?", "ri": "Noma de tu su wato kue?"},
+    {"do": "type", "en": "This is Mum.", "ri": "Dito su mama."},
+    {"do": "build", "en": "She saw me.", "ri": "Mi obu ona su zoveda."}
+  ]
+}

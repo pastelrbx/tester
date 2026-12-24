@@ -15,7 +15,8 @@ Usage: python3 tools/build_docs.py          (pip install markdown, for the HTML)
         {{table:NAME}}             (alone on a line) vowels, consonants, grid,
                                    particles, particles-short, prefixes,
                                    prefixes-short, suffixes, prepositions, pronouns,
-                                   gender-sets, gender-neutral
+                                   gender-sets, gender-neutral, course (the lessons in
+                                   data/course/, by tools/build_course.py)
   * The Markdown goes to site/static/ringa/*.md (served as is, with the chart images).
   * Each page is also rendered to an HTML fragment in site/src/lib/generated/reference.json,
     which the site's /ringa/ pages (site/src/routes/ringa/) show inside the site layout.
@@ -24,6 +25,7 @@ templates in ringa/, never the output.
 """
 import html, json, os, re, shutil, sys
 
+import build_course
 import ringa_data as rd
 
 SRC = os.path.join(rd.ROOT, 'ringa')
@@ -159,7 +161,7 @@ def t_gender_neutral():
 TABLES = {'vowels': t_vowels, 'consonants': t_consonants, 'grid': t_grid, 'grid-short': lambda: t_grid('Ø'),
           'particles': t_particles, 'particles-short': t_particles_short, 'prefixes': t_prefixes,
           'prefixes-short': t_prefixes_short, 'suffixes': t_suffixes, 'prepositions': t_prepositions, 'pronouns': t_pronouns,
-          'gender-sets': t_gender_sets, 'gender-neutral': t_gender_neutral}
+          'course': build_course.markdown, 'gender-sets': t_gender_sets, 'gender-neutral': t_gender_neutral}
 
 
 def counts():

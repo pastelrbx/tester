@@ -1,0 +1,74 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 18,
+  "part": 3,
+  "id": "how-many",
+  "title": "How many, how old, what time",
+  "can": "ask about amounts, ages, prices and hours",
+  "stamp": "ora",
+  "words": [
+    {"word": "mone", "en": "money"},
+    {"word": "ora", "en": "hour, o’clock", "gloss": "hour"},
+    {"word": "venigu", "en": "few, little (before the noun)", "gloss": "few"},
+    {"word": "minuta", "en": "minute"},
+    {"word": "genu", "en": "enough"}
+  ],
+  "body": [
+    {
+      "p": "**hu** how joins up with another word to ask *how much of it*. **hu manige** is *how many*, **hu aruto** is *how old*, **hu dure** is *how expensive*. They stand where the answer would stand."
+    },
+    {"ri": "Hu manige kato obu tu su habe kue?", "en": "How many cats do you have?"},
+    {"ri": "Hundo de tu su hu aruto kue?", "en": "How old is your dog?"},
+    {
+      "p": "Clock time is a place in the day, so it takes **in-**. The number comes after **ora** hour, because it is the name of that hour, not a count of hours."
+    },
+    {"ri": "Vagon su in-ora oto zikomen.", "en": "The train will come at eight o’clock."},
+    {
+      "p": "Compare **in-ora tiri** at three o’clock with **tiri ora** three hours. For distance in time, use **bifo** and **posu**: **bifo tiri dagu** three days ago, **posu fifu minuta** in five minutes."
+    },
+    {"ri": "Bifo du anyo, hausu obu jumi su zokupa.", "en": "Two years ago we bought a house."},
+    {
+      "tip": "Two small words",
+      "text": "**genu** enough and **venigu** few answer the same question, and like numbers they go before the noun: **genu mone** enough money, **venigu mone** little money."
+    },
+    {
+      "talk": "At the station",
+      "lines": [
+        {
+          "who": "Ana",
+          "ri": "Padon! Wen vagon su ankomu kue?",
+          "en": "Excuse me! When does the train arrive?"
+        },
+        {"who": "Miro", "ri": "In-ora sete.", "en": "At seven."},
+        {"who": "Ana", "ri": "Eto su hu dure kue?", "en": "How expensive is it?"},
+        {"who": "Miro", "ri": "Deka. Genu mone obu tu su habe kue?", "en": "Ten. Do you have enough money?"},
+        {"who": "Ana", "ri": "Ya. Gurashi!", "en": "Yes. Thanks!"}
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "do": "build",
+      "en": "How many children do you have?",
+      "ri": "Hu manige kindu obu tu su habe kue?",
+      "alt": ["Hu manige jukindu obu tu su habe kue?"]
+    },
+    {
+      "do": "pick",
+      "q": "What is **in-ora nove**?",
+      "options": ["at nine o’clock", "for nine hours", "nine hours ago"],
+      "answer": 0,
+      "why": "**nove ora** would be nine hours."
+    },
+    {"do": "type", "en": "How old is the house?", "ri": "Hausu su hu aruto kue?"},
+    {"do": "build", "en": "The train will come at eight o’clock.", "ri": "Vagon su in-ora oto zikomen."},
+    {"do": "type", "en": "three days ago", "ri": "bifo tiri dagu"},
+    {
+      "do": "build",
+      "en": "Two years ago we bought a house.",
+      "ri": "Bifo du anyo, hausu obu jumi su zokupa."
+    },
+    {"do": "type", "en": "I have enough money.", "ri": "Genu mone obu mi su habe."},
+    {"do": "build", "en": "How expensive is the coffee?", "ri": "Kafe su hu dure kue?"}
+  ]
+}

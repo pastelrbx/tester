@@ -40,7 +40,7 @@ jobs:
           cache-dependency-path: site/package-lock.json
 
       - name: Install Python tools
-        run: pip install jsonschema markdown fonttools uharfbuzz shapely
+        run: pip install jsonschema markdown fonttools uharfbuzz shapely genanki reportlab
 
       - name: Check data formatting
         run: python3 tools/format_data.py --check

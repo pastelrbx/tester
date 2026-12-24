@@ -10,6 +10,7 @@ Everything about the language is **data first**. The JSON files in [`data/`](dat
 | [`data/lexicon/`](data/lexicon/) | The dictionary: one JSON file per section, one entry per line (word, part of speech, meaning, etymology, gender) | yes |
 | [`data/course/`](data/course/) | The course: one JSON file per lesson (new words, explanations, examples, exercises). `tools/build_course.py` checks that a lesson only uses words already taught | yes |
 | [`data/languages.json`](data/languages.json) | Language codes used in etymologies (`es`, `no`, `sla` ...) | yes |
+| [`data/phrasebook.json`](data/phrasebook.json) | Everyday sentences by situation, for the printed phrasebook, the Anki deck and `/api/v1/phrases.json` | yes |
 | [`data/phonology.json`](data/phonology.json) | Vowels, consonants and the syllable grid (also drives the Shibo code chart) | yes |
 | [`data/gender.json`](data/gender.json) | The gender policy: which word sets may be gendered (see [`ringa/07-gender.md`](ringa/07-gender.md)) | yes |
 | [`data/texts/`](data/texts/) | The reading texts for the Texts page: one JSON file per text, line by line with English. `tools/build_texts.py` checks every word against the dictionary and writes the glosses | yes |
@@ -29,7 +30,7 @@ Everything about the language is **data first**. The JSON files in [`data/`](dat
 ### After editing
 
 ```sh
-pip install jsonschema markdown        # once
+pip install jsonschema markdown genanki reportlab fonttools   # once
 python3 tools/format_data.py           # tidy the JSON layout
 python3 tools/build_all.py             # validate, check the language, build everything, run the translator test
 cd site && npm run preview             # preview the site (npm run dev while editing pages), reference under /ringa/
@@ -37,16 +38,25 @@ cd site && npm run preview             # preview the site (npm run dev while edi
 
 `python3 tools/check_ringa.py --candidate WORD ...` checks new word ideas against the phonology and the dictionary.
 
+### Downloads and the dictionary address
+
+The **Downloads** page offers a printable phrasebook, an Anki deck, the Shibo fonts and the dictionary as data. `npm run build` makes all of them first ([`tools/build_downloads.py`](tools/build_downloads.py), [`tools/build_phrasebook.py`](tools/build_phrasebook.py)) and checks them ([`tools/test_downloads.py`](tools/test_downloads.py)), so they are always as new as the site. Other programs can read the dictionary at
+
+    https://pastelrbx.github.io/tester/api/v1/dictionary.json
+
+Its fields are described in [`data/schema/api-dictionary.schema.json`](data/schema/api-dictionary.schema.json). Under `v1` fields may be added but never renamed or removed. An `id` in `data/phrasebook.json`, once published, stays: learners' Anki progress hangs on it.
+
 ## Website
 
 The Ringa website lives in [`site/`](site/): a [SvelteKit](https://svelte.dev/docs/kit) app (Svelte 5) that is exported as plain static files, so GitHub Pages can host it (home, dictionary, lessons, Shibo script and handwriting, texts, games, translator, Suggest a word, and the reference docs). Old addresses such as `dictionary.html#kato` and `ringa/02-grammar.html` keep working. It is published by GitHub Actions ([`.github/workflows/site.yml`](.github/workflows/site.yml)): every push to `main` checks the data against its schemas, checks the language, builds all generated files, tests the Shibo fonts, the Suggest checks, the translator and the rules of the games, builds the site and deploys `site/build/` to GitHub Pages. Pull requests run the same checks without deploying. GitHub Pages must be set to **Settings → Pages → Source: GitHub Actions**.
 
 Word suggestions from the website's **Suggest a word** page arrive as GitHub issues. A second workflow ([`.github/workflows/word-suggestion.yml`](.github/workflows/word-suggestion.yml), no AI) adds the issue's dictionary line to the section picked under **Category** with [`tools/add_suggestion.py`](tools/add_suggestion.py), runs the checks, and opens a pull request credited to the suggester that closes the issue; if something is wrong it comments on the issue instead. It needs **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**.
 
+The **Origins** page ([`site/src/routes/origins/`](site/src/routes/origins/), parts in [`site/src/lib/origins/`](site/src/lib/origins/)) maps the languages behind the vocabulary. Its numbers and words come straight from the dictionary's etymologies. A language added to `data/languages.json` also needs a line in [`places.js`](site/src/lib/origins/places.js) (its family and where it sits on the map); [`tools/test_origins.js`](tools/test_origins.js) says so if it is missing.
+
+Commit only sources (`data/`, `ringa/`, `tools/`, `site/` without its generated folders): the site rebuilds on deploy. To work on the site: `pip install jsonschema markdown genanki reportlab fonttools`, `python3 tools/build_all.py` once (it also runs `npm ci` and the build), then `cd site && npm run dev`.
+
 ### Spoken Ringa
 
 `<Say text="Apo obu mi su eda." label="Hear it" />` ([`Say.svelte`](site/src/lib/components/Say.svelte)) puts a play button anywhere; leave out `label` for the round one. It speaks any Ringa text in the browser, so new words need no work. The voice is 931 short recordings, one for every way two Ringa sounds can meet, in [`site/src/lib/voice/`](site/src/lib/voice/); [`speech.js`](site/src/lib/speech.js) joins them with one beat per mora. They were spoken by [Kokoro-82M](https://github.com/hexgrad/kokoro) (an open neural voice, Apache 2.0) from the IPA of [`ringa/01-phonology.md`](ringa/01-phonology.md). Run [`tools/build_voice.py`](tools/build_voice.py) again only if the sounds of the language change.
 
-The **Origins** page ([`site/src/routes/origins/`](site/src/routes/origins/), parts in [`site/src/lib/origins/`](site/src/lib/origins/)) maps the languages behind the vocabulary. Its numbers and words come straight from the dictionary's etymologies. A language added to `data/languages.json` also needs a line in [`places.js`](site/src/lib/origins/places.js) (its family and where it sits on the map); [`tools/test_origins.js`](tools/test_origins.js) says so if it is missing.
-
-Commit only sources (`data/`, `ringa/`, `tools/`, `site/` without its generated folders): the site rebuilds on deploy. To work on the site: `pip install jsonschema markdown`, `python3 tools/build_all.py` once (it also runs `npm ci` and the build), then `cd site && npm run dev`.

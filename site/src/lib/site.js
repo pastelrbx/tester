@@ -10,6 +10,7 @@ export const PAGES = [
   ['/texts', 'Texts'],
   ['/games', 'Games'],
   ['/translator', 'Translator'],
+  ['/downloads', 'Downloads'],
   ['/suggest', 'Suggest'],
   ['/ringa/', 'Reference'],
 ];

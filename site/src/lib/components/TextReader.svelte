@@ -7,7 +7,10 @@
   import TextArt from './TextArt.svelte';
   import TextCover from './TextCover.svelte';
   import Sh from './Sh.svelte';
+  import Say from './Say.svelte';
   import { convert } from '#lib/shibo.js';
+  import { phrases } from '#lib/speech.js';
+  import { say, hush } from '#lib/voice.js';
   import { link, calm } from '#lib/site.js';
   import { KIND, LEVELS, markRead, minutes, readTexts, shelf } from '#lib/texts.js';
   let { text, prev, next } = $props();
@@ -22,6 +25,7 @@
     try {
       const s = JSON.parse(localStorage.getItem('ringa-text-toggles') || '{}');
       on = { gloss: !!s.gloss, shibo: !!s.shibo, english: !s.hideEn };
+      aloud = !s.mute;
     } catch { /* keep the defaults */ }
     read = readTexts().includes(text.id);
     shelf.last = text.id;
@@ -29,7 +33,10 @@
   function toggle(k) {
     on[k] = !on[k];
     peek = {};
-    try { localStorage.setItem('ringa-text-toggles', JSON.stringify({ gloss: on.gloss, shibo: on.shibo, hideEn: !on.english })); } catch { /* not saved */ }
+    remember();
+  }
+  function remember() {
+    try { localStorage.setItem('ringa-text-toggles', JSON.stringify({ gloss: on.gloss, shibo: on.shibo, hideEn: !on.english, mute: !aloud })); } catch { /* not saved */ }
   }
   function stamp() { ready = true; read = !read; markRead(text.id, read); }
 
@@ -57,36 +64,77 @@
     along = false;
   }
 
-  /* ---- read along: a marker runs over the words, one beat (mora) at a time ---- */
+  /* ---- read along: the voice reads line by line and a marker runs over the words with it.
+     With the sound off, or if the voice cannot be loaded, the marker keeps its own time, beat by beat. ---- */
+  const lines = blocks.flatMap((b) => b.lines.map((l) => l.words));
+  let aloud = $state(true), broken = $state(false);
+  let pace = $state(0);              // ms the marker takes over the word being said
   let along = $state(false), playing = $state(false), slow = $state(true);
-  let at = $state(-1), timer;
+  let at = $state(-1), timer, turn = 0;
   const beat = $derived(slow ? 300 : 175);
-  function step() {
-    if (at + 1 >= words.length) { playing = false; at = -1; return; }
-    at += 1;
-    pick = at;
+  function show(i) {
+    at = i;
+    pick = i;
     const el = document.querySelector(`[data-i="${at}"]`);
     if (el) {
       const r = el.getBoundingClientRect();
       if (r.top < 90 || r.bottom > innerHeight - 220) scrollBy({ top: r.top - innerHeight * .35, behavior: calm() ? 'auto' : 'smooth' });
     }
+  }
+  const over = () => { playing = false; at = -1; };
+  /** say the rest of the line that word at + 1 is in, then go on with the next line */
+  async function speak() {
+    if (at + 1 >= words.length) return over();
+    const mine = ++turn;
+    const line = lines.find((l) => l.at(-1).i > at).filter((x) => x.i > at);
+    // the voice counts the words it says; a number or a dash is none of them
+    const said = line.flatMap((x) => phrases(x.t).flatMap((p) => p.words.map(() => x.i)));
+    const last = line.at(-1).i;
+    const next = () => { if (mine === turn && playing) { at = last; timer = setTimeout(speak, slow ? 550 : 350); } };
+    if (!said.length) return next();
+    try {
+      await say(line.map((x) => (x.a || '') + x.t + (x.z || '')).join(' '), {
+        slow,
+        onword(k, x) { if (mine === turn && playing) { pace = (x.end - x.start) * 1000; show(said[k] ?? last); } },
+        onend(whole) { if (whole) next(); else if (mine === turn) playing = false; },
+      });
+    } catch {
+      if (mine === turn && playing) { broken = true; step(); }
+    }
+  }
+  function step() {
+    if (at + 1 >= words.length) return over();
+    pace = 0;
+    show(at + 1);
     const z = words[at].z || '';
     const rest = /[.!?]/.test(z) ? 3 : z ? 1.5 : 0;
     timer = setTimeout(step, (words[at].b + rest) * beat);
   }
-  function play() { clearTimeout(timer); along = true; playing = true; step(); }
-  function pause() { clearTimeout(timer); playing = false; }
+  function play() {
+    clearTimeout(timer);
+    along = true;
+    playing = true;
+    if (aloud) { broken = false; speak(); } else step();
+  }
+  function pause() { clearTimeout(timer); turn++; if (playing) hush(); playing = false; }
+  /** a control changed in the middle of a word: start again from that word */
+  function again(change) {
+    const going = playing;
+    pause();
+    change();
+    if (going) { at = Math.max(-1, at - 1); play(); }
+  }
   function start() { at = -1; play(); }
   function close() { pause(); along = false; at = -1; pick = -1; }
   function key(e) { if (e.key === 'Escape' && (along || pick >= 0)) close(); }
-  onDestroy(() => clearTimeout(timer));
+  onDestroy(pause);
 
   const thump = () => (!ready || calm() ? { duration: 0 } : { duration: 420, css: (t) => `transform: rotate(-9deg) scale(${1 + (1 - backOut(t)) * 1.6}); opacity: ${Math.min(1, t * 3)}` });
 </script>
 
 <svelte:window onkeydown={key} />
 
-{#snippet word(w)}<span class="w {kind(w)}" class:on={pick === w.i} class:run={along && at === w.i} data-i={w.i} style:--d="{w.b * beat}ms">{#if on.shibo}<span class="ws sh" aria-hidden="true">{shOf(w)}</span>{/if}<span class="wr">{w.a || ''}<mark>{w.t}</mark>{w.z || ''}</span>{#if on.gloss}<small>{w.n ? w.t : w.g}</small>{/if}</span>{' '}{/snippet}
+{#snippet word(w)}<span class="w {kind(w)}" class:on={pick === w.i} class:run={along && at === w.i} data-i={w.i} style:--d="{pace && at === w.i ? pace : w.b * beat}ms">{#if on.shibo}<span class="ws sh" aria-hidden="true">{shOf(w)}</span>{/if}<span class="wr">{w.a || ''}<mark>{w.t}</mark>{w.z || ''}</span>{#if on.gloss}<small>{w.n ? w.t : w.g}</small>{/if}</span>{' '}{/snippet}
 
 {#snippet english(l)}
   {#if on.english}<span class="en">{l.en}</span>
@@ -115,7 +163,7 @@
       {#each TOGGLES as [k, label]}<button class="chip" aria-pressed={on[k]} onclick={() => toggle(k)}>{label}</button>{/each}
     </div>
     <button class="btn small" onclick={start}><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>Read along</button>
-    <p class="hint">Click any word to see what it means.</p>
+    <p class="hint">Click any word to see what it means and hear it.</p>
   </div>
 
   <!-- the click is a shortcut to what "Word by word" shows from the keyboard -->
@@ -156,6 +204,7 @@
   <div class="dock" role="region" aria-label={along ? 'Read along' : 'Word'} transition:fly={{ y: 60, duration: calm() ? 0 : 260 }}>
     {#if w}
       <span class="big sh" aria-hidden="true">{convert(w.t)}</span>
+      {#if !along}<Say text={w.t} class="hear" />{/if}
       <div class="info" aria-live={playing ? 'off' : 'polite'}>
         <p class="wd"><b lang="art-x-ringa">{w.t.toLowerCase() === w.t || w.n ? w.t : w.t.toLowerCase()}</b>
           {#if !w.n && (w.p || w.s || w.l)}<span class="split">{#each parts(w) as [a, m], i}{i ? ' + ' : ''}<b>{a}</b>{#if m}&nbsp;<i>{m}</i>{/if}{/each}</span>{/if}</p>
@@ -166,7 +215,8 @@
     <div class="ctl">
       {#if along}
         <button class="chip" onclick={() => (playing ? pause() : play())}>{playing ? 'Pause' : at < 0 ? 'Again' : 'Go on'}</button>
-        <button class="chip" aria-pressed={slow} onclick={() => (slow = !slow)}>Slow</button>
+        <button class="chip" aria-pressed={slow} onclick={() => again(() => (slow = !slow))}>Slow</button>
+        <button class="chip" aria-pressed={aloud && !broken} title={broken ? 'The voice did not load. Press to try again' : 'Read aloud'} onclick={() => again(() => { aloud = broken || !aloud; broken = false; remember(); })}>Sound</button>
       {:else if w && !w.n}<a class="chip" href="{link('/dictionary')}#{encodeURIComponent(w.r)}">Dictionary</a>{/if}
       <button class="chip x" aria-label="Close" onclick={close}>×</button>
     </div>
@@ -259,6 +309,9 @@
   /* ---- the dock: the word you clicked, or the read-along controls ---- */
   .dock { position: fixed; z-index: 40; left: 50%; bottom: max(14px, env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: min(680px, calc(100vw - 24px)); display: flex; align-items: center; gap: 10px 20px; padding: 14px 16px 14px 20px; background: var(--ink); color: var(--paper); border-radius: 6px 20px 6px 20px; }
   .big { flex: none; max-width: 40%; font-size: 36px; line-height: 1.25; color: light-dark(#8eaaff, #2a55c0); overflow-wrap: anywhere; }
+  .dock :global(.hear) { background: color-mix(in srgb, var(--paper) 18%, transparent); color: var(--paper); }
+  .dock :global(.hear:hover) { background: var(--yellow); color: var(--on-yellow); }
+  .dock :global(.hear[data-mode='playing']) { background: var(--pink-ink); color: #1d1a3a; }
   .info { flex: 1; }
   .info p { margin: 0; line-height: 1.4; }
   .wd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }

@@ -357,6 +357,7 @@ function enTokens(s) {
     s = s.replace(new RegExp('\\b(?:a )?(quarter) to ' + H + '\\b', 'gi'), (m, x, y) => ((h(y) + 10) % 12 + 1) + ':45'); }
   s = s.replace(/\b(my|your|his|her|our|their)\s+(\w+)\s+(hurts?)\b(?! (?:my|your|his|her|our|their|me|him|them|us|the|a)\b)/gi, (m, x, y, z) => `${x} ${y} ${z === 'hurts' ? 'is' : /(s|feet|teeth)$/i.test(y) ? 'are' : 'was'} sick`);
   s = s.replace(/^\s*please\s*$/i, 'ask please').replace(/\b(writ\w+|wrote) (it|this|that|them) down\b/gi, '$1 $2');
+  s = s.replace(/\bnext to\b/gi, 'near').replace(/^(.*\bthere (?:is|are|was|were)(?:n't| not)? .+) left(\s*)$/i, '$1$2').replace(/^(\s*(?:is|are|was|were)(?:n't)? there .+) left(\s*)$/i, '$1$2');
   s = s.replace(/\bhow far is it (?:from here )?to ([^?,.]+)/gi, 'how far is $1');
   s = s.replace(/\bin order to\b|\bso as to\b/gi, 'to').replace(/\bof (mine|yours|hers|ours|theirs)\b/gi, (m, x) => 'of ' + { mine: 'me', yours: 'you', hers: 'her', ours: 'us', theirs: 'them' }[x.toLowerCase()]);
   s = ' ' + s.replace(/[’‘`]/g, "'").replace(/[“”"«»()\[\]]/g, ' ').replace(/\s[–—-]+\s|—/g, ' , ') + ' ';
@@ -926,6 +927,10 @@ function mainVerb(P, c, m, st) {
     if (x && !time && !has('verurate')) { if (place) { P.i = s; const y = parseNP(P, {}); c.verbs.push('va'); c.base = 'leave'; c.pps.push({ p: 'fon', np: y }); return parseRest(P, c, 'va'); } P.unknown.add('leave'); r = '«leave»'; }
     else if (x && !time) r = 'verurate';
   }
+  if (['turn', 'switch'].includes(m.base)) {                  // turn on the light, turn the light off
+    const k = isW(P, 0, 'on', 'off') ? P.i : P.t.findIndex((x, i) => i > P.i && i < P.i + 4 && ['on', 'off'].includes(x.w) && (!P.t[i + 1] || [',', 'please', 'and', 'when', 'before'].includes(P.t[i + 1].w)));
+    if (k >= P.i && startsNP(at(P)) || k === P.i && at(P, 1)) { const w = m.base + '-' + P.t[k].w; P.t.splice(k, 1); P.unknown.add(w); r = '«' + w + '»'; }
+  }
   if (m.goal) c.toGoal = true;
   const splitR = String(r).split(' ');
   if (splitR.length > 1) { c.rawObj = splitR.slice(0, -1).join(' '); r = splitR[splitR.length - 1]; }
@@ -1287,6 +1292,7 @@ function finishClause(c) {
     else if (w.adj) { if (c.verbs.length) c.adv.push(renderAdj(w.adj)); else { c.pred = { adjs: [w.adj] }; } c.wh = null; }
     else if (w.np && !c.whSubj) {
       const inner = c.comp || (c.purpose && !c.obj ? c.purpose : null);
+      if (c.isBe && c.pred && c.pred.pp && !c.verbs.length) { c.pps.push(c.pred.pp); c.pred = null; }
       if (c.isBe && !c.pred && !c.verbs.length) c.pred = w.np;
       else if (inner && !inner.obj && !['sage', 'furaga'].includes(vb)) inner.obj = w.np;
       else if (c.toGoal && !c.goals.length) c.goals.push(w.np);
@@ -1759,9 +1765,9 @@ function readClause(toks, env) {
     if (plain && ['su', 'obu', 'tema', 'na', 'bi', 'anka'].includes(r)) {
       a.role = 'part';
       const lastU = U[U.length - 1];
-      if (r === 'na' && !cur.length && nx && !nx.comma && lastU && lastU.k === 'verb' && ['n', 'pron', '?'].includes(posOf(nx)) && !T.slice(i + 1).some(x => !x.comma && (canBeVerb(x) || x.func && ['su', 'obu', 'na'].includes(x.root)))) {
+      if ((r === 'na' || r === 'bi') && !cur.length && nx && !nx.comma && lastU && (lastU.k === 'verb' || r === 'bi' && lastU.k === 'np' && lastU.role === 'na') && ['n', 'pron', '?'].includes(posOf(nx)) && !T.slice(i + 1).some(x => !x.comma && (canBeVerb(x) || x.func && ['su', 'obu', 'na'].includes(x.root)))) {
         const g = []; while (T[i + 1] && !T[i + 1].comma && !(T[i + 1].func && T[i + 1].func.p === 'part' && T[i + 1].root !== 'de')) g.push(T[++i]);
-        mark(g, 'goal'); push({ k: 'np', role: 'na', words: g }); env.notes.add('na follows its noun: “to school” is shure na.'); continue;
+        mark(g, 'goal'); push({ k: 'np', role: r, words: g }); env.notes.add(r === 'na' ? 'na follows its noun: “to school” is shure na.' : 'bi follows its noun: “by bus” is otobu bi.'); continue;
       }
       if (r === 'na' && !cur.length && lastU && lastU.k === 'verb') { lastU.purpose = true; continue; }
       if (r === 'na' && !cur.length && lastU && lastU.k === 'wh' && lastU.r === 'wara') { lastU.r = 'wara na'; continue; }
@@ -1904,7 +1910,8 @@ function assemble(U, flags, env) {
     else if (u.k === 'bare') { u.after = !!main && k > U.indexOf(main); c.bare.push(u); }
     else if (u.k === 'prep') c.pps.push({ p: u.r, words: [] });
   });
-  { const h = verbs.filter(u => !u.purpose); if (h.length > 1 && h[0].verbs.every(a => HELPER.has(a.root))) main.verbs = h[0].verbs.concat(main.verbs); }
+  { const h = verbs.filter(u => !u.purpose); if (h.length > 1 && h[0].verbs.every(a => HELPER.has(a.root))) main.verbs = h[0].verbs.concat(main.verbs);
+    else if (h.length > 1 && main.verbs.every(a => HELPER.has(a.root)) && h[0].verbs.every(a => !a.pre.length)) main.verbs = main.verbs.concat(h[0].verbs); }   // eda mi vori
   if (main) { c.verbs = main.verbs; c.ser = main.ser || []; }
   if (purp) {
     c.purpose = { ...readC(), verbs: purp.verbs };
@@ -1955,6 +1962,9 @@ function assemble(U, flags, env) {
       if (pr) { c.subj = { words: [k] }; b[0].words = rest; markAll([k], 'subj'); env.notes.add('A description keeps its su, also in casual speech: Mi su gurado, “I am happy” (grammar §1.5).'); }
       else if (isPronR(k) && ws.length === 1 && c.adv.length && b.length === 1) { c.subj = { words: [k] }; b.length = 0; markAll([k], 'subj'); }
     }
+    // Kato de tu wara kue?  Hu dure dito kue?: the question word is the description
+    if (!c.subj && !c.topic && !c.obj && b.length === 1 && c.wh.length) { c.subj = { words: b[0].words }; b.length = 0; markAll(c.subj.words, 'subj'); }
+    else if (!c.subj && !c.topic && !c.obj && b.length === 1 && b[0].words.length > 2 && b[0].words[0].root === 'hu' && posOf(b[0].words[1]) === 'adj' && ['n', 'pron', 'dem', '?'].includes(posOf(b[0].words[2]))) { c.subj = { words: b[0].words.slice(2) }; b[0].words = b[0].words.slice(0, 2); markAll(c.subj.words, 'subj'); }
     if (b.length) { c.pred = b.map(u => u.words).flat(); }
     if (c.alsoNP) { if (!c.subj) c.subj = c.alsoNP; else if (!c.obj) c.obj = c.alsoNP; }
     if (!c.pred && c.predAdv) { c.pred = [c.predAdv]; c.adv = c.adv.filter(r => r !== c.predAdv.root); }
@@ -1970,6 +1980,9 @@ function assemble(U, flags, env) {
     else if (!c.subj) c.subj = c.topic;
     else if (!c.obj && c.verbs.length && isTransitive(c)) c.obj = c.topic;
     else c.topicLead = c.topic;
+  }
+  if (c.obj && c.adv.includes('mera') && c.obj.words.map(w => w.root).join(' ') === 'dan genu') {      // mera dan genu = too much
+    c.adv = c.adv.filter(r => r !== 'mera'); c.obj = { ...c.obj, words: [analyze('mera'), ...c.obj.words] };
   }
   return c;
 }
@@ -2320,9 +2333,7 @@ function clauseE(c, o, env) {
   const subjText = subj ? subj.text : person === '2' ? 'you' : '';
   const lets = subj && subj.key === 'jumi' && c.excl && !(verbs[0] && verbs[0].root === 'vori') && verbs.length && tense === 'pres' && !q;
   const s3 = person === '3s';
-  const tooMuch = c.obj && c.than && c.than.length === 1 && c.than[0].root === 'genu' && c.obj.words.length === 1 && c.obj.words[0].root === 'mera';
-  if (tooMuch) c = { ...c, than: null };
-  const obj = tooMuch ? { text: 'too much' } : c.obj ? npE(c.obj.words, 'obj', { ...env, imp, past: tense === 'past' }) : null;
+  const obj = c.obj ? npE(c.obj.words, 'obj', { ...env, imp, past: tense === 'past' }) : null;
   const subjWh = subj && /^(who|what|which|whose|how many|how much)\b/.test(subjText) && !o.embedded;
   const isWhNP = ws => ws && ws.some(a => (['wato', 'wi'].includes(a.root) || a.root === 'hu') && !a.clause);
   let lead = '', objText = obj ? obj.text : '';
@@ -2422,6 +2433,7 @@ function clauseE(c, o, env) {
       const n0 = c.subj && c.subj.words, def = subj && (subj.pron || subj.name || /^(the|my|your|his|her|its|our|their|this|that|these|those|all|every)\b|'s /.test(subjText) && (env0Seen(n0) || c.subjLast || n0.length === 1 && UNIQUE.has(n0[0].root))) && !/^(some|no|every)(one|thing|body)/.test(subjText);
       let be = beForm(person, tense); if (would) be = 'would be';
       const nb = neg ? (/ be$/.test(be) ? be.replace(' be', ' not be') : be + ' not') : be, [b1, ...b2] = be.split(' ');
+      if (q && /^(who|what|which|whose)\b/.test(subjText) && !lead && place.length) return [...front, subjText, nb, ...mid, ...place].filter(Boolean).join(' ');
       if (o.rel) return [nb, ...mid, ...place].join(' ');
       if (lead) return o.embedded ? [lead, subjText, nb, ...place].filter(Boolean).join(' ') : [lead, neg ? CONTRACT[b1 + ' not'] || b1 + ' not' : b1, subjText, ...b2, ...place].filter(Boolean).join(' ');
       const hasPlace = c.pps.some(u => u.p !== 'poru' && u.p !== 'minu') || c.adv.some(r => PLACE_ADV[r]);
@@ -2643,6 +2655,10 @@ function joinE(T, f, env) {
     if (k > 0 && nounish(head) && (rest.some(x => isW2(x, 'su') || isW2(x, 'kue')) || rest.length && canBeVerb(rest[rest.length - 1]) || rest.some(x => isW2(x, 'po')))) return cap(call(head)) + ', ' + joinE(rest, f, env);
     const z = T.map(x => !!x.comma).lastIndexOf(true), tail = T.slice(z + 1);
     if (z > 0 && nounish(tail) && T[z - 1] && (canBeVerb(T[z - 1]) || T[z - 1].func) && T.slice(0, z).some(x => canBeVerb(x))) return joinE(T.slice(0, z), f, env) + ', ' + call(tail);
+    // two whole sentences with only a comma between them
+    const whole = ws => ws.length > 1 && !ws.some(a => a.clause) && !isW2(ws[ws.length - 1], 'su') && ws.some((a, i) => i > 0 && isW2(a, 'su') || i > 0 && canBeVerb(a) && i === ws.length - 1);
+    const desc = ws => ws.length > 0 && ws.every(a => posOf(a) === 'adj' || DEG_R.has(a.root)) && posOf(ws[ws.length - 1]) === 'adj';
+    if (k > 0 && !rest.some(a => a.comma || a.func && ['aba', 'dato', 'e', 'o', 'dan'].includes(a.root)) && !head.some(a => isW2(a, 'dato') || isW2(a, 'tema') || a.loc && !head.some(x => isW2(x, 'su'))) && whole(head) && (rest.some(a => isW2(a, 'su')) && whole(rest) || desc(rest) || head.some(a => isW2(a, 'su')) && !T[k - 1].loc && (posOf(T[k - 1]) === 'adj' || canBeVerb(T[k - 1])) && rest.length > 1 && canBeVerb(rest[rest.length - 1]))) return joinE(head, { ...f, q: false }, env) + ', ' + joinE(rest, f, env);
     if (k > 0 && canBeVerb(T[k - 1]) && !T[k - 1].func && rest.length && canBeVerb(rest[rest.length - 1]) && head.length > 1) return joinE(head, { ...f, q: false }, env) + ', ' + joinE(rest, f, env);
   }
   const c = readClause(T, env);

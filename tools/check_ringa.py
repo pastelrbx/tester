@@ -28,7 +28,7 @@ checks each proposed word against the phonology and the current dictionary
 (exact clash, one-letter neighbours, prefix/suffix look-alikes) and exits
 non-zero if any candidate is illegal or already taken.
 """
-import os, re, sys
+import functools, os, re, sys
 
 import ringa_data as rd
 
@@ -83,11 +83,18 @@ def words():
     return out
 
 
+@functools.lru_cache(maxsize=None)
+def numerals():
+    return {e['word'] for e in rd.lexicon().entries if e['pos'] == 'num'}
+
+
 def known(tok, ws):
     if tok in ws:
         return True
     if tok.startswith('in-') and known(tok[3:], ws):
         return True
+    if '-' in tok and all(part in numerals() for part in tok.split('-')):
+        return True       # built numbers: du-deka-un
     if tok.endswith('esu') and tok[:-3] in ws:
         return True
     if tok.endswith(SUFFIX) and len(tok) > len(SUFFIX) and known(tok[:-len(SUFFIX)], ws):

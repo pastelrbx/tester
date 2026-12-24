@@ -15,7 +15,8 @@ Usage: python3 tools/build_all.py        (pip install jsonschema markdown genank
   9. node tools/test_counts.js      every page shows the same number of words
   9b. node tools/test_course.js     the Learn page accepts right answers and explains wrong ones
   10. npm run build (in site/)      the website, into site/build/ (runs npm ci first if needed)
-Steps 7-10 are skipped without node. Stops at the first failure.
+  11. node tools/test_search.js     quick search on the built site: results, typos and links
+Steps 7-11 are skipped without node. Stops at the first failure.
 Then preview with: cd site && npm run preview   (or npm run dev while editing the pages)
 """
 import os, shutil, subprocess, sys
@@ -43,7 +44,10 @@ def main():
         if subprocess.call(['npm', 'ci'], cwd=site):
             return 1
     print('== npm run build (site/)', flush=True)
-    return subprocess.call(['npm', 'run', 'build'], cwd=site)
+    if subprocess.call(['npm', 'run', 'build'], cwd=site):
+        return 1
+    print('== test_search.js', flush=True)
+    return subprocess.call(['node', os.path.join(HERE, 'test_search.js')])
 
 
 if __name__ == '__main__':

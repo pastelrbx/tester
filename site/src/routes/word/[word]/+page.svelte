@@ -74,7 +74,7 @@
     {#each list as ex}
       <li>
         <Say text={ex.r} class="hear" />
-        <p class="ri" lang="x-ringa">{#each pieces(ex) as t}{#if t.me}<mark>{t.t}</mark>{:else if t.to}<a href={link(wordRoute(t.to))}>{t.t}</a>{:else}{t.t}{/if}{/each}</p>
+        <p class="ri" lang="art-x-ringa">{#each pieces(ex) as t}{#if t.me}<mark>{t.t}</mark>{:else if t.to}<a href={link(wordRoute(t.to))}>{t.t}</a>{:else}{t.t}{/if}{/each}</p>
         <p class="sh" aria-hidden="true">{shiboOf(ex.r)}</p>
         <p class="en">{ex.e}</p>
         <p class="src">

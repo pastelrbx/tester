@@ -164,7 +164,7 @@
   .roots-band .muted { color: color-mix(in srgb, var(--paper) 70%, var(--ink)); }
   .roots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 28px; }
   .roots li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 14px 0; border-top: 2px dashed color-mix(in srgb, var(--paper) 28%, var(--ink)); }
-  .roots .w { font: 400 26px/1.2 var(--display); color: var(--yellow); }
+  .roots .w { font: 400 26px/1.2 var(--display); color: var(--yellow-on-ink); }
   .roots :global(.g) { grid-row: span 3; font-size: 40px; line-height: 1.1; color: color-mix(in srgb, var(--blue) 40%, var(--paper)); text-align: right; }
   .roots .m { font-weight: 700; }
   .roots .e { font-size: 14px; color: color-mix(in srgb, var(--paper) 66%, var(--ink)); }

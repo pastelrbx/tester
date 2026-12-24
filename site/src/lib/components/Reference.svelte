@@ -1,4 +1,5 @@
 <script>
+  import { onMount } from 'svelte';
   import { link } from '#lib/site.js';
   import { say } from '#lib/voice.js';
   let { data } = $props();
@@ -10,9 +11,20 @@
     const done = () => delete b.dataset.on;
     say(b.dataset.say, { onend: done }).catch(done);
   }
+  /* Safari does not let the keyboard into a box that scrolls sideways, so a table or example that is
+     too wide for the window becomes a stop for the Tab key */
+  let article;
+  function reach() {
+    for (const box of article.querySelectorAll('.table-wrap, pre')) {
+      if (box.scrollWidth > box.clientWidth + 1) box.tabIndex = 0; else box.removeAttribute('tabindex');
+    }
+  }
+  $effect(() => { data.page.html; reach(); });
+  onMount(() => { document.fonts?.ready.then(() => article && reach()); });
   const href = (slug) => link(slug ? `/ringa/${slug}` : '/ringa/');
 </script>
 
+<svelte:window onresize={reach} />
 <svelte:head>
   <title>{data.page.title} · Ringa reference</title>
 </svelte:head>
@@ -26,7 +38,7 @@
     <a class="md" href={link('/ringa/' + data.page.source)}>Markdown source ↗</a>
   </nav>
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (the buttons inside take the keys) -->
-  <article class="prose" onclick={hear}>
+  <article class="prose" bind:this={article} onclick={hear}>
     {@html data.page.html}
   </article>
 </div>

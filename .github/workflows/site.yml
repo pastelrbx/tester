@@ -102,6 +102,9 @@ jobs:
       - name: Test the rules of the games
         run: node tools/test_games.js
 
+      - name: Check the Ringa and the numbers on the Ringa Pro joke page
+        run: node tools/test_pro.js
+
       - name: Find the Pages base path
         id: pages
         if: github.event_name != 'pull_request'

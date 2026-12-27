@@ -13,6 +13,7 @@ The built site contains these. Their full licence texts, with the notices they r
 | Bagel Fat One (font) | The Bagel Fat Project Authors | SIL Open Font License 1.1 |
 | Zen Maru Gothic (font) | The Zen Maru Gothic Authors | SIL Open Font License 1.1 |
 | M PLUS 1 Code (font) | The M+ FONTS Project Authors | SIL Open Font License 1.1 |
+| Archivo (font, on the Ringa Pro page) | The Archivo Project Authors | SIL Open Font License 1.1 |
 | Svelte, SvelteKit, Vite, esm-env, clsx, devalue (code) | their authors | MIT |
 
 The Open Font License asks nothing of documents made with the fonts, so the phrasebook PDFs and the preview pictures are free to use like the rest.

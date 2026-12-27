@@ -21,6 +21,7 @@
       <nav aria-label="Footer">
         {#each PAGES as [href, label]}<a href={link(href)}>{label}</a>{/each}
         <a href="{REPO}/tree/main/data">Source on GitHub</a>
+        <a href={link('/pro')}>Ringa Pro™ <span class="new">now with *insert buzzword*</span></a>
       </nav>
     </div>
     {#if saved}
@@ -46,6 +47,7 @@
   nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-content: flex-start; }
   nav a { color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; }
   nav a:hover { color: var(--blue); text-decoration: underline; }
+  .new { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 4px 9px 5px 8px; background: var(--yellow); color: var(--on-yellow); font-size: 13px; }
   .app { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 24px 0 0; color: var(--muted); font-size: 15px; }
   @media (max-width: 720px) { .cols { grid-template-columns: minmax(0, 1fr); } }
 </style>

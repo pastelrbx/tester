@@ -40,6 +40,7 @@ FONTS = os.path.join(rd.ROOT, 'ringa', 'font')
 FONT_FILES = ['Shibo-Regular.ttf', 'Shibo-Sans.ttf', 'ShiboLatin-Regular.ttf', 'ShiboLatin-Sans.ttf']
 # npm packages whose code or font files end up in the built site: their licences ask that the text goes along
 PACKAGES = ['@fontsource/bagel-fat-one', '@fontsource/zen-maru-gothic', '@fontsource/m-plus-1-code',
+            '@fontsource-variable/archivo',
             'svelte', '@sveltejs/kit', 'vite', 'esm-env', 'clsx', 'devalue']
 SAMPLE_CARDS = ['kafe', 'hausu', 'gurashi', 'vagon', 'furen', 'gusuta', 'imogen', 'ribu']
 SAMPLE_THEME = 'cafe'

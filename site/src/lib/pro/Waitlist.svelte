@@ -65,7 +65,7 @@
       <p class="n word" in:scale={{ start: .7, duration: ms(400) }}>Verukon!</p>
       <p class="t">Welcome, {who}. There was never a waitlist. Ringa is a real language, it is free, and it has been open the whole time.</p>
       <p class="links">
-        <a class="cta" href={link('/learn/01-sounds')}>Start lesson 1</a>
+        <a class="cta" href={link('/learn/sounds')}>Start lesson 1</a>
         <a href={link('/dictionary')}>Open the dictionary</a>
         <a href={link('/translator')}>Translate something</a>
       </p>

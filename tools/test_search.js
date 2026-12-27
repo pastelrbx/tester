@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks the quick search on the built site: known queries find the right thing, typos are
 // forgiven, and every link in the index leads to a page and a heading that exist.
-// Also checks that everything the web app manifest names is there.
+// Also checks that the pages linked from the site's code and everything the web app manifest names are there.
 // Usage: (cd site && npm run build) && node tools/test_search.js
 const fs = require('fs'), path = require('path');
 const SITE = path.join(__dirname, '..', 'site'), BUILD = path.join(SITE, 'build');
@@ -53,6 +53,10 @@ const index = JSON.parse(fs.readFileSync(path.join(BUILD, 'search.json'), 'utf8'
     if (!files[f]) fail(`“${t}” links to ${h}, which is not a page`);
     else if (id && !files[f].includes(`id="${id}"`)) fail(`“${t}” links to ${h}, which is not on that page`);
   }
+  // links written in the pages' code: the build only follows those it can see, not those that appear after a click
+  const sources = fs.readdirSync(path.join(SITE, 'src'), { recursive: true }).filter((f) => /\.(svelte|js)$/.test(f) && !f.includes('generated'));
+  for (const f of sources) for (const [, route] of fs.readFileSync(path.join(SITE, 'src', f), 'utf8').matchAll(/\blink\(['"`]([^'"`$#?]+)['"`]\)/g))
+    if (!fs.existsSync(path.join(BUILD, route.endsWith('/') ? route + 'index.html' : path.extname(route) ? route : route + '.html'))) fail(`${f} links to ${route}, which is not a page`);
   const app = JSON.parse(fs.readFileSync(path.join(BUILD, 'manifest.webmanifest'), 'utf8'));
   for (const { src } of app.icons) if (!fs.existsSync(path.join(BUILD, src))) fail(`manifest icon ${src} is missing`);
   for (const { url } of app.shortcuts) if (!fs.existsSync(path.join(BUILD, url + '.html'))) fail(`manifest shortcut ${url} is not a page`);

@@ -2,11 +2,7 @@
 
 Ringa is free for anyone to use, for anything, with no credit needed: its words, texts, grammar, code, voice recordings and all four Shibo fonts are dedicated to the public domain with [CC0 1.0](LICENSE). That can only cover what is Ringa's own to give away. The parts below were made by others, and CC0 does not apply to them.
 
-Shibo Sans, and with it Shibo Latin Sans, was made by [banana00010](https://github.com/banana00010) ([pull request 15](https://github.com/pastelrbx/tester/pull/15)), who agreed to make it free for anyone with no credit needed, so it is under CC0 too.
-
-## Dictionary entries
-
-banana00010 also wrote the entries added in pull requests [28](https://github.com/pastelrbx/tester/pull/28) (weather, disasters, sex and intimacy) and [46](https://github.com/pastelrbx/tester/pull/46) (presentation and style). No terms came with them.
+[banana00010](https://github.com/banana00010) made Shibo Sans, and with it Shibo Latin Sans ([pull request 15](https://github.com/pastelrbx/tester/pull/15)), and wrote the dictionary entries added in pull requests [28](https://github.com/pastelrbx/tester/pull/28) and [46](https://github.com/pastelrbx/tester/pull/46). They agreed to make these free for anyone with no credit needed, so they are under CC0 too.
 
 ## In the website
 

@@ -202,7 +202,7 @@
       <h2>Use it for anything</h2>
       <p>The words, the texts, the code, the voice, and all four Shibo fonts belong to everyone. Put them in a game, a book, a video or something you sell. Change them as you like. You don't have to ask, and you don't have to say where they came from.</p>
       <p>In legal terms, Ringa is dedicated to the public domain with <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
-      <p class="how">The website itself also uses <a href={asset('/files/licences.txt')}>fonts and code by others</a>, under their own licences. A few dictionary entries came from <a href="{REPO}/blob/main/THIRD-PARTY.md">someone else</a> too.</p>
+      <p class="how">The website itself also uses <a href={asset('/files/licences.txt')}>fonts and code by others</a>, under their own licences.</p>
     </div>
   </div>
 </section>

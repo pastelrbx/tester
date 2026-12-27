@@ -47,6 +47,14 @@ The **Downloads** page offers a printable phrasebook, an Anki deck, the Shibo fo
 
 Its fields are described in [`data/schema/api-dictionary.schema.json`](data/schema/api-dictionary.schema.json). Under `v1` fields may be added but never renamed or removed. An `id` in `data/phrasebook.json`, once published, stays: learners' Anki progress hangs on it.
 
+## Licence: free for anything
+
+Ringa's words, texts, grammar, code, voice recordings and the Shibo fonts are dedicated to the public domain with [CC0 1.0](LICENSE). Use them for anything, change them, sell them. You don't have to ask or give credit.
+
+A few parts were made by other people and are not covered, such as the fonts of the website: [`THIRD-PARTY.md`](THIRD-PARTY.md) lists them. By opening a pull request or suggesting a word you agree that what you add is free under CC0 too.
+
+A package added to the site whose code or fonts reach visitors also belongs in `PACKAGES` in [`tools/build_downloads.py`](tools/build_downloads.py), so that its notice is published with the site.
+
 ## Website
 
 The Ringa website lives in [`site/`](site/): a [SvelteKit](https://svelte.dev/docs/kit) app (Svelte 5) that is exported as plain static files, so GitHub Pages can host it (home, dictionary, lessons, Shibo script and handwriting, texts, games, translator, Suggest a word, and the reference docs). Old addresses such as `dictionary.html#kato` and `ringa/02-grammar.html` keep working. It is published by GitHub Actions ([`.github/workflows/site.yml`](.github/workflows/site.yml)): every push to `main` checks the data against its schemas, checks the language, builds all generated files, tests the Shibo fonts, the Suggest checks, the translator and the rules of the games, builds the site and deploys `site/build/` to GitHub Pages. Pull requests run the same checks without deploying. GitHub Pages must be set to **Settings → Pages → Source: GitHub Actions**.

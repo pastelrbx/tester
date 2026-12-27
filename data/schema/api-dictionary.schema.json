@@ -15,6 +15,10 @@
     },
     "site": {"type": "string"},
     "source": {"type": "string"},
+    "license": {
+      "type": "string",
+      "description": "SPDX identifier. CC0-1.0: use it for anything, no credit needed."
+    },
     "counts": {
       "type": "object",
       "required": ["words", "affixes", "entries"],

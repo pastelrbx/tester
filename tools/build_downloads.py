@@ -14,6 +14,7 @@ None of the output is kept in git:
   site/static/files/ringa-phrasebook*.pdf    see tools/build_phrasebook.py
   site/static/files/shibo-fonts.zip          the four fonts and how to install them
   site/static/files/Shibo*.ttf               the fonts one by one
+  site/static/files/licences.txt             CC0 for Ringa, and the notices of the packages in the site
   site/src/lib/generated/downloads.json      sizes, numbers and samples for the page
 
 The API is a promise to people we don't know: under /api/v1/ fields may be added, but never
@@ -37,6 +38,9 @@ API = os.path.join(STATIC, 'api', 'v1')
 FILES = os.path.join(STATIC, 'files')
 FONTS = os.path.join(rd.ROOT, 'ringa', 'font')
 FONT_FILES = ['Shibo-Regular.ttf', 'Shibo-Sans.ttf', 'ShiboLatin-Regular.ttf', 'ShiboLatin-Sans.ttf']
+# npm packages whose code or font files end up in the built site: their licences ask that the text goes along
+PACKAGES = ['@fontsource/bagel-fat-one', '@fontsource/zen-maru-gothic', '@fontsource/m-plus-1-code',
+            'svelte', '@sveltejs/kit', 'vite', 'esm-env', 'clsx', 'devalue']
 SAMPLE_CARDS = ['kafe', 'hausu', 'gurashi', 'vagon', 'furen', 'gusuta', 'imogen', 'ribu']
 SAMPLE_THEME = 'cafe'
 ANKI = {'model': 1735000101, 'sign_model': 1735000102, 'deck': 1735000200}
@@ -103,7 +107,7 @@ def phrases(book):
 def write_api(name, title, body):
     """Write one API file, with a revision that changes only when the contents do."""
     revision = hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
-    doc = {'name': title, 'version': 1, 'revision': revision, 'site': SITE, 'source': REPO, **body}
+    doc = {'name': title, 'version': 1, 'revision': revision, 'site': SITE, 'source': REPO, 'license': 'CC0-1.0', **body}
     with open(os.path.join(API, name), 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
@@ -160,7 +164,7 @@ def anki(entries, book, path):
         decks.append(d)
         return d
     top = genanki.Deck(ANKI['deck'], 'Ringa', f'Words, sentences and signs of the Ringa language, from <a href="{SITE}">{SITE}</a>. '
-                       'Import a newer copy at any time: your progress is kept.')
+                       'Import a newer copy at any time: your progress is kept. Free to use and share (CC0), no credit needed.')
     decks.append(top)
     first, talk = deck(1, '1 First words'), deck(2, '2 Sentences')
 
@@ -236,10 +240,44 @@ Then pick "Shibo Latin" in your writing program and type: Hayo! Kato su eda.
 If you see ordinary letters, turn on standard ligatures. In Word: Font > Advanced >
 Ligatures > Standard Only.
 
+May I use them?
+  Yes, all four, for anything, with no credit needed. They are dedicated to the public domain
+  (CC0 1.0, see LICENCE.txt).
+
 Shibo and Shibo Latin are drawn by the tools in {REPO}.
 Shibo Sans was made by {SHIBO_SANS_BY} (https://github.com/{SHIBO_SANS_BY}). Shibo Latin Sans is
 Shibo Sans with the typing rules of Shibo Latin added.
 """
+
+def own_licence():
+    with open(os.path.join(rd.ROOT, 'LICENSE'), encoding='utf-8') as fh:
+        return fh.read()
+
+
+def package_licence(name):
+    """The licence text an installed npm package carries."""
+    folder = os.path.join(rd.ROOT, 'site', 'node_modules', *name.split('/'))
+    found = [f for f in sorted(os.listdir(folder)) if re.fullmatch(r'licen[cs]e(\.md|\.txt)?', f, re.I)]
+    if not found:
+        sys.exit(f'build_downloads.py: no licence file in {folder}')
+    with open(os.path.join(folder, found[0]), encoding='utf-8') as fh:
+        text = fh.read()
+    # Vite goes on to list what its own build tool bundles, none of which reaches the site
+    return text.split('# Licenses of bundled dependencies')[0].strip()
+
+
+def licences(path):
+    """Ringa's own licence, then the notices that the fonts and code of others need."""
+    line = '=' * 78
+    parts = [f"""Ringa's words, texts, code, voice recordings and the Shibo fonts are free
+for anyone to use, for anything, with no credit needed (CC0 1.0, in full at the end).
+
+This does not cover what other people made. What that is: {REPO}/blob/main/THIRD-PARTY.md
+The website also contains the packages below, each under its own licence."""]
+    parts += [f'{line}\n{name}\n{line}\n\n{package_licence(name)}' for name in PACKAGES]
+    parts.append(f'{line}\nRinga\n{line}\n\n{own_licence().strip()}')
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write('\n\n\n'.join(parts) + '\n')
 
 
 def fonts_zip(path):
@@ -251,6 +289,7 @@ def fonts_zip(path):
             info.external_attr = 0o644 << 16
             z.writestr(info, data)
         add('READ ME.txt', FONT_README.replace('\n', '\r\n').encode('utf-8'))
+        add('LICENCE.txt', own_licence().replace('\n', '\r\n').encode('utf-8'))
         for f in FONT_FILES:
             add(f, open(os.path.join(FONTS, f), 'rb').read())
 
@@ -272,6 +311,7 @@ def main():
     deck = anki(dic['entries'], book, os.path.join(FILES, 'ringa.apkg'))
     pdf = pb.build(book, SITE, FILES)
     fonts_zip(os.path.join(FILES, 'shibo-fonts.zip'))
+    licences(os.path.join(FILES, 'licences.txt'))
     for f in FONT_FILES:
         shutil.copy(os.path.join(FONTS, f), FILES)
 

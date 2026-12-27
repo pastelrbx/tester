@@ -18,6 +18,7 @@ import sys
 
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import TTFont
 from shapely.geometry.polygon import orient
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -33,6 +34,8 @@ SYL_SHIFT = -10.0       # syllables: box x -10..100 becomes the advance
 SYL_ADV = 110.0
 SIDE = 7.0              # side bearing of the narrow signs (bare morae, hook, punctuation)
 VERSION = '2.000'
+LICENCE = 'Dedicated to the public domain with CC0 1.0. Use it for anything, no credit needed.'
+LICENCE_URL = 'https://creativecommons.org/publicdomain/zero/1.0/'
 
 
 def draw(shape, dx):
@@ -123,6 +126,8 @@ def build():
         'psName': 'Shibo-Regular',
         'version': f'Version {VERSION}',
         'description': 'The Shibo syllabary of the Ringa language, encoded at U+EE00-U+EEFF (Private Use Area).',
+        'licenseDescription': LICENCE,
+        'licenseInfoURL': LICENCE_URL,
     })
     fb.setupOS2(sTypoAscender=850, sTypoDescender=-250, sTypoLineGap=200,
                 usWinAscent=900, usWinDescent=300, sxHeight=500, sCapHeight=650,
@@ -145,11 +150,22 @@ def build():
     build_alternates(ttf)
 
 
+def free_to_use(path):
+    """Write the licence into a finished font. Its maker agreed to it: see THIRD-PARTY.md."""
+    font = TTFont(path)
+    for name_id, text in ((13, LICENCE), (14, LICENCE_URL)):
+        font['name'].setName(text, name_id, 3, 1, 0x409)
+        font['name'].setName(text, name_id, 1, 0, 0)
+    font['OS/2'].fsType = 0      # may be embedded in any document
+    font.save(path)
+
+
 def build_alternates(regular_ttf):
     """The Latin-reading fonts, and the letter ligatures for the hand-made Shibo Sans."""
     out = [shibo_ligatures.process(regular_ttf, os.path.join(OUT, 'ShiboLatin-Regular.ttf'), 'Shibo Latin')]
     sans = os.path.join(OUT, 'Shibo-Sans.ttf')
     if os.path.exists(sans):
+        free_to_use(sans)
         out.append(shibo_ligatures.process(sans, sans))
         out.append(shibo_ligatures.process(sans, os.path.join(OUT, 'ShiboLatin-Sans.ttf'), 'Shibo Latin Sans'))
     for f in out:

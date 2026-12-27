@@ -1,6 +1,7 @@
 {
   "name": "ringa-site",
   "private": true,
+  "license": "CC0-1.0",
   "type": "module",
   "scripts": {
     "dev": "vite dev",

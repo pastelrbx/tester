@@ -237,7 +237,7 @@
   <div class="wrap narrow">
     <p class="step">For the technically curious</p>
     <h2>Shibo in Unicode</h2>
-    <p>Shibo lives in the Private Use Area at <b>U+EE00–U+EEFF</b>, a range that the ConScript registries leave free. Each sign's code point is <code>U+EE00 + 8 × row + column</code>, where row is the consonant (0 = none) and column is the vowel (a e i o u, then 5 = bare). The Shibo letters at <b>U+EEC0–U+EEDA</b> (one per letter, U+EEC0 + its place in a–z) are drawn as syllables by the font's ligatures, and never mix with the signs. The <a href="https://github.com/pastelrbx/tester/tree/main/ringa/font">Shibo font</a> (TTF and WOFF2) is free to use, and the text you type above can be copied as real Shibo characters.</p>
+    <p>Shibo lives in the Private Use Area at <b>U+EE00–U+EEFF</b>, a range that the ConScript registries leave free. Each sign's code point is <code>U+EE00 + 8 × row + column</code>, where row is the consonant (0 = none) and column is the vowel (a e i o u, then 5 = bare). The Shibo letters at <b>U+EEC0–U+EEDA</b> (one per letter, U+EEC0 + its place in a–z) are drawn as syllables by the font's ligatures, and never mix with the signs. The <a href="https://github.com/pastelrbx/tester/tree/main/ringa/font">Shibo font</a> (TTF and WOFF2) is free to use for anything, with no credit needed, and the text you type above can be copied as real Shibo characters.</p>
     <p class="copyrow"><button class="btn pink" onclick={() => copy('c', shiboText)}>Copy the converter's Shibo text</button> <span class="copied" aria-live="polite">{msg.c || ''}</span></p>
   </div>
 </section>

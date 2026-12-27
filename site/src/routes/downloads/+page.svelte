@@ -5,6 +5,7 @@
   import PageHead from '#lib/components/PageHead.svelte';
   import Sh from '#lib/components/Sh.svelte';
   import { REPO, calm } from '#lib/site.js';
+  import { convert } from '#lib/shibo.js';
 
   let { data } = $props();
 
@@ -192,7 +193,18 @@
       <li><a href="{REPO}/tree/main/data">data/</a> the source files on GitHub</li>
     </ul>
   </div>
-  <p class="tip"><b>Making something with it?</b> Ringa and its fonts have no formal licence yet. If you want to publish something that includes them, <a href="{REPO}/issues">ask on GitHub</a> first.</p>
+</section>
+
+<section class="free" id="free">
+  <div class="wrap free-row">
+    <p class="seal" aria-hidden="true"><span class="sh">{convert('ringa')}</span><b>Free</b><small>no credit needed</small></p>
+    <div class="text">
+      <h2>Use it for anything</h2>
+      <p>The words, the texts, the code, the voice, and all four Shibo fonts belong to everyone. Put them in a game, a book, a video or something you sell. Change them as you like. You don't have to ask, and you don't have to say where they came from.</p>
+      <p>In legal terms, Ringa is dedicated to the public domain with <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
+      <p class="how">The website itself also uses <a href={asset('/files/licences.txt')}>fonts and code by others</a>, under their own licences. A few dictionary entries came from <a href="{REPO}/blob/main/THIRD-PARTY.md">someone else</a> too.</p>
+    </div>
+  </div>
 </section>
 
 <style>
@@ -272,6 +284,14 @@
   .one { font-weight: 700; white-space: nowrap; padding: 8px 0; }
   .one small { font: 500 12.5px var(--mono); color: var(--muted); }
 
+  /* ---- free to use: a rubber stamp, printed a little off ---- */
+  .free { margin-top: clamp(56px, 8vw, 110px); margin-bottom: calc(-1 * clamp(40px, 6vw, 80px)); padding: clamp(44px, 6vw, 80px) 0; background: var(--yellow-tint); overflow: hidden; }
+  .free-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px clamp(36px, 6vw, 90px); align-items: center; }
+  .seal { display: flex; flex-direction: column; align-items: center; justify-content: center; width: clamp(200px, 24vw, 270px); aspect-ratio: 1; margin: 0; border-radius: 50%; color: var(--blue); border: 6px solid currentColor; outline: 2.5px dashed currentColor; outline-offset: -18px; transform: rotate(-9deg); }
+  .seal .sh { font-size: 40px; line-height: 1.2; }
+  .seal b { font: 400 clamp(54px, 6.5vw, 74px)/1 var(--display); text-shadow: 3px 3px 0 var(--pink-ink); }
+  .seal small { font: 700 15px/1.4 var(--text, inherit); margin-top: 6px; }
+
   /* ---- the address ---- */
   .api { padding-top: clamp(56px, 8vw, 110px); }
   .address { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 24px 0; padding: 16px 20px; border-radius: 14px 4px 14px 4px; background: var(--yellow-tint); }
@@ -300,8 +320,10 @@
   .more small { font: 500 12.5px var(--mono); color: var(--muted); white-space: nowrap; }
 
   @media (max-width: 820px) {
-    .book-row, .deck-row, .try, .more, .fonts-head { grid-template-columns: minmax(0, 1fr); }
+    .book-row, .deck-row, .try, .more, .fonts-head, .free-row { grid-template-columns: minmax(0, 1fr); }
     .faces li { grid-template-columns: minmax(0, 1fr) auto; }
     .spec { grid-column: 1 / -1; }
+    .seal { width: 230px; }
+    .seal small { font-size: 13.5px; }
   }
 </style>

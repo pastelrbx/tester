@@ -332,7 +332,7 @@ const PHRASES = {
   'find out': v('apuna'), 'calm down': null, 'run away': v('ran', { adv: ['feren'] }), 'care about': v('sorugu'), 'worry about': v('sorugu'), 'fall asleep': v('doma'), 'go to bed': v('doma'), 'go to sleep': v('doma'),
   'write down': v('shibo'), 'get off': v('nere'), 'get on': v('intora'), 'get in': v('intora'), 'arrive at': v('ankomu', { goal: 1 }), 'arrive in': v('ankomu', { goal: 1 }), 'depend on': null, 'believe in': v('kereda'), 'agree with': v('sutime'), 'shout at': v('shurai'), 'laugh at': v('raha'), 'talk to': v('tara', { goal: 1 }), 'speak to': v('tara', { goal: 1 }), 'talk with': v('tara', { goal: 1 }), 'have fun': v('genise'),
   'go for a walk': v('wanda'), 'have breakfast': null, 'would like': v('vori'), 'have got': v('habe'), 'take care of': v('shirume'), 'take a break': v('ruhe'), 'have sex': v('sekusu obu maka'),
-  'take off': v('taku', { adv: ['ausu'] }), 'turn on': null, 'come on': v('komen'), 'shut up': v('sira', { be: 1 }), 'hurry up': has('aire') ? v('aire') : null, 'at last': adv('dane'), 'good at': null, 'once upon a time': adv('un dagu'), 'next door': adv('nahe'), 'right now': adv('nun'), 'at the moment': adv('nun'), 'these days': adv('nun'), 'at once': adv('nun'), 'far away': adv('feren'), 'a lot': adv('sere'), 'very much': adv('sere'), 'so much': adv('sere'), 'as well': adv('anka'), 'all the time': adv('ime'), 'most of the time': adv('ofute'),
+  'take off': has('takausu') ? v('takausu') : v('taku', { adv: ['ausu'] }), 'turn on': null, 'come on': v('komen'), 'shut up': v('sira', { be: 1 }), 'hurry up': has('aire') ? v('aire') : null, 'at last': adv('dane'), 'good at': null, 'once upon a time': adv('un dagu'), 'next door': adv('nahe'), 'right now': adv('nun'), 'at the moment': adv('nun'), 'these days': adv('nun'), 'at once': adv('nun'), 'far away': adv('feren'), 'a lot': adv('sere'), 'very much': adv('sere'), 'so much': adv('sere'), 'as well': adv('anka'), 'all the time': adv('ime'), 'most of the time': adv('ofute'),
   'of course': adv('virukin'), 'for real': adv('virukin'), 'at last': adv('dane'), 'and then': adv('dane'), 'after that': adv('dane'), 'at home': adv('in-hausu'), 'one day': adv('un dagu'), 'by myself': adv('aren'), 'on my own': adv('aren'), 'by yourself': adv('aren'),
   'last night': adv('gesuta nota'), 'this morning': adv('hoite mogen'), 'this evening': adv('hoite aben'), 'this afternoon': adv('hoite midagu'), 'tomorrow morning': adv('imogen mogen'), 'tomorrow night': adv('imogen nota'), 'tomorrow evening': adv('imogen aben'), 'yesterday morning': adv('gesuta mogen'), 'yesterday evening': adv('gesuta aben'),
   'human being': nn('human'), 'human beings': nn('human', { infl: 'pl' }), 'train station': nn('sutashon'), 'bus station': nn('sutashon'), 'bus stop': nn('sutashon'), 'mobile phone': nn('mobiru'), 'cell phone': nn('mobiru'), 'ice cream': nn('aisu'), 'police officer': nn('porisu'), 'best friend': nn('furen', { adjs: ['purima'] }), 'swimming pool': null, 'other people': nn('peso', { det: 'anda', infl: 'pl' }),
@@ -356,7 +356,8 @@ function enTokens(s) {
     s = s.replace(new RegExp('\\b(?:a )?(half|quarter|twenty-five|five|ten|twenty)(?: minutes)? past ' + H + '\\b', 'gi'), (m, x, y) => h(y) + ':' + String(M[x.toLowerCase()]).padStart(2, '0'));
     s = s.replace(new RegExp('\\b(?:a )?(quarter) to ' + H + '\\b', 'gi'), (m, x, y) => ((h(y) + 10) % 12 + 1) + ':45'); }
   s = s.replace(/\b(my|your|his|her|our|their)\s+(\w+)\s+(hurts?)\b(?! (?:my|your|his|her|our|their|me|him|them|us|the|a)\b)/gi, (m, x, y, z) => `${x} ${y} ${z === 'hurts' ? 'is' : /(s|feet|teeth)$/i.test(y) ? 'are' : 'was'} sick`);
-  s = s.replace(/^\s*please\s*$/i, 'ask please').replace(/\b(writ\w+|wrote) (it|this|that|them) down\b/gi, '$1 $2');
+  s = s.replace(/\b(writ\w+|wrote) (it|this|that|them) down\b/gi, '$1 $2');
+  s = s.replace(/\b((?:air)?planes?|flights?|helicopters?|rockets?)((?: \w+)?(?: \w+)?) (takes?|took|taking|taken) off\b/gi, (m, x, y, z) => `${x}${y} ${{ take: 'leave', takes: 'leaves', took: 'left', taking: 'leaving', taken: 'left' }[z.toLowerCase()]}`);
   s = s.replace(/\bnext to\b/gi, 'near').replace(/^(.*\bthere (?:is|are|was|were)(?:n't| not)? .+) left(\s*)$/i, '$1$2').replace(/^(\s*(?:is|are|was|were)(?:n't)? there .+) left(\s*)$/i, '$1$2');
   s = s.replace(/\bhow far is it (?:from here )?to ([^?,.]+)/gi, 'how far is $1');
   s = s.replace(/\bin order to\b|\bso as to\b/gi, 'to').replace(/\bof (mine|yours|hers|ours|theirs)\b/gi, (m, x) => 'of ' + { mine: 'me', yours: 'you', hers: 'her', ours: 'us', theirs: 'them' }[x.toLowerCase()]);
@@ -1444,7 +1445,7 @@ function clauseR(c, o = {}) {
 // ---- sentences
 const SETS = {      // whole phrases with their own Ringa form
   'good morning': 'mogen gudo', 'good night': 'nota gudo', 'good evening': 'aben gudo', 'good day': 'dagu gudo', 'good afternoon': 'dagu gudo', 'see you': 'chao', 'see you later': 'chao', 'see you soon': 'chao', 'see you tomorrow': 'imogen ya',
-  'thank you': 'gurashi', 'thank you very much': 'sere gurashi', 'thanks a lot': 'sere gurashi', 'you are welcome': 'verukon', 'me too': 'mi anka', 'me neither': 'mi anka', 'you too': 'tu anka', 'excuse me': 'padon', 'how is it done': 'hu maka kue', 'how is it made': 'hu maka kue', 'i am sorry': 'padon', 'all right': 'oke',
+  'please': 'po', 'thank you': 'gurashi', 'thank you very much': 'sere gurashi', 'thanks a lot': 'sere gurashi', 'you are welcome': 'verukon', 'me too': 'mi anka', 'me neither': 'mi anka', 'you too': 'tu anka', 'excuse me': 'padon', 'how is it done': 'hu maka kue', 'how is it made': 'hu maka kue', 'i am sorry': 'padon', 'all right': 'oke',
   'how are you': 'tu su hu kue', 'how are you doing': 'tu su hu kue', 'how is it going': 'tu su hu kue', 'how do you do': 'tu su hu kue', 'what is up': 'tu su hu kue', 'what time is it': 'ora su wato kue', 'what is the time': 'ora su wato kue',
   'nice to meet you': 'mi su gurado', 'pleased to meet you': 'mi su gurado', 'never mind': 'nyusorugu', 'no problem': 'oke', 'happy birthday': 'dagu gurado', 'congratulations': 'buravo', 'well done': 'buravo', 'i do not know': 'mi su nyukena', 'of course': 'ya', 'help': 'herupu po', 'good luck': 'guruku gudo', 'happy new year': 'anyo nova gurado', 'shut up': 'sira', 'be quiet': 'sira', 'have a nice day': 'dagu gudo', 'cheers': null, 'be careful': 'gefaru obu guke', 'watch out': 'gefaru obu guke', 'sleep well': 'gudo doma',
 };
@@ -2484,7 +2485,6 @@ function clauseE(c, o, env) {
       if (m.root === 'furaga') base = v0 = 'ask';
       ob = who + (['eraube', 'maka'].includes(m.root) || isSee ? ' ' : ic.verbs.some(a => a.pre.includes('nyu')) ? ' not to ' : ' to ') + rest;
     } else if (obj && obj.clause && !obj.clause.q && ['mene', 'denke', 'kereda', 'hopu', 'sage'].includes(m.root) && c.obj.words.length === 1) ob = [inner, objText].filter(Boolean).join(' ');
-    if (m.root === 'mene' && obj && obj.clause) { base = 'think'; if (!names.length) v0 = 'think'; }
     if (obj && obj.clause && m.root === 'furaga' && !isWant) { base = 'ask'; if (!names.length) v0 = 'ask'; }
     if (m.root === 'furaga' && inner && !(obj && obj.clause)) { base = 'ask'; if (!names.length) v0 = 'ask'; }
     const serOut = ser.length > 0 && (!!ob || !!c.before) && (names.length === 0 || ser.every(([, a]) => INTRANS.has(a.root)));      // drink coffee and go
@@ -2578,7 +2578,7 @@ function ringaTokens(s) {
   });
 }
 const INTJ = { hayo: 'hello', chao: 'bye', gurashi: 'thank you', padon: 'sorry', verukon: 'welcome', vau: 'wow', aa: 'ah', ya: 'yes', nei: 'no', oke: 'okay', buravo: 'bravo' };
-const SETR = { 'mogen gudo': 'good morning', 'nota gudo': 'good night', 'aben gudo': 'good evening', 'dagu gudo': 'good day', 'mi anka': 'me too', 'tu anka': 'you too', 'tu su hu kue': 'how are you', 'ora su wato kue': 'what time is it', 'hu maka kue': 'how is it done', 'gudo doma': 'sleep well', 'guruku gudo': 'good luck', 'ya po': 'yes, please', 'imogen ya': 'see you tomorrow', 'herupu po': 'help, please', 'furaga po': 'please', 'gusuta ya': 'tasty, right', 'dagu gurado': 'happy birthday' };
+const SETR = { 'mogen gudo': 'good morning', 'nota gudo': 'good night', 'aben gudo': 'good evening', 'dagu gudo': 'good day', 'mi anka': 'me too', 'tu anka': 'you too', 'tu su hu kue': 'how are you', 'ora su wato kue': 'what time is it', 'hu maka kue': 'how is it done', 'gudo doma': 'sleep well', 'guruku gudo': 'good luck', 'ya po': 'yes, please', 'imogen ya': 'see you tomorrow', 'herupu po': 'help, please', 'po': 'please', 'furaga po': 'please', 'gusuta ya': 'tasty, right', 'dagu gurado': 'happy birthday' };
 function sentenceE(toks, endMarks, env) {
   const end = endMarks.includes('?') ? '?' : endMarks.includes('!') ? '!' : endMarks[0] || '.';
   const pre = [];

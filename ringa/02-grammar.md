@@ -276,7 +276,7 @@ When you don't know or don't care who did it, the subject is **eman** "someone",
 - `ju-` never appears on names, mass nouns (*vata* water), or abstracts (*ribu* love).
 - After a number or a quantity word, `ju-` is not needed: *tiri kato* three cats, *manige kato* many cats.
 - `in-` goes outside it: *in-juhausu* in the houses.
-- Pronouns pluralize the same way: *mi* → **jumi** (we), *eto* → **jueto** (they, of things).
+- Pronouns pluralize the same way: *mi* → **jumi** (we), *eto* → **jueto** (they, of things and animals).
 
 ### 4.1 The noun phrase, in order
 
@@ -451,7 +451,7 @@ Words that are not about family have only one form and no gender: *patonu* (part
 
 The full gender policy, with every gender set and every deliberately neutral word, is in [07-gender.md](07-gender.md).
 
-*Eto* (it) stays strictly inanimate. Using it of a person is dehumanizing, as in English.
+*Eto* (it) is for things and animals: **Hundo su fati. Eto su doma.** — The dog is tired. It is asleep. Never use it of a person: that is dehumanizing, as in English. A pet, or an animal that talks in a story, can be *onu*, *ono* or *ona*, just as English says *he* or *she* of a dog it knows.
 
 Pronouns take particles exactly like nouns: *mi su* (I, subject), *mi obu* (me, object), *mi tema* (as for me).
 
@@ -482,6 +482,7 @@ Exactly one politeness softener, used like salt: final **po** (from *por favor* 
 
 - Blunt but correct: **Dito su takusi.** — This is a taxi.
 - Polite: **Dito su takusi po.** — This is a taxi (polite).
+- On its own: **Po!** — Please!
 
 No verb ever changes for politeness. That's the whole system.
 
@@ -586,7 +587,7 @@ Put **dato** after a whole sentence and that sentence becomes a noun, "(the fact
 > **[sentence] dato** = one noun
 
 - **Onu su zikomen dato obu mi su kena.** — I know that they will come. (lit. *They will come, that I know.*)
-- **Kafe su gudo dato obu mi su mene.** — I think that the coffee is good.
+- **Kafe su gudo dato obu mi su denke.** — I think that the coffee is good. (*mene* is "mean": *Dato obu mi su nyumene* "I don't mean that")
 - **Tu su zokomen dato su gudo.** — It's good that you came.
 
 This is all the machinery there is for *think, know, say, hope, believe, want, see that...*. The most useful cases:

@@ -304,7 +304,10 @@ const EN2R = [
   ['I have as many books as you.', 'Samu manige buku dan tu obu mi su habe.'],
   ['Give it to me!', 'Eto obu mi na gibu!'],
   ['Put the book on the table.', 'Supura tabu, buku obu setsu.'],
-  ['Take off your shoes.', 'Shu de tu obu ausu taku.'],
+  ['Take off your shoes.', 'Shu de tu obu takausu.'],
+  ['The plane took off.', 'Avion su zoverurate.'],
+  ['Please!', 'Po!'],
+  ['I mean that you are right.', 'Tu su rihuti dato obu mi su mene.'],
   ['The sun is hot and the moon is cold.', 'Soru su heisu. Runa su korudo.'],
   ['Once upon a time there was a king.', 'Un dagu kuningu su zoesuta.'],
   ['The king had three daughters.', 'Tiri kinda obu kuningu su zohabe.'],
@@ -715,6 +718,8 @@ if (hasRule) {
     ['Ono su rihuti dato obu mi su denke.', 'I think that he is right.'],
     ['Posu mi su zoeda dato tema, mi su zodoma.', 'I slept after I ate.'],
     ['Omu tu, mi su denke.', 'I think about you.'],
+    ['Tu su rihuti dato obu mi su mene.', 'I mean that you are right.'],
+    ['Po!', 'Please!'],
     ['Minda mone obu mi su habe.', 'I have less money.'],
   );
 }

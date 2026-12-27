@@ -40,7 +40,7 @@
       "phrases": [
         {"id": "yes-no", "ringa": "Ya. Nei.", "english": "Yes. No."},
         {"id": "okay", "ringa": "Oke.", "english": "Okay, all right."},
-        {"id": "please", "ringa": "Furaga po.", "english": "Please."},
+        {"id": "please", "ringa": "Po!", "english": "Please."},
         {"id": "thanks", "ringa": "Gurashi!", "english": "Thanks!"},
         {"id": "very-kind", "ringa": "Tu su sere miri.", "english": "You're very kind."},
         {"id": "sorry", "ringa": "Padon!", "english": "Sorry! Excuse me!"},

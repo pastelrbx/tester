@@ -86,7 +86,7 @@ Only ever added to the whole word, never changing it: *anuso* → *anusoji* (ana
 | Gurashi! | Thanks! (gracias, grid-adapted) |
 | Padon! | Sorry / excuse me! (sorry) |
 | Ya / Nei | Yes / no (*ja / nein, nee, nei*) |
-| Furaga po. | Please (I ask politely) |
+| Po! | Please! |
 | Venta! | Wait! (Swedish *vänta*, Norwegian *vente*) |
 | Herupu po! | Help, please! |
 | Imogen ya! | See you tomorrow! (lit. "tomorrow, right?") |

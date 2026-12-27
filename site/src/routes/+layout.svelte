@@ -12,9 +12,11 @@
   import Notices from '#lib/components/Notices.svelte';
   import { palette } from '#lib/app-state.svelte.js';
   import { onNavigate } from '$app/navigation';
+  import { page } from '$app/state';
   import { calm } from '#lib/site.js';
 
   let { children } = $props();
+  const bare = $derived(page.route.id === '/pro');      // the joke product page brings its own header and footer
 
   /* Page changes slide like a new sheet coming off the press (View Transitions API).
      Same-page hash links and reduced motion skip it. */
@@ -31,11 +33,11 @@
 </script>
 
 <a class="skip" href="#main">Skip to the content</a>
-<Header />
+{#if !bare}<Header />{/if}
 <main id="main" tabindex="-1">
   {#key palette.turn}{@render children()}{/key}
 </main>
-<Footer />
+{#if !bare}<Footer />{/if}
 <SearchPalette />
 <Notices />
 

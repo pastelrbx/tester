@@ -4,14 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ecede7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15152a" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-title" content="Ringa" />
     <link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+    <link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
     <script>
       /* before first paint: the saved theme and Shibo style, so nothing flashes */
       try {
         var t = localStorage.getItem('ringa-theme'), f = localStorage.getItem('ringa-shibo-font');
-        if (t) document.documentElement.dataset.theme = t;
+        if (t) {
+          document.documentElement.dataset.theme = t;
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = t === 'dark' ? '#15152a' : '#ecede7'; });
+        }
         if (f === 'sans') document.documentElement.dataset.shiboFont = 'sans';
       } catch (e) {}
+      /* the browser may offer to install the site before the page's own script runs (see lib/app-state.svelte.js) */
+      addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.ringaInstall = e; });
     </script>
     %sveltekit.head%
   </head>

@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "counting",
+  "title": "Un, du, tiri",
+  "english": "One, two, three",
+  "kind": "poem",
+  "level": 1,
+  "intro": "A counting rhyme. Clap once for every beat: an n at the end of a syllable gets a clap of its own.",
+  "practises": "Numbers one to ten",
+  "blocks": [
+    {
+      "lines": [
+        {"ri": "Un kato, du kato,", "en": "One cat, two cats,"},
+        {"ri": "tiri kato su doma.", "en": "three cats are asleep."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Fia mausu su komen,", "en": "Four mice come along,"},
+        {"ri": "fifu mausu su dansa.", "en": "five mice dance."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Se fogu, sete fogu,", "en": "Six birds, seven birds,"},
+        {"ri": "oto fogu su raha.", "en": "eight birds laugh."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Nove hundo su komen,", "en": "Nine dogs come along,"},
+        {"ri": "deka hundo su singa.", "en": "ten dogs sing."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Tiri kato su rope: “Sira!”", "en": "Three cats shout: “Quiet!”"},
+        {"ri": "Dane aro kato su doma.", "en": "Then all the cats go back to sleep."}
+      ]
+    }
+  ]
+}

@@ -20,14 +20,17 @@
     {
       "entries": [
         {"word": "aro", "pos": "det", "meaning": "all, every (before the noun, like a number)", "etymology": {"de": "all(e)", "nl": "al(le)", "sv": "all(a)", "en": "all"}},
-        {"word": "manige", "pos": "det", "meaning": "many, a lot of (before the noun)", "etymology": {"en": "many", "sv": "mange/många", "no": "mange/många", "da": "mange/många", "nl": "menig", "de": "manch"}},
-        {"word": "venigu", "pos": "det", "meaning": "few, little (before the noun)", "etymology": {"de": "wenig", "nl": "weinig", "ang": "wēnig"}},
+        {"word": "manige", "pos": "det", "meaning": "many, a lot of (before the noun)", "etymology": {"en": "many", "sv": "många", "no": "mange", "da": "mange", "nl": "menig", "de": "manch"}},
+        {"word": "venigu", "pos": "det", "meaning": "few, little (before the noun)", "etymology": {"de": "wenig", "nl": "weinig", "comment": "German/Dutch root, allowed"}},
         {"word": "anda", "pos": "det", "meaning": "other, another", "etymology": {"de": "ander", "nl": "ander", "sv": "annan", "en": "other"}},
         {"word": "sere", "pos": "adv", "meaning": "very", "etymology": {"de": "sehr", "nl": "zeer", "en": "sore (old sense \"very\")"}},
         {"word": "aren", "pos": "adv", "meaning": "only, alone", "etymology": {"de": "allein", "nl": "alleen", "en": "alone", "sv": "allena"}},
         {"word": "genu", "pos": "adv", "meaning": "enough", "etymology": {"de": "genug", "nl": "genoeg", "sv": "nog", "en": "enough"}},
         {"word": "fasuto", "pos": "adv", "meaning": "almost, nearly", "etymology": {"de": "fast", "nl": "vast (old)", "comment": "Sv *nästan* is the other branch"}},
-        {"word": "gantsu", "pos": "adv", "meaning": "completely, quite, whole", "etymology": {"de": "ganz", "nl": "gans (old)", "sv": "ganska \"quite\""}}
+        {"word": "gantsu", "pos": "adv", "meaning": "completely, quite, whole", "etymology": {"de": "ganz", "nl": "gans (old)", "sv": "ganska \"quite\""}},
+        {"word": "enige", "pos": "det", "meaning": "some, a few (before the noun)", "etymology": {"nl": "enige", "de": "einige", "sv": "enig \"agreed, one\"", "en": "any"}},
+        {"word": "beide", "pos": "det", "meaning": "both (before the noun)", "etymology": {"de": "beide", "nl": "beide", "sv": "båda", "da": "begge", "en": "both"}},
+        {"word": "duburu", "pos": "adj", "meaning": "double", "etymology": {"nl": "dubbel", "sv": "dubbel", "de": "doppelt", "fr": "double", "es": "doble", "en": "double", "comment": "l→r"}}
       ]
     },
     {"heading": "How"},
@@ -36,9 +39,10 @@
         {"word": "mogu", "pos": "adv", "meaning": "maybe, perhaps", "etymology": {"ru": "mozhet", "pl": "może", "de": "mag/möglich", "en": "may"}},
         {"word": "virukin", "pos": "adv", "meaning": "really, truly", "etymology": {"de": "wirklich", "nl": "werkelijk", "sv": "verkligen"}},
         {"word": "samen", "pos": "adv", "meaning": "together", "etymology": {"nl": "samen", "de": "zusammen", "sv": "tillsammans", "is": "saman"}},
-        {"word": "geren", "pos": "adv", "meaning": "gladly, willingly", "etymology": {"de": "gern", "nl": "graag", "sv": "gärna"}},
+        {"word": "geren", "pos": "adv", "meaning": "gladly, willingly", "etymology": {"de": "gern", "nl": "gaarne", "sv": "gärna", "en": "yearn"}},
         {"word": "ribe", "pos": "adv", "meaning": "rather, preferably", "etymology": {"de": "lieber", "nl": "liever", "en": "lief (old, \"I had as lief\")"}},
-        {"word": "darumu", "pos": "conj", "meaning": "so, therefore", "etymology": {"de": "darum", "nl": "daarom", "sv": "därför"}}
+        {"word": "darumu", "pos": "conj", "meaning": "so, therefore", "etymology": {"de": "darum", "nl": "daarom", "sv": "därom \"about that\""}},
+        {"word": "ungefe", "pos": "adv", "meaning": "about, approximately", "etymology": {"de": "ungefähr", "nl": "ongeveer", "sv": "ungefär"}}
       ]
     }
   ]

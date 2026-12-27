@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "snail",
+  "title": "Vindo e shuneke",
+  "english": "The wind and the snail",
+  "kind": "story",
+  "level": 4,
+  "intro": "A fable about the strongest thing in the world and one of the slowest.",
+  "practises": "Comparing things",
+  "gloss": {"supura": "on"},
+  "blocks": [
+    {
+      "lines": [
+        {
+          "ri": "Vindo su zosage: “In-weruto, mi su masima sutaku!”",
+          "en": "The wind said: “I am the strongest in the world!”"
+        },
+        {
+          "ri": "Jutere su zotsitere. Sebi obu aro fogu su zoberugu.",
+          "en": "The trees trembled. All the birds hid themselves."
+        },
+        {
+          "ri": "Aba supura suten, shuneke piti su zowanda.",
+          "en": "But on a stone, a small snail was walking."
+        },
+        {
+          "ri": "“Wa tu su nyuran kue?” obu vindo su zosage. “Tu su nyutima kue?”",
+          "en": "“Why don't you run?” said the wind. “Are you not scared?”"
+        },
+        {
+          "ri": "“Nei,” obu shuneke su zosage. “Mi su nimere ran.”",
+          "en": "“No,” said the snail. “I never run.”"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Vindo su zoraha. “Dato monta obu tu su veda kue?",
+          "en": "The wind laughed. “Do you see that mountain?",
+          "gloss": {"dato": "that"}
+        },
+        {
+          "ri": "Mi su mera rapa dan tu. Dito vete obu mi su ziwin!”",
+          "en": "I am faster than you. I will win this bet!”",
+          "gloss": {"vete": "bet"}
+        },
+        {
+          "ri": "“Oke,” obu shuneke su zosage. E shuneke su zowanda.",
+          "en": "“All right,” said the snail. And the snail walked."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Norudu na vindo su zoran. Dane sudo na vindo su zoran.",
+          "en": "The wind ran north. Then the wind ran south."
+        },
+        {
+          "ri": "Aro vegu su zobera kauza, un vegu obu vindo su nyuzokan kize.",
+          "en": "Because every way was beautiful, the wind could not choose one way."
+        },
+        {"ri": "Shuneke su zowanda.", "en": "The snail walked."},
+        {"ri": "Regen su zofare. Shuneke su zowanda.", "en": "Rain fell. The snail walked."},
+        {"ri": "Nota su zokomen. Shuneke su zowanda.", "en": "Night came. The snail walked."},
+        {
+          "ri": "In-doru, vindo su fati zoverude e zodoma.",
+          "en": "In the valley, the wind got tired and slept."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Posu sete dagu, monta na vindo su zoankomu.",
+          "en": "After seven days, the wind arrived at the mountain."
+        },
+        {"ri": "Supura monta, shuneke su zositsu.", "en": "On the mountain sat the snail."},
+        {
+          "ri": "“Hu tu su zowin kue? Mi su mera sutaku dan tu!”",
+          "en": "“How did you win? I am stronger than you!”"
+        },
+        {
+          "ri": "“Ya,” obu shuneke su zosage. “Tu su mera sutaku. Tu su mera rapa.",
+          "en": "“Yes,” said the snail. “You are stronger. You are faster."
+        },
+        {
+          "ri": "Aba vegu obu kena dato peso su nyunodi ran.”",
+          "en": "But a person who knows the way does not need to run.”"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Hoite anka, shuneke obu vindo su veda wen, vindo su vaiku verude.",
+          "en": "Even today, when the wind sees a snail, the wind becomes soft."
+        }
+      ]
+    }
+  ]
+}

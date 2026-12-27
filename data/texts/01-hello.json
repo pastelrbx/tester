@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "hello",
+  "title": "Hayo!",
+  "english": "First meeting",
+  "kind": "dialogue",
+  "level": 1,
+  "intro": "Two people meet in the morning. One of them is still learning.",
+  "practises": "Greetings and yes/no questions",
+  "names": {"A": "the visitor", "B": "the neighbour"},
+  "blocks": [
+    {
+      "lines": [
+        {"who": "A", "ri": "Hayo! Mogen gudo!", "en": "Hello! Good morning!"},
+        {"who": "B", "ri": "Hayo! Verukon po!", "en": "Hello! Welcome!"},
+        {
+          "who": "B",
+          "ri": "Ringa obu tu su tara kue?",
+          "en": "Do you speak Ringa?",
+          "gloss": {"ringa": "Ringa"}
+        },
+        {
+          "who": "A",
+          "ri": "Ya! Ringa su reti.",
+          "en": "Yes! Ringa is easy.",
+          "gloss": {"ringa": "Ringa", "reti": "easy"}
+        },
+        {"who": "B", "ri": "Gudo! Wara tu su vone kue?", "en": "Good! Where do you live?"},
+        {"who": "A", "ri": "Padon, mi su nyukapi.", "en": "Sorry, I don't understand."},
+        {"who": "A", "ri": "Gurashi! Chao!", "en": "Thanks! Bye!"}
+      ]
+    }
+  ]
+}

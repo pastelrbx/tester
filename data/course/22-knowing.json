@@ -1,0 +1,97 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 22,
+  "part": 4,
+  "id": "knowing",
+  "title": "I know that…",
+  "can": "say what you know, think, hope and hear",
+  "stamp": "denke",
+  "words": [
+    {"word": "denke", "en": "think"},
+    {"word": "kereda", "en": "believe"},
+    {"word": "hopu", "en": "hope"},
+    {"word": "sage", "en": "say"},
+    {"word": "fageta", "en": "forget"},
+    {"word": "erine", "en": "remember"}
+  ],
+  "body": [
+    {
+      "p": "In lesson 19 a clause with **dato** described a noun. Leave the noun out and the clause itself becomes the noun: **onu su zikomen dato** is *that they will come*."
+    },
+    {"p": "Then treat it like any noun. It is what you know, so it takes **obu** and stands first."},
+    {
+      "ri": "Onu su zikomen dato obu mi su kena.",
+      "en": "I know that they will come.",
+      "gloss": {"dato": "THAT"}
+    },
+    {
+      "ri": "Ringa su reti dato obu mi su denke.",
+      "en": "I think that Ringa is easy.",
+      "gloss": {"dato": "THAT"}
+    },
+    {"p": "A question can go inside too. It keeps its **kue**, and **dato** closes it."},
+    {
+      "ri": "Onu su wara vone kue dato obu mi su nyukena.",
+      "en": "I don’t know where they live.",
+      "gloss": {"dato": "THAT"}
+    },
+    {
+      "tip": "Long object? Put it last",
+      "text": "A long clause at the front is a lot to hold in your head. The tags let you move it: **Mi su kena onu su zikomen dato obu.** Both are right."
+    },
+    {
+      "talk": "Where is Miro?",
+      "lines": [
+        {"who": "Ana", "ri": "Miro su wara esuta kue?", "en": "Where is Miro?"},
+        {
+          "who": "Papa",
+          "ri": "Miro su siku dato obu mama su zosage.",
+          "en": "Mum said that Miro is sick.",
+          "gloss": {"dato": "THAT"}
+        },
+        {
+          "who": "Ana",
+          "ri": "Padon! Miro su imogen zikomen dato obu mi su hopu.",
+          "en": "Oh, sorry! I hope that Miro will come tomorrow.",
+          "gloss": {"dato": "THAT"}
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "do": "build",
+      "en": "I know that they will come. (they: one person)",
+      "ri": "Onu su zikomen dato obu mi su kena."
+    },
+    {
+      "do": "pick",
+      "q": "**Tu su siku dato obu mama su zosage.** Who was speaking?",
+      "options": ["Mum", "you"],
+      "answer": 0,
+      "why": "**mama** has **su** right before the last verb. *You are sick* is what she said."
+    },
+    {"do": "build", "en": "I think that Ringa is easy.", "ri": "Ringa su reti dato obu mi su denke."},
+    {"do": "build", "en": "I hope that you will come.", "ri": "Tu su zikomen dato obu mi su hopu."},
+    {
+      "do": "build",
+      "en": "I believe that he remembers me.",
+      "ri": "Mi obu ono su erine dato obu mi su kereda."
+    },
+    {
+      "do": "type",
+      "en": "She said that the cat is sleeping.",
+      "ri": "Kato su doma dato obu ona su zosage."
+    },
+    {
+      "do": "build",
+      "en": "I don’t know where they live. (they: one person)",
+      "ri": "Onu su wara vone kue dato obu mi su nyukena."
+    },
+    {
+      "do": "build",
+      "en": "I forgot that it will rain.",
+      "ri": "Regen su zifare dato obu mi su zofageta."
+    }
+  ]
+}

@@ -12,6 +12,7 @@ that the glyphs are exactly the signs shibo.to_shibo() gives:
 It also shapes every pair of mora signs (U+EE00-U+EEBF) to prove they never ligate.
 """
 import os
+import re
 import sys
 
 import uharfbuzz as hb
@@ -27,7 +28,13 @@ INVISIBLE = {'let_sep', 'let_hyphen'}
 TRICKY = ["kan'a", "kan'ya", 'kanya', 'anna', 'annya', 'nnya', 'katta', 'kattsa', 'massha', 'matcha',
           'kaddza', 'tsu', 'chi', 'shu', 'nyo', 'kats', 'kash', 'n', 'sh', 'kanto', 'kansha', 'onyu',
           'hayo', 'chao', 'ai', 'aoi', 'kakka', 'mamma', 'an', 'in', 'un', "n'a", 'yya', 'ryo', 'dzo',
-          'Kato su eda.', 'Pan obu kindu su eda!', 'Hayo, onu?', 'kato-su']
+          'Kato su eda.', 'Pan obu kindu su eda!', 'Hayo, onu?', 'kato-su', 'in-ora', 'in-nota']
+
+
+def joined(text):
+    """`text` without its hyphens. A hyphen is a syllable break, so the n of in-ora stays
+    final (in'ora: i, n-hook, o, ra) and does not start the next syllable (i, no, ra)."""
+    return re.sub(r"n-(?=[aeiouy])", "n'", text, flags=re.I).replace('-', '')
 
 
 class Shaper:
@@ -46,7 +53,7 @@ class Shaper:
         return [self.names[i.codepoint] for i in buf.glyph_infos if self.names[i.codepoint] not in INVISIBLE]
 
     def expected(self, text):
-        return [self.cmap[ord(c)] for c in shibo.to_shibo(text.replace('-', ''))]
+        return [self.cmap[ord(c)] for c in shibo.to_shibo(joined(text))]
 
 
 def main():
@@ -55,7 +62,7 @@ def main():
     texts = []
     for t in words + TRICKY + sentences:
         try:
-            shibo.to_shibo(t.replace('-', ''))
+            shibo.to_shibo(joined(t))
             texts.append(t)
         except shibo.RingaSpellingError:
             pass
@@ -65,7 +72,7 @@ def main():
         s = Shaper(os.path.join(FONT, name + '.ttf'))
         for t in texts:
             want = s.expected(t)
-            inputs = [t, t.capitalize(), t.upper()] if latin else [shibo.to_letters(t.replace('-', ''))]
+            inputs = [t, t.capitalize(), t.upper()] if latin else [shibo.to_letters(joined(t))]
             for inp in inputs:
                 got = s.glyphs(inp)
                 checks += 1

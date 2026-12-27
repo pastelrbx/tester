@@ -1,0 +1,69 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 12,
+  "part": 2,
+  "id": "time",
+  "title": "Days and time",
+  "can": "say when and how often something happens",
+  "stamp": "dagu",
+  "words": [
+    {"word": "dagu", "en": "day"},
+    {"word": "aben", "en": "evening"},
+    {"word": "wiku", "en": "week"},
+    {"word": "anyo", "en": "year"},
+    {"word": "ime", "en": "always"},
+    {"word": "nimere", "en": "never"},
+    {"word": "ofute", "en": "often"},
+    {"word": "shon", "en": "already"},
+    {"word": "noku", "en": "still, yet", "gloss": "still"},
+    {"word": "vide", "en": "again"},
+    {"word": "roba", "en": "work"}
+  ],
+  "body": [
+    {
+      "p": "Single time words such as **hoite**, **nun**, **ime** always and **ofute** often need no tag. Put them first or right before the verb."
+    },
+    {"ri": "Kafe obu mi su ime dirinka.", "en": "I always drink coffee."},
+    {"ri": "Ona su shon zokomen.", "en": "She has already come."},
+    {
+      "p": "Nouns for a time of day or a stretch of time set the scene with **tema**, or take a word such as **in-**, **bifo** or **posu**."
+    },
+    {"ri": "Aben tema, buku obu mi su rese.", "en": "In the evening I read a book."},
+    {"ri": "Posu tiri dagu, furen de mi su zikomen.", "en": "My friend will come in three days."},
+    {
+      "ri": "Aro mogen tema, papa su roba.",
+      "en": "Every morning, Dad works.",
+      "gloss": {"aro": "every"}
+    },
+    {
+      "tip": "Never is enough",
+      "text": "**nimere** already means *never*, so the verb does not take **nyu-** as well: **Fisu obu mi su nimere eda.** I never eat fish."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "I always drink tea.", "ri": "Cha obu mi su ime dirinka."},
+    {"do": "type", "en": "She often works.", "ri": "Ona su ofute roba."},
+    {
+      "do": "build",
+      "en": "In the evening the children read.",
+      "ri": "Aben tema, jukindu su rese.",
+      "alt": ["Aben tema, kindu su rese."]
+    },
+    {
+      "do": "pick",
+      "q": "**Mi su noku roba.** What is true?",
+      "options": ["I am still working.", "I never work.", "I have already worked."],
+      "answer": 0,
+      "why": "**noku** still, **nimere** never, **shon** already."
+    },
+    {"do": "build", "en": "I never eat fish.", "ri": "Fisu obu mi su nimere eda."},
+    {"do": "type", "en": "The baby is crying again.", "ri": "Bebe su vide pura."},
+    {"do": "build", "en": "This year I will work.", "ri": "Dito anyo tema, mi su ziroba."},
+    {
+      "do": "build",
+      "en": "My friend will come in two weeks.",
+      "ri": "Posu du wiku, furen de mi su zikomen."
+    },
+    {"do": "type", "en": "in five days (from now)", "ri": "posu fifu dagu"}
+  ]
+}

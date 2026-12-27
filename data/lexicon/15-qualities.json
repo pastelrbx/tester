@@ -17,7 +17,8 @@
         {"word": "buran", "pos": "adj", "meaning": "brown", "etymology": {"de": "braun", "nl": "bruin", "sv": "brun", "da": "brun", "no": "brun", "fr": "brun", "en": "brown"}},
         {"word": "viora", "pos": "adj", "meaning": "purple", "etymology": {"it": "viola", "es": "violeta", "de": "violett", "ru": "fioletovyy", "comment": "l→r"}},
         {"word": "donka", "pos": "adj", "meaning": "dark", "etymology": {"de": "dunkel", "nl": "donker", "sv": "dunkel"}},
-        {"word": "kura", "pos": "adj", "meaning": "bright, clear", "etymology": {"la": "clarus", "es": "claro", "it": "chiaro", "de": "klar", "sv": "klar", "da": "klar", "no": "klar", "nl": "klaar", "en": "clear"}}
+        {"word": "kura", "pos": "adj", "meaning": "bright, clear", "etymology": {"la": "clarus", "es": "claro", "it": "chiaro", "de": "klar", "sv": "klar", "da": "klar", "no": "klar", "nl": "klaar", "en": "clear"}},
+        {"word": "gurau", "pos": "adj", "meaning": "grey", "etymology": {"de": "grau", "nl": "grauw", "sv": "grå", "da": "grå", "en": "grey"}}
       ]
     },
     {"heading": "Size & shape"},
@@ -30,7 +31,15 @@
         {"word": "hogu", "pos": "adj", "meaning": "high, tall", "etymology": {"de": "hoch", "nl": "hoog", "sv": "hög", "en": "high"}},
         {"word": "tife", "pos": "adj", "meaning": "deep", "etymology": {"de": "tief", "nl": "diep", "sv": "djup", "en": "deep"}},
         {"word": "buraite", "pos": "adj", "meaning": "wide, broad", "etymology": {"de": "breit", "nl": "breed", "sv": "bred", "en": "broad"}},
-        {"word": "enge", "pos": "adj", "meaning": "narrow, tight", "etymology": {"de": "eng", "nl": "eng (scary)", "ru": "uzkiy (same root)", "la": "angustus"}}
+        {"word": "enge", "pos": "adj", "meaning": "narrow, tight", "etymology": {"de": "eng", "nl": "eng (scary)", "ru": "uzkiy (same root)", "la": "angustus"}},
+        {"word": "dike", "pos": "adj", "meaning": "thick; fat (of a body)", "etymology": {"de": "dick \"thick, fat\"", "nl": "dik \"thick, fat\"", "sv": "tjock \"thick, fat\"", "da": "tyk", "en": "thick"}},
+        {"word": "tunu", "pos": "adj", "meaning": "thin, slim", "etymology": {"sv": "tunn", "nl": "dun", "de": "dünn", "da": "tynd", "la": "tenuis", "ru": "tonkiy", "en": "thin"}},
+        {"word": "rage", "pos": "adj", "meaning": "low", "etymology": {"nl": "laag", "sv": "låg", "da": "lav", "no": "lav", "en": "low", "comment": "l→r"}},
+        {"word": "purato", "pos": "adj", "meaning": "flat", "etymology": {"sv": "platt", "de": "platt", "nl": "plat", "da": "plat", "fr": "plat", "es": "plato \"plate\"", "en": "plate", "comment": "l→r"}},
+        {"word": "rundo", "pos": "adj", "meaning": "round", "etymology": {"de": "rund", "nl": "rond", "sv": "rund", "da": "rund", "es": "redondo", "fr": "rond", "en": "round"}},
+        {"word": "kurumu", "pos": "adj", "meaning": "crooked, bent", "etymology": {"de": "krumm", "nl": "krom", "sv": "krum", "da": "krum", "en": "crumple"}},
+        {"word": "sharufu", "pos": "adj", "meaning": "sharp", "etymology": {"de": "scharf", "nl": "scherp", "sv": "skarp", "da": "skarp", "en": "sharp"}},
+        {"word": "sutunpu", "pos": "adj", "meaning": "blunt, dull", "etymology": {"de": "stumpf", "nl": "stomp", "da": "stump", "en": "stump"}}
       ]
     },
     {"heading": "Weight, feel & temperature"},
@@ -40,11 +49,14 @@
         {"word": "reti", "pos": "adj", "meaning": "light, easy", "etymology": {"de": "leicht", "sv": "lätt", "da": "let", "no": "lett", "ru": "lyogkiy", "nl": "licht", "en": "light", "comment": "in German, Swedish, Danish, Norwegian and Russian one word means both \"light\" and \"easy\", so *reti* does too"}},
         {"word": "harudo", "pos": "adj", "meaning": "hard", "etymology": {"en": "hard", "de": "hart", "nl": "hard", "sv": "hård"}},
         {"word": "vaiku", "pos": "adj", "meaning": "soft", "etymology": {"de": "weich", "nl": "week", "sv": "vek"}},
-        {"word": "nate", "pos": "adj", "meaning": "wet", "etymology": {"nl": "nat", "de": "nass", "sv": "våt (Dutch/German root)"}},
-        {"word": "toroke", "pos": "adj", "meaning": "dry", "etymology": {"de": "trocken", "nl": "droog", "sv": "torr", "en": "dry"}},
+        {"word": "nate", "pos": "adj", "meaning": "wet", "etymology": {"nl": "nat", "de": "nass"}},
+        {"word": "toroke", "pos": "adj", "meaning": "dry", "etymology": {"de": "trocken", "nl": "droog", "en": "dry"}},
         {"word": "heisu", "pos": "adj", "meaning": "hot; hot, sexy; horny (casual)", "etymology": {"de": "heiß", "nl": "heet", "sv": "het", "en": "hot", "comment": "casual senses \"sexy, horny\" as in En *hot*, De *heiß*, Es *caliente*, Fr *chaud*"}},
         {"word": "korudo", "pos": "adj", "meaning": "cold", "etymology": {"en": "cold", "de": "kalt", "nl": "koud", "sv": "kall"}},
-        {"word": "varumu", "pos": "adj", "meaning": "warm", "etymology": {"de": "warm", "nl": "warm", "en": "warm", "sv": "varm", "da": "varm", "no": "varm"}}
+        {"word": "varumu", "pos": "adj", "meaning": "warm", "etymology": {"de": "warm", "nl": "warm", "en": "warm", "sv": "varm", "da": "varm", "no": "varm"}},
+        {"word": "ebene", "pos": "adj", "meaning": "smooth, even", "etymology": {"de": "eben", "nl": "effen", "sv": "jämn", "da": "jævn", "en": "even"}},
+        {"word": "rauhe", "pos": "adj", "meaning": "rough", "etymology": {"de": "rau", "nl": "ruw", "da": "ru", "en": "rough"}},
+        {"word": "rose", "pos": "adj", "meaning": "loose", "etymology": {"de": "lose", "nl": "los", "sv": "lös", "da": "løs", "en": "loose", "comment": "l→r"}}
       ]
     },
     {"heading": "Taste"},
@@ -70,9 +82,36 @@
         {"word": "difi", "pos": "adj", "meaning": "difficult", "etymology": {"la": "difficilis", "fr": "difficile", "it": "difficile", "es": "difícil", "en": "difficult"}},
         {"word": "sinpe", "pos": "adj", "meaning": "simple, plain", "etymology": {"fr": "simple", "es": "simple", "de": "simpel", "nl": "simpel", "sv": "simpel"}},
         {"word": "dure", "pos": "adj", "meaning": "expensive", "etymology": {"nl": "duur", "de": "teuer", "sv": "dyr", "da": "dyr", "no": "dyr", "en": "dear (old sense \"costly\")"}},
-        {"word": "birigu", "pos": "adj", "meaning": "cheap", "etymology": {"de": "billig", "sv": "billig", "da": "billig", "no": "billig"}},
+        {"word": "birigu", "pos": "adj", "meaning": "cheap", "etymology": {"de": "billig", "sv": "billig", "da": "billig", "no": "billig", "nl": "billijk \"fair\""}},
         {"word": "rika", "pos": "adj", "meaning": "rich", "etymology": {"de": "reich", "nl": "rijk", "sv": "rik", "es": "rico", "fr": "riche", "en": "rich"}},
-        {"word": "pobure", "pos": "adj", "meaning": "poor", "etymology": {"es": "pobre", "pt": "pobre", "it": "povero", "fr": "pauvre", "la": "pauper"}}
+        {"word": "pobure", "pos": "adj", "meaning": "poor", "etymology": {"es": "pobre", "pt": "pobre", "it": "povero", "fr": "pauvre", "la": "pauper"}},
+        {"word": "vikuti", "pos": "adj", "meaning": "important", "etymology": {"sv": "viktig", "da": "vigtig", "no": "viktig", "de": "wichtig", "nl": "gewichtig"}},
+        {"word": "nutige", "pos": "adj", "meaning": "useful", "etymology": {"nl": "nuttig", "sv": "nyttig", "da": "nyttig", "no": "nyttig", "de": "nützlich", "comment": "same root as *nutse* \"use\""}},
+        {"word": "supanen", "pos": "adj", "meaning": "interesting, exciting", "etymology": {"da": "spændende", "no": "spennende", "sv": "spännande", "de": "spannend", "nl": "spannend"}},
+        {"word": "kederi", "pos": "adj", "meaning": "boring, dull", "etymology": {"da": "kedelig", "no": "kjedelig", "comment": "l→r"}},
+        {"word": "mogeri", "pos": "adj", "meaning": "possible", "etymology": {"nl": "mogelijk", "de": "möglich", "sv": "möjlig", "da": "mulig", "en": "may", "comment": "l→r"}},
+        {"word": "bizaru", "pos": "adj", "meaning": "strange, odd, weird", "etymology": {"fr": "bizarre", "en": "bizarre", "de": "bizarr", "nl": "bizar", "sv": "bisarr", "it": "bizzarro"}},
+        {"word": "norumaru", "pos": "adj", "meaning": "normal, ordinary", "etymology": {"de": "normal", "nl": "normaal", "sv": "normal", "es": "normal", "ru": "normal'nyy", "tr": "normal", "comment": "international *normal*"}},
+        {"word": "supesia", "pos": "adj", "meaning": "special", "etymology": {"es": "especial", "nl": "speciaal", "sv": "speciell", "de": "speziell", "ru": "spetsial'nyy", "it": "speciale", "en": "special"}},
+        {"word": "perufeku", "pos": "adj", "meaning": "perfect", "etymology": {"de": "perfekt", "nl": "perfect", "sv": "perfekt", "es": "perfecto", "it": "perfetto", "en": "perfect"}},
+        {"word": "berumu", "pos": "adj", "meaning": "famous", "etymology": {"sv": "berömd", "da": "berømt", "de": "berühmt", "nl": "beroemd", "comment": "same root as *ruhumu* \"fame\""}},
+        {"word": "moderun", "pos": "adj", "meaning": "modern", "etymology": {"de": "modern", "nl": "modern", "sv": "modern", "fr": "moderne", "es": "moderno", "tr": "modern", "en": "modern"}},
+        {"word": "haupu", "pos": "adj", "meaning": "main, chief", "etymology": {"de": "Haupt-", "nl": "hoofd-", "sv": "huvud-", "da": "hoved-", "en": "head", "comment": "\"head\" used for \"main\""}}
+      ]
+    },
+    {"heading": "State & safety"},
+    {
+      "entries": [
+        {"word": "sikeru", "pos": "adj", "meaning": "safe; sure, certain", "etymology": {"de": "sicher", "nl": "zeker", "sv": "säker", "da": "sikker", "no": "sikker", "en": "secure", "la": "securus", "comment": "safe and sure are one word in De, Sv, Da and No"}},
+        {"word": "ferudi", "pos": "adj", "meaning": "ready, finished", "etymology": {"sv": "färdig", "da": "færdig", "no": "ferdig", "de": "fertig", "nl": "vaardig \"skilled\""}},
+        {"word": "vurai", "pos": "adj", "meaning": "free (not bound; not occupied)", "etymology": {"nl": "vrij", "sv": "fri", "da": "fri", "de": "frei", "en": "free", "comment": "same root as *furaihe* \"freedom\""}},
+        {"word": "bezige", "pos": "adj", "meaning": "busy", "etymology": {"nl": "bezig", "en": "busy"}},
+        {"word": "kaputo", "pos": "adj", "meaning": "broken, out of order", "etymology": {"de": "kaputt", "nl": "kapot", "sv": "kaputt", "da": "kaput", "ru": "kaput", "fr": "capot"}},
+        {"word": "naken", "pos": "adj", "meaning": "naked, bare", "etymology": {"sv": "naken", "nl": "naakt", "de": "nackt", "da": "nøgen", "en": "naked"}},
+        {"word": "todo", "pos": "adj", "meaning": "dead", "etymology": {"de": "tot", "nl": "dood", "sv": "död", "da": "død", "no": "død", "en": "dead", "comment": "same root as *tode* \"kill\""}},
+        {"word": "puburiku", "pos": "adj", "meaning": "public", "etymology": {"en": "public", "fr": "public", "de": "publik", "nl": "publiek", "sv": "publik", "es": "público", "ru": "publichnyy"}},
+        {"word": "purivato", "pos": "adj", "meaning": "private", "etymology": {"de": "privat", "sv": "privat", "nl": "privé", "it": "privato", "es": "privado", "en": "private", "la": "privatus"}},
+        {"word": "eigen", "pos": "adj", "meaning": "own (one's own)", "etymology": {"de": "eigen", "nl": "eigen", "sv": "egen", "da": "egen", "no": "egen", "en": "own"}}
       ]
     },
     {"heading": "Speed, strength, age & sameness"},
@@ -107,14 +146,28 @@
         {"word": "amusa", "pos": "adj", "meaning": "fun", "etymology": {"fr": "amusant", "nl": "amusant", "de": "amüsant", "en": "amusing"}},
         {"word": "tima", "pos": "adj", "meaning": "scared", "etymology": {"la": "timere \"to fear\"", "it": "temere", "es": "temer", "fr": "timide"}},
         {"word": "ira", "pos": "adj", "meaning": "angry", "etymology": {"la": "ira \"anger\"", "es": "ira \"anger\"", "it": "ira \"anger\"", "en": "ire"}},
-        {"word": "sutaune", "pos": "adj", "meaning": "amazed", "etymology": {"de": "staunen", "nl": "verstomd (dumbstruck)"}},
+        {"word": "sutaune", "pos": "adj", "meaning": "amazed", "etymology": {"de": "staunen", "comment": "German root, allowed"}},
         {"word": "sira", "pos": "adj", "meaning": "quiet", "etymology": {"la": "silere \"be silent\"", "es": "silencio", "it": "silenzio", "en": "silent", "comment": "l→r"}},
         {"word": "rauto", "pos": "adj", "meaning": "noisy", "etymology": {"de": "laut", "nl": "luid", "en": "loud", "comment": "l→r"}},
-        {"word": "kuroku", "pos": "adj", "meaning": "clever, smart", "etymology": {"nl": "klok (old)", "sv": "klok", "no": "klok", "de": "klug"}},
+        {"word": "kuroku", "pos": "adj", "meaning": "clever, smart", "etymology": {"nl": "kloek \"bold\" (old sense \"clever\")", "sv": "klok", "no": "klok", "de": "klug"}},
         {"word": "dumu", "pos": "adj", "meaning": "stupid, silly", "etymology": {"de": "dumm", "nl": "dom", "sv": "dum", "en": "dumb"}},
         {"word": "miri", "pos": "adj", "meaning": "kind, nice, dear", "etymology": {"ru": "milyy", "pl": "miły", "cs": "milý", "uk": "mylyy", "sr": "mio (a Slavic word, all branches)"}},
         {"see": "sunda"},
-        {"see": "fati"}
+        {"see": "fati"},
+        {"word": "karumu", "pos": "adj", "meaning": "calm", "etymology": {"en": "calm", "nl": "kalm", "fr": "calme", "it": "calmo", "es": "calma \"calmness\"", "comment": "l→r"}},
+        {"word": "sutoruto", "pos": "adj", "meaning": "proud", "etymology": {"sv": "stolt", "da": "stolt", "no": "stolt", "de": "stolz"}},
+        {"word": "yarusu", "pos": "adj", "meaning": "jealous", "etymology": {"nl": "jaloers", "da": "jaloux", "fr": "jaloux", "en": "jealous", "sv": "jalusi \"jealousy\"", "comment": "l→r"}},
+        {"word": "ensamu", "pos": "adj", "meaning": "lonely", "etymology": {"sv": "ensam", "da": "ensom", "no": "ensom", "de": "einsam", "nl": "eenzaam"}},
+        {"word": "kuriosu", "pos": "adj", "meaning": "curious", "etymology": {"es": "curioso", "it": "curioso", "la": "curiosus", "nl": "curieus", "en": "curious", "de": "kurios \"odd\""}},
+        {"word": "neruvosu", "pos": "adj", "meaning": "nervous", "etymology": {"sv": "nervös", "de": "nervös", "nl": "nerveus", "es": "nervioso", "fr": "nerveux", "en": "nervous"}},
+        {"word": "erunesu", "pos": "adj", "meaning": "serious", "etymology": {"de": "ernst", "nl": "ernstig", "en": "earnest"}},
+        {"word": "garen", "pos": "adj", "meaning": "crazy, mad", "etymology": {"sv": "galen", "da": "gal", "no": "gal", "comment": "l→r"}},
+        {"word": "eruri", "pos": "adj", "meaning": "honest", "etymology": {"nl": "eerlijk", "de": "ehrlich", "sv": "ärlig", "da": "ærlig", "no": "ærlig", "comment": "same root as *ere* \"honour\"; l→r"}},
+        {"word": "forusiti", "pos": "adj", "meaning": "careful, cautious", "etymology": {"sv": "försiktig", "da": "forsigtig", "no": "forsiktig", "de": "vorsichtig", "nl": "voorzichtig"}},
+        {"word": "hoferi", "pos": "adj", "meaning": "polite", "etymology": {"nl": "hoffelijk", "de": "höflich", "sv": "hövlig", "da": "høflig", "comment": "from *hofu* \"court\"; l→r"}},
+        {"word": "shoi", "pos": "adj", "meaning": "shy", "etymology": {"de": "scheu", "nl": "schuw", "en": "shy", "sv": "skygg"}},
+        {"word": "fauru", "pos": "adj", "meaning": "lazy", "etymology": {"de": "faul", "nl": "vuil \"dirty\"", "sv": "ful \"ugly\"", "en": "foul", "comment": "the sense \"lazy\" is German; l→r"}},
+        {"word": "doronke", "pos": "adj", "meaning": "drunk", "etymology": {"nl": "dronken", "de": "trunken", "sv": "drucken", "da": "drukken", "en": "drunken", "comment": "same root as *dirinka* \"drink\""}}
       ]
     },
     {

@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 17,
+  "part": 3,
+  "id": "comparing",
+  "title": "Comparing and changing",
+  "can": "say more, most and the same, and how things change",
+  "stamp": "mera",
+  "words": [
+    {"word": "mera", "en": "more"},
+    {"word": "dan", "en": "than"},
+    {"word": "masima", "en": "most"},
+    {"word": "samu", "en": "same"},
+    {"word": "dato", "en": "that"},
+    {"word": "dure", "en": "expensive"},
+    {"word": "birigu", "en": "cheap"},
+    {"word": "rapa", "en": "fast"},
+    {"word": "aruto", "en": "old"},
+    {"word": "yungu", "en": "young"},
+    {"word": "verude", "en": "become"}
+  ],
+  "body": [
+    {
+      "p": "**mera** more goes before the adjective, and **dan** than before the thing you compare with. **dato** that is the partner of **dito** this."
+    },
+    {"ri": "Dito su mera dure dan dato.", "en": "This is more expensive than that."},
+    {"ri": "Hundo de mi su mera aruto dan kato.", "en": "My dog is older than the cat."},
+    {"p": "**masima** means *most*. Every adjective works this way, short or long."},
+    {"ri": "Vagon su masima rapa.", "en": "The train is the fastest."},
+    {"ri": "Bebe su masima yungu.", "en": "The baby is the youngest."},
+    {"p": "For *the same as*, put **samu** before the other thing: **Dito su samu dato.**"},
+    {"p": "To say that something changes, put **verude** become after the new quality."},
+    {"ri": "Kafe su korudo zoverude.", "en": "The coffee got cold."},
+    {
+      "tip": "Was, or became?",
+      "text": "**Kato su zoguroto** says the cat *was* big. **Kato su guroto zoverude** says it *became* big. The first is a state, the second a change."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "This is more expensive than that.", "ri": "Dito su mera dure dan dato."},
+    {"do": "type", "en": "Coffee is more expensive than water.", "ri": "Kafe su mera dure dan vata."},
+    {"do": "type", "en": "The taxi is the most expensive.", "ri": "Takusi su masima dure."},
+    {
+      "do": "pick",
+      "q": "**Kindu su guroto ziverude.** What will happen?",
+      "options": ["The child will grow big.", "The child was big.", "The child is bigger than you."],
+      "answer": 0,
+      "why": "**ziverude** will become."
+    },
+    {"do": "build", "en": "The tea got cold.", "ri": "Cha su korudo zoverude."},
+    {
+      "do": "build",
+      "en": "My house is smaller than your house.",
+      "ri": "Hausu de mi su mera piti dan hausu de tu."
+    },
+    {"do": "type", "en": "Water is cheap.", "ri": "Vata su birigu."},
+    {"do": "type", "en": "This is the same as that.", "ri": "Dito su samu dato."},
+    {"do": "build", "en": "The dog is faster than the child.", "ri": "Hundo su mera rapa dan kindu."}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "my-dog",
+  "title": "Hundo de mi",
+  "english": "My dog",
+  "kind": "story",
+  "level": 1,
+  "intro": "Mira has a big black dog with a big appetite.",
+  "practises": "Object, subject, verb",
+  "names": {"Mira": "a child", "Bobo": "a dog"},
+  "blocks": [
+    {
+      "lines": [
+        {"ri": "Hayo! Mi su Mira.", "en": "Hello! I am Mira."},
+        {"ri": "Dito su hundo de mi.", "en": "This is my dog."},
+        {"ri": "Noma de hundo su Bobo.", "en": "The dog's name is Bobo."},
+        {"ri": "Bobo su hundo guroto suvato.", "en": "Bobo is a big black dog."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Bobo su ran. Mi anka ran.", "en": "Bobo runs. I run too."},
+        {"ri": "Aba Bobo su rapa. Mi su rangusa!", "en": "But Bobo is fast. I am slow!"}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Meso obu Bobo su eda.", "en": "Bobo eats meat."},
+        {"ri": "Pan obu Bobo su eda.", "en": "Bobo eats bread."},
+        {"ri": "Jusoku de mi obu Bobo su eda!", "en": "Bobo eats my socks!"},
+        {"ri": "Nei, Bobo! Soku su nyumaruti!", "en": "No, Bobo! A sock is not a meal!"}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Nun Bobo su fati.", "en": "Now Bobo is tired."},
+        {"ri": "Subu tabu, Bobo su doma.", "en": "Bobo sleeps under the table."},
+        {"ri": "Nota gudo, Bobo.", "en": "Good night, Bobo."}
+      ]
+    }
+  ]
+}

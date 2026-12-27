@@ -3,25 +3,32 @@
   import { convert } from '#lib/shibo.js';
   import Sh from '#lib/components/Sh.svelte';
   import SentenceMachine from '#lib/components/SentenceMachine.svelte';
+  import WordOfDay from '#lib/components/WordOfDay.svelte';
 
   let { data } = $props();
 
   const INDEX = [
-    ['/learn', 'Learn', 'apuna', 'Ten short lessons, from the sound grid to relative clauses. About ten minutes each, with a self-check at the end.'],
+    ['/learn', 'Learn', 'apuna', 'Short lessons from your first hello to whole stories, with sentences to build and words to review.'],
     ['/dictionary', 'Dictionary', 'buku', 'Every word, where it comes from, and how it looks in Shibo. Search in English, Ringa or Shibo.'],
     ['/translator', 'Translator', 'tara', 'English in, Ringa out, and back again, with a word-by-word breakdown.'],
     ['/script', 'Shibo script', 'shibo', 'The shape is the sound: 4 heads, 4 changes and 5 endings spell all 137 signs.'],
-    ['/texts', 'Texts', 'rese', 'Greetings, a day at the café and a short story, glossed word by word.'],
+    ['/texts', 'Texts', 'rese', 'Stories, dialogues, poems, a lullaby and a recipe, from easy to hard.'],
+    ['/games', 'Games', 'supiru', 'A new word to guess every day, and a one-minute race through the script.'],
+    ['/playground', 'Sentence playground', 'baue', 'Build a sentence from blocks, move the parts around, and see and hear what each change does.'],
+    ['/name', 'Your name in Shibo', 'noma', 'Type your name, hear how Ringa says it, and keep it as a picture.'],
+    ['/write', 'Write by hand', 'shibo', 'Draw Shibo with a finger or a mouse. The page reads it and shows you the strokes.'],
+    ['/origins', 'Word origins', 'voruto', 'A map of the languages behind the words, and how many of them you already know.'],
+    ['/downloads', 'Downloads', 'taku', 'A phrasebook to print, flashcards, the Shibo fonts and the whole dictionary as data.'],
     ['/suggest', 'Suggest a word', 'nova', 'Missing a word? The page checks your idea and files it for review.'],
   ];
 
-  const HELLO = [['Hayo!', 'hello'], ['Mogen gudo!', 'good morning'], ['Gurashi!', 'thanks'], ['Sori!', 'sorry, excuse me'], ['Ya', 'yes'], ['Chao!', 'bye']];
+  const HELLO = [['Hayo!', 'hello'], ['Mogen gudo!', 'good morning'], ['Gurashi!', 'thanks'], ['Padon!', 'sorry, excuse me'], ['Ya', 'yes'], ['Chao!', 'bye']];
   let flipped = $state(HELLO.map(() => false));
 </script>
 
 <svelte:head>
   <title>Ringa · a small language that sounds like Japanese and belongs to everyone</title>
-  <meta name="description" content="Ringa is a constructed language: Japanese-style sounds, international words, about 30 grammar rules, and its own brush script, Shibo." />
+  <meta name="description" content="Ringa is a constructed language: Japanese-style sounds, international words, about 45 small grammar rules, and its own brush script, Shibo." />
 </svelte:head>
 
 <section class="hero">
@@ -30,14 +37,16 @@
       <h1 class="title"><span class="print">Ringa</span><span class="ghost sh brush" aria-hidden="true" data-deco>{convert('ringa')}</span></h1>
       <p class="lede">A small made-up language. It sounds like Japanese, but its words come from all over the world, so you already half-know them: <span class="hl">vata</span> is water, <span class="hl">buku</span> is book, <span class="hl">muzika</span> is music.</p>
       <div class="cta">
-        <a class="btn" href={link('/learn')}>Start lesson 1</a>
+        <a class="btn" href={link('/learn/sounds')}>Start lesson 1</a>
         <a class="more" href={link('/dictionary')}>or browse the dictionary →</a>
       </div>
-      <p class="facts"><b>{data.words}</b> words, 115 syllables, about 30 grammar rules, nothing that conjugates, and not a single word borrowed from Japanese. Written in its own brush script, Shibo.</p>
+      <p class="facts"><b>{data.words}</b> words, 115 syllables, about 45 small grammar rules, nothing that conjugates, and not a single word borrowed from Japanese. Written in its own brush script, Shibo.</p>
     </div>
     <SentenceMachine />
   </div>
 </section>
+
+<WordOfDay />
 
 <section class="band">
   <div class="wrap">
@@ -104,7 +113,7 @@
         </button>
       {/each}
     </div>
-    <p class="after"><a class="btn pink" href={link('/learn')}>Take the ten lessons</a></p>
+    <p class="after"><a class="btn pink" href={link('/learn')}>Take the course</a></p>
   </div>
 </section>
 
@@ -155,7 +164,7 @@
   .roots-band .muted { color: color-mix(in srgb, var(--paper) 70%, var(--ink)); }
   .roots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 28px; }
   .roots li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 14px 0; border-top: 2px dashed color-mix(in srgb, var(--paper) 28%, var(--ink)); }
-  .roots .w { font: 400 26px/1.2 var(--display); color: var(--yellow); }
+  .roots .w { font: 400 26px/1.2 var(--display); color: var(--yellow-on-ink); }
   .roots :global(.g) { grid-row: span 3; font-size: 40px; line-height: 1.1; color: color-mix(in srgb, var(--blue) 40%, var(--paper)); text-align: right; }
   .roots .m { font-weight: 700; }
   .roots .e { font-size: 14px; color: color-mix(in srgb, var(--paper) 66%, var(--ink)); }

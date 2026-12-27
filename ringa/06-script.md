@@ -87,6 +87,7 @@ A small closed **ring** always means "nothing here".
 
 - **Everyday:** left to right, lines top to bottom.
 - **Vertical:** top to bottom, columns right to left, for signs and poetry. The signs are not rotated.
+- **Stroke order** inside a sign: the **head**, then the tick across it (*ts*, *dz*, *ch*), then the **stem** (or the ring of a bare consonant), then the small ticks from top to bottom, and the two **voicing marks** last. The order is a habit, not a rule: a sign written in another order is still the same sign. The website's Write page shows it stroke by stroke.
 
 ## 8. Shibo in Unicode
 

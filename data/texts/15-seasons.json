@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "seasons",
+  "title": "Fia poemu piti",
+  "english": "Four small poems",
+  "kind": "poem",
+  "level": 3,
+  "intro": "One small poem for each season, in lines of five, seven and five beats. Like the lullaby, they drop su and obu where the order is clear.",
+  "practises": "Counting beats",
+  "gloss": {"vesuna": "spring"},
+  "blocks": [
+    {
+      "heading": {"ri": "Vesuna", "en": "Spring"},
+      "lines": [
+        {"ri": "Beke su tara,", "en": "The brook is talking,"},
+        {"ri": "furi piti su veka.", "en": "a small flower wakes up."},
+        {"ri": "Hayo, vesuna.", "en": "Hello, spring."}
+      ]
+    },
+    {
+      "heading": {"ri": "Soma", "en": "Summer"},
+      "lines": [
+        {"ri": "Midagu soma.", "en": "Summer noon."},
+        {"ri": "Aro bine su doma.", "en": "All the bees are asleep."},
+        {"ri": "Rako su sira.", "en": "The lake is quiet."}
+      ]
+    },
+    {
+      "heading": {"ri": "Oton", "en": "Autumn"},
+      "lines": [
+        {"ri": "Burata roto", "en": "A red leaf"},
+        {"ri": "riva bi mare na va.", "en": "goes by river to the sea."},
+        {"ri": "Chao, oton.", "en": "Goodbye, autumn."}
+      ]
+    },
+    {
+      "heading": {"ri": "Vinta", "en": "Winter"},
+      "lines": [
+        {"ri": "Sunegu fare.", "en": "Snow is falling."},
+        {"ri": "Kato fene na guke.", "en": "The cat looks to the window."},
+        {"ri": "Cha su varumu.", "en": "The tea is warm."}
+      ]
+    }
+  ]
+}

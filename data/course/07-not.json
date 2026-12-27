@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 7,
+  "part": 2,
+  "id": "not",
+  "title": "Saying no",
+  "can": "say what is not so, did not happen, or will not",
+  "stamp": "nei",
+  "words": [
+    {"word": "nyu-", "en": "not", "gloss": "NOT"},
+    {"word": "kena", "en": "know"},
+    {"word": "pura", "en": "cry"},
+    {"word": "nun", "en": "now"},
+    {"word": "heisu", "en": "hot"},
+    {"word": "korudo", "en": "cold"},
+    {"word": "maru", "en": "bad"}
+  ],
+  "body": [
+    {
+      "p": "**nyu-** means *not*. It goes on the very front of the verb, before any time prefix: first *not*, then *when*, then the verb."
+    },
+    {
+      "table": ["Past", "Now", "Future"],
+      "rows": [
+        ["**nyuzoeda** did not eat", "**nyueda** does not eat", "**nyuzieda** will not eat"]
+      ]
+    },
+    {"ri": "Fisu obu hundo su nyueda.", "en": "The dog does not eat fish."},
+    {"ri": "Kafe obu mi su nyuzodirinka.", "en": "I did not drink coffee."},
+    {
+      "p": "Two that every learner needs: **Mi su nyukapi.** I don’t understand. **Mi su nyukena.** I don’t know."
+    },
+    {"p": "A description takes the same prefixes, on its first word."},
+    {"ri": "Kafe su nyuheisu.", "en": "The coffee is not hot."},
+    {"ri": "Kafe su zoheisu.", "en": "The coffee was hot."},
+    {"ri": "Dito su nyukato.", "en": "This is not a cat."},
+    {
+      "tip": "Easy to spot",
+      "text": "No ordinary Ringa word begins with *z*, *j* or *ny*. When you hear one of those at the start of a word, it is a prefix."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "I did not drink coffee.", "ri": "Kafe obu mi su nyuzodirinka."},
+    {"do": "type", "en": "I don’t know.", "ri": "Mi su nyukena."},
+    {
+      "do": "pick",
+      "q": "Which one means *will not come*?",
+      "options": ["**nyuzikomen**", "**zinyukomen**", "**nyuzokomen**"],
+      "answer": 0,
+      "why": "*Not* always comes first, and the future is **zi-**."
+    },
+    {"do": "build", "en": "The house is not big.", "ri": "Hausu su nyuguroto."},
+    {"do": "type", "en": "The cat won’t come.", "ri": "Kato su nyuzikomen."},
+    {"do": "type", "en": "The pizza was bad.", "ri": "Piza su zomaru."},
+    {"do": "type", "en": "The tea was cold.", "ri": "Cha su zokorudo."},
+    {"do": "build", "en": "The baby is not crying now.", "ri": "Bebe su nun nyupura."},
+    {"do": "build", "en": "Yesterday the dog did not sleep.", "ri": "Gesuta hundo su nyuzodoma."}
+  ]
+}

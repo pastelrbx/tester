@@ -17,12 +17,14 @@
   --line: light-dark(#c9cac0, #393960);
   --faint: light-dark(#dcddd4, #27274a);
   --blue: light-dark(#2a55c0, #8eaaff);
-  --pink: light-dark(#c8237a, #ff86c2);        /* pink as text: darker, so it reads */
+  --pink: light-dark(#c42177, #ff86c2);        /* pink as text: darker, so it reads */
   --pink-ink: light-dark(#ff5aac, #ff5aac);    /* pink as a flat fill */
   --yellow: #ffd23f;
   --on-yellow: #1d1a3a;
-  --green: light-dark(#0b7d48, #52d895);
+  --green: light-dark(#0a7743, #52d895);
   --yellow-ink: light-dark(#946a00, #ffd23f);   /* yellow as text or a thin mark */
+  --yellow-on-ink: light-dark(#ffd23f, #7a5600); /* text on a band of --ink, which is pale in the dark theme */
+  --pink-on-ink: light-dark(#ff86c2, #b01c68);
   --blue-tint: light-dark(#dbe3f6, #232c55);
   --pink-tint: light-dark(#f8dcea, #3a2142);
   --yellow-tint: light-dark(#f7ecc0, #3a3423);
@@ -35,7 +37,7 @@
   --shibo-latin: "Shibo Latin";
 
   --wrap: 1180px;
-  --gutter: max(20px, 4.5vw, env(safe-area-inset-left, 0px));
+  --gutter: max(20px, min(4.5vw, 64px), env(safe-area-inset-left, 0px));
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
 }

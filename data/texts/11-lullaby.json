@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "lullaby",
+  "title": "Doma, bebe piti",
+  "english": "Sleep, little baby",
+  "kind": "song",
+  "level": 2,
+  "intro": "A lullaby with eight beats in every line. Songs are casual, so su and obu often drop out, and the order alone tells you who does what.",
+  "practises": "Casual speech without su and obu",
+  "blocks": [
+    {
+      "lines": [
+        {"ri": "In-nesu fogu doma,", "en": "In the nest the bird sleeps,"},
+        {"ri": "in-mare fisu doma,", "en": "in the sea the fish sleeps,"},
+        {"ri": "in-fore baru doma,", "en": "in the forest the bear sleeps,"},
+        {"ri": "in-beto bebe doma.", "en": "in the bed the baby sleeps."}
+      ]
+    },
+    {
+      "refrain": true,
+      "lines": [
+        {"ri": "Doma, doma, bebe piti,", "en": "Sleep, sleep, little baby,"},
+        {"ri": "tu obu runa su veda.", "en": "the moon is watching you."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Suta doma, soru doma,", "en": "The stars sleep, the sun sleeps,"},
+        {"ri": "nota su sere varumu.", "en": "the night is very warm."},
+        {"ri": "Tu obu mi su horude,", "en": "I am holding you,"},
+        {"ri": "mogen jumi dansa.", "en": "in the morning we will dance."}
+      ]
+    },
+    {
+      "refrain": true,
+      "lines": [
+        {"ri": "Doma, doma, bebe piti,", "en": "Sleep, sleep, little baby,"},
+        {"ri": "tu obu runa su veda.", "en": "the moon is watching you."}
+      ]
+    }
+  ]
+}

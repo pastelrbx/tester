@@ -7,3 +7,5 @@ site/static/ringa/
 site/build/
 site/.svelte-kit/
 site/node_modules/
+site/static/api/
+site/static/files/

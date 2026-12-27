@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 4,
+  "part": 1,
+  "id": "describing",
+  "title": "Describing things",
+  "can": "say what things are like",
+  "stamp": "roto",
+  "words": [
+    {"word": "guroto", "en": "big"},
+    {"word": "piti", "en": "small"},
+    {"word": "roto", "en": "red"},
+    {"word": "suvato", "en": "black"},
+    {"word": "vaito", "en": "white"},
+    {"word": "sote", "en": "cute, sweet", "gloss": "cute"},
+    {"word": "gusuta", "en": "delicious"},
+    {"word": "reti", "en": "easy, light", "gloss": "easy"},
+    {"word": "hausu", "en": "house, home", "gloss": "house"},
+    {"word": "bebe", "en": "baby"},
+    {"word": "sere", "en": "very"}
+  ],
+  "body": [
+    {
+      "p": "An adjective comes after its noun and never changes. The noun, its adjective and its tag travel together, with the tag last."
+    },
+    {"ri": "Pan obu hundo suvato su eda.", "en": "The black dog eats bread."},
+    {
+      "p": "To say that something *is* big, put the adjective where the verb would go. The place of **su** makes the difference: **kato guroto** is *a big cat*, but **Kato su guroto.** is *The cat is big.*"
+    },
+    {"ri": "Kato su guroto.", "en": "The cat is big."},
+    {"ri": "Hausu su sere guroto.", "en": "The house is very big."},
+    {
+      "tip": "Two adjectives",
+      "text": "Say your opinion first, then the size, then the colour: **kato sote suvato** a cute black cat, **hundo piti vaito** a small white dog."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "The black cat sleeps.", "ri": "Kato suvato su doma."},
+    {
+      "do": "pick",
+      "q": "Which one means *The cat is big*?",
+      "options": ["**Kato su guroto.**", "**kato guroto**", "**guroto kato su**"],
+      "answer": 0,
+      "why": "With **su** in between it is a full sentence. Without it you only have *a big cat*."
+    },
+    {"do": "type", "en": "The house is big.", "ri": "Hausu su guroto."},
+    {"do": "build", "en": "I eat the red apple.", "ri": "Apo roto obu mi su eda."},
+    {"do": "type", "en": "The baby is cute.", "ri": "Bebe su sote."},
+    {"do": "build", "en": "The small dog drinks water.", "ri": "Vata obu hundo piti su dirinka."},
+    {"do": "build", "en": "The pizza is delicious.", "ri": "Piza su gusuta."},
+    {"do": "type", "en": "Ringa is easy.", "ri": "Ringa su reti."},
+    {"do": "build", "en": "The coffee is very good.", "ri": "Kafe su sere gudo."}
+  ]
+}

@@ -15,7 +15,8 @@ Usage: python3 tools/build_docs.py          (pip install markdown, for the HTML)
         {{table:NAME}}             (alone on a line) vowels, consonants, grid,
                                    particles, particles-short, prefixes,
                                    prefixes-short, suffixes, prepositions, pronouns,
-                                   gender-sets, gender-neutral
+                                   gender-sets, gender-neutral, course (the lessons in
+                                   data/course/, by tools/build_course.py)
   * The Markdown goes to site/static/ringa/*.md (served as is, with the chart images).
   * Each page is also rendered to an HTML fragment in site/src/lib/generated/reference.json,
     which the site's /ringa/ pages (site/src/routes/ringa/) show inside the site layout.
@@ -24,6 +25,7 @@ templates in ringa/, never the output.
 """
 import html, json, os, re, shutil, sys
 
+import build_course
 import ringa_data as rd
 
 SRC = os.path.join(rd.ROOT, 'ringa')
@@ -159,7 +161,7 @@ def t_gender_neutral():
 TABLES = {'vowels': t_vowels, 'consonants': t_consonants, 'grid': t_grid, 'grid-short': lambda: t_grid('Ø'),
           'particles': t_particles, 'particles-short': t_particles_short, 'prefixes': t_prefixes,
           'prefixes-short': t_prefixes_short, 'suffixes': t_suffixes, 'prepositions': t_prepositions, 'pronouns': t_pronouns,
-          'gender-sets': t_gender_sets, 'gender-neutral': t_gender_neutral}
+          'course': build_course.markdown, 'gender-sets': t_gender_sets, 'gender-neutral': t_gender_neutral}
 
 
 def counts():
@@ -269,6 +271,26 @@ def to_html(md_text):
     return title, body
 
 
+def hearable(body):
+    """On the Sounds page every syllable of the grid, and every example followed by its [sounds],
+    becomes a button that speaks it (Reference.svelte listens for the clicks)."""
+    def button(word):
+        return f'<button type="button" class="hear" data-say="{word}" aria-label="Hear {word}">{word}</button>'
+    phon = rd.load('phonology.json')
+    vowels = [v['letter'] for v in phon['vowels']]
+    grid = {c + v for c in [''] + [c['letter'] for c in phon['consonants']] for v in vowels}
+    head, table, rest = body.partition('<th></th>\n<th>a</th>')
+    grid_html, end, rest = rest.partition('</table>')
+    cells = re.sub(r'<td>([a-z]+)</td>', lambda m: f'<td>{button(m.group(1))}</td>' if m.group(1) in grid else m.group(0), grid_html)
+    if cells == grid_html:
+        raise SystemExit('01-phonology.md: the syllable grid was not found, so it cannot be made playable')
+    body = head + table + cells + end + rest
+    body = re.sub(r"<em>([a-z']+)</em>(?= \[)", lambda m: button(m.group(1)), body)
+    note = '<p><strong>Press a syllable to hear it.</strong> The examples in grey further down speak too.</p>\n'
+    at = body.rindex('<div class="table-wrap">', 0, body.index(table))
+    return body[:at] + note + body[at:]
+
+
 def page_name(stem):
     """The URL slug under /ringa/: '' for the overview (README), else the file stem."""
     return '' if stem == 'README' else stem
@@ -299,6 +321,8 @@ def main():
         with open(os.path.join(OUT, stem + '.md'), 'w', encoding='utf-8') as fh:
             fh.write(built[stem])
         title, body = to_html(built[stem])
+        if stem == '01-phonology':
+            body = hearable(body)
         pages.append({'slug': page_name(stem), 'label': label, 'title': title or label, 'source': f'{stem}.md', 'html': body})
     for stem in built:
         if stem not in dict(PAGES):

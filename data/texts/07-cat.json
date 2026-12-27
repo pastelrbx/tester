@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "cat",
+  "title": "Kato e fogu",
+  "english": "The cat and the bird",
+  "kind": "story",
+  "level": 2,
+  "intro": "A tiny story. The place comes first in the sentence, and a description like “the bird is fast” has no word for “is”.",
+  "practises": "Places and descriptions",
+  "gloss": {"supura": "on"},
+  "blocks": [
+    {
+      "lines": [
+        {"ri": "In-hausu, kato suvato su esuta.", "en": "In the house there is a black cat."},
+        {"ri": "Supura tabu, fogu su esuta.", "en": "On the table there is a bird."},
+        {"ri": "Fogu obu kato su veda.", "en": "The cat sees the bird."},
+        {"ri": "Aba fogu su rapa!", "en": "But the bird is fast!"}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Kato su torisuto. Kato su pura.", "en": "The cat is sad. The cat cries."},
+        {"ri": "Aben tema, fisu obu kato su eda.", "en": "In the evening, the cat eats fish."},
+        {"ri": "Kato su gurado!", "en": "The cat is happy!"}
+      ]
+    }
+  ]
+}

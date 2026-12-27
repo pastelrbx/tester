@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "market",
+  "title": "In-marukuto",
+  "english": "At the market",
+  "kind": "dialogue",
+  "level": 1,
+  "intro": "Timo buys fruit, tastes a berry, and nearly goes home without the shopping.",
+  "practises": "Shopping, numbers and colours",
+  "names": {"A": "the seller", "B": "Timo"},
+  "blocks": [
+    {
+      "lines": [
+        {
+          "who": "A",
+          "ri": "Mogen gudo! Wato obu tu su vori kue?",
+          "en": "Good morning! What would you like?"
+        },
+        {
+          "who": "B",
+          "ri": "Mogen gudo! Juapo su dure kue?",
+          "en": "Good morning! Are the apples expensive?"
+        },
+        {"who": "A", "ri": "Nei, hoite juapo su birigu!", "en": "No, the apples are cheap today!"},
+        {"who": "B", "ri": "Vau! Fifu apo obu mi su vori po.", "en": "Wow! I'd like five apples, please."},
+        {"who": "A", "ri": "Apo roto o apo gurun?", "en": "Red apples or green apples?"},
+        {
+          "who": "B",
+          "ri": "Apo roto po. Keresu obu tu su habe kue?",
+          "en": "Red ones, please. Do you have cherries?"
+        },
+        {
+          "who": "A",
+          "ri": "Padon, keresu obu mi su nyuhabe. Aba beri su gusuta!",
+          "en": "Sorry, I don't have cherries. But the berries are delicious!"
+        },
+        {
+          "who": "B",
+          "ri": "Mi su kan purobe kue?",
+          "en": "Can I try one?",
+          "gloss": {"purobe": "try"}
+        },
+        {
+          "who": "A",
+          "ri": "Ya, purobe po!",
+          "en": "Yes, please try!",
+          "gloss": {"purobe": "try"}
+        },
+        {"who": "B", "ri": "Subera! Beri anka po.", "en": "Wonderful! The berries too, please."},
+        {
+          "who": "A",
+          "ri": "Fifu apo e beri. Sete munte po.",
+          "en": "Five apples and the berries. Seven coins, please."
+        },
+        {"who": "B", "ri": "Dito su sete munte. Gurashi, chao!", "en": "Here are seven coins. Thanks, bye!"},
+        {"who": "A", "ri": "Venta! Tasha de tu!", "en": "Wait! Your bag!"}
+      ]
+    }
+  ]
+}

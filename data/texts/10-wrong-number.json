@@ -1,0 +1,52 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "wrong-number",
+  "title": "Numeru faruse",
+  "english": "Wrong number",
+  "kind": "dialogue",
+  "level": 2,
+  "intro": "Pipo calls to order a pizza. Someone else picks up.",
+  "practises": "Question words",
+  "names": {"A": "Pipo", "B": "Roza"},
+  "gloss": {"dorupu": "village"},
+  "blocks": [
+    {
+      "lines": [
+        {"who": "A", "ri": "Hayo! Un piza guroto po!", "en": "Hello! One big pizza, please!"},
+        {"who": "B", "ri": "Hayo! Wi su tara kue?", "en": "Hello! Who is speaking?"},
+        {"who": "A", "ri": "Mi su Pipo. Piza obu mi su vori.", "en": "I'm Pipo. I want a pizza."},
+        {
+          "who": "B",
+          "ri": "Dito su nyushopu. Dito su hausu de mi.",
+          "en": "This is not a shop. This is my home."
+        },
+        {"who": "A", "ri": "Aa, padon! Numeru su faruse.", "en": "Ah, sorry! The number is wrong."},
+        {"who": "B", "ri": "Venta! Tu su hunga kue?", "en": "Wait! Are you hungry?"},
+        {"who": "A", "ri": "Ya. Mi su hunga.", "en": "Yes. I'm hungry."},
+        {
+          "who": "B",
+          "ri": "Piza obu mi su nyuhabe. Aba sopa su heisu.",
+          "en": "I don't have pizza. But the soup is hot."
+        },
+        {"who": "A", "ri": "Wato sopa kue?", "en": "What soup?"},
+        {"who": "B", "ri": "Sopa de tomato. Kese anka.", "en": "Tomato soup. Cheese too."},
+        {"who": "A", "ri": "Wara tu su vone kue?", "en": "Where do you live?"},
+        {"who": "B", "ri": "In-dorupu. Hausu su burau.", "en": "In the village. The house is blue."},
+        {
+          "who": "A",
+          "ri": "Hausu burau obu mi su kena! Tu su nabaru de mi!",
+          "en": "I know the blue house! You are my neighbour!"
+        },
+        {"who": "B", "ri": "Virukin kue?", "en": "Really?"},
+        {"who": "A", "ri": "Ya! Mi su nun komen!", "en": "Yes! I'm coming now!"},
+        {"who": "B", "ri": "Gudo! Aba repe obu buringe po.", "en": "Good! But please bring a spoon."},
+        {
+          "who": "B",
+          "ri": "Mi su aren vone. Un repe obu mi su habe.",
+          "en": "I live alone. I have one spoon.",
+          "gloss": {"aren": "alone"}
+        }
+      ]
+    }
+  ]
+}

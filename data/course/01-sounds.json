@@ -1,0 +1,81 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 1,
+  "part": 1,
+  "id": "sounds",
+  "title": "Sounds and the filter",
+  "can": "read any Ringa word aloud, and guess what many of them mean",
+  "stamp": "ringa",
+  "words": [
+    {"word": "ringa", "en": "language; the Ringa language", "gloss": "Ringa"},
+    {"word": "muzika", "en": "music"},
+    {"word": "kafe", "en": "coffee; café", "gloss": "coffee"},
+    {"word": "piza", "en": "pizza"},
+    {"word": "takusi", "en": "taxi"},
+    {"word": "hotere", "en": "hotel"},
+    {"word": "remon", "en": "lemon"},
+    {"word": "buku", "en": "book"},
+    {"word": "vata", "en": "water"},
+    {"word": "kato", "en": "cat"}
+  ],
+  "body": [
+    {
+      "p": "Ringa has five vowels, always short, clear and fully pronounced: *a e i o u*, as in Spanish or Italian. It has 22 consonants: *p b t d k g f v s z sh j h m n ny w r y ts dz ch*. The pairs *sh, ch, ts, dz* and *ny* each count as one sound. *j* is the sound in the middle of *vision*, and *r* is a light tap."
+    },
+    {
+      "p": "Every consonant goes with every vowel, and nothing is ever silent. So once you can say the grid, you can say every word in the language."
+    },
+    {
+      "say": ["ka ki ku ke ko", "si ti tu zi", "fu hu", "shi chi tsu ji", "wi we wu", "nya nyu nyo"]
+    },
+    {
+      "p": "Each syllable gets one even beat, and an *n* at the end of a syllable gets a beat of its own: **kato** is ka-to, two beats, and **ringa** is ri-n-ga, three."
+    },
+    {
+      "tip": "The sound filter",
+      "text": "Ringa words come from words that many languages share, squeezed through a filter. *l* becomes *r*, groups of consonants are pulled apart with a vowel, and words stay short. So *lingua* becomes **ringa**, *lemon* becomes **remon** and *hotel* becomes **hotere**."
+    },
+    {
+      "p": "That is why you can already read a little: **muzika**, **kafe**, **piza**, **takusi**, **buku**, **vata**. Say each one aloud before you go on."
+    }
+  ],
+  "practice": [
+    {
+      "do": "pick",
+      "q": "What does **vata** mean?",
+      "options": ["water", "cat", "father"],
+      "answer": 0,
+      "why": "**vata** is *water*, close to German *Wasser* and Dutch *water*."
+    },
+    {
+      "do": "pick",
+      "q": "How many beats does **ringa** have?",
+      "options": ["three", "two", "four"],
+      "answer": 0,
+      "why": "ri-n-ga. The *n* that closes a syllable has its own beat."
+    },
+    {
+      "do": "pick",
+      "q": "Run *hotel* through the filter.",
+      "options": ["**hotere**", "hotel", "hoteru"],
+      "answer": 0,
+      "why": "*l* turns into *r*, and a vowel closes the word. The vowel is part of the word, so you learn it with the word."
+    },
+    {
+      "do": "pick",
+      "q": "Which of these could be a Ringa word?",
+      "options": ["sutato", "starto", "slato"],
+      "answer": 0,
+      "why": "No two consonants stand side by side, and there is no *l*."
+    },
+    {"do": "type", "en": "music", "ri": "muzika"},
+    {"do": "type", "en": "book", "ri": "buku"},
+    {
+      "do": "pick",
+      "q": "How do you say the *u* at the end of **buku**?",
+      "options": ["fully, like any other vowel", "not at all", "as a weak *uh*"],
+      "answer": 0,
+      "why": "No vowel is ever swallowed or weakened."
+    }
+  ]
+}

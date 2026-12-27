@@ -1,0 +1,69 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 14,
+  "part": 3,
+  "id": "wanting",
+  "title": "Want, can, must, please",
+  "can": "say what you want, ask for things and give orders kindly",
+  "stamp": "vori",
+  "words": [
+    {"word": "vori", "en": "want"},
+    {"word": "kan", "en": "can"},
+    {"word": "muse", "en": "must"},
+    {"word": "nodi", "en": "need"},
+    {"word": "venta", "en": "wait"},
+    {"word": "herupu", "en": "help"},
+    {"word": "koke", "en": "cook"},
+    {"word": "apuna", "en": "learn"},
+    {"word": "suimu", "en": "swim"},
+    {"word": "hunga", "en": "hungry"}
+  ],
+  "body": [
+    {
+      "p": "**vori** want, **kan** can and **muse** must stand right before the main verb. Neither verb changes."
+    },
+    {"ri": "Cha obu mi su vori dirinka.", "en": "I want to drink tea."},
+    {"ri": "Hundo su kan suimu.", "en": "The dog can swim."},
+    {"p": "Prefixes go on the first of the two, because that is where the sentence turns."},
+    {"ri": "Mi su nyukan komen.", "en": "I cannot come."},
+    {"ri": "Ringa obu ona su zovori apuna.", "en": "She wanted to learn Ringa."},
+    {
+      "p": "**vori** and **nodi** need can also take a plain object: **Kafe obu mi su vori.** I want coffee."
+    },
+    {
+      "p": "For an order, use the bare verb. Add **po** and it becomes a request. Add **nyu-** and it becomes a *don’t*."
+    },
+    {"ri": "Venta po!", "en": "Please wait!"},
+    {
+      "ri": "Vata obu mi na gibu po.",
+      "en": "Please give me water.",
+      "gloss": {"mi": "me"}
+    },
+    {"ri": "Nyupura!", "en": "Don’t cry!"},
+    {
+      "ri": "Mi obu herupu po! Mi su sere hunga.",
+      "en": "Please help me! I am very hungry.",
+      "gloss": {"mi": "me"}
+    },
+    {
+      "tip": "Going to do something",
+      "text": "To say what you go somewhere *for*, put **na** after the verb: **Kafe obu dirinka na, mi su va.** I am going to drink coffee."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "I want to drink tea.", "ri": "Cha obu mi su vori dirinka."},
+    {"do": "type", "en": "Please wait!", "ri": "Venta po!"},
+    {"do": "build", "en": "I cannot come tomorrow.", "ri": "Mi su imogen nyukan komen."},
+    {
+      "do": "pick",
+      "q": "Which one means *Don’t go!*?",
+      "options": ["**Nyuva!**", "**Nei va!**", "**Va nyu!**"],
+      "answer": 0,
+      "why": "**nyu-** is a prefix, so it is stuck to the verb."
+    },
+    {"do": "type", "en": "Can you swim?", "ri": "Tu su kan suimu kue?"},
+    {"do": "build", "en": "Please give me bread.", "ri": "Pan obu mi na gibu po."},
+    {"do": "type", "en": "I must work.", "ri": "Mi su muse roba."},
+    {"do": "build", "en": "My mum can cook.", "ri": "Mama de mi su kan koke."}
+  ]
+}

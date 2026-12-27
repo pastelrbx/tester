@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 10,
+  "part": 2,
+  "id": "where",
+  "title": "Where things are",
+  "can": "say where something is, and set the scene",
+  "stamp": "hausu",
+  "words": [
+    {"word": "in-", "en": "in, at", "gloss": "AT"},
+    {"word": "esuta", "en": "be somewhere, exist", "gloss": "be-there"},
+    {"word": "supura", "en": "on, above", "gloss": "on"},
+    {"word": "subu", "en": "under"},
+    {"word": "minu", "en": "without"},
+    {"word": "poru", "en": "for"},
+    {"word": "bifo", "en": "before"},
+    {"word": "posu", "en": "after"},
+    {"word": "tabu", "en": "table"},
+    {"word": "sutoru", "en": "chair"},
+    {"word": "sutado", "en": "city"},
+    {"word": "nota", "en": "night"},
+    {"word": "meruku", "en": "milk"}
+  ],
+  "body": [
+    {
+      "p": "Words like *in*, *on* and *under* come before the noun, as in English. **in-** is joined to its noun with a hyphen: **in-hausu** in the house, at home. The others stand alone: **subu tabu** under the table."
+    },
+    {"p": "**esuta** means *to be somewhere*. Starting with the place gives you *there is*."},
+    {"ri": "In-hausu, kato su esuta.", "en": "There is a cat in the house."},
+    {"ri": "Kato su subu tabu esuta.", "en": "The cat is under the table."},
+    {
+      "p": "So a place phrase has two good spots: at the start, to set the scene, or right before the verb. It needs no tag, but you can add **tema** when you set the scene with it."
+    },
+    {
+      "ri": "In-kafe tema, cha obu mi su dirinka.",
+      "en": "At the café, I drink tea.",
+      "gloss": {"kafe": "café"}
+    },
+    {"ri": "Kafe obu mi su minu meruku dirinka.", "en": "I drink coffee without milk."},
+    {
+      "table": ["Ringa", "Meaning", "Ringa", "Meaning"],
+      "rows": [
+        ["**in-**", "in, at", "**minu**", "without"],
+        ["**supura**", "on, above", "**poru**", "for"],
+        ["**subu**", "under", "**bifo**", "before"],
+        ["", "", "**posu**", "after"]
+      ]
+    },
+    {
+      "tip": "Where is it?",
+      "text": "**wara** where stands in the place spot, right before the verb: **Kato su wara esuta kue?** Where is the cat?"
+    },
+    {
+      "talk": "Where is the cat?",
+      "lines": [
+        {"who": "Ana", "ri": "Kato de mi su wara esuta kue?", "en": "Where is my cat?"},
+        {"who": "Miro", "ri": "Subu sutoru kue?", "en": "Under the chair?"},
+        {"who": "Ana", "ri": "Nei, subu sutoru nyuesuta.", "en": "No, it is not under the chair."},
+        {
+          "who": "Miro",
+          "ri": "Kato su in-hausu de mi esuta. Meruku obu kato su dirinka!",
+          "en": "The cat is in my house. It is drinking milk!"
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "There is a cat in the house.", "ri": "In-hausu, kato su esuta."},
+    {"do": "build", "en": "The book is on the table.", "ri": "Buku su supura tabu esuta."},
+    {"do": "type", "en": "The dog is under the chair.", "ri": "Hundo su subu sutoru esuta."},
+    {
+      "do": "pick",
+      "q": "What does **poru tu** mean?",
+      "options": ["for you", "without you", "after you"],
+      "answer": 0,
+      "why": "**poru** for, **minu** without, **posu** after."
+    },
+    {"do": "type", "en": "Where is the book?", "ri": "Buku su wara esuta kue?"},
+    {"do": "build", "en": "At home, the baby sleeps.", "ri": "In-hausu, bebe su doma."},
+    {"do": "type", "en": "after night", "ri": "posu nota"},
+    {"do": "build", "en": "I drink tea without milk.", "ri": "Cha obu mi su minu meruku dirinka."},
+    {"do": "type", "en": "There is a house in the city.", "ri": "In-sutado, hausu su esuta."}
+  ]
+}

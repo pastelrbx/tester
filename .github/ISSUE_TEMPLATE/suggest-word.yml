@@ -11,6 +11,7 @@ body:
       value: |
         Thanks for helping Ringa grow! The easiest way to fill this in is the [Suggest a word](https://pastelrbx.github.io/tester/suggest.html) page, which checks the word against the sound rules and the dictionary first.
         Every Ringa word needs an etymology: the real words in other languages it is built from.
+        Ringa is free for everyone, with no credit needed ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). By sending a word you agree that it becomes part of that.
   - type: input
     id: word
     attributes:

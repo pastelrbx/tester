@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 9,
+  "part": 2,
+  "id": "topic",
+  "title": "The topic: tema",
+  "can": "say “as for that…”, and set two things against each other",
+  "stamp": "tema",
+  "words": [
+    {"word": "tema", "en": "as for; what we are talking about", "gloss": "TOPIC"},
+    {"word": "mage", "en": "like"},
+    {"word": "ribu", "en": "love"},
+    {"word": "rese", "en": "read"},
+    {"word": "shibo", "en": "write"},
+    {"word": "rija", "en": "ride"}
+  ],
+  "body": [
+    {
+      "p": "When something is already on the table, tag it with **tema** in place of **su** or **obu**. It means *as for that one*. A noun has only one tag, so **tema** takes the place of the old one."
+    },
+    {"ri": "Apo tema, mi su zieda.", "en": "As for that apple, I’ll eat it."},
+    {"ri": "Mi tema, kafe obu dirinka.", "en": "Me? I drink coffee."},
+    {
+      "p": "How do you know what the topic does? By what is missing. If somebody else has **su**, the topic is the object. If something else has **obu**, the topic is the one doing it."
+    },
+    {
+      "tip": "The best use of tema",
+      "text": "Contrast. **Cha tema, mi su mage. Kafe tema, mi su nyumage.** Tea I like. Coffee I don’t."
+    },
+    {"ri": "Buku tema, ona su zorese.", "en": "That book, she has read."}
+  ],
+  "practice": [
+    {"do": "build", "en": "Me? I drink tea.", "ri": "Mi tema, cha obu dirinka."},
+    {
+      "do": "pick",
+      "q": "**Fisu tema, kato su zoeda.** What happened?",
+      "options": ["The cat ate the fish.", "The fish ate the cat."],
+      "answer": 0,
+      "why": "**kato** has **su**, so the cat did the eating and the fish is the topic."
+    },
+    {"do": "build", "en": "As for the taxi, I ride it.", "ri": "Takusi tema, mi su rija."},
+    {
+      "do": "pick",
+      "q": "Which one is not allowed?",
+      "options": ["**kato tema su**", "**kato tema**", "**kato su**"],
+      "answer": 0,
+      "why": "One noun, one tag."
+    },
+    {"do": "type", "en": "I like tea.", "ri": "Cha obu mi su mage."},
+    {"do": "build", "en": "Coffee I don’t like.", "ri": "Kafe tema, mi su nyumage."},
+    {"do": "type", "en": "My friend loves music.", "ri": "Muzika obu furen de mi su ribu."},
+    {"do": "type", "en": "I am writing a book.", "ri": "Buku obu mi su shibo."}
+  ]
+}

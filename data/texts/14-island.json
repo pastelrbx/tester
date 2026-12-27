@@ -1,0 +1,74 @@
+{
+  "$schema": "../schema/text.schema.json",
+  "id": "island",
+  "title": "Fon eiran",
+  "english": "A letter from the island",
+  "kind": "letter",
+  "level": 3,
+  "intro": "Timo writes home about the sea, a sailor, and what is under the island.",
+  "practises": "“When”, “if” and “because”",
+  "names": {"Nora": "a friend", "Timo": "the writer"},
+  "gloss": {"erude": "ground", "zohogu": "PAST-high", "hogu": "high"},
+  "blocks": [
+    {
+      "lines": [
+        {"ri": "Nora miri,", "en": "Dear Nora,"}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Gesuta, boto bi, eiran na mi su zoankomu.",
+          "en": "Yesterday I arrived at the island by boat."
+        },
+        {"ri": "Voge su zohogu kauza, mi su zosiku.", "en": "Because the waves were high, I was sick."},
+        {
+          "ri": "Hoite veteru su subera. Soru su radia. Mare su burau.",
+          "en": "Today the weather is wonderful. The sun shines. The sea is blue."
+        },
+        {"ri": "Mogen tema, in-mare, mi su suimu.", "en": "In the morning, I swim in the sea."},
+        {
+          "ri": "Aben tema, in-sutoran, rudu su singa e dansa.",
+          "en": "In the evening, people sing and dance on the beach."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "In-hafen, matorose aruto obu mi su zomota.", "en": "In the harbour, I met an old sailor."},
+        {"ri": "Manige sutori obu onu su kena.", "en": "They know many stories."},
+        {
+          "ri": "Onu su zosage: “Subu eiran, riese su doma.",
+          "en": "They said: “Under the island, a giant sleeps."
+        },
+        {"ri": "Riese su niese wen, voge su hogu.”", "en": "When the giant sneezes, the waves are high.”"},
+        {"ri": "Sutori su vare kue? Mi su nyukena.", "en": "Is the story true? I don't know."},
+        {"ri": "Aba in-nota, erude su tsitere.", "en": "But at night, the ground trembles."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Wen tu su zikomen kue?", "en": "When will you come?"},
+        {
+          "ri": "Tu su komen aga, manteru obu buringe. Nota su korudo.",
+          "en": "If you come, bring a coat. The nights are cold."
+        },
+        {"ri": "Poru tu, suten bera obu mi su zofinde.", "en": "I found a beautiful stone for you."}
+      ]
+    },
+    {
+      "lines": [
+        {"ri": "Kusu, Timo", "en": "Kisses, Timo"}
+      ]
+    },
+    {
+      "lines": [
+        {
+          "ri": "Aa! Riese su gerade zoniese!",
+          "en": "Ah! The giant just sneezed!",
+          "gloss": {"gerade": "just"}
+        }
+      ]
+    }
+  ]
+}

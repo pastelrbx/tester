@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/course-lesson.schema.json",
+  "number": 13,
+  "part": 3,
+  "id": "travel",
+  "title": "Going places",
+  "can": "say where you are going, where from, and how",
+  "stamp": "va",
+  "words": [
+    {"word": "va", "en": "go"},
+    {"word": "na", "en": "to", "gloss": "TO"},
+    {"word": "bi", "en": "with, by means of", "gloss": "WITH"},
+    {"word": "fon", "en": "from"},
+    {"word": "toran", "en": "through"},
+    {"word": "shure", "en": "school"},
+    {"word": "sutashon", "en": "station"},
+    {"word": "vagon", "en": "train"},
+    {"word": "wanda", "en": "walk"},
+    {"word": "ankomu", "en": "arrive"},
+    {"word": "gibu", "en": "give"},
+    {"word": "foruka", "en": "fork"},
+    {"word": "fore", "en": "forest"}
+  ],
+  "body": [
+    {
+      "p": "Two particles belong to movement and tools. Like every particle they stand after the noun. **na** marks where you are going, and **bi** marks what you do it with."
+    },
+    {"ri": "Kindu su shure na va.", "en": "The child goes to school."},
+    {"ri": "Mi su foruka bi eda.", "en": "I eat with a fork."},
+    {"ri": "Jumi su vagon bi zikomen.", "en": "We will come by train."},
+    {
+      "p": "**fon** from and **toran** through are ordinary prepositions, so they stand before the noun."
+    },
+    {"ri": "Mi su fon sutado zokomen.", "en": "I came from the city."},
+    {"ri": "Toran fore, ona su wanda.", "en": "She walks through the forest."},
+    {"p": "**na** also marks the person who gets something."},
+    {"ri": "Buku obu mi su tu na gibu.", "en": "I give you the book."},
+    {
+      "tip": "Before or after?",
+      "text": "Particles stand after their noun: **shure na** to school. Prepositions stand before it: **fon shure** from school. Only **na** and **bi** feel like English prepositions but follow the noun."
+    }
+  ],
+  "practice": [
+    {"do": "build", "en": "The child goes to school.", "ri": "Kindu su shure na va."},
+    {"do": "build", "en": "Where are you going?", "ri": "Tu su wara na va kue?"},
+    {"do": "type", "en": "I am going to the station.", "ri": "Mi su sutashon na va."},
+    {
+      "do": "pick",
+      "q": "**Vagon bi** tells you…",
+      "options": ["how someone travels", "where someone is going", "where someone comes from"],
+      "answer": 0,
+      "why": "**bi** marks the means: by train."
+    },
+    {"do": "build", "en": "I give the child bread.", "ri": "Pan obu mi su kindu na gibu."},
+    {"do": "type", "en": "I came by taxi.", "ri": "Mi su takusi bi zokomen."},
+    {"do": "build", "en": "She walks through the city.", "ri": "Toran sutado, ona su wanda."},
+    {"do": "type", "en": "The train has already arrived.", "ri": "Vagon su shon zoankomu."},
+    {"do": "build", "en": "The train came from the city.", "ri": "Vagon su fon sutado zokomen."}
+  ]
+}

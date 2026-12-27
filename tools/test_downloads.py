@@ -84,8 +84,13 @@ def test_files(doc):
             data = fh.read()
         ok(data.startswith(b'%PDF-') and data.rstrip().endswith(b'%%EOF'), f'{name}: not a complete PDF')
     with zipfile.ZipFile(os.path.join(bd.FILES, 'shibo-fonts.zip')) as z:
-        ok(sorted(z.namelist()) == sorted('shibo-fonts/' + f for f in bd.FONT_FILES + ['READ ME.txt']), 'shibo-fonts.zip: wrong files')
+        ok(sorted(z.namelist()) == sorted('shibo-fonts/' + f for f in bd.FONT_FILES + ['READ ME.txt', 'LICENCE.txt']), 'shibo-fonts.zip: wrong files')
         ok(bd.SHIBO_SANS_BY.encode() in z.read('shibo-fonts/READ ME.txt'), 'shibo-fonts.zip: Shibo Sans is not credited')
+    with open(os.path.join(bd.FILES, 'licences.txt'), encoding='utf-8') as fh:
+        text = fh.read()
+    ok('CC0 1.0 Universal' in text, 'licences.txt: the licence of Ringa itself is missing')
+    ok(text.count('SIL OPEN FONT LICENSE') >= 3 and text.count('Permission is hereby granted, free of charge') >= 6,
+       'licences.txt: a notice that a font or package needs is missing')
 
 
 def test_shibo():

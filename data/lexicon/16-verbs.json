@@ -181,7 +181,7 @@
         {"word": "buringe", "pos": "v", "meaning": "bring", "etymology": {"en": "bring", "de": "bringen", "nl": "brengen", "sv": "bringa"}},
         {"word": "senda", "pos": "v", "meaning": "send", "etymology": {"en": "send", "de": "senden", "nl": "zenden", "sv": "sända"}},
         {"word": "torage", "pos": "v", "meaning": "carry; wear (clothes)", "etymology": {"de": "tragen", "nl": "dragen", "sv": "draga", "en": "drag"}},
-        {"word": "takausu", "pos": "v", "meaning": "take off (clothes)", "etymology": {"en": "take out", "de": "ausziehen \"take off\"", "comment": "*taku* \"take\" + *ausu* \"out\", run together"}},
+        {"word": "aburege", "pos": "v", "meaning": "take off (clothes)", "etymology": {"de": "ablegen \"take off (a coat), lay aside\"", "nl": "afleggen", "sv": "avlägga (*avlagda kläder* \"cast-off clothes\")", "comment": "\"lay off\"; the everyday sense \"take off a coat\" is the German one"}},
         {"word": "pake", "pos": "v", "meaning": "pack", "etymology": {"en": "pack", "de": "packen", "nl": "pakken", "sv": "packa"}},
         {"word": "puruke", "pos": "v", "meaning": "pick, pluck", "etymology": {"de": "pflücken", "nl": "plukken", "sv": "plocka", "en": "pluck"}},
         {"word": "kunupe", "pos": "v", "meaning": "tie, knot, bind", "etymology": {"de": "knüpfen/Knoten", "nl": "knopen", "sv": "knyta", "en": "knot"}},

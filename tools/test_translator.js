@@ -304,7 +304,7 @@ const EN2R = [
   ['I have as many books as you.', 'Samu manige buku dan tu obu mi su habe.'],
   ['Give it to me!', 'Eto obu mi na gibu!'],
   ['Put the book on the table.', 'Supura tabu, buku obu setsu.'],
-  ['Take off your shoes.', 'Shu de tu obu takausu.'],
+  ['Take off your shoes.', 'Shu de tu obu aburege.'],
   ['The plane took off.', 'Avion su zoverurate.'],
   ['Please!', 'Po!'],
   ['I mean that you are right.', 'Tu su rihuti dato obu mi su mene.'],
